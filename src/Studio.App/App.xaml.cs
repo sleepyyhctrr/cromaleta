@@ -2,6 +2,7 @@ using System.Windows;
 using System.Windows.Media;
 using System.Windows.Threading;
 using Studio.Core;
+using Studio.Updates;
 using System.IO;
 using Microsoft.Win32;
 
@@ -9,14 +10,30 @@ namespace Studio.App;
 
 public partial class App : Application
 {
+    public App() => Motion.Register();
+
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
         try
         {
+            var store = VersionStore.Local;
+            if (e.Args is ["--remove-updates"] && File.Exists(Path.Combine(Installation.Root, "Uninstall.exe")))
+            {
+                try { store.RemoveUpdates(); Shutdown(0); }
+                catch { Shutdown(1); }
+                return;
+            }
+            bool fallback = false;
+            try
+            {
+                if (store.Forward(e.Args, false) is int status) { Shutdown(status); return; }
+            }
+            catch { fallback = true; }
             bool smoke = e.Args is ["--smoke-test"];
             RenderOptions.ProcessRenderMode = System.Windows.Interop.RenderMode.SoftwareOnly;
             var studio = new Workspace(smoke ? new Journal(Directory.CreateTempSubdirectory("Cromaleta-package-").FullName) : new Journal());
+            Motion.Mode = studio.Prefs.MotionMode;
             Theme(studio.Prefs.Theme);
             if (!smoke && e.Args is ["--quick", var quickFolder])
             {
@@ -26,6 +43,7 @@ public partial class App : Application
                     var full = new MainWindow(studio);
                     MainWindow = full;
                     full.Show();
+                    full.StartUpdates();
                     full.AddFolders([path]);
                 });
                 MainWindow = quick;
@@ -55,7 +73,10 @@ public partial class App : Application
                 return;
             }
             view.Show();
-            if (e.Args.Length > 0) view.AddFolders(e.Args);
+            if (fallback) view.Alert(studio.Tr("No se pudo abrir la actualización. Se inició la versión base.", "Update unavailable. Started the base version."), true);
+            if (e.Args is ["--updated"]) view.Alert(studio.Tr("Versión activa · ", "Version active · ") + UpdateChecker.CurrentVersion);
+            else if (e.Args.Length > 0) view.AddFolders(e.Args);
+            view.StartUpdates();
             SystemEvents.UserPreferenceChanged += (_, _) => Dispatcher.BeginInvoke(() =>
             {
                 if (studio.Prefs.Theme == 0 && WantsDark(0) != Dark)
@@ -65,7 +86,7 @@ public partial class App : Application
                 }
             });
         }
-        catch (Exception ex) { MessageBox.Show(ex.Message, "Cromaleta", MessageBoxButton.OK, MessageBoxImage.Error); Shutdown(1); }
+        catch (Exception ex) { if (e.Args is not ["--smoke-test"]) MessageBox.Show(ex.Message, "Cromaleta", MessageBoxButton.OK, MessageBoxImage.Error); Shutdown(1); }
     }
 
     public static bool Dark { get; private set; }

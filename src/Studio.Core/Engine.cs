@@ -3,8 +3,8 @@ using System.Buffers.Binary;
 
 namespace Studio.Core;
 
-public record Target(string Folder, bool HasIni, string? Error = null, string? Revision = null, bool HasIcon = false);
-public record Job(string Folder, string Style, byte[] Icon, string? Revision = null);
+public record Target(string Folder, bool HasIni, string? Error = null, string? Revision = null, bool HasIcon = false, Guid? ManagedId = null, string? Symbol = null);
+public record Job(string Folder, string Style, byte[] Icon, string? Revision = null, Guid? ManagedId = null, string? Symbol = null);
 public record Outcome(string Folder, Entry? Record, string? Error);
 public record ProgressInfo(int Done, int Count, string Folder);
 
@@ -27,7 +27,15 @@ public sealed class Engine(Journal journal)
 
     public IReadOnlyList<Target> Plan(IEnumerable<string> roots, bool recursive, CancellationToken token = default)
     {
-        var queue = new Queue<string>(roots);
+        var queued = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var queue = new Queue<string>();
+        void Enqueue(string folder)
+        {
+            if (!queued.Add(folder)) return;
+            if (queued.Count > 10_000) throw new InvalidOperationException("10,000 folder limit");
+            queue.Enqueue(folder);
+        }
+        foreach (var root in roots) { token.ThrowIfCancellationRequested(); Enqueue(root); }
         var visited = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         var result = new List<Target>();
         while (queue.TryDequeue(out var path))
@@ -48,8 +56,7 @@ public sealed class Engine(Journal journal)
                     foreach (var sub in Directory.EnumerateDirectories(lease.Folder))
                     {
                         token.ThrowIfCancellationRequested();
-                        if (queue.Count + result.Count >= 10000) throw new InvalidOperationException("10,000 folder limit");
-                        queue.Enqueue(sub);
+                        Enqueue(sub);
                     }
                 }
                 result.Add(new(lease.Folder, data != null, Revision: Revision(lease, data), HasIcon: DesktopIni.HasIcon(data)));
@@ -60,6 +67,49 @@ public sealed class Engine(Journal journal)
             }
         }
         return result;
+    }
+
+    // Never infer ownership from a filename. Re-open the journal and compare both files.
+    private Entry CheckManaged(FolderLease lease, byte[]? current, Guid id)
+    {
+        var entry = journal.Load(id);
+        if (entry.State != Phase.Applied || entry.Identity != lease.Identity ||
+            !entry.Folder.Equals(lease.Folder, StringComparison.OrdinalIgnoreCase) || !Same(current, entry.After))
+            throw Conflict();
+        var icon = FolderLease.Read(Path.Combine(lease.Folder, entry.IconName), 2_000_000);
+        if (icon == null || Journal.Hash(icon) != entry.IconHash) throw Conflict();
+        return entry;
+    }
+
+    public IReadOnlyList<Target> PlanManaged(CancellationToken token = default)
+    {
+        token.ThrowIfCancellationRequested();
+        var targets = new List<Target>();
+        foreach (var e in journal.List(token).Where(e => e.State != Phase.Restored)
+                     .DistinctBy(e => e.Folder, StringComparer.OrdinalIgnoreCase))
+        {
+            token.ThrowIfCancellationRequested();
+            try
+            {
+                using var lease = FolderLease.Open(e.Folder, journal.Root);
+                var ini = FolderLease.Read(lease.Ini);
+                var entry = CheckManaged(lease, ini, e.Id);
+                if (File.GetAttributes(lease.Ini).HasFlag(FileAttributes.ReadOnly)) throw Conflict();
+                targets.Add(new Target(lease.Folder, true, null, Revision(lease, ini), true, e.Id, entry.Symbol));
+            }
+            catch (Exception ex) when (ex is not OperationCanceledException)
+            {
+                targets.Add(new(e.Folder, false, ex.Message));
+            }
+        }
+        return targets;
+    }
+
+    public T Inspect<T>(Target target, Func<string, T> inspect)
+    {
+        using var lease = FolderLease.Open(target.Folder, journal.Root);
+        if (target.Revision != Revision(lease, FolderLease.Read(lease.Ini))) throw Conflict();
+        return inspect(lease.Folder);
     }
 
     public Task<List<Outcome>> ApplyAsync(IReadOnlyList<Job> jobs, IProgress<ProgressInfo>? progress, CancellationToken token)
@@ -84,12 +134,13 @@ public sealed class Engine(Journal journal)
         using var lease = FolderLease.Open(job.Folder, journal.Root);
         var before = FolderLease.Read(lease.Ini);
         if (job.Revision != null && Revision(lease, before) != job.Revision) throw Conflict();
+        if (job.ManagedId is Guid expected) CheckManaged(lease, before, expected);
         var attr = before == null ? 0 : File.GetAttributes(lease.Ini);
         if (attr.HasFlag(FileAttributes.ReadOnly)) throw new UnauthorizedAccessException("Read-only desktop.ini");
         Guid id = Guid.NewGuid();
         var e = new Entry(id, batch ?? Guid.NewGuid(), DateTimeOffset.UtcNow, lease.Folder,
             lease.Identity, File.GetAttributes(lease.Folder), attr, before,
-            DesktopIni.WithIcon(before, $"cm-{id:N}.ico"), Journal.Hash(job.Icon), job.Style);
+            DesktopIni.WithIcon(before, $"cm-{id:N}.ico"), Journal.Hash(job.Icon), job.Style, Symbol: job.Symbol);
         var icon = Path.Combine(e.Folder, e.IconName);
         if (File.Exists(icon) || Directory.Exists(icon)) throw new IOException("Icon collision");
         journal.Save(e);

@@ -90,7 +90,7 @@ internal partial class MainWindow
                         value => Edit(D with { Middle = value ? ColorsEx.Hex(ColorsEx.Mix(ColorsEx.Parse(D.Color), ColorsEx.Parse(D.End), .5)) : null })), 0, 14));
                     if (D.Middle != null)
                     {
-                        Add(Gap(ActionButton(D.Middle, "\uE790", () => ColorPicker(D.Middle!, v => Edit(D with { Middle = v }))), 0, 9));
+                        Add(Gap(ActionButton(D.Middle, "\uE790", () => ColorPicker(D.Middle!, v => Edit(D with { Middle = v }), v => D with { Middle = v })), 0, 9));
                         Slider("Posición (%)", "Position (%)", 1, 99, D.Stop * 100, v => Live(D with { Stop = v / 100 }));
                     }
                     if (D.Fill == Fill.Linear) Slider("Ángulo (°)", "Angle (°)", 0, 360, D.Angle, v => Live(D with { Angle = v }));
@@ -106,18 +106,45 @@ internal partial class MainWindow
                 break;
             case 1:
                 Add(Heading(L("Panel frontal", "Front panel")));
-                string[] shapes = En ? ["Classic", "Soft", "Chamfer", "Card", "Custom"] : ["Clásica", "Suave", "Biselada", "Tarjeta", "Personalizada"];
-                Add(Choice(shapes[(int)D.Shape], shapes, i => Edit(D with { Shape = (Shape)i }), (int)D.Shape));
+                string[] shapes = En ? ["Classic", "Soft", "Chamfer", "Card", "Custom", "Windows 11", "File box", "Envelope", "Notebook", "Minimal"] : ["Clásica", "Suave", "Biselada", "Tarjeta", "Personalizada", "Windows 11", "Archivador", "Sobre", "Cuaderno", "Mínima"];
+                var models = new System.Windows.Controls.Primitives.UniformGrid { Columns = 5 };
+                foreach (var (index, label) in shapes.Index())
+                {
+                    var model = (Shape)index;
+                    var icon = Pic(Painter.Draw(Silhouette(model) with { Image = null, Label = "", Badge = "" }, 96), 48);
+                    var name = T(label, 11, D.Shape == model ? "Accent" : "Muted");
+                    name.TextAlignment = TextAlignment.Center;
+                    var button = B(Stack(icon, name), () => Edit(Silhouette(model)), label, D.Shape == model ? "Tint" : "Card");
+                    button.Padding = new Thickness(2, 6, 2, 6);
+                    button.BorderBrush = C(D.Shape == model ? "Accent" : "Line");
+                    models.Children.Add(Gap(button, 2, 2, 2, 2));
+                }
+                Add(models);
+                if (D.Shape == Shape.Native)
+                {
+                    Add(Gap(ActionButton(L("Base limpia de un color", "Clean single-color base"), "\uE790", () =>
+                    {
+                        var positions = new Placement[] { new(Visible: false), new(), new(), new() };
+                        Edit(new Design
+                        {
+                            Name = "Esencial", English = "Essential", Shape = Shape.Native, Color = D.Color, End = D.Color,
+                            Fill = Fill.Solid, Paper = false, Effect = Embellish.Ink, Edge = 1.5, Shadow = .22, Light = .22,
+                            Symbol = D.Symbol, Positions = positions, GlyphStyle = GlyphStyle.Adaptive,
+                            Ink = ColorsEx.Hsl(ColorsEx.Parse(D.Color)).L > .69 ? "#212133" : "#FFFFFF"
+                        });
+                    }), 0, 9));
+                }
                 if (D.Shape == Shape.Custom)
                 {
                     Add(Gap(Body(L("Traza el frente en coordenadas 0–256 con comandos de ruta SVG.", "Draw the front in a 0–256 grid with SVG path commands.")), 0, 10));
                     var path = Field(D.Outline, "SVG d", s => { SafeImage.PathGeometry(s); Live(D with { Outline = s }); });
                     path.MaxLength = 8000; path.TextWrapping = TextWrapping.Wrap; Add(Gap(path, 0, 8));
                 }
-                else Slider("Altura del frente", "Front offset", -20, 25, D.Flap, v => Live(D with { Flap = v }));
-                Slider("Ancho de la pestaña", "Tab width", -40, 50, D.Tab, v => Live(D with { Tab = v }));
-                Add(Gap(Check(L("Hoja interior", "Paper insert"), D.Paper, v => Live(D with { Paper = v })), 0, 14));
+                else if (D.Shape < Shape.Custom) Slider("Altura del frente", "Front offset", -20, 25, D.Flap, v => Live(D with { Flap = v }));
+                if (D.Shape <= Shape.Native) Slider("Ancho de la pestaña", "Tab width", -40, 50, D.Tab, v => Live(D with { Tab = v }));
+                if (D.Shape <= Shape.Custom) Add(Gap(Check(L("Hoja interior", "Paper insert"), D.Paper, v => Live(D with { Paper = v })), 0, 14));
                 SculptControls(body);
+                Add(GlyphStyles());
                 Add(Heading(L("Relieve del símbolo", "Symbol finish")));
                 string[] effects = En ? ["Ink", "Cutout", "Raised", "Engraved"] : ["Tinta", "Recorte", "Relieve", "Grabado"];
                 Add(Choice(effects[(int)D.Effect], effects, i => Edit(D with { Effect = (Embellish)i }), (int)D.Effect));
@@ -145,17 +172,19 @@ internal partial class MainWindow
                 switch (layer)
                 {
                     case Layer.Symbol:
-                        Pair(ActionButton(L("Símbolo", "Symbol"), "\uE8F1", () => Symbols(false)), ActionButton(D.Ink, "\uE790", () => ColorPicker(D.Ink, v => Edit(D with { Ink = v })))); break;
+                        Add(GlyphStyles());
+                        Pair(ActionButton(L("Símbolo", "Symbol"), "\uE8F1", () => Symbols(false)), ActionButton(D.Ink, "\uE790", () => ColorPicker(D.Ink, v => Edit(D with { Ink = v }), v => D with { Ink = v }))); break;
                     case Layer.Badge:
                         Pair(ActionButton(L("Insignia", "Badge"), "\uE734", () => Symbols(true)), B(L("Quitar", "Clear"), () => Edit(D with { Badge = "" }), null, "Field")); break;
                     case Layer.Text:
                         var label = Field(D.Label, L("Texto o emoji", "Text or emoji"), v => Live(D with { Label = v })); label.MaxLength = 10;
                         Add(Body(L("Hasta 10 caracteres o emojis. Pulsa Intro para confirmar.", "Up to 10 characters or emoji. Press Enter to commit.")));
-                        Pair(label, ActionButton(D.Ink, "\uE790", () => ColorPicker(D.Ink, v => Edit(D with { Ink = v })))); break;
+                        Pair(label, ActionButton(D.Ink, "\uE790", () => ColorPicker(D.Ink, v => Edit(D with { Ink = v }), v => D with { Ink = v }))); break;
                     case Layer.Image:
                         Pair(ActionButton(L("Importar", "Import"), "\uE8B5", () => Import()), B(L("Quitar", "Clear"), () => Edit(D with { Image = null, FullImage = false, CoverArt = false }), null, "Field"));
                         if (D.Image != null)
                         {
+                            Add(Gap(ActionButton(L("Guardar en mi biblioteca", "Save to my library"), "\uE74E", SavePersonal), 0, 10));
                             Add(Gap(Check(L("Carátula en el frente", "Front cover art"), D.CoverArt, v => Edit(D with { CoverArt = v, FullImage = false })), 0, 12));
                             Add(Gap(Check(L("Reemplazar carpeta", "Replace folder"), D.FullImage, v => Edit(D with { FullImage = v, CoverArt = false })), 0, 8));
                             Add(Gap(ActionButton(L("Tintar carpeta desde imagen", "Tint folder from image"), "\uE790", () => Edit(D.WithCover(D.Image!, true))), 0, 10));
@@ -186,7 +215,7 @@ internal partial class MainWindow
         var positions = D.Positions.ToArray(); positions[(int)k] = p;
         Edit(D with { Positions = positions }, refresh);
     }
-    void Import(string? file = null, bool palette = false)
+    internal void Import(string? file = null, bool palette = false)
     {
         if (file == null)
         {
@@ -202,8 +231,12 @@ internal partial class MainWindow
             Modal(L("Elegir tono", "Choose a tone"), PaletteRow(colors));
             return;
         }
+        UseImage(png);
+    }
+    void UseImage(byte[] png)
+    {
         var pos = D.Positions.ToArray(); pos[0] = pos[0] with { Visible = false }; pos[2] = new();
-        vm.Edit(D with { Image = png, FullImage = false, Positions = pos });
+        vm.Edit(D with { Image = png, FullImage = false, CoverArt = false, Positions = pos });
         editorTab = 2; layer = Layer.Image; Navigate(3);
     }
     void Export(bool ico)

@@ -1,4 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup><UseWPF>true</UseWPF></PropertyGroup>
   <ItemGroup><ProjectReference Include="../Studio.Core/Studio.Core.csproj" /></ItemGroup>
+  <ItemGroup><EmbeddedResource Include="Tabler.txt" LogicalName="Tabler.txt" /></ItemGroup>
 </Project>

@@ -18,20 +18,22 @@ internal partial class MainWindow
     public void AddFolders(IEnumerable<string> paths)
     {
         var list = vm.Engine.Plan(paths, false);
+        var known = vm.Folders.ToHashSet(StringComparer.OrdinalIgnoreCase);
         foreach (var item in list.Where(t => t.Error == null))
         {
-            if (!vm.Folders.Contains(item.Folder, StringComparer.OrdinalIgnoreCase)) vm.Folders.Add(item.Folder);
+            if (known.Add(item.Folder)) vm.Folders.Add(item.Folder);
             vm.Checked.Add(item.Folder);
         }
         Navigate(1);
         var errors = list.Where(t => t.Error != null).ToArray();
         if (errors.Length > 0) Alert($"{errors.Length} · {errors[0].Error}", true);
     }
+    readonly List<(Image Icon, TextBlock Name)> sharedRows = [];
     void FolderPage(StackPanel panel)
     {
         var choose = ActionButton(L("Añadir carpetas", "Add folders"), "\uE710", PickFolders, true);
         panel.Children.Add(Gap(Body(L("Suelta carpetas y elige un diseño en la biblioteca. Usa el pin para fijar el diseño actual a una carpeta.", "Drop folders and select a design from the library. Pin the current design to a specific folder.")), 0, 0, 0, 14));
-        panel.Children.Add(Split(choose, Check(L("Incluir subcarpetas", "Include subfolders"), vm.Recursive, v => vm.Recursive = v)));
+        panel.Children.Add(Split(choose, Gap(Check(L("Incluir subcarpetas", "Include subfolders"), vm.Recursive, v => vm.Recursive = v), 14)));
         if (vm.Folders.Count != 0)
         {
             var all = Check(L("Todas", "All"), vm.Checked.Count == vm.Folders.Count, on =>
@@ -39,38 +41,50 @@ internal partial class MainWindow
                 vm.Checked.Clear(); if (on) vm.Checked.UnionWith(vm.Folders); Navigate(1);
             });
             panel.Children.Add(Gap(Split(all, B(L("Vaciar selección", "Clear list"), () =>
-            { vm.Checked.Clear(); vm.Folders.Clear(); vm.Assigned.Clear(); Navigate(1); })), 0, 14, 0, 7));
-            foreach (string path in vm.Folders)
+            { vm.Checked.Clear(); vm.Folders.Clear(); vm.Assigned.Clear(); folderLimit = 50; Navigate(1); })), 0, 14, 0, 7));
+            panel.Children.Add(Gap(Split(ActionButton(L("Explorar árbol", "Explore tree"), "\uE8B7", ExploreTree),
+                Gap(ActionButton(L("Repartir colores", "Distribute colors"), "\uE790", Palettes), 8)), 0, 0, 0, 10));
+            var thumbnails = new Dictionary<Design, System.Windows.Media.Imaging.BitmapSource>();
+            foreach (string path in vm.Folders.Take(folderLimit))
             {
+                Border? rowCard = null;
                 var check = Check("", vm.Checked.Contains(path), v =>
                 {
                     if (v) vm.Checked.Add(path); else vm.Checked.Remove(path);
-                    BuildRail(); BuildPage(); BuildInspector();
+                    all.IsChecked = vm.Checked.Count == vm.Folders.Count;
+                    rowCard!.BorderBrush = C(v ? "Accent" : "Line");
+                    RefreshCount(); RefreshDestination();
                 });
                 System.Windows.Automation.AutomationProperties.SetName(check, path);
                 bool pin = vm.Assigned.TryGetValue(path, out var custom);
                 var art = custom ?? D;
-                var icon = Pic(Thumb(art), 42);
+                if (!thumbnails.TryGetValue(art, out var thumb)) thumbnails[art] = thumb = Thumb(art);
+                var icon = Pic(thumb, 42);
                 var style = Key(pin ? "\uE77A" : "\uE718", pin ? L("Usar diseño general", "Use shared design") : L("Fijar el diseño actual", "Pin current design"), () =>
                 {
                     if (!vm.Assigned.Remove(path)) vm.Assigned[path] = D;
-                    BuildPage(); BuildInspector();
+                    BuildPage(); RefreshDestination();
                 }, pin ? "Accent" : "Muted");
                 var remove = Key("\uE711", L("Quitar de la lista", "Remove from list"), () => { vm.Folders.Remove(path); vm.Checked.Remove(path); vm.Assigned.Remove(path); Navigate(1); });
-                var name = Stack(T(Path.GetFileName(path), 14, "Text", true), Gap(T(path, 12, "Muted"), 0, 2),
-                    T(art.Title(En) + (pin ? L(" · Fijado", " · Pinned") : ""), 12, "Accent"));
+                var caption = T(art.Title(En) + (pin ? L(" · Fijado", " · Pinned") : ""), 12, "Accent");
+                if (!pin) sharedRows.Add((icon, caption));
+                var name = Stack(T(Path.GetFileName(path), 14, "Text", true), Gap(T(path, 12, "Muted"), 0, 2), caption);
                 name.ToolTip = path;
                 var row = Split(Split(H(check, Gap(icon, 0, 0, 12)), name, Dock.Left), H(style, remove));
-                panel.Children.Add(Gap(Box(row), 0, 0, 0, 8));
+                rowCard = Box(row); rowCard.BorderBrush = C(vm.Checked.Contains(path) ? "Accent" : "Line");
+                panel.Children.Add(Gap(rowCard, 0, 0, 0, 8));
             }
+            if (vm.Folders.Count > folderLimit)
+                panel.Children.Add(B(L("Mostrar más", "Show more"), () => { folderLimit += 50; RebuildEditor(); }));
             panel.Children.Add(Gap(H(
                 ActionButton(L("Auto-carátulas", "Auto-covers"), "\uE91B", AutoCovers),
                 Gap(ActionButton(L("Comparar antes y después", "Compare before and after"), "\uE740", Compare), 8)), 0, 4));
         }
-        var entries = vm.Engine.History.List().Where(e => e.State == Phase.Applied).DistinctBy(e => e.Folder, StringComparer.OrdinalIgnoreCase).ToList();
+        var entries = vm.Engine.History.List().Where(e => e.State != Phase.Restored).DistinctBy(e => e.Folder, StringComparer.OrdinalIgnoreCase).Where(e => e.State == Phase.Applied).ToList();
         if (entries.Count > 0)
         {
             panel.Children.Add(Heading(L("Personalizadas en este equipo", "Styled on this PC")));
+            panel.Children.Add(Gap(ActionButton(L("Cambiar tema global", "Change global theme"), "\uE790", GlobalTheme), 0, 3, 0, 8));
             foreach (var e in entries.Take(100))
                 panel.Children.Add(Gap(Split(T(e.Folder, 13, "Muted"), B(L("Seleccionar", "Select"), () => AddFolders([e.Folder]), e.Folder, "Field")), 0, 5));
         }
@@ -113,11 +127,13 @@ internal partial class MainWindow
         finally { if (busy) End(); }
     }
     record Proposed(Target Target, Design? Style);
-    async void Apply(bool rules)
+    async void Apply(bool rules, string[]? palette = null)
     {
         if (busy) return;
         if (Selected.Length == 0) { PickFolders(); if (Selected.Length == 0) return; }
-        string[] folders = Selected.OrderByDescending(p => p.Length).ToArray();
+        string[] folders = Selected;
+        var roots = new HashSet<string>(folders, StringComparer.OrdinalIgnoreCase);
+        int colorIndex = 0;
         var recursive = vm.Recursive;
         var assignments = new Dictionary<string, Design>(vm.Assigned, StringComparer.OrdinalIgnoreCase);
         var defaultDesign = D;
@@ -134,12 +150,15 @@ internal partial class MainWindow
                 {
                     token.ThrowIfCancellationRequested();
                     if (t.Error != null) { candidates.Add(new(t, null)); continue; }
-                    var parent = folders.First(p => t.Folder.Equals(p, StringComparison.OrdinalIgnoreCase) || t.Folder.StartsWith(p + "\\", StringComparison.OrdinalIgnoreCase));
+                    var parent = t.Folder;
+                    while (!roots.Contains(parent)) parent = Path.GetDirectoryName(parent) ?? throw new InvalidDataException("Root");
                     int depth = t.Folder[parent.Length..].Count(c => c == '\\');
                     try
                     {
-                        Design? style = rules ? ruleset.FirstOrDefault(r => r.Matches(t.Folder, depth))?.Style
+                        Design? style = rules ? vm.Engine.Inspect(t, path => Rule.FirstStyle(ruleset, path, depth))
                             : assignments.GetValueOrDefault(t.Folder) ?? assignments.GetValueOrDefault(parent, defaultDesign);
+                        if (style != null && palette != null)
+                            style = Palette.Tint(style, palette[colorIndex++ % palette.Length]);
                         candidates.Add(new(t, style));
                     }
                     catch (Exception ex) { candidates.Add(new(t with { Error = ex.Message }, null)); }
@@ -149,19 +168,48 @@ internal partial class MainWindow
         }
         catch (OperationCanceledException) { return; }
         finally { End(); }
+        Review(plan);
+    }
+    void Review(List<Proposed> plan)
+    {
         var accepted = plan.Where(p => p.Style != null).ToArray();
         var n = accepted.Length;
         var panel = Stack(Body(L($"{n} cambios · {plan.Count - n} omitidas. Se guardará una copia de los metadatos antes de escribir.",
             $"{n} changes · {plan.Count - n} skipped. Metadata will be backed up before writing.")));
-        var list = new ListBox { Background = C("Canvas"), Foreground = C("Text"), BorderThickness = new Thickness(0), Height = 310, Margin = M(0, 12), FontSize = 13 };
-        ScrollViewer.SetHorizontalScrollBarVisibility(list, ScrollBarVisibility.Auto);
+        var list = new ListBox { Background = C("Canvas"), Foreground = C("Text"), BorderThickness = new Thickness(0), Height = Math.Clamp(plan.Count * 55 + 4, 110, 330), Margin = M(0, 12), FontSize = 13 };
+        ScrollViewer.SetHorizontalScrollBarVisibility(list, ScrollBarVisibility.Disabled);
         VirtualizingPanel.SetIsVirtualizing(list, true);
-        list.ItemsSource = plan.Select(p => $"{p.Style?.Title(En) ?? p.Target.Error ?? L("Sin regla", "Unmatched")}   {(p.Target.HasIcon ? "[INI + ICO] " : p.Target.HasIni ? "[INI] " : "")} {p.Target.Folder}").ToArray();
+        VirtualizingPanel.SetVirtualizationMode(list, VirtualizationMode.Recycling);
+        list.ItemTemplate = (DataTemplate)FindResource("PlanTemplate");
+        list.ItemContainerStyle = (Style)FindResource("BranchContainer");
+        var samples = new Dictionary<Design, System.Windows.Media.Imaging.BitmapSource>();
+        list.ItemsSource = plan.Select(p => new PlanRow(p.Target, p.Style, En, samples)).ToArray();
         panel.Children.Add(list);
         if (accepted.Any(p => p.Target.HasIni)) panel.Children.Add(Body(L("[INI] Ya existe desktop.ini. [INI + ICO] Hay un icono personalizado. Se conservarán las demás opciones.", "[INI] A desktop.ini exists. [INI + ICO] A custom icon is present. Other settings will be preserved.")));
         if (n == 0) { Modal(L("Sin cambios", "No changes"), panel, null, null, 620); return; }
         Modal(L("Revisar operación", "Review changes"), panel, () => { Dismiss(); Execute(accepted); }, L($"Aplicar a {n}", $"Apply to {n}"), 640);
     }
+    sealed class PlanRow(Target target, Design? style, bool en,
+        Dictionary<Design, System.Windows.Media.Imaging.BitmapSource> samples)
+    {
+        public string Name => Path.GetFileName(target.Folder);
+        public string Folder => target.Folder;
+        public string Label => style == null ? target.Error ?? (en ? "Unmatched" : "Sin regla")
+            : style.Title(en) + " · " + style.Color;
+        public string Marker => target.HasIcon ? "[INI + ICO]" : target.HasIni ? "[INI]" : "";
+        public string Details => Folder + "\n" + Label;
+        public System.Windows.Media.Imaging.BitmapSource? Preview
+        {
+            get
+            {
+                if (style == null) return null;
+                if (!samples.TryGetValue(style, out var sample)) samples[style] = sample = Painter.Draw(style, 48);
+                return sample;
+            }
+        }
+        public Visibility Show => style == null ? Visibility.Collapsed : Visibility.Visible;
+    }
+
     CancellationToken Begin(string message, out ProgressBar bar)
     {
         active = new CancellationTokenSource();
@@ -188,7 +236,7 @@ internal partial class MainWindow
                     rendered.Add(d, ico = Painter.Ico(d));
                     await Dispatcher.Yield(DispatcherPriority.Background);
                 }
-                jobs.Add(new Job(p.Target.Folder, d.Title(En), ico, p.Target.Revision));
+                jobs.Add(new Job(p.Target.Folder, d.Title(En), ico, p.Target.Revision, p.Target.ManagedId, d.Positions[0].Visible ? d.Symbol : ""));
             }
             bar.IsIndeterminate = false; bar.Maximum = jobs.Count;
             var results = await vm.Engine.ApplyAsync(jobs, new Progress<ProgressInfo>(p => bar.Value = p.Done), token);
@@ -201,7 +249,7 @@ internal partial class MainWindow
         }
         finally { if (busy) End(); }
     }
-    int historyLimit = 50;
+    int historyLimit = 50, folderLimit = 50;
     void History(StackPanel panel)
     {
         panel.Children.Add(Body(L("Deshaz primero el último cambio de cada carpeta. Si el contenido ha cambiado, la restauración se detendrá.",

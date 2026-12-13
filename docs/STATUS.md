@@ -1,15 +1,15 @@
 # Estado · 2026-12-13
 
-Versión **0.2.0** de **Cromaleta** publicada en abierto en `sleepyyhctrr/cromaleta` (ramas `main` y `develop`). Incluye modo Carátula (Cover Art), auto-carátulas en lote + CLI, Quick Paint, simulador de Windows 11 Explorer, modo 100 % portable (`portable.flag`) y comprobador manual de versiones en GitHub Releases. Los ejecutables carecen de firma digital.
+Versión **0.3.0** de **Cromaleta** lista en la rama local `feature/v0.3.0` (pendiente de revisión y publicación por el propietario; `main` y GitHub siguen en `v0.2.0`). Incluye todas las mejoras del Issue #1 y los hitos de `v0.3.0`: 364 símbolos (64 propios + 300 Tabler MIT), 10 siluetas (incl. Windows 11 nativa), rueda cromática y paletas con armonías, biblioteca personal de iconos importados, SVG ampliado, árbol virtualizado, tema global reversible, 14 detectores de proyecto, animaciones configurables y actualizador integrado con verificación SHA-256 y rollback. Los ejecutables carecen de firma digital.
 
 ## Verificado
 
-- SDK 10.0.405, Windows 11 x64, compilación Release (`-warnaserror`: 0 errores, 0 advertencias). **45 pruebas automatizadas** del motor, modo portable, caché de diario, catálogo, carátulas, importación y reglas.
-- Microbenchmarks reproducibles (`tools/Studio.QA --bench`): planificación de 101 carpetas reducida de 54,5 MiB a 403 KiB (-99,3%), listado de 1 000 entradas de historial de 49,7 ms / 7,9 MiB a 1,3 ms / 343 KiB (38× más rápido), edición continua de 20 pasos de 204,9 ms / 21,0 MiB a 33,9 ms / 411 KiB (6× más rápido), ICO con PNG de 15,5 ms a 7,5 ms y 20 renders con grano de 145,6 ms / 67,0 MiB a 40,1 ms / 381 KiB (-99,4% asignaciones).
-- Aplicación y restauración en NTFS temporal con Unicode, rutas largas, junction rechazada, conflicto externo, interrupción simulada, cancelación y resultados parciales. Comparación de la imagen resuelta por Windows.
-- Ventana WPF real + Quick Paint + Simulador de Windows 11 Explorer + validación offline de `UpdateChecker`: español e inglés, modo claro y oscuro, edición de capas, deshacer y rehacer, presets, reglas, aplicación desde la interfaz, historial y restauración. Lote de 50 carpetas en 768 ms / restauración en 204 ms.
-- ZIP autónomo, instalación aislada y desinstalación sin borrar un archivo ajeno. Pruebas mediante scripts/Test-Package.ps1.
+- SDK 10.0.405, Windows 11 x64, compilación Release (`-warnaserror`: 0 errores, 0 advertencias). **115 pruebas automatizadas** superadas (0 errores, 0 omitidas).
+- Microbenchmarks reproducibles (`tools/Studio.QA --bench`) y medición de animaciones (`--motion`: mediana de 10,89 ms en 15 cambios rápidos con «Fluidas» activado): todas las optimizaciones de memoria y latencia se mantienen intactas.
+- Ventana WPF real en español e inglés, tema claro y oscuro, rueda cromática, paletas, biblioteca personal, modelos, árbol de 1 001 carpetas (13 filas materializadas), tema global, dos restauraciones consecutivas, Quick Paint, simulador Explorer y actualización visual verificada en capturas.
+- Paquetes finales `0.3.0` (`Setup.exe` y `Portable.zip`) generados y validados con `scripts/Test-Package.ps1` y `scripts/Test-Update.ps1` (rechazo de paquete alterado, ciclo `0.3.0 → v0.3.1 → 0.3.0 → v0.3.1`, GUI/CLI y preservación de datos portables tras desinstalación aislada).
+- Guía didáctica interactiva local generada en `artifacts/Cromaleta-por-dentro.html` (no rastreada en Git).
 
 ## Para continuar
 
-Ver la dirección próxima en [ROADMAP.md](ROADMAP.md) y recoger feedback real en Discussions/Issues. Siguen pendientes pruebas físicas externas (USB/exFAT, sincronización y multimonitor 150 %/200 % DPI) y la firma digital de binarios.
+Revisar y autorizar la fusión de `feature/v0.3.0` en `develop`/`main` y la publicación de la Release `v0.3.0` en GitHub. Siguen pendientes pruebas físicas externas (USB/exFAT, sincronización y multimonitor 150 %/200 % DPI) y la firma digital de binarios. Ver dirección próxima en [ROADMAP.md](ROADMAP.md).

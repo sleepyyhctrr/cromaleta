@@ -15,3 +15,4 @@
 |6 · Distribución privada|Codex|Pruebas|Instalador y ZIP con hashes. Prueba aislada del ciclo de instalación y retirada|
 |6 · Publicación|Propietario y Antigravity|Autorización confirmada|Repositorio público `sleepyyhctrr/cromaleta`, CI en GitHub Actions y release v0.1.0 publicada|
 |7 · v0.2.0 Visual Power|Antigravity|v0.1.0 en main|Cover Art, Auto-carátulas (+ CLI), Quick Paint, Simulador Explorer, modo portable `portable.flag` y comprobador manual de Releases. 45/45 pruebas + QA + paquetes|
+|8 · v0.3.0 Issue #1 + Catálogo + Actualizador|Codex y Antigravity|v0.2.0 en main|300 iconos Tabler MIT, 10 siluetas (Windows 11), rueda cromática y paletas, Mis iconos, SVG ampliado, árbol virtualizado, tema global, 14 stacks, animaciones configurables y `Studio.Updates` con rollback. 115/115 pruebas, `--bench`, `--motion`, `Test-Package` y `Test-Update` superados en `feature/v0.3.0`. Pendiente publicación|

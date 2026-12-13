@@ -5,11 +5,17 @@
       "studio.art": {
         "type": "Project",
         "dependencies": {
-          "Studio.Core": "[0.2.0, )"
+          "Studio.Core": "[0.3.0, )"
         }
       },
       "studio.core": {
         "type": "Project"
+      },
+      "studio.updates": {
+        "type": "Project",
+        "dependencies": {
+          "Studio.Core": "[0.3.0, )"
+        }
       }
     }
   }

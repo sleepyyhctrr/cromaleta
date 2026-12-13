@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.3.0 · 2026-12-13
+
+- Added **300 MIT Tabler Icons** translated to Spanish/English (364 searchable symbols total), adaptive small-size contrast, outline/filled styles and simplified legibility at 16–24 px.
+- Added **Windows 11 native clean silhouette** plus Binder, Envelope, Notebook and Minimal models, enlarged folder proportions to match native Explorer icons, and a 1-click clean single-color base.
+- Added an interactive **Color Wheel & Harmony Palettes** studio (Monochromatic, Analogous, Complementary, Triadic, Tetradic; 2–12 editable swatches; saved palettes; batch color distribution across folders).
+- Added a reusable **Personal Icon Library** (*Mis iconos*) to store imported PNG/JPG/ICO/SVG assets independently of source files, and expanded the static SVG sandbox to support local gradients and transforms.
+- Added **Smart Rules 2.0** (14 project-stack detectors by top-level markers + rule suggestions), a virtualized **Folder Tree Explorer**, and a verified **Global Theme Switcher** with external-change protection.
+- Added an **integrated self-updater** (`Studio.Updates`) with startup/12h checks (toggleable), titlebar badge, SHA-256 verification, isolated slot startup self-test and 1-click rollback.
+- Added native Windows 11 rounded window corners (`DWMWCP_ROUND`), refined titlebar controls and lightweight pixel-only animations with **System / Fluid / Reduced** selector in Settings.
+- Expanded automated tests to **115 passing cases**, added `scripts/Test-Update.ps1` and verified `--bench` / `--motion` / full UI QA.
+
 ## 0.2.0 · 2026-12-13
 
 - Added **Cover Art mode** (`CoverArt`) clipping imported artwork into the front folder panel with pan/scale/rotation support and automatic dominant-color tab tinting.

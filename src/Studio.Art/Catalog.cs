@@ -7,6 +7,9 @@ namespace Studio.Art;
 public static class Catalog
 {
     public static readonly Dictionary<string, string> Glyphs = [];
+    public static readonly Dictionary<string, string> Filled = [];
+    public static readonly Dictionary<string, (string Es, string En)> Names = [];
+    public static string Title(string key, bool en) => en ? Names[key].En : Names[key].Es;
     public static readonly IReadOnlyList<Design> All = Load();
     private static List<Design> Load()
     {
@@ -15,6 +18,7 @@ public static class Catalog
         {
             var a = row.Trim().Split('|');
             Glyphs.Add(a[0], a[6]);
+            Names.Add(a[0], (a[1], a[2]));
             items.Add(new Design
             {
                 Symbol = a[0],
@@ -28,6 +32,16 @@ public static class Catalog
                 Texture = a[3] == "Retro" ? Texture.Stripes : a[3] == "Terra" ? Texture.Grain : Texture.Smooth,
                 Shape = a[3] == "Pastel" ? Shape.Soft : a[3] == "Code" ? Shape.Cut : Shape.Classic
             });
+        }
+        using var stream = typeof(Catalog).Assembly.GetManifestResourceStream("Tabler.txt")!;
+        using var reader = new System.IO.StreamReader(stream);
+        while (reader.ReadLine() is { } line)
+        {
+            var fields = line.Split('|');
+            string key = "tabler-" + fields[0];
+            Glyphs.Add(key, fields[2]);
+            Names.Add(key, (fields[1], CultureInfo.InvariantCulture.TextInfo.ToTitleCase(fields[0].Replace('-', ' '))));
+            if (fields[3].Length > 0) Filled.Add(key, fields[3]);
         }
         return items;
     }

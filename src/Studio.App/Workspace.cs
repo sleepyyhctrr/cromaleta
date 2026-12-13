@@ -9,13 +9,16 @@ namespace Studio.App;
 internal class Preferences
 {
     public int Theme { get; set; }
+    public int MotionMode { get; set; }
     public bool English { get; set; } = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName != "es";
     public bool List { get; set; }
     public bool Welcomed { get; set; }
     public List<string> Favorites { get; set; } = [];
+    public List<Palette> Palettes { get; set; } = [];
+    public List<Design> Personal { get; set; } = [];
     public List<Design> Presets { get; set; } = [];
     public List<Rule> Rules { get; set; } = [];
-    public string? Releases { get; set; } = UpdateChecker.DefaultRepository;
+    public bool AutoUpdates { get; set; } = true;
 }
 
 // Design objects are immutable snapshots. Undo never touches a real folder.
@@ -55,7 +58,11 @@ internal sealed class Workspace : INotifyPropertyChanged
             revision = LastRevision();
             Prefs = revision != null ? Read<Preferences>(file) : new Preferences();
             if (Prefs.Rules == null || Prefs.Presets == null || Prefs.Favorites == null || Prefs.Theme is < 0 or > 2 ||
-                Prefs.Rules.Count > 100 || Prefs.Presets.Count > 256) throw new InvalidDataException("Preferences");
+                Prefs.MotionMode is < 0 or > 2 || Prefs.Rules.Count > 100 || Prefs.Presets.Count > 256) throw new InvalidDataException("Preferences");
+            if (Prefs.Palettes is not { Count: <= 128 } || Prefs.Personal is not { Count: <= 128 })
+                throw new InvalidDataException("Library limits");
+            foreach (var p in Prefs.Palettes) p.Validate();
+            foreach (var d in Prefs.Personal) if (d.Validate().Image == null) throw new InvalidDataException("Personal image");
             foreach (var d in Prefs.Presets) d.Validate();
             foreach (var r in Prefs.Rules) r.Validate();
         }
@@ -84,6 +91,19 @@ internal sealed class Workspace : INotifyPropertyChanged
         Journal.Atomic(file, data, revision != null);
         revision = System.Security.Cryptography.SHA256.HashData(data);
     }
+    public void Change<T>(List<T> list, T item, bool remove = false)
+    {
+        if (!remove && list.Count >= 128) throw new InvalidDataException("Max. 128");
+        int index = remove ? list.IndexOf(item) : list.Count;
+        if (remove) list.RemoveAt(index); else list.Add(item);
+        try { Save(); }
+        catch
+        {
+            if (remove) list.Insert(index, item); else list.RemoveAt(index);
+            throw;
+        }
+    }
+
     public void Edit(Design design, bool remember = true)
     {
         if (design == Current) return;

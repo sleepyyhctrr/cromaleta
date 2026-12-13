@@ -8,13 +8,15 @@ namespace Studio.Art;
 public enum Finish { Satin, Matte, Glass, Metal }
 public enum Fill { Solid, Linear, Radial }
 public enum Texture { Smooth, Grain, Stripes, Dots, Mesh }
-public enum Shape { Classic, Soft, Cut, Card, Custom }
+public enum Shape { Classic, Soft, Cut, Card, Custom, Native, Binder, Envelope, Notebook, Minimal }
+public enum GlyphStyle { Adaptive, Outline, Bold }
 public enum Layer { Symbol, Text, Image, Badge }
 public enum Embellish { Ink, Cutout, Raised, Engraved }
 
 public record Placement(double X = 0, double Y = 0, double Scale = 1, double Angle = 0, double Opacity = 1, bool Visible = true);
 public record Design
 {
+    public GlyphStyle GlyphStyle { get; init; }
     public string Name { get; init; } = "Aurora";
     public string English { get; init; } = "Aurora";
     public string Collection { get; init; } = "Studio";
@@ -75,7 +77,7 @@ public record Design
         if (Name is not { Length: > 0 and <= 80 } || English is not { Length: > 0 and <= 80 } || Collection is not { Length: <= 48 }
             || Symbol == null || Badge == null || Outline == null || !Catalog.Glyphs.ContainsKey(Symbol) || (Badge != "" && !Catalog.Glyphs.ContainsKey(Badge))
             || Label is not { Length: <= 10 } || Image?.Length > 4_000_000 ||
-            !Enum.IsDefined(Shape) || !Enum.IsDefined(Fill) || !Enum.IsDefined(Texture) || !Enum.IsDefined(Finish) || !Enum.IsDefined(Effect)
+            !Enum.IsDefined(GlyphStyle) || !Enum.IsDefined(Shape) || !Enum.IsDefined(Fill) || !Enum.IsDefined(Texture) || !Enum.IsDefined(Finish) || !Enum.IsDefined(Effect)
             || Order is not { Length: 4 } || Order.Distinct().Count() != 4 || !Order.All(Enum.IsDefined)
             || Positions is not { Length: 4 } || Positions.Any(p => p == null || Math.Abs(p.X) > 128 || Math.Abs(p.Y) > 128 || p.Scale is < .1 or > 3 || Math.Abs(p.Angle) > 360 || p.Opacity is < 0 or > 1)
             || Stop is < 0 or > 1 || Shadow is < 0 or > 1 || Light is < 0 or > 1 || Opacity is < 0 or > 1 || Math.Abs(Angle) > 360 ||

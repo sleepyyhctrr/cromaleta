@@ -17,7 +17,7 @@ internal partial class MainWindow
         Add(Heading(L("Geometría por panel", "Panel geometry")));
         Add(Box(Tabs(En ? ["Front", "Back"] : ["Frontal", "Posterior"], rear ? 1 : 0, i => { rear = i == 1; RebuildEditor(); }), "Field", 3));
         Add(Range(L("Inclinación (°)", "Tilt (°)"), -12, 12, CurrentFace().Tilt, 1, v => SetFace(CurrentFace() with { Tilt = v })));
-        if (rear || D.Shape != Shape.Custom)
+        if (D.Shape <= Shape.Custom && (rear || D.Shape != Shape.Custom))
         {
             Add(Gap(Check(L("Ajustar cada esquina", "Individual corners"), CurrentFace().Corners != null,
                 on => SetFace(CurrentFace() with { Corners = on ? [22, 22, 22, 22] : null }, true)), 0, 10));
@@ -65,8 +65,9 @@ internal partial class MainWindow
     }
     void DirectShape(Image art, Grid board)
     {
-        art.Cursor = Cursors.SizeAll;
-        art.ToolTip = L("Arrastra la pestaña en horizontal o el frente en vertical.", "Drag the tab sideways or the front up and down.");
+        if (D.Shape > Shape.Native) return;
+        art.Cursor = D.Shape >= Shape.Custom ? Cursors.SizeWE : Cursors.SizeAll;
+        art.ToolTip = D.Shape >= Shape.Custom ? L("Arrastra la pestaña en horizontal.", "Drag the tab sideways.") : L("Arrastra la pestaña en horizontal o el frente en vertical.", "Drag the tab sideways or the front up and down.");
         Point origin = default;
         bool tab = false;
         var seed = D;
@@ -76,7 +77,7 @@ internal partial class MainWindow
         art.MouseLeftButtonDown += (_, e) =>
         {
             tab = e.GetPosition(art).Y * 256 / art.Height < 70;
-            if (!tab && D.Shape == Shape.Custom) return;
+            if (!tab && D.Shape >= Shape.Custom) return;
             origin = e.GetPosition(board); seed = D; art.CaptureMouse(); e.Handled = true;
         };
         art.MouseMove += (_, e) => { if (art.IsMouseCaptured) art.Source = Painter.Draw(Move(e.GetPosition(board)), 256); };

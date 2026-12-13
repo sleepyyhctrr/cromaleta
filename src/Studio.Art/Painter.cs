@@ -13,8 +13,23 @@ public static class Painter
     private static readonly Typeface LabelTypeface = new(new FontFamily("Segoe UI, Segoe UI Emoji"), FontStyles.Normal, FontWeights.SemiBold, FontStretches.Normal);
     private static readonly Pen BadgePen = Freeze(new Pen(Brushes.White, 5));
     private static readonly Pen TexturePen = Freeze(new Pen(Freeze(new SolidColorBrush(Colors.White) { Opacity = .17 }), 1.7));
-    private static readonly Dictionary<string, Geometry> GlyphGeometries = BuildGlyphGeometries();
+    private static readonly Dictionary<string, Lazy<Geometry>> GlyphGeometries =
+        Catalog.Glyphs.ToDictionary(p => p.Key, p => new Lazy<Geometry>(() => Freeze(Geometry.Parse(p.Value))));
+    private static readonly Dictionary<string, Lazy<Geometry>> SolidGeometries =
+        Catalog.Filled.ToDictionary(p => p.Key, p => new Lazy<Geometry>(() => Freeze(Geometry.Parse("F1 " + p.Value))));
+    private static readonly Dictionary<string, Geometry> Compact = new()
+    {
+        ["spark"] = Freeze(Geometry.Parse("M12 1 Q13 10 23 12 Q13 14 12 23 Q10 14 1 12 Q10 10 12 1 Z")),
+        ["brief"] = Freeze(Geometry.Parse("M2 7 H22 V20 H2 Z M8 7 V3 H16 V7")),
+        ["music"] = Freeze(Geometry.Parse("M9 17 V5 L20 3 V14 M9 17 A3.5 3.5 0 1 1 2 17 A3.5 3.5 0 1 1 9 17 M20 14 A3.5 3.5 0 1 1 13 14 A3.5 3.5 0 1 1 20 14")),
+        ["docs"] = Freeze(Geometry.Parse("M5 2 H14 L20 8 V22 H5 Z M9 14 H16")),
+        ["games"] = Freeze(Geometry.Parse("M3 6 H21 L23 20 L16 16 H8 L1 20 Z M6 11 H10 M8 9 V13 M17 11 H18")),
+        ["db"] = Freeze(Geometry.Parse("M3 6 Q12 0 21 6 V18 Q12 24 3 18 Z M3 7 Q12 13 21 7")),
+        ["chart"] = Freeze(Geometry.Parse("M4 20 V13 M12 20 V4 M20 20 V9"))
+    };
+    private static readonly ScaleTransform Expand = Freeze(new ScaleTransform(1.035, 1.082, 128, 128));
     private static readonly Geometry DefaultBack = BuildBack(0);
+    private static readonly Geometry DefaultNativeBack = NativeBack(0);
     private static readonly Geometry DefaultClassicFront = BuildClassicFront(79);
     private static readonly Geometry DefaultCutFront = BuildCutFront(79);
     private static readonly Geometry DefaultCardFront = Freeze(new RectangleGeometry(new Rect(8, 79, 240, 147), 9, 9));
@@ -25,13 +40,19 @@ public static class Painter
     private static readonly Lazy<BitmapSource> GrainBitmap = new(BuildGrain);
 
     private static T Freeze<T>(T item) where T : Freezable { item.Freeze(); return item; }
-    private static Dictionary<string, Geometry> BuildGlyphGeometries()
-    {
-        var map = new Dictionary<string, Geometry>(Catalog.Glyphs.Count, StringComparer.Ordinal);
-        foreach (var (k, v) in Catalog.Glyphs) map[k] = Freeze(Geometry.Parse(v));
-        return map;
-    }
-    public static Geometry GlyphGeometry(string key) => GlyphGeometries[key];
+    public static Geometry GlyphGeometry(string key) => GlyphGeometries[key].Value;
+
+    private static Geometry NativeBack(double tab) => Freeze(Geometry.Parse(FormattableString.Invariant(
+        $"M5 42 Q5 24 24 24 H{90 + tab} Q{98 + tab} 24 {105 + tab} 31 L{126 + tab} 51 H232 Q251 51 251 69 V212 Q251 231 233 231 H23 Q5 231 5 212 Z")));
+    private static readonly Geometry NativeFront = Freeze(Geometry.Parse("M4 88 Q4 73 19 73 H88 Q103 73 113 62 L118 57 Q125 50 137 50 H236 Q252 50 252 66 V216 Q252 232 236 232 H20 Q4 232 4 216 Z"));
+    private static readonly Geometry BinderBack = Freeze(Geometry.Parse("M3 42 Q3 30 16 30 H240 Q253 30 253 42 V68 H3 Z"));
+    private static readonly Geometry BinderFront = Freeze(Geometry.Parse("M12 73 H244 L235 219 Q234 232 222 232 H34 Q22 232 21 219 Z"));
+    private static readonly Geometry EnvelopeBack = Freeze(Geometry.Parse("M4 64 Q4 43 23 43 H233 Q252 43 252 64 V196 Q252 215 232 215 H24 Q4 215 4 196 Z"));
+    private static readonly Geometry EnvelopeFront = Freeze(Geometry.Parse("M4 58 L117 131 Q128 139 139 131 L252 58 V200 Q252 220 232 220 H24 Q4 220 4 200 Z"));
+    private static readonly Geometry NotebookBack = Freeze(new RectangleGeometry(new Rect(27, 12, 202, 232), 19, 19));
+    private static readonly Geometry NotebookFront = Freeze(new RectangleGeometry(new Rect(21, 12, 202, 228), 19, 19));
+    private static readonly Geometry MinimalBack = Freeze(Geometry.Parse("M4 31 H94 L118 55 H252 V225 H4 Z"));
+    private static readonly Geometry MinimalFront = Freeze(new RectangleGeometry(new Rect(4, 70, 248, 155)));
 
     private static Geometry BuildBack(double tab)
     {
@@ -168,26 +189,44 @@ public static class Painter
                 var image = SafeImage.LoadPng(d.Image);
                 dc.DrawImage(image, SafeImage.Fit(image, 256));
             }
-            else Folder(dc, d, size);
+            else
+            {
+                bool expand = d.Shape is Shape.Classic or Shape.Soft or Shape.Cut or Shape.Card;
+                if (expand) dc.PushTransform(Expand);
+                Folder(dc, d, size);
+                if (expand) dc.Pop();
+            }
             foreach (var layer in d.Order)
             {
+                if (layer == Layer.Image && (d.Image == null || d.FullImage || d.CoverArt) ||
+                    layer == Layer.Text && string.IsNullOrWhiteSpace(d.Label) ||
+                    layer == Layer.Badge && d.Badge == "" ||
+                    layer == Layer.Symbol && d.Effect == Embellish.Cutout) continue;
                 var p = d.Positions[(int)layer];
-                if (!p.Visible || (layer == Layer.Image && (d.FullImage || d.CoverArt))) continue;
-                dc.PushOpacity(p.Opacity);
+                if (!p.Visible || p.Opacity <= 0) continue;
+                if (p.Opacity < 1) dc.PushOpacity(p.Opacity);
                 dc.PushTransform(new TranslateTransform(p.X + (layer == Layer.Badge ? 201 : 128), p.Y + (layer == Layer.Badge ? 193 : 151)));
-                dc.PushTransform(new RotateTransform(p.Angle));
-                dc.PushTransform(new ScaleTransform(p.Scale, p.Scale));
+                if (p.Angle != 0) dc.PushTransform(new RotateTransform(p.Angle));
+                if (p.Scale != 1) dc.PushTransform(new ScaleTransform(p.Scale, p.Scale));
                 var ink = ColorsEx.Parse(d.Ink);
                 if (layer == Layer.Symbol && d.Effect != Embellish.Cutout)
                 {
-                    double f = size <= 24 ? 4.9 : 4;
-                    if (d.Effect is Embellish.Raised or Embellish.Engraved)
+                    double f = size <= 24 ? 5.55 : size == 32 ? 4.8 : 4;
+                    if (size <= 32 && d.GlyphStyle == GlyphStyle.Adaptive)
+                    {
+                        var surface = ColorsEx.Parse(d.Color);
+                        if (d.Fill != Fill.Solid) surface = ColorsEx.Mix(surface, ColorsEx.Parse(d.End), .5);
+                        static double Brightness(Color c) => .299 * c.R + .587 * c.G + .114 * c.B;
+                        if (Math.Abs(Brightness(surface) - Brightness(ink)) < 102)
+                            ink = Brightness(surface) > 140 ? Color.FromRgb(28, 27, 45) : Colors.White;
+                    }
+                    if (size > 32 && d.Effect is (Embellish.Raised or Embellish.Engraved))
                     {
                         dc.PushTransform(new TranslateTransform(0, d.Effect == Embellish.Raised ? 3 : -3));
-                        Glyph(dc, d.Symbol, B(Colors.Black, .23), f, size);
+                        Glyph(dc, d.Symbol, B(Colors.Black, .23), f, size, d.GlyphStyle);
                         dc.Pop();
                     }
-                    Glyph(dc, d.Symbol, B(ink, d.Effect == Embellish.Engraved ? .5 : 1), f, size);
+                    Glyph(dc, d.Symbol, B(ink, size > 32 && d.Effect == Embellish.Engraved ? .5 : 1), f, size, d.GlyphStyle);
                 }
                 if (layer == Layer.Badge && d.Badge != "")
                 {
@@ -203,19 +242,30 @@ public static class Painter
                 }
                 if (layer == Layer.Image && d.Image != null)
                     dc.DrawImage(SafeImage.LoadPng(d.Image), new Rect(-63, -63, 126, 126));
-                dc.Pop(); dc.Pop(); dc.Pop(); dc.Pop();
+                if (p.Scale != 1) dc.Pop();
+                if (p.Angle != 0) dc.Pop();
+                dc.Pop();
+                if (p.Opacity < 1) dc.Pop();
             }
             dc.Pop(); dc.Pop();
         }, size);
     }
 
-    private static void Glyph(DrawingContext dc, string key, Brush brush, double factor, int size)
+    private static void Glyph(DrawingContext dc, string key, Brush brush, double factor, int size, GlyphStyle style = GlyphStyle.Adaptive)
     {
         dc.PushTransform(new ScaleTransform(factor, factor));
         dc.PushTransform(new TranslateTransform(-12, -12));
-        dc.DrawGeometry(key is "spark" or "play" or "heart" or "bolt" or "star" ? brush : null,
-            new Pen(brush, size <= 32 ? 2.55 : 2.05) { LineJoin = PenLineJoin.Round, StartLineCap = PenLineCap.Round, EndLineCap = PenLineCap.Round },
-            GlyphGeometries[key]);
+        bool small = size <= 32 && style == GlyphStyle.Adaptive;
+        if ((style == GlyphStyle.Bold || small) && SolidGeometries.TryGetValue(key, out var solid))
+            dc.DrawGeometry(brush, null, solid.Value);
+        else
+        {
+            bool fill = style != GlyphStyle.Outline && key is ("spark" or "play" or "heart" or "bolt" or "star");
+            var geometry = small && Compact.TryGetValue(key, out var simple) ? simple : GlyphGeometry(key);
+            dc.DrawGeometry(fill ? brush : null,
+                new Pen(brush, style == GlyphStyle.Bold ? 3.1 : size <= 32 ? 2.85 : 2.05)
+                { LineJoin = PenLineJoin.Round, StartLineCap = PenLineCap.Round, EndLineCap = PenLineCap.Round }, geometry);
+        }
         dc.Pop(); dc.Pop();
     }
 
@@ -226,16 +276,24 @@ public static class Painter
         var dark = ColorsEx.Mix(b, Colors.Black, .32);
         var light = ColorsEx.Mix(a, Colors.White, .48);
         var tab = d.Tab;
-        var back = tab == 0 ? DefaultBack : BuildBack(tab);
-        if (size > 24 && d.Shadow > 0)
+        var back = d.Shape switch
+        {
+            Shape.Native => tab == 0 ? DefaultNativeBack : NativeBack(tab),
+            Shape.Binder => BinderBack,
+            Shape.Envelope => EnvelopeBack,
+            Shape.Notebook => NotebookBack,
+            Shape.Minimal => MinimalBack,
+            _ => tab == 0 ? DefaultBack : BuildBack(tab)
+        };
+        if (size > 24 && d.Shadow > 0 && d.Shape != Shape.Notebook)
         {
             var shadowBrush = B(Colors.Black, d.Shadow * .105);
             for (int i = 1; i <= 7; i++) dc.DrawRoundedRectangle(shadowBrush, null, new Rect(20 - i, 182 + i, 216 + 2 * i, 45 + i * .55), 20, 20);
         }
         back = Sculpt.Compose(d, true, back);
-        dc.DrawGeometry(Fade(a, dark), new Pen(B(light, .6), 1.6), back);
+        dc.DrawGeometry(d.Shape == Shape.Native ? Fade(ColorsEx.Mix(a, Colors.Black, .26), dark) : Fade(a, dark), new Pen(B(light, .6), 1.6), back);
         Sculpt.Relief(dc, d, true, back);
-        if (d.Paper)
+        if (d.Paper && d.Shape <= Shape.Custom)
         {
             dc.DrawRoundedRectangle(B(dark, .38), null, new Rect(24, 67, 208, 120), 13, 13);
             dc.DrawRoundedRectangle(Fade(Colors.White, light), null, new Rect(26, 69, 204, 120), 11, 11);
@@ -243,6 +301,11 @@ public static class Painter
         double y = 79 + d.Flap;
         var front = d.Shape switch
         {
+            Shape.Native => NativeFront,
+            Shape.Binder => BinderFront,
+            Shape.Envelope => EnvelopeFront,
+            Shape.Notebook => NotebookFront,
+            Shape.Minimal => MinimalFront,
             Shape.Custom => SafeImage.PathGeometry(d.Outline),
             Shape.Card => d.Flap == 0 ? DefaultCardFront : new RectangleGeometry(new Rect(8, y, 240, 226 - y), 9, 9),
             Shape.Soft => d.Flap == 0 ? DefaultSoftFront : new RectangleGeometry(new Rect(8, y, 240, 226 - y), 34, 34),
@@ -253,7 +316,7 @@ public static class Painter
         if (d.Effect == Embellish.Cutout && d.Positions[0].Visible)
         {
             var p = d.Positions[0];
-            Geometry mark = GlyphGeometries[d.Symbol].GetWidenedPathGeometry(new Pen(Brushes.Black, 2.5) { LineJoin = PenLineJoin.Round });
+            Geometry mark = GlyphGeometry(d.Symbol).GetWidenedPathGeometry(new Pen(Brushes.Black, 2.5) { LineJoin = PenLineJoin.Round });
             var m = Matrix.Identity;
             m.Translate(-12, -12); m.Scale(4 * p.Scale, 4 * p.Scale); m.Rotate(p.Angle); m.Translate(128 + p.X, 151 + p.Y);
             mark.Transform = new MatrixTransform(m);
@@ -294,7 +357,7 @@ public static class Painter
                 shine.GradientStops.Add(new GradientStop(Color.FromArgb(65, 0, 0, 0), .38));
                 shine.GradientStops.Add(new GradientStop(Color.FromArgb(160, 255, 255, 255), .58));
             }
-            dc.DrawRectangle(shine, null, new Rect(0, y, 256, 142));
+            dc.DrawRectangle(shine, null, d.Shape > Shape.Custom ? front.Bounds : new Rect(0, y, 256, 142));
             if (d.Finish == Finish.Glass) dc.DrawEllipse(B(Colors.White, d.Light * .38), null, new Point(45, 34), 225, 105);
         }
         if (size >= 48 && d.Texture != Texture.Smooth)
@@ -307,6 +370,14 @@ public static class Painter
                 case Texture.Grain: dc.DrawImage(GrainBitmap.Value, FullRect); break;
             }
         }
+        if (d.Shape == Shape.Notebook)
+        {
+            dc.DrawRectangle(B(dark, .7), null, new Rect(38, 12, 12, 232));
+            for (int i = 40; i < 235; i += 29)
+                dc.DrawRoundedRectangle(B(light), null, new Rect(18, i, 19, 9), 4, 4);
+        }
+        if (d.Shape == Shape.Binder)
+            dc.DrawRoundedRectangle(B(dark, .48), null, new Rect(89, 84, 78, 13), 6, 6);
         dc.DrawGeometry(null, new Pen(Fade(Color.FromArgb(185, 255, 255, 255), Color.FromArgb(40, 0, 0, 0)), d.Edge), front);
         Sculpt.Relief(dc, d, false, front);
         dc.Pop();

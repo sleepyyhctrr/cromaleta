@@ -1,4 +1,5 @@
 using Studio.App;
+using Studio.Updates;
 using Studio.Art;
 using Studio.Core;
 using System.IO;
@@ -24,6 +25,22 @@ internal static class Program
     static int Main(string[] args)
     {
         Console.OutputEncoding = Encoding.UTF8;
+        if (args is ["--update-cycle", var install, var archive, var tag])
+        {
+            UpdateScenario.Test(install, archive, tag).GetAwaiter().GetResult();
+            return 0;
+        }
+        if (args is ["--check-release"] or ["--verify-release"])
+        {
+            var release = new UpdateChecker().CheckAsync().GetAwaiter().GetResult();
+            Console.WriteLine($"Stable release {release.Tag} / {release.Asset?.Size} bytes / newer = {release.IsNewer}");
+            if (args[0] == "--verify-release" && release.Asset != null)
+            {
+                new UpdateChecker().Download(release, Stream.Null, null, CancellationToken.None).GetAwaiter().GetResult();
+                Console.WriteLine("Official package bytes verified in memory, no extraction");
+            }
+            return release.Asset == null ? 1 : 0;
+        }
         if (Environment.GetEnvironmentVariable("CROMALETA_BENCH_GPU") != "1") RenderOptions.ProcessRenderMode = System.Windows.Interop.RenderMode.SoftwareOnly;
         var app = new App(); app.InitializeComponent();
         SynchronizationContext.SetSynchronizationContext(new DispatcherSynchronizationContext(Dispatcher.CurrentDispatcher));
@@ -80,6 +97,197 @@ internal static class Program
             Wait(300);
             Console.WriteLine($"Ready incl. 300 ms settle {sw.ElapsedMilliseconds} ms. Working set {Process.GetCurrentProcess().WorkingSet64 / 1048576d:N1} MiB");
             if(args is ["--bench"]){Bench.Run(w,window,Descendants<TextBox>(window).First(),temp);return 0;}
+            if (args is ["--motion"])
+            {
+                Console.WriteLine($"System animations {SystemParameters.ClientAreaAnimation} · high contrast {SystemParameters.HighContrast}");
+                if (Motion.Allowed(false, false) || Motion.Allowed(true, true) || !Motion.Allowed(true, false) ||
+                    Motion.Allowed(true, true, 1) || !Motion.Allowed(false, false, 1) || Motion.Allowed(true, false, 2))
+                    throw new Exception("Motion accessibility");
+                Click("Ajustes"); Click("Fluidas");
+                if (Motion.Enabled == SystemParameters.HighContrast || new Workspace(w.Engine.History).Prefs.MotionMode != 1)
+                    throw new Exception("Fluid preference");
+                Snapshot("motion-settings");
+                Click("Biblioteca");
+                var probe = Buttons().First(b => Label(b) == "Fotos");
+                Motion.Enter(probe);
+                if (Motion.Enabled && probe.RenderTransform is not TranslateTransform { HasAnimatedProperties: true })
+                    throw new Exception("No transition");
+                Wait(260);
+                if (probe.Opacity != 1 || probe.RenderTransform.Value.OffsetY != 0) throw new Exception("Unsettled animation");
+                var times = new List<double>();
+                var watch = Stopwatch.StartNew();
+                void Render(object? sender, EventArgs e) => times.Add(watch.Elapsed.TotalMilliseconds);
+                var actions = new[] { "Fotos", "Jardín", "Proyectos", "Música", "Aurora" };
+                var buttons = actions.Select(name => Buttons().First(b => Label(b) == name)).ToArray();
+                var costs = new List<double>();
+                CompositionTarget.Rendering += Render;
+                var start = Process.GetCurrentProcess().TotalProcessorTime;
+                try
+                {
+                    for (int i = 0; i < 15; i++)
+                    {
+                        var button = buttons[i % buttons.Length];
+                        long at = Stopwatch.GetTimestamp();
+                        button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                        window.UpdateLayout();
+                        costs.Add(Stopwatch.GetElapsedTime(at).TotalMilliseconds);
+                        Wait(70);
+                    }
+                }
+                finally { CompositionTarget.Rendering -= Render; }
+                var cpu = Process.GetCurrentProcess().TotalProcessorTime - start;
+                Wait(280);
+                if (w.Current != Catalog.All[0]) throw new Exception("Selection lag");
+                Console.WriteLine($"Motion enabled = {Motion.Enabled} · 15 changes · median UI handling {costs.Order().ElementAt(7):F2} ms · CPU {cpu.TotalMilliseconds:F0} ms");
+                if (times.Count > 1)
+                {
+                    var intervals = times.Zip(times.Skip(1), (a, b) => b - a).Order().ToArray();
+                    Console.WriteLine($"WPF Rendering events {times.Count} · median interval {intervals[intervals.Length/2]:F2} ms · p95 {intervals[(int)(.95 * intervals.Length)]:F2} ms (off-screen)");
+                }
+                Click("Rueda y paletas");
+                var sliders = Descendants<Slider>(window).Where(x => x.IsVisible).ToArray();
+                for (int i = 0; i < 40; i++) sliders[^3].Value = i * 6;
+                Wait(210);
+                Click("Cancelar");
+                if (Descendants<HueWheel>(window).Any()) throw new Exception("Dismissal");
+                Snapshot("motion");
+                Click("Ajustes"); Click("Reducidas");
+                if (Motion.Enabled || new Workspace(w.Engine.History).Prefs.MotionMode != 2)
+                    throw new Exception("Reduced preference");
+                Click("Biblioteca"); Click("Rueda y paletas"); Click("Cancelar");
+                if (Descendants<HueWheel>(window).Any()) throw new Exception("Reduced dismissal");
+                return 0;
+            }
+            void Studio03()
+            {
+                TextBox Input(string name) => Descendants<TextBox>(window).Last(t => t.ToolTip?.ToString() == name && t.IsVisible);
+                void Until(Func<bool> ready)
+                {
+                    var timer = Stopwatch.StartNew();
+                    while (!ready() && timer.ElapsedMilliseconds < 10000) Wait(120);
+                    if (!ready()) throw new TimeoutException("v0.3.0 UI");
+                }
+                using var feed = new System.Net.Http.HttpClient(new UpdateScenario.Feed("v9.0.0", [1, 2, 3], "Prueba local de una versión disponible."));
+                window.Checker = new UpdateChecker(feed);
+                var updateRoot = Directory.CreateDirectory(Path.Combine(temp, "update-ui")).FullName;
+                File.WriteAllText(Path.Combine(updateRoot, "Cromaleta.distribution"), "cromaleta-win-x64-v1");
+                window.Delivery = new VersionStore(updateRoot, window.Checker);
+                Click("Ajustes"); Click("Fluidas"); Click("Buscar ahora"); Wait();
+                Snapshot("updates-lab");
+                if (!Buttons().Any(b => Label(b).Contains("v9.0.0"))) throw new Exception("Missing in-app update alert");
+                var confirmUpdate = Buttons().Single(b => Label(b).StartsWith("Actualizar a v9.0.0"));
+                confirmUpdate.RaiseEvent(new RoutedEventArgs(Button.ClickEvent)); Wait();
+                Click("Cancelar");
+                if (Directory.Exists(Path.Combine(updateRoot, Installation.Versions))) throw new Exception("Premature update");
+                using var secondFeed = new System.Net.Http.HttpClient(new UpdateScenario.Feed("v0.3.0", [1, 2, 3]));
+                window.Checker = new UpdateChecker(secondFeed);
+                Click("Buscar ahora"); Wait(); Snapshot("updates");
+                if (Buttons().Any(b => Label(b).Contains("v9.0.0"))) throw new Exception("Stale alert");
+                Click("Biblioteca");
+                Click("Rueda y paletas");
+                Input("HEX").Text = "#4D65CF"; Click("Generar");
+                Snapshot("wheel");
+                Input("Nombre de la paleta").Text = "Costa";
+                Click("Guardar paleta"); Click("Usar color");
+                if (w.Current.Color != "#4D65CF" || w.Prefs.Palettes.Single().Colors.Length != 5) throw new Exception("Wheel");
+                Click("Más símbolos"); Snapshot("symbols");
+                Input("Buscar símbolo").Text = "arbol"; Wait(); Click("Árbol");
+                if (w.Current.Symbol != "tabler-tree") throw new Exception("Bilingual symbol selection");
+                Click("Estudio de diseño"); Click("Silueta"); Click("Windows 11"); Wait(1800);
+                Snapshot("models");
+                if (w.Current.Shape != Shape.Native || w.Current.Paper) throw new Exception("Native model");
+                Click("Comparar y ver tamaños"); Snapshot("native"); Click("Cerrar");
+                Click("Base limpia de un color");
+                if (w.Current.Positions[0].Visible || w.Current.Paper || w.Current.Fill != Fill.Solid) throw new Exception("Clean model");
+                Click("Deshacer · Ctrl Z");
+                var image = Path.Combine(temp, "sample.svg");
+                File.WriteAllText(image, """<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#7788FF"/></svg>""");
+                window.Import(image);
+                Wait();
+                Click("Guardar en mi biblioteca"); Input("Nombre del icono").Text = "Planeta";
+                Click("Guardar"); Wait(3100); Snapshot("personal");
+                File.Delete(image);
+                var restored = new Workspace(new Journal(w.Engine.History.Root));
+                if (restored.Prefs.Personal.Single().Image == null || restored.Prefs.Palettes.Single().Name != "Costa")
+                    throw new Exception("Asset persistence");
+                Click("Biblioteca"); Click("Fotos"); Click("Mis iconos"); Click("Opciones"); Click("Usar solo la imagen");
+                if (w.Current.Image == null || w.Current.Symbol != "camera" || w.Current.Positions[0].Visible) throw new Exception("Reuse");
+                Click("Biblioteca"); Click("Fotos");
+                if (w.Current.Image != null || !w.Current.Positions[0].Visible) throw new Exception("Stale design after selecting library item");
+                string root = Directory.CreateDirectory(Path.Combine(temp, "Colecciones")).FullName;
+                var a = Directory.CreateDirectory(Path.Combine(root, "Discos")).FullName;
+                var b = Directory.CreateDirectory(Path.Combine(root, "Portadas")).FullName;
+                window.AddFolders([root]); Wait();
+                Click("Explorar árbol");
+                var branch = Buttons().Single(b => Label(b) == "Marcar o quitar rama" && b.DataContext is Branch node && node.Target.Folder == root);
+                branch.RaiseEvent(new RoutedEventArgs(Button.ClickEvent)); Wait(); Snapshot("tree");
+                Click("Usar selección");
+                if (w.Checked.Count != 3 || w.Recursive) throw new Exception("Tree");
+                var checkFolder = Descendants<CheckBox>(window).Single(c => AutomationProperties.GetName(c) == a);
+                void ToggleFolder(bool value)
+                {
+                    checkFolder.IsChecked = value;
+                    checkFolder.RaiseEvent(new RoutedEventArgs(CheckBox.ClickEvent));
+                    Wait(165);
+                    if (w.Checked.Contains(a) != value || !Buttons().Any(b => Label(b) == $"{w.Checked.Count} carpetas"))
+                        throw new Exception("Stale selection counter");
+                }
+                ToggleFolder(false); ToggleFolder(true);
+                Click("Fijar el diseño actual");
+                var visibleFolders = Descendants<Image>(window).Where(x => x.Width == 42 && x.IsVisible).ToArray();
+                var icons = visibleFolders.Select(x => x.Source).ToArray();
+                if (icons.Length != 3) throw new Exception("Missing folder preview");
+                w.Edit(Catalog.All[0]); Wait(180);
+                if (visibleFolders.Where((x, i) => ReferenceEquals(x.Source, icons[i])).Count() != 1)
+                    throw new Exception("Pinned and shared preview");
+                w.Step(false); Wait(180); Click("Usar diseño general");
+                Click("Rueda y paletas"); Click("Repartir entre carpetas…");
+                if (Directory.EnumerateFiles(root, "*", SearchOption.AllDirectories).Any()) throw new Exception("Preview wrote data");
+                Until(() => Buttons().Any(x => Label(x) == "Aplicar a 3"));
+                Snapshot("review");
+                if (Descendants<ListBox>(window).SelectMany(l => Descendants<Image>(l)).Count(x => x.Source != null) < 3)
+                    throw new Exception("Missing in review");
+                Click("Aplicar a 3"); Until(() => Buttons().Any(x => Label(x) == "Revertir último lote (3)"));
+                var first = w.Engine.History.List().Where(e => e.State == Phase.Applied).ToArray();
+                if (first.Select(e => e.IconHash).Distinct().Count() != 3) throw new Exception("Palette cycle");
+                Click("Biblioteca"); Click("Jardín"); Click("Mis carpetas"); Click("Cambiar tema global"); Click("Revisar carpetas");
+                if (w.Engine.History.List().Count(e => e.State == Phase.Applied) != 3) throw new Exception("Premature global write");
+                Click("Aplicar a 3"); Until(() => Buttons().Any(x => Label(x) == "Revertir último lote (3)"));
+                var second = w.Engine.History.List().Where(e => e.State == Phase.Applied).Take(3).ToArray();
+                if (second.Any(e => e.Symbol != "camera" || e.Batch == first[0].Batch)) throw new Exception("Global theme");
+                for (int i = 1; i >= 0; i--)
+                {
+                    Click("Revertir último lote (3)"); Click("Restaurar");
+                    Until(() => w.Engine.History.List().Count(e => e.State == Phase.Applied) == 3 * i);
+                    Wait();
+                    if (i == 1 && first.Any(e => !File.ReadAllBytes(Path.Combine(e.Folder, "desktop.ini")).SequenceEqual(e.After)))
+                        throw new Exception("Restore after theme change");
+                }
+                if (Directory.EnumerateFiles(root, "*", SearchOption.AllDirectories).Any()) throw new Exception("Tree cleanup");
+                Click("Reglas inteligentes"); Click("Añadir reglas sugeridas"); Click("Añadir reglas");
+                Click("Mis carpetas"); Click("Vaciar selección");
+                var big = Directory.CreateDirectory(Path.Combine(temp, "Escala"));
+                for (int i = 0; i < 1000; i++) big.CreateSubdirectory(i.ToString("D4"));
+                window.AddFolders([big.FullName]); Wait();
+                var elapsed = Stopwatch.StartNew();
+                Click("Explorar árbol");
+                Until(() => Descendants<ListBox>(window).Any(l => l.Items.Count == 1001));
+                var tree = Descendants<ListBox>(window).Single(l => l.Items.Count == 1001);
+                int rows = Descendants<ListBoxItem>(tree).Count();
+                if (rows is 0 or > 70) throw new Exception("Tree virtualization");
+                Console.WriteLine($"Tree 1,001 · {rows} rows materialized, including 180 ms UI settle {elapsed.ElapsedMilliseconds} ms");
+                Input("Filtrar carpetas").Text = "0998"; Wait();
+                if (tree.Items.Count != 1) throw new Exception("Tree search");
+                Click("Cancelar");
+                if (w.Checked.Count != 1 || !w.Checked.Contains(big.FullName)) throw new Exception("Tree cancellation");
+                if (w.Prefs.Rules.Count < 22) throw new Exception("Suggested rules");
+                Click("Ajustes"); Click("Claro"); Click("English"); Click("Library"); Click("Wheel & palettes");
+                window.Width = 1024; window.Height = 690; Wait(); Snapshot("wheel-en"); Click("Use color");
+                Click("More symbols"); Input("Search symbols").Text = "avion"; Wait(); Click("Plane");
+                Click("Design studio"); Click("Shape"); Click("Notebook"); Snapshot("models-en");
+                Console.WriteLine("OK · wheel, assets, tree, palette, global batch, two undos, suggested rules, EN / ES");
+            }
+            if (args is ["--v03"]) { Studio03(); return 0; }
             Snapshot("library");
             Console.WriteLine($"Private memory {Process.GetCurrentProcess().PrivateMemorySize64 / 1048576d:N1} MiB");
             Click("Fotos"); Snapshot("photo");
@@ -131,11 +339,11 @@ internal static class Program
             // Verify UpdateChecker SemVer & URL safety offline
             if (!UpdateChecker.IsNewerVersion("0.2.0", "v0.3.0") || UpdateChecker.IsNewerVersion("0.2.0", "v0.2.0") || UpdateChecker.IsNewerVersion("0.2.0", "v0.1.9"))
                 throw new Exception("UpdateChecker semver");
-            var parsed = UpdateChecker.ParseRelease("""{"tag_name":"v0.3.0","name":"Cromaleta 0.3.0","html_url":"https://github.com/sleepyyhctrr/cromaleta/releases/tag/v0.3.0","body":"Notes"}""", "sleepyyhctrr/cromaleta", "0.2.0");
+            var parsed = UpdateChecker.ParseRelease("""{"tag_name":"v0.3.0","name":"Cromaleta 0.3.0","html_url":"https://github.com/sleepyyhctrr/cromaleta/releases/tag/v0.3.0","body":"Notes","draft":false,"prerelease":false,"assets":[]}""", "0.2.0");
             if (!parsed.IsNewer || parsed.Tag != "v0.3.0") throw new Exception("UpdateChecker parse");
             try
             {
-                UpdateChecker.ParseRelease("""{"tag_name":"v0.3.0","html_url":"https://evil.example/release"}""", "sleepyyhctrr/cromaleta", "0.2.0");
+                UpdateChecker.ParseRelease("""{"tag_name":"v0.3.0","html_url":"https://evil.example/release"}""", "0.2.0");
                 throw new Exception("UpdateChecker accepted foreign URL");
             }
             catch (InvalidDataException) { }
@@ -163,6 +371,8 @@ internal static class Program
             foreach (var r in results) w.Engine.Undo(r.Record!.Id);
             Console.WriteLine($"Undo 50 in {sw.ElapsedMilliseconds} ms");
             if (Directory.GetFiles(group.FullName, "*", SearchOption.AllDirectories).Length != 0) throw new Exception("Batch artifacts");
+            Click("Mis carpetas"); Click("Vaciar selección"); Click("Biblioteca");
+            Studio03();
             return 0;
         }
         catch (Exception ex) { Console.Error.WriteLine(ex); Snapshot("failure"); return 1; }

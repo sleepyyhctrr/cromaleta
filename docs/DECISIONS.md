@@ -14,3 +14,5 @@
 |2026-12-13|Optimizar sobre .NET 10 / WPF sin migrar a Rust|Los cuellos de botella medidos eran asignaciones puntuales y reconstrucción de vistas; corregirlos redujo asignaciones hasta un 99 % conservando seguridad, pruebas y empaquetado|
 |2026-12-13|Publicación pública autorizada en `sleepyyhctrr/cromaleta`|El propietario autorizó repositorio público y lanzamientos sin firma digital, manteniendo documentados los límites de QA externa|
 |2026-12-13|v0.2.0: Cover Art, Quick Paint, portátil `portable.flag` y actualizaciones manuales|Comprobar versiones y aplicar carátulas siempre requieren acción explícita del usuario; `Studio.Core` permanece sin red|
+|2026-12-13|v0.3.0: actualizador integrado con SHA-256, ranuras aisladas y rollback (`Studio.Updates`)|Sustituye el campo manual de repositorio por comprobación opcional al abrir/12h, prueba de arranque antes de activar y vuelta a la versión previa con un clic|
+|2026-12-13|v0.3.0: 300 iconos Tabler MIT, rueda cromática, silueta Windows 11 y animaciones configurables|Responde al Issue #1 y al hito 0.3 preservando licencia MIT (`THIRD_PARTY.md`), rendimiento y preferencias de movimiento reducido|

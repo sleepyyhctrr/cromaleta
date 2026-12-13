@@ -74,7 +74,12 @@ internal sealed class QuickWindow : Window
         {
             var handle = new System.Windows.Interop.WindowInteropHelper(this).Handle;
             int dark = App.Dark ? 1 : 0;
-            if (handle != 0) DwmSetWindowAttribute(handle, 20, ref dark, sizeof(int));
+            if (handle != 0)
+            {
+                DwmSetWindowAttribute(handle, 20, ref dark, sizeof(int));
+                int round = 2;
+                DwmSetWindowAttribute(handle, 33, ref round, sizeof(int));
+            }
         };
 
         PreviewKeyDown += (_, e) =>
@@ -275,6 +280,7 @@ internal sealed class QuickWindow : Window
     {
         selected = d;
         afterPreview.Source = Painter.Draw(d, 160);
+        if (afterPreview.IsLoaded) Motion.Select(afterPreview);
         styleLabel.Text = d.Title(En);
         foreach (var (item, btn) in tileButtons)
         {
@@ -306,7 +312,7 @@ internal sealed class QuickWindow : Window
             var design = selected;
             var icon = Painter.Ico(design);
             var target = validatedTarget;
-            await Task.Run(() => vm.Engine.Apply(new Job(target.Folder, design.Title(En), icon, target.Revision)));
+            await Task.Run(() => vm.Engine.Apply(new Job(target.Folder, design.Title(En), icon, target.Revision, Symbol: design.Positions[0].Visible ? design.Symbol : "")));
             validatedTarget = vm.Engine.Plan([folder], false).FirstOrDefault(t => t.Error == null);
             statusLabel.Foreground = C("Good");
             statusLabel.Text = L("Aplicado · guardado en Historial", "Applied · saved in History");

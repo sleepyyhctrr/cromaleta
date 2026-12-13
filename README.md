@@ -10,10 +10,11 @@
 
 ## Instalar
 
-Versión **0.2.0** para Windows 11 x64 disponible en [GitHub Releases](https://github.com/sleepyyhctrr/cromaleta/releases) (y compilable en local en **artifacts**).
+Versión **0.3.0** para Windows 11 x64 disponible en [GitHub Releases](https://github.com/sleepyyhctrr/cromaleta/releases) (y compilable en local en **artifacts**).
 
-- **Instalador**. Ejecuta `Cromaleta-0.2.0-win-x64-Setup.exe`. Instala para el usuario actual, sin elevación. Cierra la aplicación antes de desinstalar desde Aplicaciones instaladas.
-- **Portable**. Extrae `Cromaleta-0.2.0-win-x64-Portable.zip` en una carpeta nueva. Abre `Cromaleta.exe` desde el directorio extraído. Incluye la CLI y el runtime de .NET. Para modo 100 % portable en USB, crea un archivo vacío `portable.flag` junto a `Cromaleta.exe` y los datos se guardarán en `./data`.
+- **Instalador**. Ejecuta `Cromaleta-0.3.0-win-x64-Setup.exe`. Instala para el usuario actual, sin elevación. Cierra la aplicación antes de desinstalar desde Aplicaciones instaladas.
+- **Portable**. Extrae `Cromaleta-0.3.0-win-x64-Portable.zip` en una carpeta nueva. Abre `Cromaleta.exe` desde el directorio extraído. Incluye la CLI y el runtime de .NET. Para modo 100 % portable en USB, crea un archivo vacío `portable.flag` junto a `Cromaleta.exe` y los datos se guardarán en `./data`.
+- **Actualizaciones integradas**. Cromaleta detecta nuevas versiones en GitHub Releases (desactivable en Ajustes), comprueba el SHA-256 y prueba el arranque en una ranura separada antes de activar la nueva versión, permitiendo volver a la anterior con un clic.
 - Comprueba los SHA-256 con `Get-FileHash` y `SHA256SUMS.txt`. Los paquetes actuales carecen de firma digital. Verifica siempre su procedencia.
 
 ## Primer cambio
@@ -27,14 +28,14 @@ La aplicación guarda un pequeño ICO oculto dentro de cada destino y modifica s
 
 ## Herramientas
 
-- Colecciones, favoritos, presets editables y packs locales. Las composiciones usan símbolos vectoriales propios.
-- Colores HEX, RGB y HSL, gradientes de dos o tres puntos, texturas, acabados, luces, sombras y formas. Símbolos, texto, emojis, insignias, imágenes en capas y **modo Carátula (Cover Art)** recortado en el panel frontal con tintado automático.
-- **Auto-carátulas en lote** (detecta `cover`/`poster`/`folder` o el icono de `.exe` por subcarpeta, en la app y vía `cromactl cover`) y **Quick Paint** (`--quick <carpeta>` o `Ctrl+Q`) para aplicar favoritos en 1 clic.
-- **Simulador real de Windows 11 Explorer** (claro/oscuro en 16, 24, 48 y 96 px), entrada PNG, JPG, ICO y [SVG restringido](docs/ARCHITECTURE.md), y salida PNG de 512 px e ICO de 7 resoluciones (16–256 px).
-- Selección múltiple, recursión opcional, diseños fijados por carpeta y reglas bajo demanda. Copias de metadatos y restauración en orden inverso.
-- Español e inglés, tema claro, oscuro o de sistema, buscador de comandos, menú contextual opcional (Estudio + Quick Paint), modo portable `portable.flag` y comprobador manual de versiones en Ajustes.
+- **364 símbolos buscables** (64 composiciones originales + 300 símbolos MIT de Tabler traducidos al español, con estilo contorno, relleno y ajuste adaptativo en tamaños pequeños), favoritos, presets editables, **Mis iconos** reutilizables y packs `.cromapack`.
+- **10 siluetas de carpeta** (incluyendo **Windows 11** limpia de un color, Archivador, Sobre, Cuaderno, Mínima, Clásica, Suave, Biselada, Tarjeta y ruta SVG personalizada) con proporciones adaptadas al tamaño nativo de Windows.
+- **Rueda cromática y paletas con armonías** (Monocromática, Análoga, Complementaria, Triádica y Tetrádica de 2 a 12 tonos), colores HEX/RGB/HSL, degradados, texturas, acabados, capas, **modo Carátula (Cover Art)** y reparto de paletas en lote.
+- **Explorador de árbol virtualizado**, **Tema global** reversible para carpetas ya estilizadas, **14 detectores de stack de proyecto** en Reglas inteligentes, **Auto-carátulas** (`Mis carpetas` y `cromactl cover`) y **Quick Paint** (`--quick <carpeta>` o `Ctrl+Q`).
+- **Simulador real de Windows 11 Explorer** (claro/oscuro en 16, 24, 48 y 96 px), entrada PNG, JPG, ICO y [SVG estático ampliado](docs/ARCHITECTURE.md) (degradados locales y transformaciones sin scripts ni red), y salida PNG de 512 px e ICO de 7 resoluciones (16–256 px).
+- Español e inglés, tema claro/oscuro/sistema, bordes redondeados nativos de Windows 11, animaciones **Sistema / Fluidas / Reducidas**, buscador de comandos, menú contextual opcional (Estudio + Quick Paint), modo portable `portable.flag` y **actualizador integrado con verificación SHA-256 y rollback**.
 
-Sin cuentas, suscripciones, anuncios, telemetría ni agente residente. La única salida a la web se inicia expresamente desde Ajustes al pulsar Comprobar versión o Releases.
+Sin cuentas, suscripciones, anuncios, telemetría ni agente residente. Las consultas a GitHub Releases pueden desactivarse en Ajustes y nunca descargan nada sin tu confirmación.
 
 ![Recorrido de la interfaz real](docs/images/demo.gif)
 
@@ -44,6 +45,9 @@ Sin cuentas, suscripciones, anuncios, telemetría ni agente residente. La única
 ![Editor](docs/images/editor.png)
 ![Capas](docs/images/layers.png)
 ![Escala compacta en inglés](docs/images/small.png)
+![Rueda cromática y paletas](docs/images/wheel.png)
+![Modelos de carpeta y Windows 11](docs/images/models.png)
+![Actualizaciones integradas y animaciones](docs/images/updates.png)
 ![Quick Paint](docs/images/quick.png)
 
 </details>
@@ -71,6 +75,6 @@ La primera restauración requiere acceso a NuGet o una caché completa. El progr
 
 ## Estado
 
-Publicado en abierto en [sleepyyhctrr/cromaleta](https://github.com/sleepyyhctrr/cromaleta) bajo licencia MIT. La validación local cubre NTFS, 45 pruebas automatizadas, microbenchmarks y la Shell de Windows. La matriz externa de USB, sincronización, accesibilidad y DPI sigue abierta. El modelado admite hasta ocho formas entre ambos paneles. El proyecto no afirma paridad completa con todas las variantes de editores comerciales.
+Publicado en abierto en [sleepyyhctrr/cromaleta](https://github.com/sleepyyhctrr/cromaleta) bajo licencia MIT. La validación local cubre NTFS, 115 pruebas automatizadas, microbenchmarks, actualización/rollback aislado y la Shell de Windows. La matriz externa de USB, sincronización, accesibilidad y DPI sigue abierta. El modelado admite hasta ocho formas entre ambos paneles. El proyecto no afirma paridad completa con todas las variantes de editores comerciales.
 
 [Investigación independiente](docs/RESEARCH.md) · [Contribuir](CONTRIBUTING.md) · [Créditos](THIRD_PARTY.md) · [Cambios](CHANGELOG.md)

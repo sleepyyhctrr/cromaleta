@@ -4,6 +4,7 @@
     <Project Path="src/Studio.Art/Studio.Art.csproj" />
     <Project Path="src/Studio.Cli/Studio.Cli.csproj" />
     <Project Path="src/Studio.Core/Studio.Core.csproj" />
+    <Project Path="src/Studio.Updates/Studio.Updates.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Studio.Tests/Studio.Tests.csproj" />

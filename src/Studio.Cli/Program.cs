@@ -1,5 +1,6 @@
 using Studio.Art;
 using Studio.Core;
+using Studio.Updates;
 using System.IO;
 using System.Diagnostics;
 using System.Windows.Media.Imaging;
@@ -16,10 +17,17 @@ internal static class Program
         Console.OutputEncoding = Encoding.UTF8;
         try
         {
+            if (VersionStore.Local.Forward(args, true) is int exit) return exit;
+            if (args is ["--version"]) { Console.WriteLine(UpdateChecker.CurrentVersion); return 0; }
             if (args is ["verify"]) return Verify();
             if (args is ["list"])
             {
                 foreach (var style in Catalog.All) Console.WriteLine($"{style.Symbol,-15} {style.Name} / {style.English}");
+                return 0;
+            }
+            if (args is ["symbols"])
+            {
+                foreach (var (id, names) in Catalog.Names) Console.WriteLine($"{id,-28} {names.Es} / {names.En}");
                 return 0;
             }
             if (args is ["export", var key, var file])
@@ -37,7 +45,7 @@ internal static class Program
             if (args.Length == 0 || args[0] == "--help")
             {
                 Console.WriteLine("""
-                cromactl list | verify | history | export <id> <new.png|new.ico>
+                cromactl list | symbols | verify | history | export <id> <new.png|new.ico>
                 cromactl plan <absolute-folder>... [--recursive]
                 cromactl apply <id> <absolute-folder>... [--recursive] [--yes]
                 cromactl cover <absolute-folder>... [--recursive] [--yes]
@@ -71,7 +79,7 @@ internal static class Program
                 if (matches.Count == 0) { Console.WriteLine("No covers found"); return 0; }
                 if (!args.Contains("--yes")) { Console.WriteLine("Preview only"); return 0; }
                 var byFolder = targets.ToDictionary(t => t.Folder, StringComparer.OrdinalIgnoreCase);
-                var coverJobs = matches.Select(m => new Job(m.Folder, m.Style.Name, Painter.Ico(m.Style), byFolder[m.Folder].Revision)).ToList();
+                var coverJobs = matches.Select(m => new Job(m.Folder, m.Style.Name, Painter.Ico(m.Style), byFolder[m.Folder].Revision, Symbol: "")).ToList();
                 var coverResults = engine.ApplyAsync(coverJobs, null, cancel.Token).GetAwaiter().GetResult();
                 foreach (var r in coverResults) Console.WriteLine($"{r.Record?.Id.ToString() ?? r.Error}  {r.Folder}");
                 return coverResults.Count == coverJobs.Count && coverResults.All(r => r.Error == null) ? 0 : 2;
@@ -81,14 +89,17 @@ internal static class Program
             if (!apply || !args.Contains("--yes")) { Console.WriteLine("Preview only"); return 0; }
             var designToApply = Find(args[1]);
             var icon = Painter.Ico(designToApply);
-            var results = engine.ApplyAsync(targets.Select(t => new Job(t.Folder, designToApply.Symbol, icon, t.Revision)).ToList(), null, cancel.Token).GetAwaiter().GetResult();
+            var results = engine.ApplyAsync(targets.Select(t => new Job(t.Folder, designToApply.Symbol, icon, t.Revision, Symbol: designToApply.Symbol)).ToList(), null, cancel.Token).GetAwaiter().GetResult();
             foreach (var r in results) Console.WriteLine($"{r.Record?.Id.ToString() ?? r.Error}  {r.Folder}");
             return results.Count == targets.Count && results.All(r => r.Error == null) ? 0 : 2;
         }
         catch (Exception ex) { Console.Error.WriteLine(ex.Message); return 1; }
     }
 
-    private static Design Find(string key) => Catalog.All.Single(d => d.Symbol == key);
+    private static Design Find(string key) => Catalog.All.FirstOrDefault(d => d.Symbol == key)
+        ?? (Catalog.Names.TryGetValue(key, out var names)
+            ? new Design { Symbol = key, Name = names.Es, English = names.En, Shape = Shape.Native, Paper = false }
+            : throw new ArgumentException("Unknown symbol / Símbolo desconocido"));
     private static int Verify()
     {
         var temp = Directory.CreateTempSubdirectory("Cromaleta-QA-").FullName;

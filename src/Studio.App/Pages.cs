@@ -83,17 +83,29 @@ internal partial class MainWindow
 
     void Rules(StackPanel panel)
     {
-        string[] types = En ? ["Exact name", "Regular expression", "Location", "Depth", "Extension", "Category"] :
-            ["Nombre exacto", "Expresión regular", "Ubicación", "Profundidad", "Extensión", "Categoría"];
-        string[] hints = ["Projects", "^Photos.*", L("Ruta absoluta", "Absolute path"), "0, 1, 2…", "png, md, jpg…", "git, photos, docs, music, finance, code, other"];
+        string[] types = En ? ["Exact name", "Regular expression", "Location", "Depth", "Extension", "Category", "Project type"] :
+            ["Nombre exacto", "Expresión regular", "Ubicación", "Profundidad", "Extensión", "Categoría", "Tipo de proyecto"];
+        string[] hints = ["Projects", "^Photos.*", L("Ruta absoluta", "Absolute path"), "0, 1, 2…", "png, md, jpg…", "git, photos, docs, music, finance, code, video, downloads, backup, other", string.Join(", ", Rule.Projects)];
         panel.Children.Add(Body(L("La primera regla que coincida fija el diseño. Solo se ejecutan bajo demanda sobre la selección de Mis carpetas.",
             "The first match sets the design. Rules run on demand on the selection in My folders.")));
         int kind = 0;
         var input = Field("", L("Valor", "Value"));
         var hint = Body(hints[0]);
-        var dropdown = Choice(types[0], types, i => { kind = i; hint.Text = hints[i]; }, 0);
+        int projectIndex = 0;
+        var projects = Choice("Node.js", ["Node.js", "Rust", "Python", ".NET", "Docker", "Obsidian", "Git", "Go", "Java", "PHP", "Ruby", "Flutter", "CMake", "Unity"],
+            i => input.Text = Rule.Projects[projectIndex = i], 0);
+        projects.Visibility = Visibility.Collapsed;
+        var dropdown = Choice(types[0], types, i =>
+        {
+            kind = i;
+            bool project = i == (int)MatchKind.Project;
+            input.Visibility = project ? Visibility.Collapsed : Visibility.Visible;
+            projects.Visibility = project ? Visibility.Visible : Visibility.Collapsed;
+            input.Text = project ? Rule.Projects[projectIndex] : "";
+            hint.Text = hints[i];
+        }, 0);
         panel.Children.Add(Heading(L("Nueva regla", "New rule")));
-        panel.Children.Add(Gap(dropdown, 0, 0, 0, 8)); panel.Children.Add(input); panel.Children.Add(Gap(hint, 0, 6));
+        panel.Children.Add(Gap(dropdown, 0, 0, 0, 8)); panel.Children.Add(input); panel.Children.Add(projects); panel.Children.Add(Gap(hint, 0, 6));
         panel.Children.Add(Gap(ActionButton(L("Añadir con diseño actual", "Add with current design"), "\uE710", () =>
         {
             var rule = new Rule((MatchKind)kind, input.Text.Trim(), D).Validate();
@@ -102,6 +114,7 @@ internal partial class MainWindow
             try { vm.Save(); } catch { vm.Prefs.Rules.RemoveAt(vm.Prefs.Rules.Count - 1); throw; }
             BuildPage();
         }), 0, 10));
+        panel.Children.Add(Gap(ActionButton(L("Añadir reglas sugeridas", "Add suggested rules"), "\uE945", SuggestRules), 0, 8));
         if (vm.Prefs.Rules.Count == 0) return;
         panel.Children.Add(Heading(L("Orden de evaluación", "Evaluation order")));
         foreach (var (index, r) in vm.Prefs.Rules.Index())
@@ -123,7 +136,7 @@ internal partial class MainWindow
     const string QuickMenuKey = @"Software\Classes\Directory\shell\CromaletaQuick";
     void ChangeContextMenu(bool enable)
     {
-        string exe = Environment.ProcessPath!;
+        string exe = Path.Combine(Installation.Root, "Cromaleta.exe");
         string command = "\"" + exe + "\" \"%1\"";
         string quickCommand = "\"" + exe + "\" --quick \"%1\"";
         using (var existing = Registry.CurrentUser.OpenSubKey(MenuKey))
@@ -154,9 +167,26 @@ internal partial class MainWindow
     }
     void Settings(StackPanel panel)
     {
+        UpdateSection(panel);
         panel.Children.Add(Heading(L("Apariencia", "Appearance")));
         panel.Children.Add(Box(Tabs(En ? ["System", "Dark", "Light"] : ["Sistema", "Oscuro", "Claro"], vm.Prefs.Theme,
             i => { vm.Prefs.Theme = i; vm.Save(); App.Theme(i); RefreshAll(); }), "Field", 3));
+        panel.Children.Add(Heading(L("Animaciones", "Animations")));
+        panel.Children.Add(Box(Tabs(En ? ["System", "Fluid", "Reduced"] : ["Sistema", "Fluidas", "Reducidas"], vm.Prefs.MotionMode,
+            i =>
+            {
+                var old = vm.Prefs.MotionMode;
+                if (old == i) return;
+                vm.Prefs.MotionMode = i;
+                try { vm.Save(); }
+                catch { vm.Prefs.MotionMode = old; throw; }
+                Motion.Mode = i;
+                RefreshAll();
+                Alert(Motion.Enabled ? L("Animaciones fluidas activadas", "Fluid animations enabled") :
+                    L("Movimiento reducido", "Reduced motion"));
+            }), "Field", 3));
+        if (SystemParameters.HighContrast)
+            panel.Children.Add(Body(L("El contraste alto de Windows desactiva el movimiento.", "Windows high contrast turns motion off.")));
         panel.Children.Add(Heading(L("Idioma", "Language")));
         panel.Children.Add(Box(Tabs(["Español", "English"], En ? 1 : 0, i => { vm.Prefs.English = i == 1; vm.Save(); RefreshAll(); }), "Field", 3));
         panel.Children.Add(Heading(L("Explorador de Windows", "File Explorer")));
@@ -173,56 +203,6 @@ internal partial class MainWindow
                 "Icons travel with folders. Keep history files to restore originals. For 100% USB portable mode, place an empty «portable.flag» file next to Cromaleta.exe.")));
         panel.Children.Add(Gap(ActionButton(L("Guardar copia", "Save backup"), "\uE74E", Backup), 0, 10));
         panel.Children.Add(Gap(ActionButton(L("Abrir datos locales", "Open local data"), "\uE8B7", () => Process.Start(new ProcessStartInfo(vm.Engine.History.Root) { UseShellExecute = true })), 0, 7));
-        panel.Children.Add(Heading($"Cromaleta   ·   {UpdateChecker.CurrentVersion}" + (Journal.IsPortable ? L("   ·   Portable", "   ·   Portable") : "")));
-        panel.Children.Add(Body(L("Local y sin telemetría. Comprobar versiones y abrir Releases son acciones 100 % manuales.",
-            "Local, no telemetry. Checking for updates and opening Releases are 100% manual actions.")));
-        var repo = Field(vm.Prefs.Releases ?? "", "GitHub · owner/repo", s =>
-        {
-            if (s != "" && !UpdateChecker.IsValidRepo(s)) throw new FormatException("owner/repo");
-            vm.Prefs.Releases = s; vm.Save();
-        });
-        panel.Children.Add(Gap(T(L("Repositorio GitHub (propietario/proyecto)", "GitHub repository (owner/project)"), 12, "Muted"), 0, 10));
-        var checkBtn = ActionButton(L("Comprobar versión", "Check updates"), "\uE72C", () => CheckForUpdates());
-        var openBtn = ActionButton("Releases", "\uE8A7", () =>
-        {
-            var path = vm.Prefs.Releases;
-            if (string.IsNullOrEmpty(path)) { Alert(L("Configura primero un repositorio publicado.", "Set a published repository first.")); return; }
-            Process.Start(new ProcessStartInfo($"https://github.com/{path}/releases/latest") { UseShellExecute = true });
-        });
-        panel.Children.Add(Gap(Split(repo, Gap(H(checkBtn, Gap(openBtn, 8)), 9)), 0, 5));
-    }
-    async void CheckForUpdates()
-    {
-        var path = vm.Prefs.Releases;
-        if (string.IsNullOrEmpty(path) || !UpdateChecker.IsValidRepo(path))
-        {
-            Alert(L("Configura primero un repositorio válido (propietario/proyecto).", "Set a valid repository first (owner/project)."), true);
-            return;
-        }
-        var token = Begin(L("Consultando última versión en GitHub…", "Checking latest release on GitHub…"), out _);
-        try
-        {
-            var info = await UpdateChecker.CheckAsync(path, token);
-            End();
-            var content = Stack(
-                T(info.IsNewer
-                    ? L($"Nueva versión disponible: {info.Tag}", $"New version available: {info.Tag}")
-                    : L($"Estás al día (v{UpdateChecker.CurrentVersion} · última {info.Tag})", $"You are up to date (v{UpdateChecker.CurrentVersion} · latest {info.Tag})"),
-                    15, info.IsNewer ? "Accent" : "Good", true));
-            if (!string.IsNullOrWhiteSpace(info.Notes))
-                content.Children.Add(Gap(Body(info.Notes), 0, 10));
-            Modal(L("Versiones", "Updates"), content,
-                () => { Dismiss(); Process.Start(new ProcessStartInfo(info.Url) { UseShellExecute = true }); },
-                L("Abrir en GitHub", "Open on GitHub"), 520);
-        }
-        catch (OperationCanceledException) { }
-        catch (Exception ex)
-        {
-            End();
-            vm.Engine.History.Log(ex);
-            Alert(L("No se pudo consultar GitHub: ", "Could not check GitHub: ") + ex.Message, true);
-        }
-        finally { if (busy) End(); }
     }
     void Backup()
     {

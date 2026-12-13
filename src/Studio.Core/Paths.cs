@@ -51,6 +51,7 @@ internal sealed class FolderLease : IDisposable
         Trim(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData)),
         Trim(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData)),
         Trim(AppContext.BaseDirectory),
+        Trim(Installation.Root),
         Trim(Journal.DefaultRoot)
     ];
     private static readonly string[] RootProtectedNames = ["Windows", "Program Files", "Program Files (x86)", "ProgramData"];

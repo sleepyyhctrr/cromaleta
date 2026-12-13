@@ -1,4 +1,4 @@
-# Verificación local · 0.2.0
+# Verificación local · 0.3.0
 
 **Entorno medido.** Windows 11 x64, compilación 26300, volumen local NTFS, SDK 10.0.405, .NET y Windows Desktop 10.0.16. Solo se utilizaron directorios de prueba nuevos bajo el directorio temporal para personalizar carpetas. Los resultados son locales y no predicen el rendimiento en otro equipo.
 
@@ -7,14 +7,15 @@
 |Área|Evidencia|Resultado|
 |---|---|---|
 |Compilador y dependencias|Restauración bloqueada y build Release con advertencias tratadas como errores|0 errores, 0 advertencias|
-|Pruebas automatizadas|xUnit v3 sobre Microsoft.Testing.Platform|45 correctas, ninguna omitida|
+|Pruebas automatizadas|xUnit v3 sobre Microsoft.Testing.Platform|115 correctas, ninguna omitida|
 |Metadatos|UTF-8 con y sin BOM, Unicode, UTF-16LE, comentarios y otras secciones, claves heredadas, sección duplicada, NUL, entrada ilegible|Se conservan los datos no relacionados o se rechaza la operación|
 |Integridad|Comparación byte a byte, dos aplicaciones sucesivas, conflicto externo con icono e INI, archivo bloqueado y solo lectura, enlaces físicos, junction de un ancestro, rutas largas|Restauración en orden inverso o rechazo seguro|
 |Fallo y concurrencia|Registro Pending simulado tras escritura, cambio posterior al plan, cancelación después del primer destino, lote con error parcial|Restauración tras reabrir el diario, omisión del conflicto y conservación de éxitos|
-|Renderizado|64 hashes de miniatura distintos y lectura de los siete cuadros ICO con WIC. Paneles con cuatro modos geométricos, acabados y texturas|Correcto|
-|Importación|PNG, JPEG, SVG estático, ICO, serialización JSON, rechazo de DTD, eventos, imágenes externas, referencias URL y tamaños inválidos|Correcto para los casos cubiertos|
-|Reglas|Nombre, expresión regular, ruta, profundidad, extensión, categoría y carpeta .git|Correcto|
-|Interfaz|Ventana WPF con Dispatcher real. Selección de diseños, edición de ángulo y posición, caras, deshacer y rehacer, guardado y relectura de presets, regla, confirmación, aplicación y retorno desde Historial. Simulador de Windows 11 Explorer, Quick Paint y validación offline de `UpdateChecker`|Correcto. Se comprueba que las imágenes visibles estén cargadas|
+|Renderizado|364 símbolos (64 propios + 300 Tabler MIT), 10 siluetas (incl. Windows 11), 64 hashes de miniatura distintos y lectura de los siete cuadros ICO con WIC. Paneles con cuatro modos geométricos, acabados y texturas|Correcto|
+|Importación|PNG, JPEG, SVG estático con degradados locales y transformaciones, ICO, serialización JSON, rechazo de DTD, eventos, imágenes externas, referencias URL externas y tamaños inválidos|Correcto para los casos cubiertos|
+|Reglas y árbol|Nombre, expresión regular, ruta, profundidad, extensión, categoría, 14 detectores de proyecto, árbol virtualizado de 1 001 carpetas (13 filas materializadas) y tema global con protección frente a cambios externos|Correcto|
+|Interfaz y animaciones|Ventana WPF con Dispatcher real. Rueda cromática, paletas con armonías, biblioteca personal, modelos, árbol, tema global, dos restauraciones consecutivas, simulador Explorer, Quick Paint y selector de animaciones (`--motion`: 10,89 ms mediana en 15 cambios rápidos)|Correcto. Se comprueba que las imágenes visibles estén cargadas|
+|Actualizaciones|Rechazo de paquete alterado por SHA-256, ciclo local `0.3.0 → v0.3.1 → 0.3.0 → v0.3.1` con GUI, CLI y preservación de datos portables tras desinstalación aislada (`scripts/Test-Update.ps1`)|Correcto en laboratorio local|
 |Shell|SHGetFileInfoW antes y después en un directorio con Unicode. Tras deshacer se volvió a leer el mismo PNG y no quedó ningún archivo en el destino vacío|Correcto. Véanse [las tres imágenes](RESEARCH.md)|
 |Distribución|ZIP extraído y setup en modo aislado. Inicio WPF mediante --smoke-test, verificación de CLI, desinstalación y archivo centinela|Correcto en el entorno local|
 
@@ -30,12 +31,12 @@ Mediana de 5 iteraciones tras calentamiento en la misma máquina Windows 11 x64 
 
 |Escenario|Antes|Después|Cambio observado|
 |---|---|---|---|
-|Plan 101 carpetas|29,30 ms · 54 476,9 KiB|26,14 ms · 402,8 KiB|-99,3 % asignaciones (135× menos)|
-|History 1000 entradas|49,71 ms · 7 927,0 KiB|1,31 ms · 342,8 KiB|38× más rápido · -95,7 % asignaciones|
-|Search 8 pulsaciones|516,21 ms · 14 786,1 KiB|391,45 ms* · 1 849,5 KiB|-87,5 % asignaciones (layout total ~25 ms)|
-|Edit 20 cambios en estudio|204,87 ms · 20 987,7 KiB|33,91 ms · 410,5 KiB|6× más rápido · -98,0 % asignaciones|
-|ICO con imagen PNG|15,54 ms · 320,2 KiB|7,47 ms · 247,8 KiB|2,1× más rápido|
-|Grain 20 renders (256 px)|145,59 ms · 67 021,7 KiB|40,06 ms · 381,4 KiB|3,6× más rápido · -99,4 % asignaciones|
+|Plan 101 carpetas|29,30 ms · 54 476,9 KiB|24,84 ms · 411,9 KiB|-99,2 % asignaciones (132× menos)|
+|History 1000 entradas|49,71 ms · 7 927,0 KiB|1,37 ms · 342,8 KiB|36× más rápido · -95,7 % asignaciones|
+|Search 8 pulsaciones|516,21 ms · 14 786,1 KiB|93,10 ms · 1 848,7 KiB|5,5× más rápido · -87,5 % asignaciones|
+|Edit 20 cambios en estudio|204,87 ms · 20 987,7 KiB|50,89 ms · 324,9 KiB|4× más rápido · -98,5 % asignaciones|
+|ICO con imagen PNG|15,54 ms · 320,2 KiB|9,54 ms · 227,8 KiB|1,6× más rápido · -28,9 % asignaciones|
+|Grain 20 renders (256 px)|145,59 ms · 67 021,7 KiB|45,80 ms · 330,8 KiB|3,2× más rápido · -99,5 % asignaciones|
 
 \* En `Search 8`, el filtrado y layout de la galería cayó a ~25 ms combinados (~1–3 ms por pulsación sin recrear tarjetas); el tiempo restante al asignar `TextBox.Text` corresponde a notificaciones sincronizadas del control WPF en este escritorio.
 

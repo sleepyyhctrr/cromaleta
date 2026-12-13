@@ -8,7 +8,7 @@ namespace Studio.Core;
 public enum Phase { Pending, Applied, Restoring, Restored }
 public sealed record Entry(Guid Id, Guid Batch, DateTimeOffset Time, string Folder, string Identity,
     FileAttributes Attributes, FileAttributes IniAttributes, byte[]? Before, byte[] After,
-    string IconHash, string Style, Phase State = Phase.Pending)
+    string IconHash, string Style, Phase State = Phase.Pending, string? Symbol = null)
 {
     public string IconName => $"cm-{Id:N}.ico";
 }
@@ -24,8 +24,8 @@ public sealed class Journal
     }
     public static string ResolveDefaultRoot(string baseDir, string localAppData) =>
         IsPortableDirectory(baseDir) ? Path.Combine(baseDir, "data") : Path.Combine(localAppData, "Cromaleta");
-    public static bool IsPortable => IsPortableDirectory(AppContext.BaseDirectory);
-    public static string DefaultRoot => ResolveDefaultRoot(AppContext.BaseDirectory, Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData));
+    public static bool IsPortable => IsPortableDirectory(Installation.Root);
+    public static string DefaultRoot => ResolveDefaultRoot(Installation.Root, Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData));
     public string Root { get; }
     private readonly ConcurrentDictionary<Guid, (long WriteTicks, long Length, Entry Entry)> cache = new();
     public Journal(string? root = null)
@@ -85,7 +85,9 @@ public sealed class Journal
         return entry;
     }
 
-    public IReadOnlyList<Entry> List()
+    public IReadOnlyList<Entry> List() => List(CancellationToken.None);
+
+    internal IReadOnlyList<Entry> List(CancellationToken token)
     {
         var records = new List<Entry>();
         var seen = new HashSet<Guid>();
@@ -104,6 +106,7 @@ public sealed class Journal
         };
         foreach (var (id, path, ticks, length, attrs) in files)
         {
+            token.ThrowIfCancellationRequested();
             if (id == Guid.Empty) continue;
             seen.Add(id);
             if ((attrs & (FileAttributes.ReparsePoint | FileAttributes.Offline | FileAttributes.Encrypted)) == 0 &&

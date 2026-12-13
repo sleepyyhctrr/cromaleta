@@ -40,7 +40,8 @@ internal partial class MainWindow : Window
     bool busy => active != null;
     static readonly string[] Collections = Catalog.All.Select(d => d.Collection).Distinct().ToArray();
     string[] Selected => vm.Folders.Where(vm.Checked.Contains).ToArray();
-    bool HasAssignments => Selected.Any(vm.Assigned.ContainsKey);
+    bool HasAssignments => vm.Assigned.Count > 0 && vm.Checked.Overlaps(vm.Assigned.Keys);
+    TextBlock? railCount;
     static FontFamily Face => new("Segoe UI Variable Text, Segoe UI");
 
     [DllImport("dwmapi.dll")] static extern int DwmSetWindowAttribute(nint hwnd, int attribute, ref int value, int size);
@@ -84,13 +85,25 @@ internal partial class MainWindow : Window
         StateChanged += (_, _) => { if (Content is Grid grid) grid.Margin = new Thickness(WindowState == WindowState.Maximized ? 7 : 0); };
         SourceInitialized += (_, _) => Frame();
         timer.Tick += (_, _) => { timer.Stop(); toast.Visibility = Visibility.Collapsed; };
+        Design last = D;
         vm.PropertyChanged += (_, _) =>
         {
             UpdateSelection();
             var preview = Painter.Draw(D, 256);
             if (canvasPreview != null) canvasPreview.Source = preview;
             foreach (var sample in samples) sample.Source = Painter.Draw(D, (int)sample.Width);
+            var previous = inspectorArt?.Source;
+            foreach (var (icon, label) in sharedRows)
+            {
+                icon.Source = preview;
+                label.Text = D.Title(En);
+            }
             UpdateInspector(preview);
+            if (previous != null && ghostArt != null && (last.Color != D.Color || last.End != D.End || last.Middle != D.Middle ||
+                last.Ink != D.Ink || last.Symbol != D.Symbol || last.Shape != D.Shape || last.Finish != D.Finish ||
+                last.Texture != D.Texture || last.Image != D.Image || last.GlyphStyle != D.GlyphStyle))
+                Motion.Blend(ghostArt, previous);
+            last = D;
         };
         RefreshAll();
         Loaded += (_, _) =>
@@ -108,7 +121,10 @@ internal partial class MainWindow : Window
     {
         var handle = new System.Windows.Interop.WindowInteropHelper(this).Handle;
         int dark = App.Dark ? 1 : 0;
-        if (handle != 0) DwmSetWindowAttribute(handle, 20, ref dark, sizeof(int));
+        if (handle == 0) return;
+        DwmSetWindowAttribute(handle, 20, ref dark, sizeof(int));
+        int round = 2; // DWMWCP_ROUND
+        DwmSetWindowAttribute(handle, 33, ref round, sizeof(int));
     }
 
     public void RefreshAll()
@@ -133,6 +149,7 @@ internal partial class MainWindow : Window
         layout.SizeChanged += (_, _) =>
         {
             Adapt();
+            if (overlay.Child is FrameworkElement card && !busy) card.MaxHeight = Math.Max(340, ActualHeight - 60);
             bool narrow = ActualHeight <= 730;
             if (compact != narrow) { compact = narrow; BuildRail(); BuildInspector(); }
         };
@@ -153,8 +170,28 @@ internal partial class MainWindow : Window
     UIElement TitleBar()
     {
         var brand = H(Pic(Thumb(Catalog.All[0]), 26), Gap(T("Cromaleta", 15, "Text", true), 9));
-        var max = Key("\uE922", L("Maximizar", "Maximize"), ToggleMax);
-        var controls = H(Key("\uE921", L("Minimizar", "Minimize"), () => WindowState = WindowState.Minimized), Gap(max, 9, 0, 9), Key("\uE8BB", L("Cerrar", "Close"), Close));
+        Button Caption(string glyph, string title, Action run)
+        {
+            var b = B(I(glyph, 11), run, title);
+            b.Width = 38; b.Height = 29; b.Padding = new Thickness(0);
+            return b;
+        }
+        var max = Caption("\uE922", L("Maximizar", "Maximize"), ToggleMax);
+        void Sync()
+        {
+            bool maximized = WindowState == WindowState.Maximized;
+            max.Content = I(maximized ? "\uE923" : "\uE922", 11);
+            string label = maximized ? L("Restaurar ventana", "Restore window") : L("Maximizar", "Maximize");
+            max.ToolTip = label;
+            System.Windows.Automation.AutomationProperties.SetName(max, label);
+        }
+        EventHandler state = (_, _) => Sync();
+        max.Loaded += (_, _) => { StateChanged += state; Sync(); };
+        max.Unloaded += (_, _) => StateChanged -= state;
+        var close = Caption("\uE8BB", L("Cerrar", "Close"), Close);
+        close.MouseEnter += (_, _) => { close.Background = C("#C63448"); ((TextBlock)close.Content).Foreground = Brushes.White; };
+        close.MouseLeave += (_, _) => { close.Background = Brushes.Transparent; ((TextBlock)close.Content).Foreground = C("Text"); };
+        var controls = H(UpdateBadge(), Caption("\uE921", L("Minimizar", "Minimize"), () => WindowState = WindowState.Minimized), max, close);
         var border = Box(Split(Gap(brand, 16), Gap(controls, 0, 0, 9)), "Rail", 0, false, 0);
         border.Height = 46; border.BorderThickness = M(0, 0, 0, 1);
         border.MouseLeftButtonDown += (_, e) => { if (e.ClickCount == 2) ToggleMax(); else if (e.LeftButton == MouseButtonState.Pressed) DragMove(); };
@@ -162,15 +199,24 @@ internal partial class MainWindow : Window
     }
     void ToggleMax() => WindowState = WindowState == WindowState.Maximized ? WindowState.Normal : WindowState.Maximized;
 
+    void RefreshCount()
+    {
+        if (railCount == null) return;
+        railCount.Text = vm.Checked.Count.ToString();
+        railCount.Visibility = vm.Checked.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+    }
+
     void BuildRail()
     {
+        railCount = Count(vm.Checked.Count);
+        RefreshCount();
         var dock = new DockPanel { Margin = M(12, 18, 12, 16) };
         Button Nav(int index)
         {
             bool on = index == page;
             var text = on ? "Accent" : "Muted";
             var row = H(I(glyphs[index], 16, text), Gap(T(Pages[index], 13, text, on), 10));
-            object content = index == 1 && vm.Checked.Count > 0 ? Split(row, Count(vm.Checked.Count)) : row;
+            object content = index == 1 ? Split(row, railCount) : row;
             var b = B(content, () => Navigate(index), Pages[index], on ? "Tint" : null);
             b.HorizontalContentAlignment = HorizontalAlignment.Stretch; b.Height = 40; b.Margin = M(0, 1, 0, 1); b.Padding = M(10, 5, 7, 5); return b;
         }
@@ -200,11 +246,14 @@ internal partial class MainWindow : Window
         page = index;
         search = "";
         if (index == 2) { collection = -1; stars = false; }
-        BuildRail(); BuildPage(); BuildInspector();
+        BuildRail(); BuildPage(); RefreshDestination();
+        if (page is 2 or 4 && center.Child is DockPanel library) Motion.Enter(library.Children[0], 4);
+        else if (center.Child is ScrollViewer { Content: StackPanel { Children.Count: > 0 } content }) Motion.Enter(content.Children[0]);
     }
 
     void BuildPage()
     {
+        sharedRows.Clear();
         gallery = null; tiles.Clear(); marks.Clear(); pending.Clear(); tileEntries.Clear(); emptyState = null; emptyTitle = null; visibleTiles = 0; searchBox = null; canvasPreview = null; samples.Clear();
         if (page == 2 || page == 4) { BuildLibrary(); return; }
         var body = Stack();
@@ -226,16 +275,16 @@ internal partial class MainWindow : Window
     {
         var t = Body(message); t.Foreground = C("Text");
         toast.Child = Split(Gap(I(error ? "\uE7BA" : "\uE73E", 17, error ? "Danger" : "Good"), 0, 0, 10), t, Dock.Left);
-        toast.Visibility = Visibility.Visible; timer.Stop(); timer.Interval = TimeSpan.FromSeconds(error ? 8 : 3); timer.Start();
+        toast.Visibility = Visibility.Visible; Motion.Enter(toast, 9); timer.Stop(); timer.Interval = TimeSpan.FromSeconds(error ? 8 : 3); timer.Start();
     }
     void Modal(string title, UIElement body, Action? ok = null, string? yes = null, double width = 465)
     {
-        var close = Key("\uE8BB", L("Cerrar", "Close"), Dismiss);
+        var close = Key("\uE8BB", L("Cerrar", "Close"), CloseModal);
         var dock = new DockPanel { LastChildFill = true };
         dock.Children.Add(Docked(Gap(Split(T(title, 19, "Text", true), close), 0, 0, 0, 13), Dock.Top));
         if (ok != null)
         {
-            var buttons = H(B(L("Cancelar", "Cancel"), Dismiss), Gap(ActionButton(yes ?? L("Aceptar", "OK"), "\uE73E", ok, true), 9));
+            var buttons = H(B(L("Cancelar", "Cancel"), CloseModal), Gap(ActionButton(yes ?? L("Aceptar", "OK"), "\uE73E", ok, true), 9));
             buttons.HorizontalAlignment = HorizontalAlignment.Right;
             dock.Children.Add(Docked(Gap(buttons, 0, 18), Dock.Bottom));
         }
@@ -243,7 +292,13 @@ internal partial class MainWindow : Window
         var card = Box(dock, "Panel", 21, true, 14); card.Width = width; card.MaxHeight = Math.Max(360, ActualHeight - 88);
         card.VerticalAlignment = VerticalAlignment.Center; card.HorizontalAlignment = HorizontalAlignment.Center;
         overlay.Child = card; overlay.Visibility = Visibility.Visible; KeyboardNavigation.SetTabNavigation(card, KeyboardNavigationMode.Cycle);
-        close.Focus();
+        Motion.Enter(card, 7); close.Focus();
+    }
+    void CloseModal()
+    {
+        if (overlay.Child is not UIElement card || !card.IsEnabled) return;
+        card.IsHitTestVisible = false;
+        Motion.Leave(card, () => { if (overlay.Child == card) Dismiss(); });
     }
     void Dismiss() { overlay.Visibility = Visibility.Collapsed; overlay.Child = null; Focus(); }
 
@@ -251,7 +306,7 @@ internal partial class MainWindow : Window
     {
         if (e.Key == KeyCode.Escape)
         {
-            if (busy) active!.Cancel(); else Dismiss();
+            if (busy) active!.Cancel(); else CloseModal();
             return;
         }
         if (busy || overlay.IsVisible || Keyboard.Modifiers != ModifierKeys.Control) return;
@@ -284,7 +339,8 @@ internal partial class MainWindow : Window
         var items = Pages.Select((label, i) => (label, "", (Action)(() => Navigate(i)))).ToList();
         items.AddRange([(L("Elegir carpetas","Choose folders"),"Ctrl O",PickFolders),(L("Importar imagen","Import image"),"Ctrl I",()=>Import()),
             (L("Guardar preset","Save preset"),"Ctrl S",SavePreset),(L("Vista previa / Explorer","Preview / Explorer"),"Ctrl P",Compare),
-            ("Quick Paint","Ctrl Q",OpenQuickPaint),(L("Auto-carátulas","Auto-covers"),"",AutoCovers),
+            ("Quick Paint","Ctrl Q",OpenQuickPaint),(L("Rueda y paletas","Wheel & palettes"),"",Palettes),
+            (L("Cambiar tema global","Change global theme"),"",GlobalTheme),(L("Mis iconos","My icons"),"",OpenPersonal),(L("Auto-carátulas","Auto-covers"),"",AutoCovers),
             (L("Aplicar","Apply"),"Ctrl ↵",()=>Apply(false)),
             (L("Deshacer edición","Undo edit"),"Ctrl Z",()=>Step(false)),(L("Rehacer edición","Redo edit"),"Ctrl Y",()=>Step(true))]);
         void Filter()

@@ -79,9 +79,12 @@ internal partial class MainWindow
         var button = B(I(code, 15, color), click, tip); button.Padding = new Thickness(6); button.Height = 31; button.Width = 32; return button;
     }
     static Button ActionButton(string label, string code, Action click, bool primary = false)
+        => ActionButton(label, code, click, primary, out _);
+    static Button ActionButton(string label, string code, Action click, bool primary, out TextBlock caption)
     {
         var color = primary ? "#FFFFFF" : "Text";
-        var button = B(H(I(code, 15, color), Gap(T(label, 13, color, true), 7)), click, label, primary ? "Primary" : "Field");
+        caption = T(label, 13, color, true);
+        var button = B(H(I(code, 15, color), Gap(caption, 7)), click, label, primary ? "Primary" : "Field");
         button.Height = 37;
         if (!primary) button.BorderBrush = C("Line");
         return button;
@@ -89,7 +92,8 @@ internal partial class MainWindow
     static CheckBox Check(string text, bool value, Action<bool> changed)
     {
         var box = new CheckBox { Content = text, IsChecked = value, VerticalAlignment = VerticalAlignment.Center };
-        box.Click += (_, _) => changed(box.IsChecked == true); return box;
+        box.Click += (_, _) => changed(box.IsChecked == true);
+        return box;
     }
     static ScrollViewer Scroll(UIElement content) => new()
     {
@@ -121,7 +125,7 @@ internal partial class MainWindow
         button.HorizontalContentAlignment = HorizontalAlignment.Stretch;
         button.BorderBrush = C("Line");
         button.Height = 35;
-        var popup = new Popup { PlacementTarget = button, Placement = PlacementMode.Bottom, AllowsTransparency = true, StaysOpen = false, VerticalOffset = 3 };
+        var popup = new Popup { PopupAnimation = Motion.Enabled ? PopupAnimation.Fade : PopupAnimation.None, PlacementTarget = button, Placement = PlacementMode.Bottom, AllowsTransparency = true, StaysOpen = false, VerticalOffset = 3 };
         var stack = Stack();
         foreach (var (index, opt) in options.Index())
         {

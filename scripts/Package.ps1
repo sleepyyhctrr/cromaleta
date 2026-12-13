@@ -26,6 +26,7 @@ try {
     if ((Get-ChildItem "$payload/licenses").Count -lt 3) { throw 'Missing runtime licenses' }
     Copy-Item "$nsis/COPYING" "$payload/licenses/NSIS.txt"
     Copy-Item LICENSE,THIRD_PARTY.md "$payload"
+    'cromaleta-win-x64-v1' | Set-Content -LiteralPath "$payload/Cromaleta.distribution" -Encoding ascii -NoNewline
     Copy-Item 'src/Studio.App/Brand.ico','scripts/Setup.nsi' $stage
     $remove = @(
         foreach ($file in Get-ChildItem $payload -Recurse -File) {
@@ -38,8 +39,8 @@ try {
     $remove | Set-Content "$stage/remove-files.nsh" -Encoding utf8BOM
     & $compilerFile /V2 "$stage/Setup.nsi"
     if ($LASTEXITCODE) { throw 'NSIS build failed' }
-    $setup='Cromaleta-0.2.0-win-x64-Setup.exe'
-    $archive='Cromaleta-0.2.0-win-x64-Portable.zip'
+    $setup='Cromaleta-0.3.0-win-x64-Setup.exe'
+    $archive='Cromaleta-0.3.0-win-x64-Portable.zip'
     Copy-Item "$stage/$setup" "$out/$setup" -Force
     [IO.Compression.ZipFile]::CreateFromDirectory($payload,"$stage/$archive")
     Copy-Item "$stage/$archive" "$out/$archive" -Force

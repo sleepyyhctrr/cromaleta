@@ -12,4 +12,4 @@ Versión **0.2.0** de **Cromaleta** publicada en abierto en `sleepyyhctrr/cromal
 
 ## Para continuar
 
-Ver la hoja de ruta completa en [ROADMAP.md](ROADMAP.md) (incluye `v0.3.0`, `v0.4.0` con dominio propio gratuito vía GitHub Student Pack + galería comunitaria de `.cromapack` en GitHub/Cloudflare Pages, `v1.0.0` con menú contextual moderno de Windows 11 y `winget`, y plan de difusión orgánica).
+Ver la dirección próxima en [ROADMAP.md](ROADMAP.md) y recoger feedback real en Discussions/Issues. Siguen pendientes pruebas físicas externas (USB/exFAT, sincronización y multimonitor 150 %/200 % DPI) y la firma digital de binarios.

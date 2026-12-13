@@ -4,7 +4,7 @@
 
 **Reconoce tus carpetas de Windows 11 de un vistazo.** Elige un diseño, ajústalo y revisa cómo quedará cada destino antes de aplicar el cambio. La personalización permanece al cerrar la aplicación.
 
-[Guía de uso](docs/GUIDE.md) · [Arquitectura](docs/ARCHITECTURE.md) · [Pruebas y límites](docs/QA.md) · [Recuperación](SECURITY.md) · [MIT](LICENSE)
+[Guía de uso](docs/GUIDE.md) · [Hoja de ruta](docs/ROADMAP.md) · [Arquitectura](docs/ARCHITECTURE.md) · [Pruebas y límites](docs/QA.md) · [Recuperación](SECURITY.md) · [MIT](LICENSE)
 
 ![Biblioteca de Cromaleta en tema oscuro](docs/images/library.png)
 

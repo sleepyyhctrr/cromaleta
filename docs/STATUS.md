@@ -12,4 +12,4 @@ Versión **0.2.0** de **Cromaleta** publicada en abierto en `sleepyyhctrr/cromal
 
 ## Para continuar
 
-Próximos hitos propuestos para `v0.3.0` / `v1.0.0`: catálogo ampliado con iconos MIT (Lucide/Tabler), Smart Rules 2.0 por stack de proyecto (`package.json`, `Cargo.toml`, `pyproject.toml`, `*.sln`, etc.), árbol visual interactivo, Theme Switcher global, menú contextual nativo moderno de Windows 11 (*Sparse MSIX* / `IExplorerCommand`), manifiesto en `winget` y pruebas físicas en USB/exFAT, sincronización controlada y multimonitor 150 %/200 % DPI.
+Ver la hoja de ruta completa en [ROADMAP.md](ROADMAP.md) (incluye `v0.3.0`, `v0.4.0` con dominio propio gratuito vía GitHub Student Pack + galería comunitaria de `.cromapack` en GitHub/Cloudflare Pages, `v1.0.0` con menú contextual moderno de Windows 11 y `winget`, y plan de difusión orgánica).

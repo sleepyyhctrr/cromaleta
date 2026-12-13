@@ -10,11 +10,11 @@
 
 ## Instalar
 
-Versión local 0.1.0 para Windows 11 x64. No hay publicación pública. Los paquetes privados se generan en **artifacts**.
+Versión **0.1.0** para Windows 11 x64 disponible en [GitHub Releases](https://github.com/sleepyyhctrr/cromaleta/releases) (y compilable en local en **artifacts**).
 
-- **Instalador**. Ejecuta Cromaleta-0.1.0-win-x64-Setup.exe. Instala para el usuario actual, sin elevación. Cierra la aplicación antes de desinstalar desde Aplicaciones instaladas.
-- **Portable**. Extrae Cromaleta-0.1.0-win-x64-Portable.zip en una carpeta nueva. Abre Cromaleta.exe desde el directorio extraído. Incluye la CLI y el runtime de .NET. Las preferencias y el historial se mantienen en el perfil local.
-- Comprueba los SHA-256 con Get-FileHash y SHA256SUMS.txt. Los paquetes de desarrollo carecen de firma digital. Verifica siempre su procedencia.
+- **Instalador**. Ejecuta `Cromaleta-0.1.0-win-x64-Setup.exe`. Instala para el usuario actual, sin elevación. Cierra la aplicación antes de desinstalar desde Aplicaciones instaladas.
+- **Portable**. Extrae `Cromaleta-0.1.0-win-x64-Portable.zip` en una carpeta nueva. Abre `Cromaleta.exe` desde el directorio extraído. Incluye la CLI y el runtime de .NET. Las preferencias y el historial se mantienen en el perfil local.
+- Comprueba los SHA-256 con `Get-FileHash` y `SHA256SUMS.txt`. Los paquetes actuales carecen de firma digital. Verifica siempre su procedencia.
 
 ## Primer cambio
 
@@ -69,6 +69,6 @@ La primera restauración requiere acceso a NuGet o una caché completa. El progr
 
 ## Estado
 
-En desarrollo privado. La validación local cubre NTFS y la Shell de Windows. La matriz externa de USB, sincronización, accesibilidad y DPI sigue abierta. El modelado admite hasta ocho formas entre ambos paneles. El proyecto no afirma paridad completa con todas las variantes de editores comerciales.
+Publicado en abierto en [sleepyyhctrr/cromaleta](https://github.com/sleepyyhctrr/cromaleta) bajo licencia MIT. La validación local cubre NTFS, 42 pruebas automatizadas, microbenchmarks y la Shell de Windows. La matriz externa de USB, sincronización, accesibilidad y DPI sigue abierta. El modelado admite hasta ocho formas entre ambos paneles. El proyecto no afirma paridad completa con todas las variantes de editores comerciales.
 
 [Investigación independiente](docs/RESEARCH.md) · [Contribuir](CONTRIBUTING.md) · [Créditos](THIRD_PARTY.md) · [Cambios](CHANGELOG.md)

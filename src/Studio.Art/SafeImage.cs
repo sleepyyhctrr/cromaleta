@@ -38,13 +38,16 @@ public static partial class SafeImage
         return Painter.Png(Rasterize(dc => dc.DrawImage(src, Fit(src, 512)), 512));
     }
 
+    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<byte[], BitmapSource> PngCache = new();
     public static BitmapSource LoadPng(byte[] bytes)
     {
+        if (PngCache.TryGetValue(bytes, out var cached)) return cached;
         if (bytes.Length is < 24 or > Max || System.Buffers.Binary.BinaryPrimitives.ReadUInt32BigEndian(bytes.AsSpan(16)) is 0 or > 512 ||
             System.Buffers.Binary.BinaryPrimitives.ReadUInt32BigEndian(bytes.AsSpan(20)) is 0 or > 512) throw new InvalidDataException("PNG bounds");
         using var s = new MemoryStream(bytes);
         var result = new PngBitmapDecoder(s, BitmapCreateOptions.IgnoreColorProfile, BitmapCacheOption.OnLoad).Frames[0];
         result.Freeze();
+        PngCache.AddOrUpdate(bytes, result);
         return result;
     }
 

@@ -196,6 +196,23 @@ public sealed class EngineTests : IDisposable
     }
 
     [Fact]
+    public void JournalCacheTracksUpdatesAndTampering()
+    {
+        var e = engine.Apply(new(folder, "A", icon));
+        Assert.Equal(Phase.Applied, engine.History.List().Single().State);
+        Assert.Equal(Phase.Applied, engine.History.List().Single().State);
+        string record = Path.Combine(engine.History.Root, $"{e.Id:N}.json");
+        File.WriteAllBytes(record, JsonSerializer.SerializeToUtf8Bytes(e with { After = [0xFF, 0xFE, 65, 0] }));
+        Assert.Empty(engine.History.List());
+        File.WriteAllBytes(record, JsonSerializer.SerializeToUtf8Bytes(e));
+        Assert.Equal(Phase.Applied, engine.History.List().Single().State);
+        engine.Undo(e.Id);
+        Assert.Equal(Phase.Restored, engine.History.List().Single().State);
+        File.Delete(record);
+        Assert.Empty(engine.History.List());
+    }
+
+    [Fact]
     public void FramesAndCatalog() => Sta(() =>
     {
         Assert.True(Catalog.All.Count >= 60);

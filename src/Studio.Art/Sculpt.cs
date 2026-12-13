@@ -48,14 +48,16 @@ internal static class Sculpt
         Corner(left, y, left + r[0], y);
         return g;
     }
+    private static readonly Geometry Hexagon = CreateHexagon();
+    private static Geometry CreateHexagon() { var g = Geometry.Parse("M12 1 L22 6 V18 L12 23 2 18 V6Z"); g.Freeze(); return g; }
     static Geometry Stencil(Stamp stamp)
     {
         Geometry g = stamp.Shape switch
         {
             StampShape.Circle => new EllipseGeometry(new Point(12, 12), 11, 11),
             StampShape.Square => new RectangleGeometry(new Rect(1, 1, 22, 22), 2, 2),
-            StampShape.Hexagon => Geometry.Parse("M12 1 L22 6 V18 L12 23 2 18 V6Z"),
-            _ => Geometry.Parse(Catalog.Glyphs[stamp.Shape.ToString().ToLowerInvariant()]).Clone()
+            StampShape.Hexagon => Hexagon.Clone(),
+            _ => Painter.GlyphGeometry(stamp.Shape.ToString().ToLowerInvariant()).Clone()
         };
         var m = Matrix.Identity;
         m.Translate(-12, -12); m.Scale(stamp.Size / 24, stamp.Size / 24);

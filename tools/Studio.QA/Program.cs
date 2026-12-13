@@ -21,7 +21,7 @@ internal static class Program
     }
 
     [STAThread]
-    static int Main()
+    static int Main(string[] args)
     {
         Console.OutputEncoding = Encoding.UTF8;
         if (Environment.GetEnvironmentVariable("CROMALETA_BENCH_GPU") != "1") RenderOptions.ProcessRenderMode = System.Windows.Interop.RenderMode.SoftwareOnly;
@@ -79,6 +79,7 @@ internal static class Program
         {
             Wait(300);
             Console.WriteLine($"Ready incl. 300 ms settle {sw.ElapsedMilliseconds} ms. Working set {Process.GetCurrentProcess().WorkingSet64 / 1048576d:N1} MiB");
+            if(args is ["--bench"]){Bench.Run(w,window,Descendants<TextBox>(window).First(),temp);return 0;}
             Snapshot("library");
             Console.WriteLine($"Private memory {Process.GetCurrentProcess().PrivateMemorySize64 / 1048576d:N1} MiB");
             Click("Fotos"); Snapshot("photo");

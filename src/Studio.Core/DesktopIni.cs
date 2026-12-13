@@ -30,28 +30,65 @@ public static partial class DesktopIni
         }
     }
 
+    private static readonly byte[] SimplePrefix = [0xFF, 0xFE, .. Utf16.GetBytes("[.ShellClassInfo]\r\nIconResource=") ];
+    private static readonly byte[] SimpleSuffix = Utf16.GetBytes(",0\r\n");
+
     public static bool HasIcon(byte[]? input)
     {
+        if (input is null or { Length: 0 }) return false;
         bool shell = false;
-        foreach (var line in Decode(input).ReplaceLineEndings("\n").Split('\n'))
+        foreach (var line in Decode(input).AsSpan().EnumerateLines())
         {
             var clean = line.Trim();
-            if (clean.StartsWith('[')) shell = clean.Trim('[', ']').Trim().Equals(".ShellClassInfo", StringComparison.OrdinalIgnoreCase);
+            if (clean.StartsWith('[')) shell = clean.Trim("[]").Trim().Equals(".ShellClassInfo", StringComparison.OrdinalIgnoreCase);
             if (!shell) continue;
-            var pair = clean.Split('=', 2);
-            if (pair.Length == 2 && !string.IsNullOrWhiteSpace(pair[1]) &&
-                pair[0].Trim().ToUpperInvariant() is "ICONRESOURCE" or "ICONFILE") return true;
+            int eq = clean.IndexOf('=');
+            if (eq > 0 && !clean[(eq + 1)..].IsWhiteSpace())
+            {
+                var name = clean[..eq].Trim();
+                if (name.Equals("ICONRESOURCE", StringComparison.OrdinalIgnoreCase) ||
+                    name.Equals("ICONFILE", StringComparison.OrdinalIgnoreCase))
+                    return true;
+            }
         }
         return false;
+    }
+
+    internal static bool MatchesWithIcon(byte[]? original, string fileName, byte[] after)
+    {
+        if (original is null or { Length: 0 })
+        {
+            if (!IconName().IsMatch(fileName)) return false;
+            int expectedLength = SimplePrefix.Length + fileName.Length * 2 + SimpleSuffix.Length;
+            if (after.Length != expectedLength) return false;
+            var span = after.AsSpan();
+            if (!span[..SimplePrefix.Length].SequenceEqual(SimplePrefix) ||
+                !span[^SimpleSuffix.Length..].SequenceEqual(SimpleSuffix))
+                return false;
+            var nameBytes = span.Slice(SimplePrefix.Length, fileName.Length * 2);
+            for (int i = 0; i < fileName.Length; i++)
+                if (nameBytes[i * 2] != (byte)fileName[i] || nameBytes[i * 2 + 1] != 0)
+                    return false;
+            return true;
+        }
+        return WithIcon(original, fileName).AsSpan().SequenceEqual(after);
     }
 
     public static byte[] WithIcon(byte[]? original, string fileName)
     {
         if (!IconName().IsMatch(fileName)) throw new ArgumentException("Invalid icon name");
-        var output = new StringBuilder();
+        if (original is null or { Length: 0 })
+        {
+            int len = SimplePrefix.Length + fileName.Length * 2 + SimpleSuffix.Length;
+            var fast = new byte[len];
+            SimplePrefix.CopyTo(fast, 0);
+            Utf16.GetBytes(fileName, fast.AsSpan(SimplePrefix.Length));
+            SimpleSuffix.CopyTo(fast, len - SimpleSuffix.Length);
+            return fast;
+        }
+        var output = new StringBuilder(original.Length + 64);
         bool shell = false, found = false;
-        string key = $"IconResource={fileName},0\r\n";
-        foreach (var line in Decode(original).ReplaceLineEndings("\n").Split('\n'))
+        foreach (var line in Decode(original).AsSpan().EnumerateLines())
         {
             var trimmed = line.Trim();
             if (trimmed.StartsWith('['))
@@ -62,17 +99,29 @@ public static partial class DesktopIni
                 {
                     if (found) throw new InvalidDataException("Duplicate .ShellClassInfo");
                     found = true;
-                    output.Append("[.ShellClassInfo]\r\n").Append(key);
+                    output.Append("[.ShellClassInfo]\r\nIconResource=").Append(fileName).Append(",0\r\n");
                     continue;
                 }
             }
-            if (shell && trimmed.Split('=', 2)[0].Trim().ToUpperInvariant() is "ICONRESOURCE" or "ICONFILE" or "ICONINDEX")
-                continue;
+            if (shell)
+            {
+                int eq = trimmed.IndexOf('=');
+                var name = (eq >= 0 ? trimmed[..eq] : trimmed).Trim();
+                if (name.Equals("ICONRESOURCE", StringComparison.OrdinalIgnoreCase) ||
+                    name.Equals("ICONFILE", StringComparison.OrdinalIgnoreCase) ||
+                    name.Equals("ICONINDEX", StringComparison.OrdinalIgnoreCase))
+                    continue;
+            }
             if (line.Length > 0 || output.Length > 0) output.Append(line).Append("\r\n");
         }
-        if (!found) output.Append("[.ShellClassInfo]\r\n").Append(key);
-        if (Utf16.GetByteCount(output.ToString()) + 2 > Limit) throw new InvalidDataException("INI too large");
-        return [.. Utf16.Preamble, .. Utf16.GetBytes(output.ToString())];
+        if (!found) output.Append("[.ShellClassInfo]\r\nIconResource=").Append(fileName).Append(",0\r\n");
+        string finalText = output.ToString();
+        int byteCount = Utf16.GetByteCount(finalText);
+        if (byteCount + 2 > Limit) throw new InvalidDataException("INI too large");
+        var result = new byte[byteCount + 2];
+        result[0] = 0xFF; result[1] = 0xFE;
+        Utf16.GetBytes(finalText, result.AsSpan(2));
+        return result;
     }
 }
 

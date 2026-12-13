@@ -9,6 +9,117 @@ namespace Studio.Art;
 public static class Painter
 {
     public static ReadOnlySpan<int> Sizes => [16, 24, 32, 48, 64, 128, 256];
+    private static readonly Rect FullRect = new(0, 0, 256, 256);
+    private static readonly Typeface LabelTypeface = new(new FontFamily("Segoe UI, Segoe UI Emoji"), FontStyles.Normal, FontWeights.SemiBold, FontStretches.Normal);
+    private static readonly Pen BadgePen = Freeze(new Pen(Brushes.White, 5));
+    private static readonly Pen TexturePen = Freeze(new Pen(Freeze(new SolidColorBrush(Colors.White) { Opacity = .17 }), 1.7));
+    private static readonly Dictionary<string, Geometry> GlyphGeometries = BuildGlyphGeometries();
+    private static readonly Geometry DefaultBack = BuildBack(0);
+    private static readonly Geometry DefaultClassicFront = BuildClassicFront(79);
+    private static readonly Geometry DefaultCutFront = BuildCutFront(79);
+    private static readonly Geometry DefaultCardFront = Freeze(new RectangleGeometry(new Rect(8, 79, 240, 147), 9, 9));
+    private static readonly Geometry DefaultSoftFront = Freeze(new RectangleGeometry(new Rect(8, 79, 240, 147), 34, 34));
+    private static readonly Geometry StripesGeometry = BuildStripes(false);
+    private static readonly Geometry MeshGeometry = BuildStripes(true);
+    private static readonly Lazy<BitmapSource> DotsBitmap = new(BuildDots);
+    private static readonly Lazy<BitmapSource> GrainBitmap = new(BuildGrain);
+
+    private static T Freeze<T>(T item) where T : Freezable { item.Freeze(); return item; }
+    private static Dictionary<string, Geometry> BuildGlyphGeometries()
+    {
+        var map = new Dictionary<string, Geometry>(Catalog.Glyphs.Count, StringComparer.Ordinal);
+        foreach (var (k, v) in Catalog.Glyphs) map[k] = Freeze(Geometry.Parse(v));
+        return map;
+    }
+    public static Geometry GlyphGeometry(string key) => GlyphGeometries[key];
+
+    private static Geometry BuildBack(double tab)
+    {
+        var g = new StreamGeometry();
+        using (var c = g.Open())
+        {
+            c.BeginFigure(new Point(13, 57), true, true);
+            c.QuadraticBezierTo(new Point(13, 32), new Point(37, 32), true, true);
+            c.LineTo(new Point(86 + tab, 32), true, true);
+            c.QuadraticBezierTo(new Point(95 + tab, 32), new Point(103 + tab, 40), true, true);
+            c.LineTo(new Point(120 + tab, 56), true, true);
+            c.LineTo(new Point(220, 56), true, true);
+            c.QuadraticBezierTo(new Point(243, 56), new Point(243, 79), true, true);
+            c.LineTo(new Point(243, 200), true, true);
+            c.QuadraticBezierTo(new Point(243, 220), new Point(222, 220), true, true);
+            c.LineTo(new Point(34, 220), true, true);
+            c.QuadraticBezierTo(new Point(13, 220), new Point(13, 200), true, true);
+        }
+        return Freeze(g);
+    }
+
+    private static Geometry BuildClassicFront(double y)
+    {
+        var g = new StreamGeometry();
+        using (var c = g.Open())
+        {
+            c.BeginFigure(new Point(8, y + 23), true, true);
+            c.QuadraticBezierTo(new Point(7, y), new Point(30, y), true, true);
+            c.LineTo(new Point(226, y), true, true);
+            c.QuadraticBezierTo(new Point(249, y), new Point(248, y + 23), true, true);
+            c.LineTo(new Point(241, 205), true, true);
+            c.QuadraticBezierTo(new Point(240, 226), new Point(218, 226), true, true);
+            c.LineTo(new Point(38, 226), true, true);
+            c.QuadraticBezierTo(new Point(16, 226), new Point(15, 205), true, true);
+        }
+        return Freeze(g);
+    }
+
+    private static Geometry BuildCutFront(double y)
+    {
+        var g = new StreamGeometry();
+        using (var c = g.Open())
+        {
+            c.BeginFigure(new Point(9, y + 10), true, true);
+            c.LineTo(new Point(19, y), true, true);
+            c.LineTo(new Point(230, y), true, true);
+            c.LineTo(new Point(247, y + 17), true, true);
+            c.LineTo(new Point(247, 213), true, true);
+            c.LineTo(new Point(234, 226), true, true);
+            c.LineTo(new Point(22, 226), true, true);
+            c.LineTo(new Point(9, 213), true, true);
+        }
+        return Freeze(g);
+    }
+
+    private static Geometry BuildStripes(bool mesh)
+    {
+        var g = new StreamGeometry();
+        using (var c = g.Open())
+        {
+            for (int x = -256; x < 512; x += 13)
+            {
+                c.BeginFigure(new Point(x, 0), false, false);
+                c.LineTo(new Point(x + 192, 256), true, false);
+                if (mesh)
+                {
+                    c.BeginFigure(new Point(x, 0), false, false);
+                    c.LineTo(new Point(x - 192, 256), true, false);
+                }
+            }
+        }
+        return Freeze(g);
+    }
+
+    private static BitmapSource BuildDots() => SafeImage.Rasterize(dc =>
+    {
+        for (int i = 0; i < 256; i += 14)
+            for (int j = 0; j < 256; j += 14)
+                dc.DrawEllipse(TexturePen.Brush, null, new Point(i, j), 2, 2);
+    }, 256);
+
+    private static BitmapSource BuildGrain() => SafeImage.Rasterize(dc =>
+    {
+        var rng = new Random(791);
+        for (int i = 0; i < 1100; i++)
+            dc.DrawEllipse(TexturePen.Brush, null, new Point(rng.Next(256), rng.Next(70, 230)), .85, .85);
+    }, 256);
+
     public static byte[] Png(BitmapSource source)
     {
         using var buffer = new MemoryStream();
@@ -21,18 +132,25 @@ public static class Painter
     public static byte[] Ico(Design design)
     {
         design.Validate();
-        var frames = Sizes.ToArray().Select(n => Png(Draw(design, n))).ToList();
-        using var buffer = new MemoryStream();
-        using var w = new BinaryWriter(buffer);
-        w.Write((ushort)0); w.Write((ushort)1); w.Write((ushort)frames.Count);
-        int offset = 6 + 16 * frames.Count;
-        for (int i = 0; i < frames.Count; ++i)
+        var sizes = Sizes;
+        var frames = new byte[sizes.Length][];
+        int total = 6 + 16 * sizes.Length;
+        for (int i = 0; i < sizes.Length; ++i)
         {
-            w.Write((byte)Sizes[i]); w.Write((byte)Sizes[i]); w.Write((ushort)0);
+            frames[i] = Png(Draw(design, sizes[i]));
+            total += frames[i].Length;
+        }
+        using var buffer = new MemoryStream(total);
+        using var w = new BinaryWriter(buffer);
+        w.Write((ushort)0); w.Write((ushort)1); w.Write((ushort)frames.Length);
+        int offset = 6 + 16 * frames.Length;
+        for (int i = 0; i < frames.Length; ++i)
+        {
+            w.Write((byte)sizes[i]); w.Write((byte)sizes[i]); w.Write((ushort)0);
             w.Write((ushort)1); w.Write((ushort)32);
             w.Write(frames[i].Length); w.Write(offset); offset += frames[i].Length;
         }
-        foreach (var frame in frames) w.Write(frame);
+        for (int i = 0; i < frames.Length; ++i) w.Write(frames[i]);
         return buffer.ToArray();
     }
 
@@ -73,13 +191,13 @@ public static class Painter
                 }
                 if (layer == Layer.Badge && d.Badge != "")
                 {
-                    dc.DrawEllipse(B(ColorsEx.Parse(d.End)), new Pen(Brushes.White, 5), new Point(), 36, 36);
+                    dc.DrawEllipse(B(ColorsEx.Parse(d.End)), BadgePen, new Point(), 36, 36);
                     Glyph(dc, d.Badge, Brushes.White, 2.1, size);
                 }
                 if (layer == Layer.Text && !string.IsNullOrWhiteSpace(d.Label))
                 {
                     var text = new FormattedText(d.Label, CultureInfo.InvariantCulture, FlowDirection.LeftToRight,
-                        new Typeface(new FontFamily("Segoe UI, Segoe UI Emoji"), FontStyles.Normal, FontWeights.SemiBold, FontStretches.Normal), 74, B(ink), 1);
+                        LabelTypeface, 74, B(ink), 1);
                     if (text.Width > 188) text.SetFontSize(74 * 188 / text.Width);
                     dc.DrawText(text, new Point(-text.Width / 2, -text.Height / 2));
                 }
@@ -97,7 +215,7 @@ public static class Painter
         dc.PushTransform(new TranslateTransform(-12, -12));
         dc.DrawGeometry(key is "spark" or "play" or "heart" or "bolt" or "star" ? brush : null,
             new Pen(brush, size <= 32 ? 2.55 : 2.05) { LineJoin = PenLineJoin.Round, StartLineCap = PenLineCap.Round, EndLineCap = PenLineCap.Round },
-            Geometry.Parse(Catalog.Glyphs[key]));
+            GlyphGeometries[key]);
         dc.Pop(); dc.Pop();
     }
 
@@ -108,9 +226,12 @@ public static class Painter
         var dark = ColorsEx.Mix(b, Colors.Black, .32);
         var light = ColorsEx.Mix(a, Colors.White, .48);
         var tab = d.Tab;
-        var back = Geometry.Parse(FormattableString.Invariant($"M13 57 Q13 32 37 32 H{86 + tab} Q{95 + tab} 32 {103 + tab} 40 L{120 + tab} 56 H220 Q243 56 243 79 V200 Q243 220 222 220 H34 Q13 220 13 200 Z"));
-        if (size > 24)
-            for (int i = 1; i <= 7; i++) dc.DrawRoundedRectangle(B(Colors.Black, d.Shadow * .105), null, new Rect(20 - i, 182 + i, 216 + 2 * i, 45 + i * .55), 20, 20);
+        var back = tab == 0 ? DefaultBack : BuildBack(tab);
+        if (size > 24 && d.Shadow > 0)
+        {
+            var shadowBrush = B(Colors.Black, d.Shadow * .105);
+            for (int i = 1; i <= 7; i++) dc.DrawRoundedRectangle(shadowBrush, null, new Rect(20 - i, 182 + i, 216 + 2 * i, 45 + i * .55), 20, 20);
+        }
         back = Sculpt.Compose(d, true, back);
         dc.DrawGeometry(Fade(a, dark), new Pen(B(light, .6), 1.6), back);
         Sculpt.Relief(dc, d, true, back);
@@ -123,16 +244,16 @@ public static class Painter
         var front = d.Shape switch
         {
             Shape.Custom => SafeImage.PathGeometry(d.Outline),
-            Shape.Card => new RectangleGeometry(new Rect(8, y, 240, 226 - y), 9, 9),
-            Shape.Soft => new RectangleGeometry(new Rect(8, y, 240, 226 - y), 34, 34),
-            Shape.Cut => Geometry.Parse(FormattableString.Invariant($"M9 {y + 10} L19 {y} H230 L247 {y + 17} V213 L234 226 H22 L9 213Z")),
-            _ => Geometry.Parse(FormattableString.Invariant($"M8 {y + 23} Q7 {y} 30 {y} H226 Q249 {y} 248 {y + 23} L241 205 Q240 226 218 226 H38 Q16 226 15 205 Z"))
+            Shape.Card => d.Flap == 0 ? DefaultCardFront : new RectangleGeometry(new Rect(8, y, 240, 226 - y), 9, 9),
+            Shape.Soft => d.Flap == 0 ? DefaultSoftFront : new RectangleGeometry(new Rect(8, y, 240, 226 - y), 34, 34),
+            Shape.Cut => d.Flap == 0 ? DefaultCutFront : BuildCutFront(y),
+            _ => d.Flap == 0 ? DefaultClassicFront : BuildClassicFront(y)
         };
         front = Sculpt.Compose(d, false, front);
         if (d.Effect == Embellish.Cutout && d.Positions[0].Visible)
         {
             var p = d.Positions[0];
-            Geometry mark = Geometry.Parse(Catalog.Glyphs[d.Symbol]).GetWidenedPathGeometry(new Pen(Brushes.Black, 2.5) { LineJoin = PenLineJoin.Round });
+            Geometry mark = GlyphGeometries[d.Symbol].GetWidenedPathGeometry(new Pen(Brushes.Black, 2.5) { LineJoin = PenLineJoin.Round });
             var m = Matrix.Identity;
             m.Translate(-12, -12); m.Scale(4 * p.Scale, 4 * p.Scale); m.Rotate(p.Angle); m.Translate(128 + p.X, 151 + p.Y);
             mark.Transform = new MatrixTransform(m);
@@ -158,22 +279,14 @@ public static class Painter
             dc.DrawRectangle(shine, null, new Rect(0, y, 256, 142));
             if (d.Finish == Finish.Glass) dc.DrawEllipse(B(Colors.White, d.Light * .38), null, new Point(45, 34), 225, 105);
         }
-        if (size >= 48)
+        if (size >= 48 && d.Texture != Texture.Smooth)
         {
-            var line = new Pen(B(Colors.White, .17), 1.7);
-            if (d.Texture == Texture.Stripes || d.Texture == Texture.Mesh)
-                for (int x = -256; x < 512; x += 13)
-                {
-                    dc.DrawLine(line, new Point(x, 0), new Point(x + 192, 256));
-                    if (d.Texture == Texture.Mesh) dc.DrawLine(line, new Point(x, 0), new Point(x - 192, 256));
-                }
-            if (d.Texture == Texture.Dots)
-                for (int i = 0; i < 256; i += 14) for (int j = 0; j < 256; j += 14)
-                    dc.DrawEllipse(line.Brush, null, new Point(i, j), 2, 2);
-            if (d.Texture == Texture.Grain)
+            switch (d.Texture)
             {
-                var rng = new Random(791);
-                for (int i = 0; i < 1100; i++) dc.DrawEllipse(line.Brush, null, new Point(rng.Next(256), rng.Next(70, 230)), .85, .85);
+                case Texture.Stripes: dc.DrawGeometry(null, TexturePen, StripesGeometry); break;
+                case Texture.Mesh: dc.DrawGeometry(null, TexturePen, MeshGeometry); break;
+                case Texture.Dots: dc.DrawImage(DotsBitmap.Value, FullRect); break;
+                case Texture.Grain: dc.DrawImage(GrainBitmap.Value, FullRect); break;
             }
         }
         dc.DrawGeometry(null, new Pen(Fade(Color.FromArgb(185, 255, 255, 255), Color.FromArgb(40, 0, 0, 0)), d.Edge), front);

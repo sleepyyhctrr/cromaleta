@@ -14,28 +14,52 @@ namespace Studio.App;
 internal partial class MainWindow
 {
     static readonly string[] Swatches = ["#9577F5", "#5188F5", "#27B8BA", "#45C486", "#F8B84D", "#FF8755", "#EE6689", "#8B91A6"];
+    Image? inspectorArt;
+    Button? inspectorUndo, inspectorRedo;
+    string? inspectorKey;
+    static (bool Dark, DrawingBrush Brush)? patternCache;
     static DrawingBrush Pattern()
     {
+        if (patternCache is { } cached && cached.Dark == App.Dark) return cached.Brush;
         var g = new GeometryDrawing(C("Grid"), null, new EllipseGeometry(new Point(2, 2), 1, 1));
-        return new DrawingBrush(g)
-        {
-            TileMode = TileMode.Tile,
-            ViewportUnits = BrushMappingMode.Absolute,
-            Viewport = new Rect(0, 0, 14, 14),
-            ViewboxUnits = BrushMappingMode.Absolute,
-            Viewbox = new Rect(0, 0, 14, 14)
-        };
+        var brush = new DrawingBrush(g) { TileMode = TileMode.Tile, ViewportUnits = BrushMappingMode.Absolute, Viewport = new Rect(0, 0, 14, 14), ViewboxUnits = BrushMappingMode.Absolute, Viewbox = new Rect(0, 0, 14, 14) };
+        brush.Freeze();
+        patternCache = (App.Dark, brush);
+        return brush;
     }
-    void BuildInspector()
+    string InspectorSignature()
+    {
+        var sel = Selected;
+        return string.Concat(
+            App.Dark ? "1" : "0", "|", En ? "1" : "0", "|",
+            ActualHeight is > 0 and < 760 ? "1" : "0", "|",
+            D.Title(En), "|", D.Collection, "|",
+            (int)D.Fill, "|", D.Color, "|", D.End, "|",
+            (int)D.Finish, "|", D.Symbol, "|",
+            sel.Length, "|", sel.Length == 1 ? sel[0] : "", "|",
+            HasAssignments ? "1" : "0");
+    }
+    void UpdateInspector(System.Windows.Media.Imaging.BitmapSource preview)
+    {
+        if (inspectorArt != null && inspectorKey == InspectorSignature())
+        {
+            inspectorArt.Source = preview;
+            inspectorUndo!.IsEnabled = vm.CanUndo;
+            inspectorRedo!.IsEnabled = vm.CanRedo;
+            return;
+        }
+        BuildInspector(preview);
+    }
+    void BuildInspector(System.Windows.Media.Imaging.BitmapSource? preview = null)
     {
         var panel = new DockPanel();
-        var undo = Key("\uE7A7", L("Deshacer", "Undo") + " · Ctrl Z", () => Step(false)); undo.IsEnabled = vm.CanUndo;
-        var redo = Key("\uE7A6", L("Rehacer", "Redo") + " · Ctrl Y", () => Step(true)); redo.IsEnabled = vm.CanRedo;
+        var undo = inspectorUndo = Key("\uE7A7", L("Deshacer", "Undo") + " · Ctrl Z", () => Step(false)); undo.IsEnabled = vm.CanUndo;
+        var redo = inspectorRedo = Key("\uE7A6", L("Rehacer", "Redo") + " · Ctrl Y", () => Step(true)); redo.IsEnabled = vm.CanRedo;
         var title = Split(T(L("Inspector", "Inspector"), 17, "Text", true), H(undo, redo));
         panel.Children.Add(Docked(Gap(title, 20, 17, 17, 11), Dock.Top));
         var section = Stack();
         var field = new Grid { Height = ActualHeight is > 0 and < 760 ? 138 : 183, Background = Pattern(), ClipToBounds = true };
-        var art = Pic(Painter.Draw(D, 256), field.Height - 16);
+        var art = inspectorArt = Pic(preview ?? Painter.Draw(D, 256), field.Height - 16);
         field.Children.Add(art);
         var zoom = Key("\uE740", L("Comparar y ver tamaños", "Compare and view sizes"), Compare);
         zoom.VerticalAlignment = VerticalAlignment.Top; zoom.HorizontalAlignment = HorizontalAlignment.Right;
@@ -60,7 +84,7 @@ internal partial class MainWindow
         {
             var path = new System.Windows.Shapes.Path
             {
-                Data = Geometry.Parse(Catalog.Glyphs[symbol]),
+                Data = Painter.GlyphGeometry(symbol),
                 Stroke = C(D.Symbol == symbol ? "Accent" : "Muted"),
                 StrokeThickness = 1.7,
                 Stretch = Stretch.Uniform,
@@ -93,6 +117,7 @@ internal partial class MainWindow
         var foot = Box(Gap(bottom, 19, 6, 19, 16), "Panel", 0, false, 0); foot.BorderThickness = M(0, 1);
         panel.Children.Add(Docked(foot, Dock.Bottom));
         panel.Children.Add(Scroll(Gap(section, 19, 0, 19)));
+        inspectorKey = InspectorSignature();
         inspector.Child = panel;
     }
 
@@ -151,7 +176,7 @@ internal partial class MainWindow
         {
             var path = new System.Windows.Shapes.Path
             {
-                Data = Geometry.Parse(Catalog.Glyphs[d.Symbol]),
+                Data = Painter.GlyphGeometry(d.Symbol),
                 Stroke = C("Text"),
                 StrokeThickness = 2,
                 StrokeLineJoin = PenLineJoin.Round,

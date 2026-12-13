@@ -38,7 +38,7 @@ internal partial class MainWindow : Window
     readonly Dictionary<Design, Border> marks = [];
     CancellationTokenSource? active;
     bool busy => active != null;
-    string[] Collections => Catalog.All.Select(d => d.Collection).Distinct().ToArray();
+    static readonly string[] Collections = Catalog.All.Select(d => d.Collection).Distinct().ToArray();
     string[] Selected => vm.Folders.Where(vm.Checked.Contains).ToArray();
     bool HasAssignments => Selected.Any(vm.Assigned.ContainsKey);
     static FontFamily Face => new("Segoe UI Variable Text, Segoe UI");
@@ -87,9 +87,10 @@ internal partial class MainWindow : Window
         vm.PropertyChanged += (_, _) =>
         {
             UpdateSelection();
-            if (canvasPreview != null) canvasPreview.Source = Painter.Draw(D, 256);
+            var preview = Painter.Draw(D, 256);
+            if (canvasPreview != null) canvasPreview.Source = preview;
             foreach (var sample in samples) sample.Source = Painter.Draw(D, (int)sample.Width);
-            BuildInspector();
+            UpdateInspector(preview);
         };
         RefreshAll();
         Loaded += (_, _) =>
@@ -145,6 +146,7 @@ internal partial class MainWindow : Window
         toast.Visibility = Visibility.Collapsed; toast.Margin = M(10, 0, 10, 26); toast.MaxWidth = 640;
         root.Children.Add(toast);
         Content = root;
+        inspectorKey = null; inspectorArt = null; inspectorUndo = null; inspectorRedo = null;
         BuildRail(); BuildPage(); BuildInspector();
     }
 
@@ -203,7 +205,7 @@ internal partial class MainWindow : Window
 
     void BuildPage()
     {
-        gallery = null; tiles.Clear(); marks.Clear(); pending.Clear(); searchBox = null; canvasPreview = null; samples.Clear();
+        gallery = null; tiles.Clear(); marks.Clear(); pending.Clear(); tileEntries.Clear(); emptyState = null; emptyTitle = null; visibleTiles = 0; searchBox = null; canvasPreview = null; samples.Clear();
         if (page == 2 || page == 4) { BuildLibrary(); return; }
         var body = Stack();
         var head = Split(T(Pages[page], 26, "Text", true), Key("\uE74E", L("Guardar preset", "Save preset"), SavePreset));

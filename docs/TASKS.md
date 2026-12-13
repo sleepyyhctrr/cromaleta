@@ -10,7 +10,7 @@
 |3 · Catálogo y editor|Codex|Vectores y WIC|64 miniaturas distintas por hash, 7 niveles ICO, 4 formatos de entrada, capas y packs. Caras y esquinas independientes, ocho formas. Sin comprobación exhaustiva frente al binario comercial|
 |4 · Reglas y CLI|Codex|Plan confirmado|Seis tipos de regla, previsualización, historial y restauración comprobados|
 |4 · Menú y versiones|Codex|HKCU y destino de publicación|Controles implementados. Pendiente ensayo del menú en cuenta desechable y repositorio oficial|
-|5 · QA local|Codex|Release x64|41 pruebas superadas y verificación del recorrido en NTFS. Ver QA.md|
+|5 · QA local y optimización|Codex y Antigravity|Release x64|42 pruebas superadas, microbenchmarks en Studio.QA --bench y verificación del recorrido en NTFS. Ver QA.md|
 |5 · QA externa|Laboratorio sin asignar|Medios de prueba y permiso de sincronización|Pendiente. Criterios en handoffs/COMPATIBILITY.md|
 |6 · Distribución privada|Codex|Pruebas|Instalador y ZIP con hashes. Prueba aislada del ciclo de instalación y retirada|
-|6 · Publicación|Propietario|Autorización y revisión de marca|Pendiente. No hay repositorio público ni release creada|
+|6 · Publicación|Propietario y Antigravity|Autorización confirmada|Repositorio público `sleepyyhctrr/cromaleta`, CI en GitHub Actions y release v0.1.0 sin firma digital|

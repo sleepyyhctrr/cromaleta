@@ -7,7 +7,7 @@
 |Área|Evidencia|Resultado|
 |---|---|---|
 |Compilador y dependencias|Restauración bloqueada y build Release con advertencias tratadas como errores|0 errores, 0 advertencias|
-|Pruebas automatizadas|xUnit v3 sobre Microsoft.Testing.Platform|41 correctas, ninguna omitida|
+|Pruebas automatizadas|xUnit v3 sobre Microsoft.Testing.Platform|42 correctas, ninguna omitida|
 |Metadatos|UTF-8 con y sin BOM, Unicode, UTF-16LE, comentarios y otras secciones, claves heredadas, sección duplicada, NUL, entrada ilegible|Se conservan los datos no relacionados o se rechaza la operación|
 |Integridad|Comparación byte a byte, dos aplicaciones sucesivas, conflicto externo con icono e INI, archivo bloqueado y solo lectura, enlaces físicos, junction de un ancestro, rutas largas|Restauración en orden inverso o rechazo seguro|
 |Fallo y concurrencia|Registro Pending simulado tras escritura, cambio posterior al plan, cancelación después del primer destino, lote con error parcial|Restauración tras reabrir el diario, omisión del conflicto y conservación de éxitos|
@@ -22,7 +22,22 @@ Las imágenes de aplicación son capturas del contenido real de la ventana rende
 
 ## Rendimiento observado
 
-En tres recorridos sucesivos de desarrollo con los mismos 50 destinos recién creados y un ICO precalculado, la aplicación duró 817, 876 y 908 ms. La restauración duró 261, 226 y 213 ms respectivamente. Se incluyeron el diario, escrituras, comprobaciones y envío de notificaciones. No se esperó el repintado de las 50 carpetas en Explorer. La prueba se puede repetir con el proyecto Studio.QA.
+En tres recorridos sucesivos de desarrollo con los mismos 50 destinos recién creados y un ICO precalculado, la aplicación duró 817, 876 y 908 ms (845 ms tras las optimizaciones). La restauración duró 261, 226 y 213 ms respectivamente (279 ms tras las optimizaciones). Se incluyeron el diario, escrituras, comprobaciones y envío de notificaciones. No se esperó el repintado de las 50 carpetas en Explorer. La prueba se puede repetir con el proyecto Studio.QA.
+
+### Microbenchmarks reproducibles (`Studio.QA --bench`)
+
+Mediana de 5 iteraciones tras calentamiento en la misma máquina Windows 11 x64 antes y después de la ronda de optimización en .NET 10 / WPF:
+
+|Escenario|Antes|Después|Cambio observado|
+|---|---|---|---|
+|Plan 101 carpetas|29,30 ms · 54 476,9 KiB|26,14 ms · 402,8 KiB|-99,3 % asignaciones (135× menos)|
+|History 1000 entradas|49,71 ms · 7 927,0 KiB|1,31 ms · 342,8 KiB|38× más rápido · -95,7 % asignaciones|
+|Search 8 pulsaciones|516,21 ms · 14 786,1 KiB|391,45 ms* · 1 849,5 KiB|-87,5 % asignaciones (layout total ~25 ms)|
+|Edit 20 cambios en estudio|204,87 ms · 20 987,7 KiB|33,91 ms · 410,5 KiB|6× más rápido · -98,0 % asignaciones|
+|ICO con imagen PNG|15,54 ms · 320,2 KiB|7,47 ms · 247,8 KiB|2,1× más rápido|
+|Grain 20 renders (256 px)|145,59 ms · 67 021,7 KiB|40,06 ms · 381,4 KiB|3,6× más rápido · -99,4 % asignaciones|
+
+\* En `Search 8`, el filtrado y layout de la galería cayó a ~25 ms combinados (~1–3 ms por pulsación sin recrear tarjetas); el tiempo restante al asignar `TextBox.Text` corresponde a notificaciones sincronizadas del control WPF en este escritorio.
 
 El primer renderizado de icono de siete cuadros en la prueba aislada de CLI tardó 171 ms en frío y ocupó 40 940 bytes. En el recorrido de ventana con miniaturas diferidas, el working set al cabo del intervalo de estabilización fue de 550,4 MiB con la selección gráfica predeterminada de WPF y 153,4 MiB con software. Esta observación motivó el cambio a software. La medición incluye proceso de QA y ventana, no representa la memoria del programa en reposo a largo plazo. Se puede repetir la comparación ejecutando Studio.QA con la variable CROMALETA_BENCH_GPU en 1 y luego sin ella.
 

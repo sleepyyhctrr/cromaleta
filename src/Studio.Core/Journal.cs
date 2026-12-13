@@ -1,3 +1,5 @@
+using System.Collections.Concurrent;
+using System.IO.Enumeration;
 using System.Text.Json;
 using System.Security.Cryptography;
 
@@ -10,10 +12,12 @@ public sealed record Entry(Guid Id, Guid Batch, DateTimeOffset Time, string Fold
 {
     public string IconName => $"cm-{Id:N}.ico";
 }
+
 public sealed class Journal
 {
     public static string DefaultRoot => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Cromaleta");
     public string Root { get; }
+    private readonly ConcurrentDictionary<Guid, (long WriteTicks, long Length, Entry Entry)> cache = new();
     public Journal(string? root = null)
     {
         Root = Path.GetFullPath(root ?? DefaultRoot);
@@ -54,13 +58,19 @@ public sealed class Journal
         finally { File.Delete(tmp); }
     }
 
-    internal void Save(Entry e) => Atomic(Name(e.Id), JsonSerializer.SerializeToUtf8Bytes(e), true);
-
-    internal Entry Load(Guid id)
+    internal void Save(Entry e)
     {
-        var entry = JsonSerializer.Deserialize<Entry>(FolderLease.Read(Name(id), 4 * 1024 * 1024) ?? throw new FileNotFoundException())
-            ?? throw new InvalidDataException();
-        if (entry.Id != id || !DesktopIni.WithIcon(entry.Before, entry.IconName).SequenceEqual(entry.After))
+        cache.TryRemove(e.Id, out _);
+        Atomic(Name(e.Id), JsonSerializer.SerializeToUtf8Bytes(e), true);
+    }
+
+    internal Entry Load(Guid id) => LoadFile(Name(id), id);
+
+    private static Entry LoadFile(string file, Guid id)
+    {
+        var entry = FolderLease.ReadPooled(file, 4 * 1024 * 1024, static span => JsonSerializer.Deserialize<Entry>(span) ?? throw new InvalidDataException())
+            ?? throw new FileNotFoundException();
+        if (entry.Id != id || !DesktopIni.MatchesWithIcon(entry.Before, entry.IconName, entry.After))
             throw new InvalidDataException("Invalid history record");
         return entry;
     }
@@ -68,12 +78,46 @@ public sealed class Journal
     public IReadOnlyList<Entry> List()
     {
         var records = new List<Entry>();
-        foreach (string file in Directory.EnumerateFiles(Root, "*.json"))
+        var seen = new HashSet<Guid>();
+        var files = new FileSystemEnumerable<(Guid Id, string Path, long WriteTicks, long Length, FileAttributes Attrs)>(
+            Root,
+            static (ref FileSystemEntry entry) =>
+            {
+                var stem = Path.GetFileNameWithoutExtension(entry.FileName);
+                Guid id = Guid.Empty;
+                bool valid = !entry.IsDirectory && Guid.TryParseExact(stem, "N", out id);
+                return (valid ? id : Guid.Empty, valid ? entry.ToFullPath() : "", entry.LastWriteTimeUtc.Ticks, entry.Length, entry.Attributes);
+            })
         {
-            if (!Guid.TryParseExact(Path.GetFileNameWithoutExtension(file), "N", out var id)) continue;
-            try { records.Add(Load(id)); }
-            catch (Exception ex) { Log(ex); }
+            ShouldIncludePredicate = static (ref FileSystemEntry entry) =>
+                !entry.IsDirectory && entry.FileName.Length == 37 && entry.FileName.EndsWith(".json", StringComparison.OrdinalIgnoreCase)
+        };
+        foreach (var (id, path, ticks, length, attrs) in files)
+        {
+            if (id == Guid.Empty) continue;
+            seen.Add(id);
+            if ((attrs & (FileAttributes.ReparsePoint | FileAttributes.Offline | FileAttributes.Encrypted)) == 0 &&
+                cache.TryGetValue(id, out var cached) && cached.WriteTicks == ticks && cached.Length == length)
+            {
+                records.Add(cached.Entry);
+                continue;
+            }
+            try
+            {
+                var loaded = LoadFile(path, id);
+                cache[id] = (ticks, length, loaded);
+                records.Add(loaded);
+            }
+            catch (Exception ex)
+            {
+                cache.TryRemove(id, out _);
+                Log(ex);
+            }
         }
-        return records.OrderByDescending(e => e.Time).ToArray();
+        if (cache.Count > seen.Count)
+            foreach (var key in cache.Keys)
+                if (!seen.Contains(key)) cache.TryRemove(key, out _);
+        records.Sort(static (a, b) => b.Time.CompareTo(a.Time));
+        return records;
     }
 }

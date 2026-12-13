@@ -1,6 +1,6 @@
 # Security and recovery
 
-Version 0.1.0 is a private development build for Windows 11 x64. Report a suspected vulnerability through private vulnerability reporting on the hosting repository once enabled. For a private checkout, contact its owner directly. Never include a real backup, journal, local path, access token or personal screenshot in a public issue.
+Version 0.1.0 is an unsigned open-source release for Windows 11 x64. Report a suspected vulnerability through private vulnerability reporting on the hosting repository once enabled, or contact the maintainer directly. Never include a real backup, journal, local path, access token or personal screenshot in a public issue.
 
 ## Recovery
 

@@ -8,6 +8,12 @@ namespace Studio.App;
 
 internal partial class MainWindow
 {
+    static readonly HashSet<Design> CatalogSet = [.. Catalog.All];
+    sealed record TileEntry(Design Design, FrameworkElement Area, string SearchText);
+    readonly List<TileEntry> tileEntries = [];
+    FrameworkElement? emptyState;
+    TextBlock? emptyTitle;
+    int visibleTiles;
     readonly List<(Image Pic, Design Design)> pending = [];
     void LoadVisible()
     {
@@ -15,7 +21,7 @@ internal partial class MainWindow
         for (int i = pending.Count - 1; i >= 0; i--)
         {
             var (pic, d) = pending[i];
-            if (!pic.IsLoaded || !gallery.IsAncestorOf(pic)) continue;
+            if (!pic.IsLoaded || !pic.IsVisible || !gallery.IsAncestorOf(pic)) continue;
             double top = pic.TranslatePoint(new Point(), galleryScroll).Y;
             if (top < -150 || top > galleryScroll.ActualHeight + 60) continue;
             pic.Source = Thumb(d); pending.RemoveAt(i);
@@ -24,7 +30,7 @@ internal partial class MainWindow
 
     BitmapSource Thumb(Design d)
     {
-        if (!Catalog.All.Contains(d)) return Painter.Draw(d, 160);
+        if (!CatalogSet.Contains(d)) return Painter.Draw(d, 160);
         if (!images.TryGetValue(d.Symbol, out var pic)) images[d.Symbol] = pic = Painter.Draw(d, 160);
         return pic;
     }
@@ -51,7 +57,7 @@ internal partial class MainWindow
         hint.IsHitTestVisible = false;
         hint.Visibility = search.Length == 0 ? Visibility.Visible : Visibility.Collapsed;
         holder.Children.Add(hint); holder.Children.Add(searchBox);
-        searchBox.TextChanged += (_, _) => { search = searchBox.Text; hint.Visibility = search.Length == 0 ? Visibility.Visible : Visibility.Collapsed; FillGallery(); };
+        searchBox.TextChanged += (_, _) => { search = searchBox.Text; hint.Visibility = search.Length == 0 ? Visibility.Visible : Visibility.Collapsed; FilterGallery(); };
         var searchPanel = Box(Split(Split(Gap(I("\uE721", 15, "Muted"), 10, 0, 9), holder, Dock.Left),
             Key("\uE711", L("Limpiar búsqueda", "Clear search"), () => searchBox.Clear())), "Field", 2, true, 9);
         gridButton = Key("\uE80A", L("Cuadrícula", "Grid"), () => { vm.Prefs.List = false; vm.Save(); BuildLibrary(); }, vm.Prefs.List ? "Muted" : "Accent");
@@ -91,21 +97,18 @@ internal partial class MainWindow
     {
         if (gallery == null || gallery.ActualWidth < 10) return;
         var cols = vm.Prefs.List ? 1 : Math.Max(2, (int)(gallery.ActualWidth / 142));
-        double w = Math.Floor(gallery.ActualWidth / cols);
-        gallery.ItemWidth = tiles.Count == 0 ? double.NaN : w;
+        double w = visibleTiles == 0 ? double.NaN : Math.Floor(gallery.ActualWidth / cols);
+        if (!double.Equals(gallery.ItemWidth, w)) gallery.ItemWidth = w;
     }
     void FillGallery()
     {
         if (gallery == null) return;
-        gallery.Children.Clear(); tiles.Clear(); marks.Clear(); pending.Clear();
-        galleryScroll!.ScrollToTop();
+        gallery.Children.Clear(); tiles.Clear(); marks.Clear(); pending.Clear(); tileEntries.Clear(); emptyState = null; emptyTitle = null;
         IEnumerable<Design> source = page == 4 ? vm.Prefs.Presets : Catalog.All;
         if (page == 2 && stars) source = source.Where(d => vm.Prefs.Favorites.Contains(d.Symbol));
         if (page == 2 && collection >= 0) source = source.Where(d => d.Collection == Collections[collection]);
-        var list = source.Where(d => $"{d.Name} {d.English} {d.Collection} {d.Color} {d.End} {d.Symbol}".Contains(search.Trim(), StringComparison.CurrentCultureIgnoreCase)).ToList();
-        total!.Text = list.Count.ToString();
         bool rowMode = vm.Prefs.List;
-        foreach (var d in list)
+        foreach (var d in source)
         {
             var content = new Grid();
             var pic = Pic(null, rowMode ? 51 : 95);
@@ -140,7 +143,7 @@ internal partial class MainWindow
             var icon = page == 2 ? Key(fav ? "\uEB52" : "\uEB51", L("Favorito", "Favorite"), () =>
             {
                 if (!vm.Prefs.Favorites.Remove(d.Symbol)) vm.Prefs.Favorites.Add(d.Symbol);
-                vm.Save(); var offset = galleryScroll.VerticalOffset; FillGallery(); galleryScroll.ScrollToVerticalOffset(offset);
+                vm.Save(); var offset = galleryScroll!.VerticalOffset; FillGallery(); galleryScroll.ScrollToVerticalOffset(offset);
             }, fav ? "Accent" : "Muted") : Key("\uE712", L("Opciones", "Options"), () => ManagePreset(d));
             icon.HorizontalAlignment = HorizontalAlignment.Right; icon.VerticalAlignment = rowMode ? VerticalAlignment.Center : VerticalAlignment.Top;
             icon.Margin = new Thickness(3);
@@ -153,26 +156,62 @@ internal partial class MainWindow
             }
             area.Children.Add(icon);
             tiles[d] = tile; marks[d] = check;
+            tileEntries.Add(new(d, area, $"{d.Name} {d.English} {d.Collection} {d.Color} {d.End} {d.Symbol}"));
             gallery.Children.Add(area);
         }
-        if (list.Count == 0)
+        emptyTitle = T(L("Sin resultados", "No results"), 17, "Text", true);
+        var empty = Stack(Gap(I(page == 4 ? "\uE74E" : "\uE721", 27, "Accent"), 0, 20, 0, 15),
+            emptyTitle,
+            Gap(Body(page == 4 ? L("Guarda el diseño actual para volver a usarlo.", "Save the current design to reuse it.") : L("Cambia la búsqueda o el filtro.", "Try another search or filter.")), 0, 8, 0, 12));
+        if (page == 4) empty.Children.Add(ActionButton(L("Guardar preset", "Save preset"), "\uE74E", SavePreset));
+        emptyState = Gap(empty, 10);
+        emptyState.Visibility = Visibility.Collapsed;
+        gallery.Children.Add(emptyState);
+        FilterGallery();
+        UpdateSelection();
+    }
+    void FilterGallery()
+    {
+        if (gallery == null) return;
+        var term = search.Trim();
+        int count = 0;
+        for (int i = 0; i < tileEntries.Count; i++)
         {
-            var empty = Stack(Gap(I(page == 4 ? "\uE74E" : "\uE721", 27, "Accent"), 0, 20, 0, 15),
-                T(page == 4 && search == "" ? L("Tu primer preset", "Your first preset") : L("Sin resultados", "No results"), 17, "Text", true),
-                Gap(Body(page == 4 ? L("Guarda el diseño actual para volver a usarlo.", "Save the current design to reuse it.") : L("Cambia la búsqueda o el filtro.", "Try another search or filter.")), 0, 8, 0, 12));
-            if (page == 4) empty.Children.Add(ActionButton(L("Guardar preset", "Save preset"), "\uE74E", SavePreset));
-            gallery.Children.Add(Gap(empty, 10));
+            var entry = tileEntries[i];
+            bool match = term.Length == 0 || entry.SearchText.Contains(term, StringComparison.CurrentCultureIgnoreCase);
+            var target = match ? Visibility.Visible : Visibility.Collapsed;
+            if (entry.Area.Visibility != target) entry.Area.Visibility = target;
+            if (match) count++;
         }
-        ResizeTiles(); UpdateSelection();
+        visibleTiles = count;
+        var countText = count.ToString();
+        if (total!.Text != countText) total.Text = countText;
+        if (emptyState != null)
+        {
+            var emptyVis = count == 0 ? Visibility.Visible : Visibility.Collapsed;
+            if (emptyVis == Visibility.Visible && emptyTitle != null)
+                emptyTitle.Text = page == 4 && term.Length == 0 ? L("Tu primer preset", "Your first preset") : L("Sin resultados", "No results");
+            if (emptyState.Visibility != emptyVis) emptyState.Visibility = emptyVis;
+        }
+        if (galleryScroll!.VerticalOffset != 0) galleryScroll.ScrollToTop();
+        ResizeTiles();
     }
     void UpdateSelection()
     {
+        var accent = C("Accent");
+        var line = C("Line");
+        var tint = C("Tint");
+        var card = C("Card");
         foreach (var (d, tile) in tiles)
         {
             bool selected = D == d;
-            tile.BorderBrush = C(selected ? "Accent" : "Line");
-            tile.Background = C(selected ? "Tint" : "Card");
-            marks[d].Visibility = selected ? Visibility.Visible : Visibility.Hidden;
+            var border = selected ? accent : line;
+            var bg = selected ? tint : card;
+            var vis = selected ? Visibility.Visible : Visibility.Hidden;
+            if (!ReferenceEquals(tile.BorderBrush, border)) tile.BorderBrush = border;
+            if (!ReferenceEquals(tile.Background, bg)) tile.Background = bg;
+            var mark = marks[d];
+            if (mark.Visibility != vis) mark.Visibility = vis;
         }
     }
 }

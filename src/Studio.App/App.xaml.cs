@@ -1,0 +1,69 @@
+using System.Windows;
+using System.Windows.Media;
+using System.Windows.Threading;
+using Studio.Core;
+using System.IO;
+using Microsoft.Win32;
+
+namespace Studio.App;
+
+public partial class App : Application
+{
+    protected override void OnStartup(StartupEventArgs e)
+    {
+        base.OnStartup(e);
+        try
+        {
+            bool smoke = e.Args is ["--smoke-test"];
+            RenderOptions.ProcessRenderMode = System.Windows.Interop.RenderMode.SoftwareOnly;
+            var studio = new Workspace(smoke ? new Journal(Directory.CreateTempSubdirectory("Cromaleta-package-").FullName) : new Journal());
+            Theme(studio.Prefs.Theme);
+            var view = new MainWindow(studio);
+            MainWindow = view;
+            DispatcherUnhandledException += (_, args) =>
+            {
+                studio.Engine.History.Log(args.Exception);
+                view.Alert(args.Exception.Message, true);
+                args.Handled = true;
+            };
+            if (smoke)
+            {
+                view.Left = -3600; view.Top = 30; view.WindowStartupLocation = WindowStartupLocation.Manual;
+                view.ShowInTaskbar = false; view.ShowActivated = false;
+                view.ContentRendered += (_, _) => Shutdown(view.Content != null && view.ActualWidth > 0 ? 0 : 1);
+                view.Show();
+                return;
+            }
+            view.Show();
+            if (e.Args.Length > 0) view.AddFolders(e.Args);
+            SystemEvents.UserPreferenceChanged += (_, _) => Dispatcher.BeginInvoke(() =>
+            {
+                if (studio.Prefs.Theme == 0 && WantsDark(0) != Dark)
+                {
+                    Theme(0);
+                    view.RefreshAll();
+                }
+            });
+        }
+        catch (Exception ex) { MessageBox.Show(ex.Message, "Cromaleta", MessageBoxButton.OK, MessageBoxImage.Error); Shutdown(1); }
+    }
+
+    public static bool Dark { get; private set; }
+    private static bool WantsDark(int theme) => theme == 1 || theme == 0 &&
+        (Registry.GetValue(@"HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize", "AppsUseLightTheme", 0) as int? ?? 0) == 0;
+
+    public static void Theme(int theme)
+    {
+        Dark = WantsDark(theme);
+        string[] names = ["Canvas", "Panel", "Rail", "Card", "Field", "Line", "Text", "Muted", "Accent", "Primary", "Tint", "Hover", "Danger", "Good", "Grid", "Quiet"];
+        string[] palette = Dark
+            ? ["#111219", "#181A23", "#161720", "#1B1D28", "#20222E", "#303240", "#F4F4FA", "#ACAFBF", "#B8A2FF", "#7552DA", "#30274B", "#12C1B8FF", "#FFA5A5", "#73E1BD", "#3D3B4D", "#878B9F"]
+            : ["#F7F7FB", "#FFFFFF", "#F0F0F7", "#FFFFFF", "#F6F6FB", "#DFDFEB", "#1A1A2A", "#58596C", "#6341BB", "#6845CB", "#ECE7FF", "#13583BB4", "#AA2541", "#00765F", "#DAD8E8", "#6B6D80"];
+        for (int i = 0; i < names.Length; i++)
+        {
+            var brush = new SolidColorBrush((Color)ColorConverter.ConvertFromString(palette[i]));
+            brush.Freeze();
+            Current.Resources[names[i]] = brush;
+        }
+    }
+}

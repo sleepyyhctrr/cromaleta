@@ -30,6 +30,21 @@ public static partial class DesktopIni
         }
     }
 
+    public static bool HasIcon(byte[]? input)
+    {
+        bool shell = false;
+        foreach (var line in Decode(input).ReplaceLineEndings("\n").Split('\n'))
+        {
+            var clean = line.Trim();
+            if (clean.StartsWith('[')) shell = clean.Trim('[', ']').Trim().Equals(".ShellClassInfo", StringComparison.OrdinalIgnoreCase);
+            if (!shell) continue;
+            var pair = clean.Split('=', 2);
+            if (pair.Length == 2 && !string.IsNullOrWhiteSpace(pair[1]) &&
+                pair[0].Trim().ToUpperInvariant() is "ICONRESOURCE" or "ICONFILE") return true;
+        }
+        return false;
+    }
+
     public static byte[] WithIcon(byte[]? original, string fileName)
     {
         if (!IconName().IsMatch(fileName)) throw new ArgumentException("Invalid icon name");

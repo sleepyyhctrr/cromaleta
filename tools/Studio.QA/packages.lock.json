@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "dependencies": {
+    "net10.0-windows7.0": {
+      "Cromaleta": {
+        "type": "Project",
+        "dependencies": {
+          "Studio.Art": "[0.1.0, )"
+        }
+      },
+      "studio.art": {
+        "type": "Project",
+        "dependencies": {
+          "Studio.Core": "[0.1.0, )"
+        }
+      },
+      "studio.core": {
+        "type": "Project"
+      }
+    }
+  }
+}

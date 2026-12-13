@@ -20,14 +20,14 @@ public sealed class MetadataTests
     public void Empty() { Apply(null); Apply([]); }
 
     [Theory]
-    [InlineData("us-ascii","text")]
-    [InlineData("utf-8","雪")]
-    [InlineData("utf-16","niño")]
+    [InlineData("us-ascii", "text")]
+    [InlineData("utf-8", "雪")]
+    [InlineData("utf-16", "niño")]
     public void KeepsData(string name, string content)
     {
         var enc = Encoding.GetEncoding(name);
         string text = "; comment\r\n[General]\r\nKeep=" + content;
-        Assert.Contains(text, Apply([..enc.GetPreamble(), ..enc.GetBytes(text)]));
+        Assert.Contains(text, Apply([.. enc.GetPreamble(), .. enc.GetBytes(text)]));
     }
 
     [Fact]

@@ -6,20 +6,28 @@ namespace Studio.Art;
 // Each symbol is drawn on the same 24-unit grid, with round 2-unit strokes.
 public static class Catalog
 {
-    public static readonly Dictionary<string,string> Glyphs = [];
+    public static readonly Dictionary<string, string> Glyphs = [];
     public static readonly IReadOnlyList<Design> All = Load();
     private static List<Design> Load()
     {
         var items = new List<Design>();
-        foreach (var row in Data.Split('\n',StringSplitOptions.RemoveEmptyEntries))
+        foreach (var row in Data.Split('\n', StringSplitOptions.RemoveEmptyEntries))
         {
             var a = row.Trim().Split('|');
             Glyphs.Add(a[0], a[6]);
-            items.Add(new Design {Symbol=a[0],Name=a[1],English=a[2],Collection=a[3],Color="#"+a[4],End="#"+a[5],
-                Fill=items.Count % 7 == 4 ? Fill.Radial : Fill.Linear,
-                Finish=a[3]=="Glass" ? Finish.Glass : a[3]=="Mono"? Finish.Metal : Finish.Satin,
-                Texture=a[3]=="Retro" ? Texture.Stripes : a[3]=="Terra" ? Texture.Grain : Texture.Smooth,
-                Shape=a[3]=="Pastel" ? Shape.Soft : a[3]=="Code" ? Shape.Cut : Shape.Classic});
+            items.Add(new Design
+            {
+                Symbol = a[0],
+                Name = a[1],
+                English = a[2],
+                Collection = a[3],
+                Color = "#" + a[4],
+                End = "#" + a[5],
+                Fill = items.Count % 7 == 4 ? Fill.Radial : Fill.Linear,
+                Finish = a[3] == "Glass" ? Finish.Glass : a[3] == "Mono" ? Finish.Metal : Finish.Satin,
+                Texture = a[3] == "Retro" ? Texture.Stripes : a[3] == "Terra" ? Texture.Grain : Texture.Smooth,
+                Shape = a[3] == "Pastel" ? Shape.Soft : a[3] == "Code" ? Shape.Cut : Shape.Classic
+            });
         }
         return items;
     }

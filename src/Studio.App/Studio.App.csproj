@@ -7,4 +7,5 @@
     <ApplicationIcon Condition="Exists('Brand.ico')">Brand.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup><ProjectReference Include="../Studio.Art/Studio.Art.csproj" /></ItemGroup>
+  <ItemGroup><InternalsVisibleTo Include="Studio.QA" /></ItemGroup>
 </Project>

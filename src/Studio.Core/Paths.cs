@@ -54,12 +54,17 @@ internal sealed class FolderLease : IDisposable
     {
         if (string.IsNullOrWhiteSpace(folder) || !Path.IsPathFullyQualified(folder) ||
             folder.StartsWith('\\') || folder.StartsWith('/') || folder[1] != ':' ||
-            folder[2..].Contains(':') || folder.Replace('/','\\').Split('\\').Any(s => s.EndsWith('.') || s.EndsWith(' ')))
+            folder[2..].Contains(':') || folder.Replace('/', '\\').Split('\\').Any(s => s.EndsWith('.') || s.EndsWith(' ')))
             throw new ArgumentException("Choose a local absolute directory");
         var full = Path.TrimEndingDirectorySeparator(Path.GetFullPath(folder));
         var root = Path.GetPathRoot(full)!;
         if (full == root || new DriveInfo(root).DriveType is not (DriveType.Fixed or DriveType.Removable))
             throw new UnauthorizedAccessException("Volume root or unsupported drive");
+        var local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+        if (string.Equals(full, Path.TrimEndingDirectorySeparator(Path.GetTempPath()), StringComparison.OrdinalIgnoreCase)
+            || (Inside(full, local) && !Inside(full, Path.GetTempPath())) ||
+            new[] { "Windows", "Program Files", "Program Files (x86)", "ProgramData" }.Any(name => Inside(full, Path.Combine(root, name))))
+            throw new UnauthorizedAccessException("Protected directory");
         var lease = new FolderLease();
         try
         {
@@ -96,6 +101,18 @@ internal sealed class FolderLease : IDisposable
     public void Dispose()
     {
         for (int i = handles.Count - 1; i >= 0; --i) handles[i].Dispose();
+    }
+
+    internal static void SetFileFlags(string path, FileAttributes flags, byte[] expected)
+    {
+        using var h = CreateFileW(@"\\?\" + path, 0x80000100, FileShare.Read, 0, 3, 0x00200000, 0);
+        var info = Inspect(h);
+        if (info.Links != 1 || info.High != 0 || info.Low != expected.Length) throw new IOException("File changed");
+        using var input = new FileStream(h, FileAccess.Read);
+        var buffer = new byte[expected.Length];
+        input.ReadExactly(buffer);
+        if (!buffer.AsSpan().SequenceEqual(expected)) throw new IOException("File changed");
+        File.SetAttributes(h, flags);
     }
 
     internal static byte[]? Read(string file, int limit = DesktopIni.Limit)

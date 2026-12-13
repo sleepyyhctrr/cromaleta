@@ -17,7 +17,13 @@ public sealed class Journal
     public Journal(string? root = null)
     {
         Root = Path.GetFullPath(root ?? DefaultRoot);
-        Directory.CreateDirectory(Root);
+        var missing = new Stack<string>();
+        for (var d = new DirectoryInfo(Root); d != null; d = d.Parent)
+        {
+            if (d.Exists && d.Attributes.HasFlag(FileAttributes.ReparsePoint)) throw new IOException("Linked history path");
+            if (!d.Exists) missing.Push(d.FullName);
+        }
+        while (missing.TryPop(out var dir)) Directory.CreateDirectory(dir);
         for (var d = new DirectoryInfo(Root); d != null; d = d.Parent)
             if (d.Attributes.HasFlag(FileAttributes.ReparsePoint)) throw new IOException("Linked history path");
     }

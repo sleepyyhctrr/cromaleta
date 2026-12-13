@@ -1,0 +1,110 @@
+using System.IO;
+using System.Text.Json;
+using System.ComponentModel;
+using Studio.Art;
+using Studio.Core;
+
+namespace Studio.App;
+
+internal class Preferences
+{
+    public int Theme { get; set; }
+    public bool English { get; set; } = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName != "es";
+    public bool List { get; set; }
+    public bool Welcomed { get; set; }
+    public List<string> Favorites { get; set; } = [];
+    public List<Design> Presets { get; set; } = [];
+    public List<Rule> Rules { get; set; } = [];
+    public string? Releases { get; set; }
+}
+
+// Design objects are immutable snapshots. Undo never touches a real folder.
+internal sealed class Workspace : INotifyPropertyChanged
+{
+    public Engine Engine { get; }
+    public Preferences Prefs { get; }
+    public string? RecoveryMessage { get; }
+    public Design Current { get; private set; } = Catalog.All[0];
+    public List<string> Folders { get; } = [];
+    public Dictionary<string, Design> Assigned { get; } = new(StringComparer.OrdinalIgnoreCase);
+    public HashSet<string> Checked { get; } = new(StringComparer.OrdinalIgnoreCase);
+    public bool Recursive;
+    public bool En => Prefs.English;
+    public string Tr(string es, string en) => En ? en : es;
+    private readonly Stack<Design> undo = new(), redo = new();
+    private readonly string file;
+    private byte[]? revision;
+    private byte[]? LastRevision()
+    {
+        if (!File.Exists(file)) return null;
+        if (File.GetAttributes(file).HasFlag(FileAttributes.ReparsePoint)) throw new IOException("Library link");
+        using var s = File.OpenRead(file);
+        if (s.Length > 32 * 1024 * 1024) throw new InvalidDataException("32 MiB");
+        return System.Security.Cryptography.SHA256.HashData(s);
+    }
+    public event PropertyChangedEventHandler? PropertyChanged;
+    public bool CanUndo => undo.Count != 0;
+    public bool CanRedo => redo.Count != 0;
+
+    public Workspace(Journal journal)
+    {
+        Engine = new Engine(journal);
+        file = Path.Combine(journal.Root, "library.json");
+        try
+        {
+            revision = LastRevision();
+            Prefs = revision != null ? Read<Preferences>(file) : new Preferences();
+            if (Prefs.Rules == null || Prefs.Presets == null || Prefs.Favorites == null || Prefs.Theme is < 0 or > 2 ||
+                Prefs.Rules.Count > 100 || Prefs.Presets.Count > 256) throw new InvalidDataException("Preferences");
+            foreach (var d in Prefs.Presets) d.Validate();
+            foreach (var r in Prefs.Rules) r.Validate();
+        }
+        catch (Exception ex)
+        {
+            journal.Log(ex);
+            Prefs = new Preferences();
+            RecoveryMessage = Tr("Biblioteca dañada o bloqueada. Solo lectura. El historial sigue disponible.",
+                "Library damaged or locked. Read only. History is still available.");
+        }
+    }
+
+    public static T Read<T>(string file)
+    {
+        using var s = File.OpenRead(file);
+        if (s.Length > 32 * 1024 * 1024) throw new InvalidDataException("32 MiB");
+        return JsonSerializer.Deserialize<T>(s) ?? throw new InvalidDataException();
+    }
+    public void Save()
+    {
+        if (RecoveryMessage != null) throw new IOException(RecoveryMessage);
+        var data = JsonSerializer.SerializeToUtf8Bytes(Prefs);
+        if (data.Length > 32 * 1024 * 1024) throw new InvalidDataException("32 MiB");
+        using var gate = new FileStream(Path.Combine(Engine.History.Root, ".library-writer"), FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None);
+        if (!LastRevision().AsSpan().SequenceEqual(revision)) throw new IOException(Tr("La biblioteca cambió. Vuelve a abrir la aplicación.", "Library changed. Reopen the app."));
+        Journal.Atomic(file, data, revision != null);
+        revision = System.Security.Cryptography.SHA256.HashData(data);
+    }
+    public void Edit(Design design, bool remember = true)
+    {
+        if (design == Current) return;
+        if (remember)
+        {
+            if (undo.Count >= 75)
+            {
+                var history = undo.Take(50).Reverse().ToArray(); undo.Clear();
+                foreach (var d in history) undo.Push(d);
+            }
+            undo.Push(Current);
+            redo.Clear();
+        }
+        Current = design;
+        PropertyChanged?.Invoke(this, new(nameof(Current)));
+    }
+    public void Step(bool forward)
+    {
+        var src = forward ? redo : undo;
+        if (!src.TryPop(out var d)) return;
+        (forward ? undo : redo).Push(Current);
+        Edit(d, false);
+    }
+}

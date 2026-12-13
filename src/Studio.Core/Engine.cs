@@ -3,8 +3,8 @@ using System.Buffers.Binary;
 
 namespace Studio.Core;
 
-public record Target(string Folder, bool HasIni, string? Error = null);
-public record Job(string Folder, string Style, byte[] Icon);
+public record Target(string Folder, bool HasIni, string? Error = null, string? Revision = null, bool HasIcon = false);
+public record Job(string Folder, string Style, byte[] Icon, string? Revision = null);
 public record Outcome(string Folder, Entry? Record, string? Error);
 public record ProgressInfo(int Done, int Count, string Folder);
 
@@ -22,6 +22,9 @@ public sealed class Engine(Journal journal)
         SHChangeNotify(0x00001000, pathW, Path.GetDirectoryName(folder)!, 0);
     }
 
+    private static string Revision(FolderLease lease, byte[]? ini)
+        => lease.Identity + "/" + (ini == null ? "-" : Journal.Hash(ini));
+
     public IReadOnlyList<Target> Plan(IEnumerable<string> roots, bool recursive, CancellationToken token = default)
     {
         var queue = new Queue<string>(roots);
@@ -35,7 +38,11 @@ public sealed class Engine(Journal journal)
                 using var lease = FolderLease.Open(path, journal.Root);
                 if (!visited.Add(lease.Folder)) continue;
                 var data = FolderLease.Read(lease.Ini);
-                if (data != null) DesktopIni.WithIcon(data, "cm-00000000000000000000000000000000.ico");
+                if (data != null)
+                {
+                    if (File.GetAttributes(lease.Ini).HasFlag(FileAttributes.ReadOnly)) throw new UnauthorizedAccessException("Read-only desktop.ini");
+                    DesktopIni.WithIcon(data, "cm-00000000000000000000000000000000.ico");
+                }
                 if (recursive)
                 {
                     foreach (var sub in Directory.EnumerateDirectories(lease.Folder))
@@ -45,7 +52,7 @@ public sealed class Engine(Journal journal)
                         queue.Enqueue(sub);
                     }
                 }
-                result.Add(new(lease.Folder, data != null));
+                result.Add(new(lease.Folder, data != null, Revision: Revision(lease, data), HasIcon: DesktopIni.HasIcon(data)));
             }
             catch (Exception ex) when (ex is not OperationCanceledException and not InvalidOperationException)
             {
@@ -76,6 +83,7 @@ public sealed class Engine(Journal journal)
         using var gate = journal.Lock();
         using var lease = FolderLease.Open(job.Folder, journal.Root);
         var before = FolderLease.Read(lease.Ini);
+        if (job.Revision != null && Revision(lease, before) != job.Revision) throw Conflict();
         var attr = before == null ? 0 : File.GetAttributes(lease.Ini);
         if (attr.HasFlag(FileAttributes.ReadOnly)) throw new UnauthorizedAccessException("Read-only desktop.ini");
         Guid id = Guid.NewGuid();
@@ -88,9 +96,9 @@ public sealed class Engine(Journal journal)
         try
         {
             Journal.WriteNew(icon, job.Icon);
-            File.SetAttributes(icon, Mark);
+            FolderLease.SetFileFlags(icon, Mark, job.Icon);
             Replace(lease.Ini, e.Before, e.After);
-            File.SetAttributes(lease.Ini, attr | Mark);
+            FolderLease.SetFileFlags(lease.Ini, attr | Mark, e.After);
             File.SetAttributes(lease.Folder, File.GetAttributes(lease.Folder) | FileAttributes.ReadOnly);
             if (!Same(FolderLease.Read(lease.Ini), e.After)) throw Conflict();
             journal.Save(e = e with { State = Phase.Applied });
@@ -100,7 +108,11 @@ public sealed class Engine(Journal journal)
         catch
         {
             try { RestoreLocked(lease, e with { State = Phase.Pending }); }
-            catch (Exception failure) { journal.Log(failure); }
+            catch (Exception failure)
+            {
+                journal.Log(failure);
+                throw new IOException($"Manual review required / Revisar en Historial · {e.Id} · {failure.Message}", failure);
+            }
             throw;
         }
     }
@@ -125,7 +137,7 @@ public sealed class Engine(Journal journal)
         if (!written && (e.State == Phase.Applied || !Same(current, e.Before))) throw Conflict();
         journal.Save(e with { State = Phase.Restoring });
         if (written) Replace(lease.Ini, e.After, e.Before);
-        if (e.Before != null) File.SetAttributes(lease.Ini, e.IniAttributes);
+        if (e.Before != null) FolderLease.SetFileFlags(lease.Ini, e.IniAttributes, e.Before);
         var attr = File.GetAttributes(lease.Folder);
         File.SetAttributes(lease.Folder, (attr & ~FileAttributes.ReadOnly) | (e.Attributes & FileAttributes.ReadOnly));
         if (bytes != null) Replace(icon, bytes, null);
@@ -166,7 +178,7 @@ public sealed class Engine(Journal journal)
             throw new InvalidDataException("ICO");
         int count = BinaryPrimitives.ReadUInt16LittleEndian(data.AsSpan(4));
         if (count != 7 || data.Length < 6 + count * 16) throw new InvalidDataException("ICO table");
-        int[] sizes = [16,24,32,48,64,128,256];
+        int[] sizes = [16, 24, 32, 48, 64, 128, 256];
         int offset = 6 + count * 16;
         foreach (var (index, size) in sizes.Index())
         {
@@ -174,7 +186,7 @@ public sealed class Engine(Journal journal)
             int length = BinaryPrimitives.ReadInt32LittleEndian(item[8..]);
             if (item[0] != (byte)size || item[1] != (byte)size || BinaryPrimitives.ReadInt32LittleEndian(item[12..]) != offset
                 || length < 32 || length > data.Length - offset ||
-                !data.AsSpan(offset, 8).SequenceEqual(new byte[] {137,80,78,71,13,10,26,10}) ||
+                !data.AsSpan(offset, 8).SequenceEqual(new byte[] { 137, 80, 78, 71, 13, 10, 26, 10 }) ||
                 BinaryPrimitives.ReadInt32BigEndian(data.AsSpan(offset + 16)) != size ||
                 BinaryPrimitives.ReadInt32BigEndian(data.AsSpan(offset + 20)) != size)
                 throw new InvalidDataException("ICO frame");

@@ -1,0 +1,93 @@
+using System.Windows.Media;
+using System.Globalization;
+
+namespace Studio.Art;
+
+// Each symbol is drawn on the same 24-unit grid, with round 2-unit strokes.
+public static class Catalog
+{
+    public static readonly Dictionary<string,string> Glyphs = [];
+    public static readonly IReadOnlyList<Design> All = Load();
+    private static List<Design> Load()
+    {
+        var items = new List<Design>();
+        foreach (var row in Data.Split('\n',StringSplitOptions.RemoveEmptyEntries))
+        {
+            var a = row.Trim().Split('|');
+            Glyphs.Add(a[0], a[6]);
+            items.Add(new Design {Symbol=a[0],Name=a[1],English=a[2],Collection=a[3],Color="#"+a[4],End="#"+a[5],
+                Fill=items.Count % 7 == 4 ? Fill.Radial : Fill.Linear,
+                Finish=a[3]=="Glass" ? Finish.Glass : a[3]=="Mono"? Finish.Metal : Finish.Satin,
+                Texture=a[3]=="Retro" ? Texture.Stripes : a[3]=="Terra" ? Texture.Grain : Texture.Smooth,
+                Shape=a[3]=="Pastel" ? Shape.Soft : a[3]=="Code" ? Shape.Cut : Shape.Classic});
+        }
+        return items;
+    }
+
+    private const string Data = """
+spark|Aurora|Aurora|Studio|B09AFF|7151E6|M10 3 Q11 11 19 12 Q11 13 10 21 Q9 13 2 12 Q9 11 10 3 Z M19 2 V7 M16.5 4.5 H21.5
+brief|Proyectos|Projects|Work|71B4FF|3162E8|M5 6 H19 Q22 6 22 9 V18 Q22 20 19 20 H5 Q2 20 2 18 V9 Q2 6 5 6 Z M8 6 V4 Q8 2 10 2 H14 Q16 2 16 4 V6 M2 11 Q12 16 22 11 M12 12 V15
+camera|Fotos|Photos|Media|FFAB8B|EA5469|M3 7 H6 L8 4 H16 L18 7 H21 Q22 7 22 9 V18 Q22 20 20 20 H4 Q2 20 2 18 V9 Q2 7 3 7 Z M16 13 A4 4 0 1 1 8 13 A4 4 0 1 1 16 13
+leaf|Jardín|Garden|Terra|60DFBE|009D7C|M5 18 Q-2 6 12 5 Q18 5 21 2 Q23 23 7 19 M3 22 L15 10
+music|Música|Music|Media|F9A2EA|CB40B1|M9 17 V6 L20 3 V14 M9 10 L20 7 M9 17 A3.5 3 0 1 1 2 17 A3.5 3 0 1 1 9 17 M20 14 A3.5 3 0 1 1 13 14 A3.5 3 0 1 1 20 14
+code|Código|Code|Code|80DDFB|197AC9|M7 6 L1.5 12 7 18 M17 6 L22.5 12 17 18 M14 3 L10 21
+star|Favoritos|Favorites|Personal|FFD775|EF9123|M12 2 L15 8.5 22 9.5 17 14.5 18 21 12 17.5 6 21 7 14.5 2 9.5 9 8.5 Z
+docs|Documentos|Documents|Work|A2ADFF|525DCC|M6 2 H14 L20 8 V20 Q20 22 18 22 H6 Q4 22 4 20 V4 Q4 2 6 2 Z M14 2 V8 H20 M8 12 H16 M8 16 H14
+heart|Personal|Personal|Pastel|FFA3B0|ED567D|M12 21 L3 12 C-2 4 7 0 12 7 C17 0 26 4 21 12 Z
+games|Juegos|Gaming|Retro|AE83FF|8640D4|M7 6 H17 Q20 6 21 11 L22 17 Q22 22 17 18 L15 16 H9 L7 18 Q2 22 2 17 L3 11 Q4 6 7 6 Z M6 11 H10 M8 9 V13 M15.5 12 H15.6 M18 10 H18.1
+coins|Finanzas|Finance|Work|5AD8B1|038D82|M2 7 A7 3 0 1 1 16 7 A7 3 0 1 1 2 7 M2 7 V16 Q2 19 9 19 M2 11 Q3 14 9 14 M16 7 V10 M22 16 A5 5 0 1 1 12 16 A5 5 0 1 1 22 16
+film|Vídeo|Video|Media|FFB056|F15A2D|M2 6 Q2 5 4 5 H13 Q15 5 15 7 V17 Q15 19 13 19 H4 Q2 19 2 17 Z M15 10 L22 6 V18 L15 14
+cloud|Nube|Cloud|Glass|87CDFC|497CD5|M7 19 C0 19 0 10 6 10 C6 1 19 2 19 11 C24 12 23 19 18 19 Z
+book|Lectura|Reading|Personal|F6AA79|BD6244|M2 5 Q8 3 12 6 Q16 3 22 5 V20 Q16 18 12 21 Q8 18 2 20 Z M12 6 V21
+mail|Correo|Mail|Work|72E0EA|149EA9|M5 5 H19 Q22 5 22 8 V16 Q22 19 19 19 H5 Q2 19 2 16 V8 Q2 5 5 5 Z M3 7 L12 14 21 7
+lock|Privado|Private|Mono|8489A3|34374D|M6 10 H18 Q20 10 20 12 V19 Q20 21 18 21 H6 Q4 21 4 19 V12 Q4 10 6 10 Z M7 10 V7 A5 5 0 0 1 17 7 V10 M12 14 V17
+pen|Diseño|Design|Studio|E9A5FF|9958D6|M3 21 L6 11 15 6 19 10 13 19 Z M3 21 L10 14 M13 13 A1.5 1.5 0 1 1 10 13 A1.5 1.5 0 1 1 13 13 M15 6 L18 3 22 7 19 10
+git|Ramas|Branches|Code|FF996D|DC4641|M8 5 A2.5 2.5 0 1 1 3 5 A2.5 2.5 0 1 1 8 5 M8 19 A2.5 2.5 0 1 1 3 19 A2.5 2.5 0 1 1 8 19 M5.5 8 V16 M21 6 A3 3 0 1 1 15 6 A3 3 0 1 1 21 6 M18 9 Q18 15 6 16
+download|Descargas|Downloads|Glass|65DBF3|2374D9|M12 2 V15 M6 9 L12 15 18 9 M3 16 V20 Q3 21 5 21 H19 Q21 21 21 19 V16
+archive|Archivo|Archive|Mono|9DA5B3|50596C|M2 4 H22 V9 H2 Z M4 9 V20 H20 V9 M9 13 H15
+sun|Verano|Summer|Terra|FFD568|F07638|M17 12 A5 5 0 1 1 7 12 A5 5 0 1 1 17 12 M12 1 V4 M12 20 V23 M1 12 H4 M20 12 H23 M4 4 L6 6 M18 18 L20 20 M4 20 L6 18 M18 6 L20 4
+moon|Noche|Night|Mono|8286DB|353270|M21 15 A10 10 0 0 1 9 2 Q7 16 21 15 Z M17 3 V9 M14 6 H20
+home|Casa|Home|Personal|FFA492|D7795D|M2 11 L12 2 22 11 M5 9 V21 H10 V14 H14 V21 H19 V9
+lab|Laboratorio|Lab|Studio|96DFB1|24A876|M8 2 H16 M10 2 V9 L3 19 Q2 22 5 22 H19 Q22 22 21 19 L14 9 V2 M7 14 H17
+todo|Tareas|Tasks|Work|8BD7F8|456FE8|M9 4 H5 Q3 4 3 6 V20 H21 V6 Q21 4 19 4 H15 M9 2 H15 V6 H9 Z M7 13 L11 16 17 10
+receipt|Facturas|Invoices|Work|B2CF74|679732|M5 2 L8 4 12 2 16 4 19 2 V22 L16 20 12 22 8 20 5 22 Z M9 9 H15 M9 14 H13
+chart|Informes|Reports|Work|8990FC|5146BF|M3 3 V21 H22 M8 16 V12 M13 16 V6 M18 16 V9
+users|Equipo|Team|Work|70B3D6|2F7AA7|M13 7 A4 4 0 1 1 5 7 A4 4 0 1 1 13 7 M2 21 Q2 14 9 14 Q16 14 16 21 M17 4 Q23 8 17 11 M18 15 Q22 16 22 21
+box|Paquetes|Packages|Code|D4A485|915C3F|M12 2 L22 7 V17 L12 22 2 17 V7 Z M2 7 L12 12 22 7 M12 12 V22 M7 4.5 L17 9.5
+term|Terminal|Terminal|Code|738895|22384A|M4 5 L11 12 4 19 M13 19 H21
+db|Bases de datos|Databases|Code|77C3DB|3969B7|M3 6 A9 4 0 1 1 21 6 A9 4 0 1 1 3 6 M3 6 V18 C4 23 20 23 21 18 V6 M3 12 C4 17 20 17 21 12
+bug|Errores|Bugs|Code|FF8E9A|CA2844|M6 10 Q12 2 18 10 V16 A6 6 0 0 1 6 16 Z M12 11 V21 M8 3 L10 6 M16 3 L14 6 M6 11 L2 8 M18 11 L22 8 M2 15 H6 M18 15 H22 M2 21 L6 18 M22 21 L18 18
+globe|Web|Web|Code|79CCFF|336AD1|M22 12 A10 10 0 1 1 2 12 A10 10 0 1 1 22 12 M2 12 H22 M12 2 Q3 12 12 22 Q21 12 12 2
+chip|Sistemas|Systems|Code|84D9D7|237C8B|M5 5 H19 V19 H5 Z M9 9 H15 V15 H9 Z M9 2 V5 M15 2 V5 M9 19 V22 M15 19 V22 M2 9 H5 M2 15 H5 M19 9 H22 M19 15 H22
+mic|Pódcast|Podcast|Media|FEAEC8|CD4473|M8 6 A4 4 0 0 1 16 6 V12 A4 4 0 0 1 8 12 Z M5 11 Q5 19 12 19 Q19 19 19 11 M12 19 V22
+play|Películas|Movies|Media|FE9D83|D83D3D|M21 12 L5 3 V21 Z
+headphones|Audio|Audio|Media|DF9FFE|9344CB|M3 15 V11 A9 9 0 0 1 21 11 V15 M3 12 H7 V20 H5 Q3 20 3 18 Z M21 12 H17 V20 H19 Q21 20 21 18 Z
+photo|Ilustración|Illustration|Media|AAAEFF|7061D8|M3 4 H21 V20 H3 Z M3 17 L9 11 13 15 16 12 21 17 M17 8 A1.5 1.5 0 1 1 14 8 A1.5 1.5 0 1 1 17 8
+disc|Álbumes|Albums|Retro|9F97CC|553C91|M22 12 A10 10 0 1 1 2 12 A10 10 0 1 1 22 12 M15 12 A3 3 0 1 1 9 12 A3 3 0 1 1 15 12 M6 10 Q7 7 10 6
+bolt|Energía|Energy|Retro|FFCF69|EF833E|M14 2 L3 14 H11 L10 22 21 10 H13 Z
+pixel|Arcade|Arcade|Retro|FC8CC5|D7357B|M2 10 H5 V6 H8 V3 H16 V6 H19 V10 H22 V18 H19 V15 H5 V18 H2 Z M8 10 H9 M15 10 H16 M8 19 V21 M16 19 V21
+rocket|Lanzamientos|Releases|Retro|88AAFF|4459BD|M6 13 Q11 2 22 2 Q22 13 11 18 Z M9 8 L4 9 2 14 6 13 M16 15 L15 20 10 22 11 18 M6 18 L3 21 M16 8 L16.1 8
+cup|Logros|Awards|Retro|FFCD6F|DD8026|M6 3 H18 V9 A6 6 0 0 1 6 9 Z M6 5 H2 Q2 12 7 12 M18 5 H22 Q22 12 17 12 M12 15 V21 M7 21 H17
+flag|Metas|Goals|Personal|FF9093|D94856|M5 22 V3 Q9 1 13 4 Q16 6 21 3 V14 Q17 17 13 15 Q9 12 5 14
+bike|Rutas|Routes|Personal|78D6AE|258359|M9 16 A4 4 0 1 1 1 16 A4 4 0 1 1 9 16 M23 16 A4 4 0 1 1 15 16 A4 4 0 1 1 23 16 M5 16 L9 8 H16 L11 16 H5 M8 5 L11 16 M6 5 H10 M19 16 L15 4 H19
+plane|Viajes|Travel|Personal|77D1F8|2483C9|M2 10 L10 8 11 3 Q12 1 13 3 L14 8 22 10 V13 L14 12 14 18 17 20 V22 L12 21 7 22 V20 L10 18 V12 L2 13 Z
+coffee|Pausas|Breaks|Personal|D29D73|9C614A|M3 9 H17 V16 Q17 22 10 22 Q3 22 3 16 Z M17 10 H20 Q24 14 17 16 M7 3 V5 M12 2 V5
+flower|Flores|Flowers|Pastel|F6ADDC|C85EA2|M9 8 C7 0 17 0 15 8 C23 4 25 14 17 14 C24 20 14 25 12 17 C10 25 0 20 7 14 C-1 14 1 4 9 8 Z M13 12 H11
+gift|Regalos|Gifts|Pastel|DB9BF3|A45EC9|M2 8 H22 V12 H2 Z M4 12 V21 H20 V12 M12 8 V21 M12 8 C1 8 5 -4 12 8 C19 -4 23 8 12 8
+bell|Avisos|Alerts|Pastel|FFBD80|E9883D|M3 17 L5 14 V10 Q5 3 12 3 Q19 3 19 10 V14 L21 17 Z M9 20 Q12 23 15 20
+cake|Cumpleaños|Birthdays|Pastel|FCADC1|DA6396|M3 21 V11 H21 V21 Z M3 15 Q6 18 9 15 Q12 18 15 15 Q18 18 21 15 M7 8 V4 M12 8 V2 M17 8 V4
+paw|Mascotas|Pets|Pastel|E5BC99|B17853|M5 16 Q12 5 19 16 Q22 23 12 20 Q2 23 5 16 Z M3 10 L4 11 M8 5 V7 M16 5 V7 M21 10 L20 11
+peak|Montaña|Mountains|Terra|88CCA9|307C6E|M2 20 L10 4 15 13 18 8 23 20 Z M7 11 L10 13 13 11
+wave|Océano|Ocean|Terra|5BD6DB|147CAB|M2 8 Q5 4 9 8 Q12 12 15 8 Q19 4 22 8 M2 13 Q5 9 9 13 Q12 17 15 13 Q19 9 22 13 M2 18 Q5 14 9 18 Q12 22 15 18 Q19 14 22 18
+pine|Bosque|Forest|Terra|6FCB9B|186348|M12 2 L4 12 H8 L2 19 H22 L16 12 H20 Z M12 19 V23
+snow|Invierno|Winter|Terra|A7DFFD|5297D3|M12 2 V22 M3 7 L21 17 M3 17 L21 7 M9 4 L12 7 15 4 M9 20 L12 17 15 20 M4 10 L7 9 6 6 M18 18 L17 15 20 14
+drop|Agua|Water|Glass|78CEFF|255FC9|M12 2 C8 8 4 11 5 16 A7 7 0 0 0 19 16 Q20 12 12 2 Z M9 15 Q9 18 12 18
+gem|Joyas|Gems|Glass|C698FF|7A41C3|M2 9 L7 3 H17 L22 9 12 22 Z M2 9 H22 M12 22 L8 9 12 3 16 9 Z
+time|Recientes|Recent|Mono|8D9AAE|414B68|M22 12 A10 10 0 1 1 2 12 A10 10 0 1 1 22 12 M12 6 V12 L16 15
+shield|Seguridad|Security|Mono|708CB5|29466D|M12 2 L21 6 Q21 18 12 22 Q3 18 3 6 Z M8 12 L11 15 16 9
+tools|Herramientas|Tools|Mono|929BA0|414452|M14 3 A6 6 0 0 0 9 11 L2 18 6 22 13 15 A6 6 0 0 0 21 8 L17 11 13 7 16 3 Z
+layers|Capas|Layers|Studio|77DAD3|2B8F96|M2 7 L12 2 22 7 12 12 Z M2 12 L12 17 22 12 M2 17 L12 22 22 17
+palette|Paletas|Palettes|Studio|FF9DB9|CB579A|M12 2 C-2 2 -1 22 11 22 C17 22 9 15 17 15 C25 15 23 2 12 2 Z M7 10 H7.1 M11 7 H11.1 M16 8 H16.1 M7 15 H7.1
+scissors|Recortes|Cutouts|Studio|80BFFF|486AC9|M9 6 A3 3 0 1 1 3 6 A3 3 0 1 1 9 6 M9 18 A3 3 0 1 1 3 18 A3 3 0 1 1 9 18 M8 8 L21 21 M8 16 L21 3
+""";
+}

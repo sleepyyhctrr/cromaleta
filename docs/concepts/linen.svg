@@ -1,0 +1,186 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 720" width="1160" height="720" font-family="Segoe UI, sans-serif">
+  <defs>
+    <filter id="linen-shadow" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="8" stdDeviation="14" flood-color="#5B4636" flood-opacity="0.12"/>
+    </filter>
+    <!-- Warm Editorial Folder (72x56) -->
+    <g id="l-folder">
+      <path d="M4,10 C4,6.7 6.7,4 10,4 L25,4 C27.5,4 29.8,5.2 31.2,7.2 L33.5,10.5 L62,10.5 C65.3,10.5 68,13.2 68,16.5 L68,46 C68,49.3 65.3,52 62,52 L10,52 C6.7,52 4,49.3 4,46 Z" fill="currentColor" opacity="0.68"/>
+      <path d="M4,17 C4,14.2 6.2,12 9,12 L63,12 C65.8,12 68,14.2 68,17 L68,46 C68,49.3 65.3,52 62,52 L10,52 C6.7,52 4,49.3 4,46 Z" fill="currentColor"/>
+      <path d="M8,15 L64,15" stroke="#FAF6F0" stroke-width="1.2" opacity="0.35" stroke-linecap="round"/>
+    </g>
+    <path id="l-sym-book" d="M27,25 C30,24 33,24.5 36,26.5 C39,24.5 42,24 45,25 L45,39 C42,38 39,38.5 36,40 C33,38.5 30,38 27,39 Z M36,26.5 L36,40" fill="none" stroke="#FAF6F0" stroke-width="2" stroke-linejoin="round"/>
+    <path id="l-sym-leaf" d="M27,40 C27,30 34,24 44,24 C44,34 38,40 27,40 Z M27,40 L37,30" fill="none" stroke="#FAF6F0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path id="l-sym-pen" d="M39,24 L44,29 L32,41 L27,41 L27,36 Z M36.5,26.5 L41.5,31.5" fill="none" stroke="#FAF6F0" stroke-width="2" stroke-linejoin="round"/>
+    <path id="l-sym-sun" d="M36,27.5 A4.5,4.5 0 1,0 36,36.5 A4.5,4.5 0 1,0 36,27.5 M36,22 L36,24.5 M36,39.5 L36,42 M26,32 L28.5,32 M43.5,32 L46,32 M29,25 L30.8,26.8 M41.2,37.2 L43,39 M43,25 L41.2,26.8 M30.8,37.2 L29,39" fill="none" stroke="#FAF6F0" stroke-width="2" stroke-linecap="round"/>
+    <path id="l-sym-tag" d="M27,25 L36,25 L45,34 L36,43 L27,34 Z M32,30 A1.2,1.2 0 1,0 32,30.1" fill="none" stroke="#FAF6F0" stroke-width="2" stroke-linejoin="round"/>
+    <path id="l-sym-home" d="M26,32 L36,23 L46,32 M29,30 L29,41 L43,41 L43,30" fill="none" stroke="#FAF6F0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path id="l-search" d="M6,1 A5,5 0 1,0 6,11 A5,5 0 1,0 6,1 M9.8,9.8 L13.5,13.5" fill="none" stroke="#8C7A6B" stroke-width="1.7" stroke-linecap="round"/>
+  </defs>
+
+  <!-- Warm Linen Background -->
+  <rect width="1160" height="720" fill="#EAE1D5"/>
+
+  <!-- Main Window -->
+  <g filter="url(#linen-shadow)">
+    <rect x="24" y="20" width="1112" height="680" rx="14" fill="#FBF8F3" stroke="#DED4C5"/>
+  </g>
+
+  <!-- Full-Height Editorial Sidebar -->
+  <path d="M24,34 C24,26.3 30.3,20 38,20 L244,20 L244,700 L38,700 C30.3,700 24,693.7 24,686 Z" fill="#F3ECE1"/>
+  <rect x="42" y="40" width="22" height="22" rx="6" fill="#C4684B"/>
+  <path d="M47,47 L52,47 L53.5,49 L59,49 L59,56 L47,56 Z" fill="#FAF6F0"/>
+  <text x="72" y="56" font-size="16" font-weight="700" fill="#2C241F">Cromaleta</text>
+  <text x="42" y="78" font-size="11" fill="#8C7A6B">Edición Linen · Papel y Tierra</text>
+
+  <!-- Sidebar Navigation -->
+  <rect x="38" y="108" width="190" height="34" rx="8" fill="#E7DDD0"/>
+  <text x="54" y="129" font-size="12.5" font-weight="700" fill="#9E4B35">Colecciones</text>
+  <text x="54" y="166" font-size="12.5" fill="#4A3F37">Carpetas locales</text>
+  <text x="54" y="202" font-size="12.5" fill="#4A3F37">Paletas de tierra</text>
+  <text x="54" y="238" font-size="12.5" fill="#4A3F37">Símbolos editoriales</text>
+  <text x="54" y="274" font-size="12.5" fill="#4A3F37">Guardados</text>
+
+  <!-- Sidebar Editorial Folder Card -->
+  <rect x="38" y="568" width="190" height="112" rx="10" fill="#FAF6F0" stroke="#DFD4C5"/>
+  <text x="52" y="592" font-size="10.5" font-weight="600" fill="#8C7A6B">CARPETA VINCULADA</text>
+  <text x="52" y="614" font-size="13.5" font-weight="700" fill="#2C241F">Estudio_Editorial</text>
+  <text x="52" y="633" font-size="11" fill="#7A6C5F">Documentos\2026</text>
+  <circle cx="57" cy="656" r="4" fill="#6B8A72"/>
+  <text x="68" y="660" font-size="11" font-weight="600" fill="#4D6B53">Lista para aplicar</text>
+  <line x1="244" y1="20" x2="244" y2="700" stroke="#E4DACD"/>
+
+  <!-- Top Bar in Main Area -->
+  <rect x="264" y="32" width="380" height="32" rx="16" fill="#FFFFFF" stroke="#DED4C5"/>
+  <use href="#l-search" x="278" y="41"/>
+  <text x="300" y="52" font-size="12" fill="#8C7A6B">Buscar colecciones, símbolos o tonos...</text>
+
+  <!-- Win11 Caption Buttons -->
+  <line x1="1024" y1="48" x2="1036" y2="48" stroke="#5A4D43" stroke-width="1.4"/>
+  <rect x="1062" y="43" width="10" height="10" rx="1.5" fill="none" stroke="#5A4D43" stroke-width="1.4"/>
+  <path d="M1100,43 L1110,53 M1110,43 L1100,53" stroke="#5A4D43" stroke-width="1.4" stroke-linecap="round"/>
+  <line x1="244" y1="76" x2="1136" y2="76" stroke="#EAE0D3"/>
+
+  <!-- Center Editorial Gallery -->
+  <text x="264" y="108" font-size="18" font-weight="700" fill="#2C241F">Arcilla, Salvia y Papel</text>
+  <text x="264" y="128" font-size="12" fill="#7A6C5F">Selección curada para organización de estudio</text>
+
+  <!-- Filter Pills -->
+  <rect x="264" y="144" width="64" height="26" rx="13" fill="#C4684B"/>
+  <text x="296" y="161" font-size="11.5" font-weight="600" fill="#FFFFFF" text-anchor="middle">Todas</text>
+  <rect x="336" y="144" width="76" height="26" rx="13" fill="#EFE7DC"/>
+  <text x="374" y="161" font-size="11.5" fill="#4A3F37" text-anchor="middle">Editorial</text>
+  <rect x="420" y="144" width="70" height="26" rx="13" fill="#EFE7DC"/>
+  <text x="455" y="161" font-size="11.5" fill="#4A3F37" text-anchor="middle">Botánica</text>
+  <rect x="498" y="144" width="70" height="26" rx="13" fill="#EFE7DC"/>
+  <text x="533" y="161" font-size="11.5" fill="#4A3F37" text-anchor="middle">Archivo</text>
+  <rect x="576" y="144" width="72" height="26" rx="13" fill="#EFE7DC"/>
+  <text x="612" y="161" font-size="11.5" fill="#4A3F37" text-anchor="middle">Estudio</text>
+
+  <!-- 3x2 Spacious Editorial Cards -->
+  <!-- Row 1 -->
+  <g transform="translate(264,188)">
+    <rect width="154" height="204" rx="12" fill="#FFFFFF" stroke="#C4684B" stroke-width="2"/>
+    <rect x="12" y="12" width="130" height="114" rx="8" fill="#F7EFE7"/>
+    <g transform="translate(36,36) scale(1.15)" color="#C4684B"><use href="#l-folder"/><use href="#l-sym-book"/></g>
+    <text x="16" y="152" font-size="13" font-weight="700" fill="#2C241F">Archivo Maestro</text>
+    <text x="16" y="170" font-size="11" fill="#7A6C5F">Arcilla Tostada</text>
+    <circle cx="22" cy="186" r="5" fill="#C4684B"/>
+    <text x="33" y="190" font-size="10.5" fill="#8C7A6B">#C4684B</text>
+  </g>
+  <g transform="translate(434,188)">
+    <rect width="154" height="204" rx="12" fill="#FFFFFF" stroke="#E4DACD"/>
+    <rect x="12" y="12" width="130" height="114" rx="8" fill="#EEF2EE"/>
+    <g transform="translate(36,36) scale(1.15)" color="#6B8A72"><use href="#l-folder"/><use href="#l-sym-leaf"/></g>
+    <text x="16" y="152" font-size="13" font-weight="600" fill="#2C241F">Herbario</text>
+    <text x="16" y="170" font-size="11" fill="#7A6C5F">Salvia Suave</text>
+    <circle cx="22" cy="186" r="5" fill="#6B8A72"/>
+    <text x="33" y="190" font-size="10.5" fill="#8C7A6B">#6B8A72</text>
+  </g>
+  <g transform="translate(604,188)">
+    <rect width="154" height="204" rx="12" fill="#FFFFFF" stroke="#E4DACD"/>
+    <rect x="12" y="12" width="130" height="114" rx="8" fill="#F8F1E4"/>
+    <g transform="translate(36,36) scale(1.15)" color="#C99753"><use href="#l-folder"/><use href="#l-sym-sun"/></g>
+    <text x="16" y="152" font-size="13" font-weight="600" fill="#2C241F">Cuadernos</text>
+    <text x="16" y="170" font-size="11" fill="#7A6C5F">Ocre Cálido</text>
+    <circle cx="22" cy="186" r="5" fill="#C99753"/>
+    <text x="33" y="190" font-size="10.5" fill="#8C7A6B">#C99753</text>
+  </g>
+
+  <!-- Row 2 -->
+  <g transform="translate(264,410)">
+    <rect width="154" height="204" rx="12" fill="#FFFFFF" stroke="#E4DACD"/>
+    <rect x="12" y="12" width="130" height="114" rx="8" fill="#F4ECE6"/>
+    <g transform="translate(36,36) scale(1.15)" color="#9E4B35"><use href="#l-folder"/><use href="#l-sym-pen"/></g>
+    <text x="16" y="152" font-size="13" font-weight="600" fill="#2C241F">Manuscritos</text>
+    <text x="16" y="170" font-size="11" fill="#7A6C5F">Terracota</text>
+    <circle cx="22" cy="186" r="5" fill="#9E4B35"/>
+    <text x="33" y="190" font-size="10.5" fill="#8C7A6B">#9E4B35</text>
+  </g>
+  <g transform="translate(434,410)">
+    <rect width="154" height="204" rx="12" fill="#FFFFFF" stroke="#E4DACD"/>
+    <rect x="12" y="12" width="130" height="114" rx="8" fill="#EEF1EC"/>
+    <g transform="translate(36,36) scale(1.15)" color="#556B52"><use href="#l-folder"/><use href="#l-sym-tag"/></g>
+    <text x="16" y="152" font-size="13" font-weight="600" fill="#2C241F">Catálogo</text>
+    <text x="16" y="170" font-size="11" fill="#7A6C5F">Olivo Seco</text>
+    <circle cx="22" cy="186" r="5" fill="#556B52"/>
+    <text x="33" y="190" font-size="10.5" fill="#8C7A6B">#556B52</text>
+  </g>
+  <g transform="translate(604,410)">
+    <rect width="154" height="204" rx="12" fill="#FFFFFF" stroke="#E4DACD"/>
+    <rect x="12" y="12" width="130" height="114" rx="8" fill="#F3EFEA"/>
+    <g transform="translate(36,36) scale(1.15)" color="#8A7968"><use href="#l-folder"/><use href="#l-sym-home"/></g>
+    <text x="16" y="152" font-size="13" font-weight="600" fill="#2C241F">Personal</text>
+    <text x="16" y="170" font-size="11" fill="#7A6C5F">Piedra Arena</text>
+    <circle cx="22" cy="186" r="5" fill="#8A7968"/>
+    <text x="33" y="190" font-size="10.5" fill="#8C7A6B">#8A7968</text>
+  </g>
+
+  <text x="264" y="668" font-size="11.5" fill="#7A6C5F">Mostrando 6 de 24 diseños editoriales</text>
+  <line x1="780" y1="76" x2="780" y2="700" stroke="#EAE0D3"/>
+
+  <!-- Right Editorial Inspector -->
+  <path d="M780,76 L1136,76 L1136,686 C1136,693.7 1129.7,700 1122,700 L780,700 Z" fill="#F7F2EA"/>
+
+  <rect x="800" y="96" width="316" height="196" rx="14" fill="#EFE7DC" stroke="#DFD4C5"/>
+  <rect x="814" y="110" width="96" height="22" rx="11" fill="#FAF6F0"/>
+  <text x="862" y="125" font-size="10.5" font-weight="600" fill="#7A6C5F" text-anchor="middle">Estilo Editorial</text>
+  <g transform="translate(880,138) scale(2.2)" color="#C4684B">
+    <use href="#l-folder"/>
+    <use href="#l-sym-book"/>
+  </g>
+
+  <text x="800" y="324" font-size="17" font-weight="700" fill="#2C241F">Archivo Maestro</text>
+  <text x="800" y="344" font-size="12" fill="#7A6C5F">Arcilla Tostada · Símbolo Libro</text>
+
+  <!-- Earth Palette -->
+  <text x="800" y="378" font-size="12" font-weight="700" fill="#4A3F37">Armonía Arcilla &amp; Salvia</text>
+  <circle cx="818" cy="408" r="18" fill="none" stroke="#C4684B" stroke-width="2"/>
+  <circle cx="818" cy="408" r="14" fill="#C4684B"/>
+  <circle cx="868" cy="408" r="14" fill="#6B8A72"/>
+  <circle cx="918" cy="408" r="14" fill="#C99753"/>
+  <circle cx="968" cy="408" r="14" fill="#9E4B35"/>
+  <circle cx="1018" cy="408" r="14" fill="#556B52"/>
+  <circle cx="1068" cy="408" r="14" fill="#8A7968"/>
+
+  <!-- Tags -->
+  <text x="800" y="458" font-size="12" font-weight="700" fill="#4A3F37">Etiquetas</text>
+  <rect x="800" y="470" width="76" height="26" rx="13" fill="#FFFFFF" stroke="#DFD4C5"/>
+  <text x="838" y="487" font-size="11" fill="#4A3F37" text-anchor="middle">Editorial</text>
+  <rect x="884" y="470" width="84" height="26" rx="13" fill="#FFFFFF" stroke="#DFD4C5"/>
+  <text x="926" y="487" font-size="11" fill="#4A3F37" text-anchor="middle">Impresión</text>
+  <rect x="976" y="470" width="80" height="26" rx="13" fill="#FFFFFF" stroke="#DFD4C5"/>
+  <text x="1016" y="487" font-size="11" fill="#4A3F37" text-anchor="middle">Cuaderno</text>
+
+  <!-- Format Note -->
+  <rect x="800" y="520" width="316" height="66" rx="10" fill="#FFFFFF" stroke="#E4DACD"/>
+  <text x="816" y="546" font-size="12" font-weight="700" fill="#2C241F">Icono Windows 11 (.ico)</text>
+  <text x="816" y="566" font-size="11" fill="#7A6C5F">Incluye resoluciones de 16 a 256 px</text>
+
+  <!-- Sage Primary Action Button -->
+  <rect x="800" y="616" width="206" height="44" rx="22" fill="#6B8A72"/>
+  <text x="903" y="642" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">Aplicar diseño</text>
+  <rect x="1016" y="616" width="100" height="44" rx="22" fill="#FFFFFF" stroke="#D8CCBC"/>
+  <text x="1066" y="642" font-size="12.5" font-weight="600" fill="#2C241F" text-anchor="middle">Guardar</text>
+</svg>
+

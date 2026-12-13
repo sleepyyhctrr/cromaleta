@@ -1,0 +1,102 @@
+using Studio.Art;
+using Studio.Core;
+using System.IO;
+using System.Diagnostics;
+using System.Windows.Media.Imaging;
+using System.Text.Json;
+using System.Text;
+
+namespace Studio.Cli;
+internal static class Program
+{
+    [STAThread]
+    private static int Main(string[] args)
+    {
+        Console.OutputEncoding = Encoding.UTF8;
+        try
+        {
+            if (args is ["verify"]) return Verify();
+            if (args is ["list"])
+            {
+                foreach (var style in Catalog.All) Console.WriteLine($"{style.Symbol,-15} {style.Name} / {style.English}");
+                return 0;
+            }
+            if (args is ["export",var key,var file])
+            {
+                var design = Find(key);
+                var data=Path.GetExtension(file).ToLowerInvariant() switch
+                {
+                    ".ico"=>Painter.Ico(design),
+                    ".png"=>Painter.Png(Painter.Draw(design,512)),
+                    _=>throw new ArgumentException("PNG / ICO")
+                };
+                Journal.Atomic(file,data,false);
+                return 0;
+            }
+            if(args.Length==0 || args[0]=="--help")
+            {
+                Console.WriteLine("""
+                cromactl list | verify | history | export <id> <new.png|new.ico>
+                cromactl plan <absolute-folder>... [--recursive]
+                cromactl apply <id> <absolute-folder>... [--recursive] [--yes]
+                cromactl undo <operation-guid> --yes
+                """);
+                return 0;
+            }
+            var engine=new Engine(new Journal());
+            if (args is ["history"])
+            {
+                foreach (var entry in engine.History.List())
+                    Console.WriteLine($"{entry.Time:u} {entry.Id} {entry.State} {entry.Style} {entry.Folder}");
+                return 0;
+            }
+            if (args is ["undo", var guid,"--yes"]) {engine.Undo(Guid.Parse(guid));return 0;}
+            bool apply=args[0]=="apply";
+            if ((!apply && args[0]!="plan") || args.Length < (apply?3:2)) throw new ArgumentException("--help");
+            using var cancel = new CancellationTokenSource();
+            Console.CancelKeyPress += (_,e)=>{e.Cancel=true;cancel.Cancel();};
+            var targets=engine.Plan(args.Skip(apply?2:1).Where(a=>a is not ("--recursive" or "--yes")),args.Contains("--recursive"),cancel.Token);
+            foreach(var t in targets) Console.WriteLine($"{t.Error ?? (t.HasIni ? "INI" : "OK")}  {t.Folder}");
+            if (targets.Count==0 || targets.Any(t=>t.Error!=null)) return 2;
+            if (!apply || !args.Contains("--yes")) {Console.WriteLine("Preview only");return 0;}
+            var designToApply=Find(args[1]);
+            var icon=Painter.Ico(designToApply);
+            var results=engine.ApplyAsync(targets.Select(t=>new Job(t.Folder,designToApply.Symbol,icon)).ToList(),null,cancel.Token).GetAwaiter().GetResult();
+            foreach(var r in results) Console.WriteLine($"{r.Record?.Id.ToString() ?? r.Error}  {r.Folder}");
+            return results.Count==targets.Count && results.All(r=>r.Error==null)?0:2;
+        }
+        catch(Exception ex) { Console.Error.WriteLine(ex.Message);return 1; }
+    }
+
+    private static Design Find(string key) => Catalog.All.Single(d=>d.Symbol==key);
+    private static int Verify()
+    {
+        var temp=Directory.CreateTempSubdirectory("Cromaleta-QA-").FullName;
+        Console.WriteLine(temp);
+        var folder=Directory.CreateDirectory(Path.Combine(temp,"Órbita 雪")).FullName;
+        var engine=new Engine(new Journal(Path.Combine(temp,"state")));
+        var sw=Stopwatch.StartNew();
+        var design=Catalog.All[0];
+        var ico=Painter.Ico(design);
+        Console.WriteLine($"ICO {ico.Length} bytes, {sw.ElapsedMilliseconds} ms (cold)");
+        File.WriteAllBytes(Path.Combine(temp,"sample.ico"),ico);
+        File.WriteAllBytes(Path.Combine(temp,"sample.png"),Painter.Png(Painter.Draw(design,256)));
+        byte[] Capture(string stage)
+        {
+            Thread.Sleep(650);
+            var result=Painter.Png(ShellIcon.Read(folder));
+            File.WriteAllBytes(Path.Combine(temp,stage+".png"),result);
+            return result;
+        }
+        var original=Capture("before");
+        sw.Restart();
+        var e=engine.Apply(new Job(folder,design.Name,ico));
+        Console.WriteLine($"Apply {sw.ElapsedMilliseconds} ms");
+        byte[] changed;
+        try { changed=Capture("applied"); }
+        finally { engine.Undo(e.Id); }
+        var restored=Capture("restored");
+        Console.WriteLine($"Shell changed: {!original.SequenceEqual(changed)}. Restored: {original.SequenceEqual(restored)}. Remaining files: {Directory.GetFiles(folder).Length}.");
+        return !original.SequenceEqual(changed) && original.SequenceEqual(restored) && Directory.GetFiles(folder).Length==0?0:1;
+    }
+}

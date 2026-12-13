@@ -1,0 +1,211 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 720" width="1160" height="720" font-family="Segoe UI, sans-serif">
+  <defs>
+    <!-- Precision Folder Silhouette (72x56) -->
+    <g id="p-folder">
+      <path d="M4,9 C4,6.2 6.2,4 9,4 L26,4 C28.2,4 30.2,5.1 31.4,6.9 L34,10.5 L63,10.5 C65.8,10.5 68,12.7 68,15.5 L68,47 C68,49.8 65.8,52 63,52 L9,52 C6.2,52 4,49.8 4,47 Z" fill="currentColor" opacity="0.58"/>
+      <path d="M4,16 C4,13.8 5.8,12 8,12 L64,12 C66.2,12 68,13.8 68,16 L68,47 C68,49.8 65.8,52 63,52 L9,52 C6.2,52 4,49.8 4,47 Z" fill="currentColor"/>
+      <line x1="6" y1="13" x2="66" y2="13" stroke="#FFFFFF" stroke-width="1" opacity="0.35"/>
+    </g>
+    <path id="p-sym-cube" d="M36,22 L45,27 L45,37 L36,42 L27,37 L27,27 Z M36,22 L36,32 M36,32 L45,27 M36,32 L27,27 M36,32 L36,42" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"/>
+    <path id="p-sym-wave" d="M24,33 L28,33 L31,26 L34,39 L38,24 L41,36 L44,33 L48,33" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path id="p-sym-db" d="M28,26 A8,3 0 1,0 44,26 A8,3 0 1,0 28,26 M28,26 L28,38 A8,3 0 0,0 44,38 L44,26 M28,32 A8,3 0 0,0 44,32" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
+    <path id="p-sym-key" d="M31,32 A4.5,4.5 0 1,0 31,32.1 M35.5,32 L46,32 L46,36 M42,32 L42,35" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+    <path id="p-sym-bolt" d="M37,22 L29,33 L35.5,33 L34,42 L43,30 L36.5,30 Z" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linejoin="round"/>
+    <path id="p-sym-grid" d="M27,24 L34,24 L34,31 L27,31 Z M38,24 L45,24 L45,31 L38,31 Z M27,34 L34,34 L34,41 L27,41 Z M38,34 L45,34 L45,41 L38,41 Z" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"/>
+    <path id="p-sym-cpu" d="M30,26 L42,26 L42,38 L30,38 Z M33,29 L39,29 L39,35 L33,35 Z M33,23 L33,26 M39,23 L39,26 M33,38 L33,41 M39,38 L39,41 M27,29 L30,29 M27,35 L30,35 M42,29 L45,29 M42,35 L45,35" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round"/>
+    <path id="p-sym-layers" d="M36,23 L46,28 L36,33 L26,28 Z M26,33 L36,38 L46,33 M26,38 L36,43 L46,38" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path id="p-sym-git" d="M31,24 A2.5,2.5 0 1,0 31,29 A2.5,2.5 0 1,0 31,24 M31,37 A2.5,2.5 0 1,0 31,42 A2.5,2.5 0 1,0 31,37 M41,28 A2.5,2.5 0 1,0 41,33 A2.5,2.5 0 1,0 41,28 M31,29 L31,37 M31,34 C35,34 41,34 41,33" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
+    <path id="p-search" d="M6,1 A5,5 0 1,0 6,11 A5,5 0 1,0 6,1 M9.8,9.8 L13.5,13.5" fill="none" stroke="#8B5CF6" stroke-width="1.7" stroke-linecap="round"/>
+  </defs>
+
+  <!-- Outer Dark Ink Canvas -->
+  <rect width="1160" height="720" fill="#090B10"/>
+  <!-- Window Shell -->
+  <rect x="20" y="20" width="1120" height="680" rx="10" fill="#10131C" stroke="#252B3D" stroke-width="1"/>
+
+  <!-- Top Precision Studio Bar -->
+  <path d="M20,30 C20,24.5 24.5,20 30,20 L1130,20 C1135.5,20 1140,24.5 1140,30 L1140,72 L20,72 Z" fill="#151925"/>
+  <rect x="38" y="34" width="24" height="24" rx="6" fill="#8B5CF6"/>
+  <path d="M44,41 L49,41 L50.5,43 L56,43 L56,51 L44,51 Z" fill="#0F121A"/>
+  <text x="72" y="51" font-size="13.5" font-weight="700" letter-spacing="1.2" fill="#F1F5F9">CROMALETA</text>
+  <rect x="172" y="37" width="52" height="18" rx="4" fill="#231D38" stroke="#6D54B5"/>
+  <text x="198" y="50" font-size="10" font-weight="700" fill="#C4B5FD" text-anchor="middle">PRISM</text>
+
+  <!-- Search in Top Bar -->
+  <rect x="256" y="32" width="330" height="28" rx="6" fill="#0C0F17" stroke="#293044"/>
+  <use href="#p-search" x="268" y="39"/>
+  <text x="290" y="50" font-size="12" fill="#7D899E">Buscar símbolo, hex o etiqueta...</text>
+
+  <!-- Spec Readout Pill -->
+  <rect x="606" y="32" width="194" height="28" rx="6" fill="#1B202E" stroke="#2C344A"/>
+  <text x="703" y="50" font-size="11" font-weight="600" fill="#CBD5E1" text-anchor="middle">ICO · 256×256 · D:\Estudio</text>
+
+  <!-- Win11 Caption Controls -->
+  <line x1="1028" y1="46" x2="1040" y2="46" stroke="#94A3B8" stroke-width="1.4"/>
+  <rect x="1066" y="41" width="10" height="10" rx="1" fill="none" stroke="#94A3B8" stroke-width="1.4"/>
+  <path d="M1104,41 L1114,51 M1114,41 L1104,51" stroke="#94A3B8" stroke-width="1.4" stroke-linecap="round"/>
+  <line x1="20" y1="72" x2="1140" y2="72" stroke="#252B3D"/>
+
+  <!-- Left Precision Rail -->
+  <path d="M20,72 L196,72 L196,700 L30,700 C24.5,700 20,695.5 20,690 Z" fill="#121622"/>
+  <text x="36" y="98" font-size="10" font-weight="700" letter-spacing="1.2" fill="#64748B">ESPACIO</text>
+  <rect x="30" y="110" width="154" height="30" rx="6" fill="#231D38" stroke="#6D54B5"/>
+  <text x="44" y="129" font-size="12" font-weight="600" fill="#DDD6FE">Estudio Prism</text>
+  <text x="44" y="164" font-size="12" fill="#94A3B8">Colecciones</text>
+  <text x="44" y="198" font-size="12" fill="#94A3B8">Símbolos SVG</text>
+  <text x="44" y="232" font-size="12" fill="#94A3B8">Paletas</text>
+
+  <text x="36" y="282" font-size="10" font-weight="700" letter-spacing="1.2" fill="#64748B">SISTEMA</text>
+  <text x="44" y="310" font-size="12" fill="#94A3B8">Ruta activa</text>
+  <text x="44" y="344" font-size="12" fill="#94A3B8">Historial</text>
+  <text x="44" y="378" font-size="12" fill="#94A3B8">Preferencias</text>
+
+  <!-- Bottom Telemetry Card -->
+  <rect x="32" y="586" width="152" height="96" rx="8" fill="#0D1018" stroke="#262D40"/>
+  <text x="44" y="608" font-size="10" font-weight="700" letter-spacing="1" fill="#A78BFA">FORMATO</text>
+  <text x="44" y="630" font-size="11.5" font-weight="600" fill="#E2E8F0">D:\Estudio\UI</text>
+  <text x="44" y="649" font-size="10.5" fill="#7D899E">Contraste: AAA</text>
+  <text x="44" y="667" font-size="10.5" fill="#7D899E">Rejilla: 4 px</text>
+  <line x1="196" y1="72" x2="196" y2="700" stroke="#252B3D"/>
+
+  <!-- Center Filter Chips -->
+  <rect x="216" y="88" width="84" height="26" rx="6" fill="#8B5CF6"/>
+  <text x="258" y="105" font-size="11.5" font-weight="600" fill="#FFFFFF" text-anchor="middle">Todos (36)</text>
+  <rect x="308" y="88" width="82" height="26" rx="6" fill="#181D2B" stroke="#293044"/>
+  <text x="349" y="105" font-size="11.5" fill="#CBD5E1" text-anchor="middle">Ingeniería</text>
+  <rect x="398" y="88" width="64" height="26" rx="6" fill="#181D2B" stroke="#293044"/>
+  <text x="430" y="105" font-size="11.5" fill="#CBD5E1" text-anchor="middle">Audio</text>
+  <rect x="470" y="88" width="64" height="26" rx="6" fill="#181D2B" stroke="#293044"/>
+  <text x="502" y="105" font-size="11.5" fill="#CBD5E1" text-anchor="middle">Datos</text>
+  <rect x="542" y="88" width="80" height="26" rx="6" fill="#181D2B" stroke="#293044"/>
+  <text x="582" y="105" font-size="11.5" fill="#CBD5E1" text-anchor="middle">Seguridad</text>
+  <rect x="630" y="88" width="64" height="26" rx="6" fill="#181D2B" stroke="#293044"/>
+  <text x="662" y="105" font-size="11.5" fill="#CBD5E1" text-anchor="middle">Git</text>
+
+  <!-- 3x3 Precision Specimen Grid -->
+  <!-- Row 1 -->
+  <g transform="translate(216,130)">
+    <rect width="172" height="168" rx="8" fill="#1A172A" stroke="#A78BFA" stroke-width="1.6"/>
+    <text x="158" y="22" font-size="10" font-weight="600" fill="#C4B5FD" text-anchor="end">#8B5CF6</text>
+    <g transform="translate(45,38) scale(1.15)" color="#8B5CF6"><use href="#p-folder"/><use href="#p-sym-cube"/></g>
+    <text x="16" y="132" font-size="12.5" font-weight="700" fill="#F8FAFC">Núcleo 3D</text>
+    <text x="16" y="150" font-size="10.5" fill="#94A3B8">Lavanda Estudio</text>
+  </g>
+  <g transform="translate(402,130)">
+    <rect width="172" height="168" rx="8" fill="#161A26" stroke="#262D40"/>
+    <text x="158" y="22" font-size="10" fill="#7D899E" text-anchor="end">#38BDF8</text>
+    <g transform="translate(45,38) scale(1.15)" color="#0284C7"><use href="#p-folder"/><use href="#p-sym-wave"/></g>
+    <text x="16" y="132" font-size="12.5" font-weight="600" fill="#F1F5F9">Síntesis DSP</text>
+    <text x="16" y="150" font-size="10.5" fill="#7D899E">Cian Eléctrico</text>
+  </g>
+  <g transform="translate(588,130)">
+    <rect width="172" height="168" rx="8" fill="#161A26" stroke="#262D40"/>
+    <text x="158" y="22" font-size="10" fill="#7D899E" text-anchor="end">#34D399</text>
+    <g transform="translate(45,38) scale(1.15)" color="#10B981"><use href="#p-folder"/><use href="#p-sym-db"/></g>
+    <text x="16" y="132" font-size="12.5" font-weight="600" fill="#F1F5F9">Clúster SQL</text>
+    <text x="16" y="150" font-size="10.5" fill="#7D899E">Menta Neón</text>
+  </g>
+
+  <!-- Row 2 -->
+  <g transform="translate(216,312)">
+    <rect width="172" height="168" rx="8" fill="#161A26" stroke="#262D40"/>
+    <text x="158" y="22" font-size="10" fill="#7D899E" text-anchor="end">#FB7185</text>
+    <g transform="translate(45,38) scale(1.15)" color="#E11D48"><use href="#p-folder"/><use href="#p-sym-key"/></g>
+    <text x="16" y="132" font-size="12.5" font-weight="600" fill="#F1F5F9">Llaves SSH</text>
+    <text x="16" y="150" font-size="10.5" fill="#7D899E">Rosa Tinta</text>
+  </g>
+  <g transform="translate(402,312)">
+    <rect width="172" height="168" rx="8" fill="#161A26" stroke="#262D40"/>
+    <text x="158" y="22" font-size="10" fill="#7D899E" text-anchor="end">#FBBF24</text>
+    <g transform="translate(45,38) scale(1.15)" color="#D97706"><use href="#p-folder"/><use href="#p-sym-bolt"/></g>
+    <text x="16" y="132" font-size="12.5" font-weight="600" fill="#F1F5F9">Compilación</text>
+    <text x="16" y="150" font-size="10.5" fill="#7D899E">Ámbar Vivo</text>
+  </g>
+  <g transform="translate(588,312)">
+    <rect width="172" height="168" rx="8" fill="#161A26" stroke="#262D40"/>
+    <text x="158" y="22" font-size="10" fill="#7D899E" text-anchor="end">#818CF8</text>
+    <g transform="translate(45,38) scale(1.15)" color="#6366F1"><use href="#p-folder"/><use href="#p-sym-grid"/></g>
+    <text x="16" y="132" font-size="12.5" font-weight="600" fill="#F1F5F9">Sistemas UI</text>
+    <text x="16" y="150" font-size="10.5" fill="#7D899E">Índigo Puro</text>
+  </g>
+
+  <!-- Row 3 -->
+  <g transform="translate(216,494)">
+    <rect width="172" height="168" rx="8" fill="#161A26" stroke="#262D40"/>
+    <text x="158" y="22" font-size="10" fill="#7D899E" text-anchor="end">#2DD4BF</text>
+    <g transform="translate(45,38) scale(1.15)" color="#0D9488"><use href="#p-folder"/><use href="#p-sym-cpu"/></g>
+    <text x="16" y="132" font-size="12.5" font-weight="600" fill="#F1F5F9">Kernel C++</text>
+    <text x="16" y="150" font-size="10.5" fill="#7D899E">Teal Preciso</text>
+  </g>
+  <g transform="translate(402,494)">
+    <rect width="172" height="168" rx="8" fill="#161A26" stroke="#262D40"/>
+    <text x="158" y="22" font-size="10" fill="#7D899E" text-anchor="end">#F472B6</text>
+    <g transform="translate(45,38) scale(1.15)" color="#DB2777"><use href="#p-folder"/><use href="#p-sym-layers"/></g>
+    <text x="16" y="132" font-size="12.5" font-weight="600" fill="#F1F5F9">Vectores</text>
+    <text x="16" y="150" font-size="10.5" fill="#7D899E">Magenta</text>
+  </g>
+  <g transform="translate(588,494)">
+    <rect width="172" height="168" rx="8" fill="#161A26" stroke="#262D40"/>
+    <text x="158" y="22" font-size="10" fill="#7D899E" text-anchor="end">#94A3B8</text>
+    <g transform="translate(45,38) scale(1.15)" color="#475569"><use href="#p-folder"/><use href="#p-sym-git"/></g>
+    <text x="16" y="132" font-size="12.5" font-weight="600" fill="#F1F5F9">Repositorios</text>
+    <text x="16" y="150" font-size="10.5" fill="#7D899E">Acero Oscuro</text>
+  </g>
+
+  <line x1="780" y1="72" x2="780" y2="700" stroke="#252B3D"/>
+
+  <!-- Right Precision Inspector -->
+  <text x="800" y="100" font-size="11" font-weight="700" letter-spacing="1" fill="#94A3B8">INSPECTOR DE PRECISIÓN</text>
+
+  <!-- Blueprint Preview Box -->
+  <rect x="800" y="114" width="320" height="190" rx="10" fill="#0B0E15" stroke="#283045"/>
+  <line x1="960" y1="114" x2="960" y2="304" stroke="#1E2536" stroke-dasharray="4 4"/>
+  <line x1="800" y1="209" x2="1120" y2="209" stroke="#1E2536" stroke-dasharray="4 4"/>
+  <g transform="translate(881,148) scale(2.2)" color="#8B5CF6">
+    <use href="#p-folder"/>
+    <use href="#p-sym-cube"/>
+  </g>
+  <text x="814" y="290" font-size="10.5" fill="#64748B">256 × 256 px</text>
+  <text x="1106" y="290" font-size="10.5" font-weight="600" fill="#A78BFA" text-anchor="end">SVG → ICO</text>
+
+  <text x="800" y="334" font-size="16" font-weight="700" fill="#F8FAFC">Núcleo 3D</text>
+  <text x="800" y="354" font-size="12" fill="#A78BFA">#8B5CF6 · Lavanda Estudio</text>
+
+  <!-- 8-Color Studio Palette -->
+  <text x="800" y="386" font-size="11.5" font-weight="600" fill="#CBD5E1">Espectro de acento</text>
+  <rect x="800" y="398" width="32" height="32" rx="6" fill="#8B5CF6" stroke="#FFFFFF" stroke-width="1.8"/>
+  <rect x="841" y="398" width="32" height="32" rx="6" fill="#6366F1"/>
+  <rect x="882" y="398" width="32" height="32" rx="6" fill="#0284C7"/>
+  <rect x="923" y="398" width="32" height="32" rx="6" fill="#10B981"/>
+  <rect x="964" y="398" width="32" height="32" rx="6" fill="#D97706"/>
+  <rect x="1005" y="398" width="32" height="32" rx="6" fill="#E11D48"/>
+  <rect x="1046" y="398" width="32" height="32" rx="6" fill="#DB2777"/>
+  <rect x="1087" y="398" width="32" height="32" rx="6" fill="#475569"/>
+
+  <!-- Symbol Selector -->
+  <text x="800" y="458" font-size="11.5" font-weight="600" fill="#CBD5E1">Símbolo vectorial</text>
+  <rect x="800" y="470" width="56" height="40" rx="6" fill="#231D38" stroke="#A78BFA"/>
+  <text x="828" y="494" font-size="11" font-weight="600" fill="#DDD6FE" text-anchor="middle">Cubo</text>
+  <rect x="866" y="470" width="56" height="40" rx="6" fill="#171C28" stroke="#283045"/>
+  <text x="894" y="494" font-size="11" fill="#94A3B8" text-anchor="middle">CPU</text>
+  <rect x="932" y="470" width="56" height="40" rx="6" fill="#171C28" stroke="#283045"/>
+  <text x="960" y="494" font-size="11" fill="#94A3B8" text-anchor="middle">Datos</text>
+  <rect x="998" y="470" width="56" height="40" rx="6" fill="#171C28" stroke="#283045"/>
+  <text x="1026" y="494" font-size="11" fill="#94A3B8" text-anchor="middle">Git</text>
+  <rect x="1064" y="470" width="56" height="40" rx="6" fill="#171C28" stroke="#283045"/>
+  <text x="1092" y="494" font-size="11" fill="#94A3B8" text-anchor="middle">Rayo</text>
+
+  <!-- Precision Readouts -->
+  <rect x="800" y="532" width="320" height="66" rx="8" fill="#151925" stroke="#262D40"/>
+  <text x="816" y="556" font-size="11.5" fill="#94A3B8">Radio de esquina</text>
+  <text x="1104" y="556" font-size="11.5" font-weight="600" fill="#E2E8F0" text-anchor="end">8 px</text>
+  <text x="816" y="580" font-size="11.5" fill="#94A3B8">Contraste de símbolo</text>
+  <text x="1104" y="580" font-size="11.5" font-weight="600" fill="#C4B5FD" text-anchor="end">94%</text>
+
+  <!-- CTA Buttons -->
+  <rect x="800" y="624" width="210" height="42" rx="8" fill="#8B5CF6"/>
+  <text x="905" y="649" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">Aplicar icono</text>
+  <rect x="1020" y="624" width="100" height="42" rx="8" fill="#1B202E" stroke="#303850"/>
+  <text x="1070" y="649" font-size="12" font-weight="600" fill="#E2E8F0" text-anchor="middle">Copiar HEX</text>
+</svg>
+

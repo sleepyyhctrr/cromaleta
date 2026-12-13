@@ -18,8 +18,23 @@ public static class ShellIcon
         [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 80)] public string Type;
     }
 
+    [ComImport, Guid("46EB5926-582E-4017-9FDF-E8998DAA0950"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+    private interface IImageList
+    {
+        int Add(nint hbmImage, nint hbmMask, ref int pi);
+        int ReplaceIcon(int i, nint hicon, ref int pi);
+        int SetOverlayImage(int iImage, int iOverlay);
+        int Replace(int i, nint hbmImage, nint hbmMask);
+        int AddMasked(nint hbmImage, int crMask, ref int pi);
+        int Draw(nint pimldp);
+        int Remove(int i);
+        int GetIcon(int i, int flags, out nint picon);
+    }
+
     [DllImport("shell32.dll", CharSet = CharSet.Unicode)]
     private static extern nuint SHGetFileInfoW(string path, uint attr, out FileInfo info, uint size, uint flags);
+    [DllImport("shell32.dll")]
+    private static extern int SHGetImageList(int iImageList, ref Guid riid, out IImageList ppv);
     [DllImport("user32.dll")] private static extern bool DestroyIcon(nint icon);
 
     public static BitmapSource Read(string folder)
@@ -33,5 +48,31 @@ public static class ShellIcon
             return src;
         }
         finally { DestroyIcon(info.Icon); }
+    }
+
+    public static BitmapSource ReadHighRes(string path)
+    {
+        if (SHGetFileInfoW(path, 0, out var info, (uint)Marshal.SizeOf<FileInfo>(), 0x4000) != 0)
+        {
+            var iid = new Guid("46EB5926-582E-4017-9FDF-E8998DAA0950");
+            foreach (int listKind in new[] { 4, 2 }) // SHIL_JUMBO (256), SHIL_EXTRALARGE (48)
+            {
+                if (SHGetImageList(listKind, ref iid, out var list) == 0 && list.GetIcon(info.Index, 1, out nint icon) == 0 && icon != 0)
+                {
+                    try
+                    {
+                        var src = Imaging.CreateBitmapSourceFromHIcon(icon, Int32Rect.Empty, BitmapSizeOptions.FromEmptyOptions());
+                        src.Freeze();
+                        return src;
+                    }
+                    finally
+                    {
+                        DestroyIcon(icon);
+                        Marshal.ReleaseComObject(list);
+                    }
+                }
+            }
+        }
+        return Read(path);
     }
 }

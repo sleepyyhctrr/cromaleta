@@ -120,10 +120,12 @@ internal partial class MainWindow
         panel.Children.Add(Gap(ActionButton(L("Previsualizar reglas", "Preview rules"), "\uE945", () => Apply(true), true), 0, 15));
     }
     const string MenuKey = @"Software\Classes\Directory\shell\Cromaleta";
+    const string QuickMenuKey = @"Software\Classes\Directory\shell\CromaletaQuick";
     void ChangeContextMenu(bool enable)
     {
         string exe = Environment.ProcessPath!;
         string command = "\"" + exe + "\" \"%1\"";
+        string quickCommand = "\"" + exe + "\" --quick \"%1\"";
         using (var existing = Registry.CurrentUser.OpenSubKey(MenuKey))
             if (enable && existing != null) throw new IOException(L("La entrada ya existe.", "Entry already exists."));
         using (var key = Registry.CurrentUser.OpenSubKey(MenuKey + @"\command"))
@@ -133,11 +135,20 @@ internal partial class MainWindow
             using var k = Registry.CurrentUser.CreateSubKey(MenuKey);
             k.SetValue("", "Cromaleta"); k.SetValue("Icon", "\"" + exe + "\",0");
             using var sub = k.CreateSubKey("command"); sub.SetValue("", command);
+            using var qk = Registry.CurrentUser.CreateSubKey(QuickMenuKey);
+            qk.SetValue("", "Cromaleta · Quick Paint"); qk.SetValue("Icon", "\"" + exe + "\",0");
+            using var qsub = qk.CreateSubKey("command"); qsub.SetValue("", quickCommand);
         }
         else
         {
             Registry.CurrentUser.DeleteSubKey(MenuKey + @"\command", false);
             Registry.CurrentUser.DeleteSubKey(MenuKey, false);
+            using var qkey = Registry.CurrentUser.OpenSubKey(QuickMenuKey + @"\command");
+            if (qkey == null || (string?)qkey.GetValue("") == quickCommand)
+            {
+                Registry.CurrentUser.DeleteSubKey(QuickMenuKey + @"\command", false);
+                Registry.CurrentUser.DeleteSubKey(QuickMenuKey, false);
+            }
         }
         BuildPage();
     }
@@ -151,29 +162,67 @@ internal partial class MainWindow
         panel.Children.Add(Heading(L("Explorador de Windows", "File Explorer")));
         using var entry = Registry.CurrentUser.OpenSubKey(MenuKey + @"\command");
         var enabled = entry != null;
-        panel.Children.Add(Body(L("Añade un acceso en «Mostrar más opciones» solo para este usuario. Quítalo aquí antes de mover el ejecutable.",
-            "Adds an item to Show more options for the current user. Remove it here before moving the executable.")));
+        panel.Children.Add(Body(L("Añade «Cromaleta» y «Cromaleta · Quick Paint» en «Mostrar más opciones» solo para este usuario. Quítalo aquí antes de mover el ejecutable.",
+            "Adds «Cromaleta» and «Cromaleta · Quick Paint» under Show more options for the current user. Remove it here before moving the executable.")));
         panel.Children.Add(Gap(ActionButton(enabled ? L("Quitar acceso", "Remove shortcut") : L("Añadir acceso", "Add shortcut"), "\uE8B7", () => ChangeContextMenu(!enabled)), 0, 8));
         panel.Children.Add(Heading(L("Datos y copias locales", "Local data and backups")));
-        panel.Children.Add(Body(L("Los iconos viajan con la carpeta. Conserva los archivos del historial para restaurar los originales. La copia contiene rutas privadas.",
-            "Icons travel with folders. Keep history files to restore originals. Backups include private paths.")));
+        panel.Children.Add(Body(Journal.IsPortable
+            ? L("Modo portable activo (portable.flag detectado). Preferencias e historial se guardan en la carpeta data junto al ejecutable.",
+                "Portable mode active (portable.flag detected). Preferences and history are stored in the data folder next to the executable.")
+            : L("Los iconos viajan con la carpeta. Conserva el historial para restaurar originales. Para modo 100 % portable en USB, crea un archivo vacío «portable.flag» junto a Cromaleta.exe.",
+                "Icons travel with folders. Keep history files to restore originals. For 100% USB portable mode, place an empty «portable.flag» file next to Cromaleta.exe.")));
         panel.Children.Add(Gap(ActionButton(L("Guardar copia", "Save backup"), "\uE74E", Backup), 0, 10));
         panel.Children.Add(Gap(ActionButton(L("Abrir datos locales", "Open local data"), "\uE8B7", () => Process.Start(new ProcessStartInfo(vm.Engine.History.Root) { UseShellExecute = true })), 0, 7));
-        panel.Children.Add(Heading("Cromaleta   ·   0.1.0"));
-        panel.Children.Add(Body(L("Local y sin telemetría. El enlace de versiones es opcional, se abre en el navegador y no se consulta automáticamente.",
-            "Local, no telemetry. The optional release link opens in the browser and is never checked automatically.")));
+        panel.Children.Add(Heading($"Cromaleta   ·   {UpdateChecker.CurrentVersion}" + (Journal.IsPortable ? L("   ·   Portable", "   ·   Portable") : "")));
+        panel.Children.Add(Body(L("Local y sin telemetría. Comprobar versiones y abrir Releases son acciones 100 % manuales.",
+            "Local, no telemetry. Checking for updates and opening Releases are 100% manual actions.")));
         var repo = Field(vm.Prefs.Releases ?? "", "GitHub · owner/repo", s =>
         {
-            if (s != "" && !System.Text.RegularExpressions.Regex.IsMatch(s, @"\A[a-zA-Z0-9_-]+/[a-zA-Z0-9_-]+\z")) throw new FormatException("owner/repo");
+            if (s != "" && !UpdateChecker.IsValidRepo(s)) throw new FormatException("owner/repo");
             vm.Prefs.Releases = s; vm.Save();
         });
         panel.Children.Add(Gap(T(L("Repositorio GitHub (propietario/proyecto)", "GitHub repository (owner/project)"), 12, "Muted"), 0, 10));
-        panel.Children.Add(Gap(Split(repo, Gap(ActionButton("Releases", "\uE8A7", () =>
+        var checkBtn = ActionButton(L("Comprobar versión", "Check updates"), "\uE72C", () => CheckForUpdates());
+        var openBtn = ActionButton("Releases", "\uE8A7", () =>
         {
             var path = vm.Prefs.Releases;
             if (string.IsNullOrEmpty(path)) { Alert(L("Configura primero un repositorio publicado.", "Set a published repository first.")); return; }
             Process.Start(new ProcessStartInfo($"https://github.com/{path}/releases/latest") { UseShellExecute = true });
-        }), 9)), 0, 5));
+        });
+        panel.Children.Add(Gap(Split(repo, Gap(H(checkBtn, Gap(openBtn, 8)), 9)), 0, 5));
+    }
+    async void CheckForUpdates()
+    {
+        var path = vm.Prefs.Releases;
+        if (string.IsNullOrEmpty(path) || !UpdateChecker.IsValidRepo(path))
+        {
+            Alert(L("Configura primero un repositorio válido (propietario/proyecto).", "Set a valid repository first (owner/project)."), true);
+            return;
+        }
+        var token = Begin(L("Consultando última versión en GitHub…", "Checking latest release on GitHub…"), out _);
+        try
+        {
+            var info = await UpdateChecker.CheckAsync(path, token);
+            End();
+            var content = Stack(
+                T(info.IsNewer
+                    ? L($"Nueva versión disponible: {info.Tag}", $"New version available: {info.Tag}")
+                    : L($"Estás al día (v{UpdateChecker.CurrentVersion} · última {info.Tag})", $"You are up to date (v{UpdateChecker.CurrentVersion} · latest {info.Tag})"),
+                    15, info.IsNewer ? "Accent" : "Good", true));
+            if (!string.IsNullOrWhiteSpace(info.Notes))
+                content.Children.Add(Gap(Body(info.Notes), 0, 10));
+            Modal(L("Versiones", "Updates"), content,
+                () => { Dismiss(); Process.Start(new ProcessStartInfo(info.Url) { UseShellExecute = true }); },
+                L("Abrir en GitHub", "Open on GitHub"), 520);
+        }
+        catch (OperationCanceledException) { }
+        catch (Exception ex)
+        {
+            End();
+            vm.Engine.History.Log(ex);
+            Alert(L("No se pudo consultar GitHub: ", "Could not check GitHub: ") + ex.Message, true);
+        }
+        finally { if (busy) End(); }
     }
     void Backup()
     {

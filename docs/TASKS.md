@@ -13,4 +13,5 @@
 |5 · QA local y optimización|Codex y Antigravity|Release x64|42 pruebas superadas, microbenchmarks en Studio.QA --bench y verificación del recorrido en NTFS. Ver QA.md|
 |5 · QA externa|Laboratorio sin asignar|Medios de prueba y permiso de sincronización|Pendiente. Criterios en handoffs/COMPATIBILITY.md|
 |6 · Distribución privada|Codex|Pruebas|Instalador y ZIP con hashes. Prueba aislada del ciclo de instalación y retirada|
-|6 · Publicación|Propietario y Antigravity|Autorización confirmada|Repositorio público `sleepyyhctrr/cromaleta`, CI en GitHub Actions y release v0.1.0 sin firma digital|
+|6 · Publicación|Propietario y Antigravity|Autorización confirmada|Repositorio público `sleepyyhctrr/cromaleta`, CI en GitHub Actions y release v0.1.0 publicada|
+|7 · v0.2.0 Visual Power|Antigravity|v0.1.0 en main|Cover Art, Auto-carátulas (+ CLI), Quick Paint, Simulador Explorer, modo portable `portable.flag` y comprobador manual de Releases. 45/45 pruebas + QA + paquetes|

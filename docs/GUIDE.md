@@ -10,7 +10,9 @@ En **Silueta**, cambia pestaña y hoja. El contorno personalizado se expresa en 
 
 Arrastra la pestaña en horizontal o el frente en vertical en el lienzo central. En Geometría por panel elige Frontal o Posterior. Puedes ajustar su inclinación, las cuatro esquinas por separado y el bisel. Un contorno personalizado se rige por su propia ruta. Usa Añadir forma para incorporar hasta ocho figuras repartidas entre ambos paneles. Elige la operación de recorte, unión, relieve o grabado y modifica posición, tamaño y giro. Si una forma trasera queda oculta, muévela hacia la pestaña o desactiva la hoja interior.
 
-En **Capas**, el primer elemento de la lista se pinta encima. Elige uno y arrástralo sobre el lienzo. Puedes ocultar un elemento con el ojo o ajustar posición, giro, tamaño y opacidad. Para un monograma, oculta el símbolo y escribe hasta diez unidades de texto en la capa Texto. Confirma con Intro. La apariencia de los emojis depende de las fuentes locales. Importar una imagen oculta el símbolo para evitar solapamientos. La opción de reemplazo usa la imagen como base.
+En **Capas**, el primer elemento de la lista se pinta encima. Elige uno y arrástralo sobre el lienzo. Puedes ocultar un elemento con el ojo o ajustar posición, giro, tamaño y opacidad. Para un monograma, oculta el símbolo y escribe hasta diez unidades de texto en la capa Texto. Confirma con Intro. La apariencia de los emojis depende de las fuentes locales. Importar una imagen oculta el símbolo para evitar solapamientos. **Carátula en el frente** recorta la imagen dentro del panel frontal manteniendo el acabado y el tintado automático de la pestaña; **Reemplazar carpeta** usa la imagen completa como icono.
+
+En **Mis carpetas**, usa **Auto-carátulas** para detectar automáticamente imágenes de portada (`cover`, `poster`, `folder`, etc.) o iconos de ejecutables por carpeta y asignarlos antes de confirmar el lote. Pulsa `Ctrl Q` (o ejecuta `Cromaleta.exe --quick <carpeta>`) para abrir **Quick Paint**, una paleta compacta de 1 clic con deshacer inmediato. Pulsa `Ctrl P` para abrir el **simulador de Windows 11 Explorer** en modo claro y oscuro.
 
 Guarda una copia con Ctrl S. En Presets usa el menú de tres puntos para duplicar, exportar o quitar un diseño. El formato .cromapack es JSON e incorpora los gráficos importados como PNG. Importa hasta 256 diseños en una biblioteca de 32 MiB. No compartas arte que no tengas derecho a distribuir.
 
@@ -47,6 +49,8 @@ También se admiten photos, docs, music, finance, code y other. La categoría se
 |Ctrl I|Importar imagen|
 |Ctrl S|Guardar preset|
 |Ctrl Z, Ctrl Y|Deshacer y rehacer la edición|
+|Ctrl P|Vista previa y simulador de Windows 11 Explorer|
+|Ctrl Q|Abrir Quick Paint sobre la carpeta seleccionada|
 |Ctrl Intro|Revisar el lote antes de aplicar|
 |Escape|Cerrar diálogo o cancelar entre destinos|
 
@@ -61,9 +65,10 @@ $demo = [IO.Directory]::CreateTempSubdirectory("Cromaleta-demo-").FullName
 ./cromactl.exe plan $demo
 ./cromactl.exe apply camera $demo
 ./cromactl.exe apply camera $demo --yes
+./cromactl.exe cover $demo --recursive --yes
 ./cromactl.exe history
 ```
 
 El primer apply solo muestra la propuesta. Con --yes se modifica el destino y aparece el identificador de operación. Para deshacer, usa `./cromactl.exe undo GUID --yes` sustituyendo GUID por ese identificador. Se admite --recursive con plan o apply y más de una ruta absoluta. Si la planificación emite errores, la CLI no inicia el lote. El código de salida 0 indica éxito, 1 un error general y 2 incidencias de planificación, errores parciales o cancelación de la escritura.
 
-Para probar sin biblioteca persistente, `./cromactl.exe verify` utiliza un directorio temporal exclusivo. Guarda allí el icono y las imágenes de antes, después y restauración. Los ajustes y diarios ordinarios se guardan bajo `%LOCALAPPDATA%\Cromaleta`. No borres ese directorio mientras necesites recuperar iconos anteriores.
+Para probar sin biblioteca persistente, `./cromactl.exe verify` utiliza un directorio temporal exclusivo. Guarda allí el icono y las imágenes de antes, después y restauración. Los ajustes y diarios ordinarios se guardan bajo `%LOCALAPPDATA%\Cromaleta` (o en `./data` junto al ejecutable si existe un archivo vacío `portable.flag`). No borres ese directorio mientras necesites recuperar iconos anteriores.

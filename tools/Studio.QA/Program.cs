@@ -128,6 +128,30 @@ internal static class Program
             var restored = new Workspace(new Journal(w.Engine.History.Root));
             if (restored.Prefs.Rules.Count != 1 || restored.Prefs.Presets.Count != 1) throw new Exception("Preferences");
             Console.WriteLine("OK · smart rules, presets, persistence");
+            // Verify UpdateChecker SemVer & URL safety offline
+            if (!UpdateChecker.IsNewerVersion("0.2.0", "v0.3.0") || UpdateChecker.IsNewerVersion("0.2.0", "v0.2.0") || UpdateChecker.IsNewerVersion("0.2.0", "v0.1.9"))
+                throw new Exception("UpdateChecker semver");
+            var parsed = UpdateChecker.ParseRelease("""{"tag_name":"v0.3.0","name":"Cromaleta 0.3.0","html_url":"https://github.com/sleepyyhctrr/cromaleta/releases/tag/v0.3.0","body":"Notes"}""", "sleepyyhctrr/cromaleta", "0.2.0");
+            if (!parsed.IsNewer || parsed.Tag != "v0.3.0") throw new Exception("UpdateChecker parse");
+            try
+            {
+                UpdateChecker.ParseRelease("""{"tag_name":"v0.3.0","html_url":"https://evil.example/release"}""", "sleepyyhctrr/cromaleta", "0.2.0");
+                throw new Exception("UpdateChecker accepted foreign URL");
+            }
+            catch (InvalidDataException) { }
+            // Verify Explorer Simulator preview modal
+            Click("Comparar y ver tamaños"); Snapshot("preview"); Click("Cerrar");
+            // Verify Auto-covers + Quick Paint on a temp cover folder
+            string coverDir = Directory.CreateDirectory(Path.Combine(temp, "Película")).FullName;
+            File.WriteAllBytes(Path.Combine(coverDir, "cover.png"), Painter.Png(Painter.Draw(Catalog.All[2], 128)));
+            var quick = new QuickWindow(w, coverDir, null, false) { Left = -3800, Top = 30, ShowInTaskbar = false, ShowActivated = false };
+            quick.Show(); Wait(180);
+            var qvis = (FrameworkElement)quick.Content;
+            var qbmp = new RenderTargetBitmap((int)qvis.ActualWidth, (int)qvis.ActualHeight, 96, 96, PixelFormats.Pbgra32);
+            qbmp.Render(qvis);
+            File.WriteAllBytes(Path.Combine(output, "quick.png"), Painter.Png(qbmp));
+            quick.Close();
+            Console.WriteLine("OK · Explorer simulator, Quick Paint, updater safety");
             var group = Directory.CreateDirectory(Path.Combine(temp, "Batch"));
             for (int i = 0; i < 50; i++) Directory.CreateDirectory(Path.Combine(group.FullName, i.ToString("D2")));
             var icon = Painter.Ico(Catalog.All[0]);

@@ -265,6 +265,8 @@ internal partial class MainWindow : Window
             case KeyCode.F: Navigate(2); searchBox?.Focus(); break;
             case KeyCode.Z: Step(false); break;
             case KeyCode.Y: Step(true); break;
+            case KeyCode.P: Compare(); break;
+            case KeyCode.Q: OpenQuickPaint(); break;
             case KeyCode.Enter: Apply(false); break;
             default: return;
         }
@@ -281,7 +283,9 @@ internal partial class MainWindow : Window
         var rows = Stack();
         var items = Pages.Select((label, i) => (label, "", (Action)(() => Navigate(i)))).ToList();
         items.AddRange([(L("Elegir carpetas","Choose folders"),"Ctrl O",PickFolders),(L("Importar imagen","Import image"),"Ctrl I",()=>Import()),
-            (L("Guardar preset","Save preset"),"Ctrl S",SavePreset),(L("Aplicar","Apply"),"Ctrl ↵",()=>Apply(false)),
+            (L("Guardar preset","Save preset"),"Ctrl S",SavePreset),(L("Vista previa / Explorer","Preview / Explorer"),"Ctrl P",Compare),
+            ("Quick Paint","Ctrl Q",OpenQuickPaint),(L("Auto-carátulas","Auto-covers"),"",AutoCovers),
+            (L("Aplicar","Apply"),"Ctrl ↵",()=>Apply(false)),
             (L("Deshacer edición","Undo edit"),"Ctrl Z",()=>Step(false)),(L("Rehacer edición","Redo edit"),"Ctrl Y",()=>Step(true))]);
         void Filter()
         {
@@ -295,5 +299,12 @@ internal partial class MainWindow : Window
         input.TextChanged += (_, _) => Filter();
         input.KeyDown += (_, e) => { if (e.Key == KeyCode.Enter && rows.Children.Count > 0) ((Button)rows.Children[0]).RaiseEvent(new RoutedEventArgs(Button.ClickEvent)); };
         Filter(); Modal(L("Comandos", "Commands"), Stack(Gap(input, 0, 0, 0, 10), rows)); input.Focus();
+    }
+    void OpenQuickPaint()
+    {
+        if (Selected.Length == 0) { PickFolders(); if (Selected.Length == 0) return; }
+        var quick = new QuickWindow(vm, Selected[0], null, false) { Owner = this };
+        quick.Closed += (_, _) => { if (page == 6) BuildPage(); };
+        quick.ShowDialog();
     }
 }

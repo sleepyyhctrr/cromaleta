@@ -172,7 +172,7 @@ public static class Painter
             foreach (var layer in d.Order)
             {
                 var p = d.Positions[(int)layer];
-                if (!p.Visible || (layer == Layer.Image && d.FullImage)) continue;
+                if (!p.Visible || (layer == Layer.Image && (d.FullImage || d.CoverArt))) continue;
                 dc.PushOpacity(p.Opacity);
                 dc.PushTransform(new TranslateTransform(p.X + (layer == Layer.Badge ? 201 : 128), p.Y + (layer == Layer.Badge ? 193 : 151)));
                 dc.PushTransform(new RotateTransform(p.Angle));
@@ -267,6 +267,24 @@ public static class Painter
         fill.GradientStops.Add(new GradientStop(b, 1));
         dc.DrawGeometry(fill, null, front);
         dc.PushClip(front);
+        if (d.CoverArt && d.Image != null)
+        {
+            var p = d.Positions[(int)Layer.Image];
+            if (p.Visible)
+            {
+                var cover = SafeImage.LoadPng(d.Image);
+                var bounds = front.Bounds;
+                double scale = Math.Max(bounds.Width / cover.PixelWidth, bounds.Height / cover.PixelHeight);
+                double w = cover.PixelWidth * scale, h = cover.PixelHeight * scale;
+                double cx = bounds.X + bounds.Width / 2, cy = bounds.Y + bounds.Height / 2;
+                dc.PushOpacity(p.Opacity);
+                dc.PushTransform(new TranslateTransform(cx + p.X, cy + p.Y));
+                dc.PushTransform(new RotateTransform(p.Angle));
+                dc.PushTransform(new ScaleTransform(p.Scale, p.Scale));
+                dc.DrawImage(cover, new Rect(-w / 2, -h / 2, w, h));
+                dc.Pop(); dc.Pop(); dc.Pop(); dc.Pop();
+            }
+        }
         if (d.Finish != Finish.Matte)
         {
             var shine = Fade(Color.FromArgb(120, 255, 255, 255), Color.FromArgb(0, 255, 255, 255));

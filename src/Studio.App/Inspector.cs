@@ -254,22 +254,78 @@ internal partial class MainWindow
     void Compare()
     {
         var panel = Stack();
-        var row = new WrapPanel();
-        foreach (var n in new[] { 16, 24, 32, 48, 64, 128, 256 })
-        {
-            var size = T(n + " px", 12, "Muted"); size.TextAlignment = TextAlignment.Center;
-            var sample = Stack(Pic(Painter.Draw(D, n), n), Gap(size, 0, 5)); sample.VerticalAlignment = VerticalAlignment.Bottom;
-            row.Children.Add(Gap(sample, 6, 0, 6, 14));
-        }
+        var active = Selected.Length > 0 ? vm.Assigned.GetValueOrDefault(Selected[0], D) : D;
+        var folderLabel = Selected.Length > 0 ? Path.GetFileName(Selected[0]) : active.Title(En);
+
         if (Selected.Length > 0)
         {
             var path = Selected[0];
             var before = ShellIcon.Read(path);
-            panel.Children.Add(H(Pic(before, 52), Gap(I("\uE72A", 16, "Muted"), 14, 0, 14), Pic(Painter.Draw(vm.Assigned.GetValueOrDefault(path, D), 64), 52), Gap(T(Path.GetFileName(path)), 16)));
+            panel.Children.Add(H(Pic(before, 52), Gap(I("\uE72A", 16, "Muted"), 14, 0, 14), Pic(Painter.Draw(active, 64), 52), Gap(T(folderLabel, 14, "Text", true), 16)));
             panel.Children.Add(RuleLine());
+        }
+
+        // Windows 11 Explorer Simulator
+        bool darkSim = App.Dark;
+        var simHost = new Border { CornerRadius = new CornerRadius(10), BorderBrush = C("Line"), BorderThickness = new Thickness(1), Padding = new Thickness(14), Margin = M(0, 6, 0, 12) };
+        var toggleHost = Box(null, "Field", 2, true, 7);
+        var bmp96 = Painter.Draw(active, 128);
+        var bmp48 = Painter.Draw(active, 48);
+        var bmp24 = Painter.Draw(active, 24);
+        var bmp16 = Painter.Draw(active, 16);
+        void RenderExplorerSim()
+        {
+            toggleHost.Child = Tabs(En ? ["Explorer Dark", "Explorer Light"] : ["Explorador oscuro", "Explorador claro"], darkSim ? 0 : 1, i => { darkSim = i == 0; RenderExplorerSim(); });
+            var bg = new SolidColorBrush(ColorsEx.Parse(darkSim ? "#191919" : "#FFFFFF"));
+            var headerBg = new SolidColorBrush(ColorsEx.Parse(darkSim ? "#202020" : "#F3F3F3"));
+            var hoverBg = new SolidColorBrush(ColorsEx.Parse(darkSim ? "#2B2B2B" : "#E8F3FF"));
+            var fg = new SolidColorBrush(ColorsEx.Parse(darkSim ? "#F3F3F3" : "#1A1A1A"));
+            var sub = new SolidColorBrush(ColorsEx.Parse(darkSim ? "#A6A6A6" : "#5F5F5F"));
+            simHost.Background = bg;
+
+            TextBlock Txt(string s, double sz, bool muted = false) => new() { Text = s, FontSize = sz, Foreground = muted ? sub : fg, TextTrimming = TextTrimming.CharacterEllipsis, VerticalAlignment = VerticalAlignment.Center };
+
+            var xl = Stack(Pic(bmp96, 86), Gap(Txt(folderLabel, 12), 0, 4));
+            xl.Width = 104; xl.HorizontalAlignment = HorizontalAlignment.Center;
+            ((TextBlock)xl.Children[1]).TextAlignment = TextAlignment.Center;
+            var xlCard = new Border { Background = hoverBg, CornerRadius = new CornerRadius(6), Padding = new Thickness(8, 6, 8, 6), Child = xl };
+
+            var med = Stack(Pic(bmp48, 48), Gap(Txt(folderLabel, 11.5), 0, 4));
+            med.Width = 84; med.VerticalAlignment = VerticalAlignment.Bottom;
+            ((TextBlock)med.Children[1]).TextAlignment = TextAlignment.Center;
+
+            var listRow = H(Pic(bmp24, 24), Gap(Txt(folderLabel, 12), 8));
+            listRow.Margin = M(0, 0, 0, 8);
+
+            var detailsHeader = new Border { Background = headerBg, CornerRadius = new CornerRadius(4), Padding = new Thickness(8, 4, 8, 4), Margin = M(0, 0, 0, 4) };
+            detailsHeader.Child = Split(Txt(L("Nombre", "Name"), 11, true), Txt(L("Tipo", "Type"), 11, true));
+            var detailsRow = new Border { Background = hoverBg, CornerRadius = new CornerRadius(4), Padding = new Thickness(8, 5, 8, 5) };
+            detailsRow.Child = Split(H(Pic(bmp16, 16), Gap(Txt(folderLabel, 12), 8)), Txt(L("Carpeta de archivos", "File folder"), 11, true));
+
+            var rightCol = Stack(Gap(Txt(L("Lista (24 px)", "List (24 px)"), 10.5, true), 0, 0, 0, 4), listRow, Gap(Txt(L("Detalles (16 px)", "Details (16 px)"), 10.5, true), 0, 2, 0, 4), detailsHeader, detailsRow);
+            rightCol.MinWidth = 240;
+
+            var rowSim = new DockPanel();
+            var leftIcons = H(xlCard, Gap(med, 14));
+            DockPanel.SetDock(leftIcons, Dock.Left);
+            rowSim.Children.Add(leftIcons);
+            rowSim.Children.Add(Gap(rightCol, 18));
+            simHost.Child = rowSim;
+        }
+        RenderExplorerSim();
+        panel.Children.Add(Split(T(L("Simulador de Windows 11 Explorer", "Windows 11 Explorer simulator"), 13, "Text", true), toggleHost));
+        panel.Children.Add(simHost);
+
+        panel.Children.Add(T(L("Resoluciones del archivo ICO", "ICO resolutions"), 12, "Muted", true));
+        var row = new WrapPanel { Margin = M(0, 8, 0, 0) };
+        foreach (var n in new[] { 16, 24, 32, 48, 64, 128, 256 })
+        {
+            var size = T(n + " px", 11.5, "Muted"); size.TextAlignment = TextAlignment.Center;
+            var sample = Stack(Pic(Painter.Draw(active, n), Math.Min(n, 128)), Gap(size, 0, 5)); sample.VerticalAlignment = VerticalAlignment.Bottom;
+            row.Children.Add(Gap(sample, 6, 0, 6, 12));
         }
         panel.Children.Add(row);
         panel.Children.Add(H(ActionButton("PNG", "\uE74E", () => Export(false)), Gap(ActionButton("ICO", "\uE74E", () => Export(true)), 10)));
-        Modal(L("Vista previa", "Preview"), panel, null, null, 620);
+        Modal(L("Vista previa", "Preview"), panel, null, null, 680);
     }
 }

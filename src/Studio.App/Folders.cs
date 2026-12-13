@@ -63,7 +63,9 @@ internal partial class MainWindow
                 var row = Split(Split(H(check, Gap(icon, 0, 0, 12)), name, Dock.Left), H(style, remove));
                 panel.Children.Add(Gap(Box(row), 0, 0, 0, 8));
             }
-            panel.Children.Add(Gap(ActionButton(L("Comparar antes y después", "Compare before and after"), "\uE740", Compare), 0, 4));
+            panel.Children.Add(Gap(H(
+                ActionButton(L("Auto-carátulas", "Auto-covers"), "\uE91B", AutoCovers),
+                Gap(ActionButton(L("Comparar antes y después", "Compare before and after"), "\uE740", Compare), 8)), 0, 4));
         }
         var entries = vm.Engine.History.List().Where(e => e.State == Phase.Applied).DistinctBy(e => e.Folder, StringComparer.OrdinalIgnoreCase).ToList();
         if (entries.Count > 0)
@@ -74,6 +76,42 @@ internal partial class MainWindow
         }
     }
 
+    async void AutoCovers()
+    {
+        if (busy) return;
+        if (Selected.Length == 0) { PickFolders(); if (Selected.Length == 0) return; }
+        var folders = Selected;
+        var recursive = vm.Recursive;
+        var template = D;
+        var token = Begin(L("Buscando carátulas…", "Scanning covers…"), out var bar);
+        try
+        {
+            var targets = await Task.Run(() => vm.Engine.Plan(folders, recursive, token), token);
+            var valid = targets.Where(t => t.Error == null).ToArray();
+            bar.IsIndeterminate = false;
+            bar.Maximum = Math.Max(1, valid.Length);
+            int found = 0;
+            foreach (var t in valid)
+            {
+                if (token.IsCancellationRequested) break;
+                var match = CoverScanner.Detect(t.Folder, template, true);
+                if (match != null)
+                {
+                    vm.Assigned[match.Folder] = match.Style;
+                    found++;
+                }
+                bar.Value++;
+                await Dispatcher.Yield(DispatcherPriority.Background);
+            }
+            End();
+            BuildPage();
+            BuildInspector();
+            if (found > 0) Alert(L($"{found} carátulas detectadas · pulsa Aplicar para revisar", $"{found} covers detected · click Apply to review"));
+            else Alert(L("No se encontraron imágenes ni ejecutables en las carpetas seleccionadas.", "No cover images or executables found in selected folders."), true);
+        }
+        catch (OperationCanceledException) { }
+        finally { if (busy) End(); }
+    }
     record Proposed(Target Target, Design? Style);
     async void Apply(bool rules)
     {
@@ -100,7 +138,8 @@ internal partial class MainWindow
                     int depth = t.Folder[parent.Length..].Count(c => c == '\\');
                     try
                     {
-                        Design? style = rules ? ruleset.FirstOrDefault(r => r.Matches(t.Folder, depth))?.Style : assignments.GetValueOrDefault(parent, defaultDesign);
+                        Design? style = rules ? ruleset.FirstOrDefault(r => r.Matches(t.Folder, depth))?.Style
+                            : assignments.GetValueOrDefault(t.Folder) ?? assignments.GetValueOrDefault(parent, defaultDesign);
                         candidates.Add(new(t, style));
                     }
                     catch (Exception ex) { candidates.Add(new(t with { Error = ex.Message }, null)); }

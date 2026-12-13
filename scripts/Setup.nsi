@@ -4,17 +4,18 @@ RequestExecutionLevel user
 !include "LogicLib.nsh"
 !include "FileFunc.nsh"
 Name "Cromaleta"
-OutFile "Cromaleta-0.1.0-win-x64-Setup.exe"
+OutFile "Cromaleta-0.2.0-win-x64-Setup.exe"
 InstallDir "$LOCALAPPDATA\Programs\Cromaleta"
 SetCompressor /SOLID zlib
 !define MUI_ICON "Brand.ico"
 !define MUI_UNICON "Brand.ico"
 !define UNKEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\Cromaleta"
 !define CTX "Software\Classes\Directory\shell\Cromaleta"
-VIProductVersion "0.1.0.0"
+!define CTXQUICK "Software\Classes\Directory\shell\CromaletaQuick"
+VIProductVersion "0.2.0.0"
 VIAddVersionKey "ProductName" "Cromaleta"
 VIAddVersionKey "FileDescription" "Cromaleta Setup"
-VIAddVersionKey "FileVersion" "0.1.0"
+VIAddVersionKey "FileVersion" "0.2.0"
 VIAddVersionKey "LegalCopyright" "Cromaleta contributors"
 !insertmacro MUI_PAGE_WELCOME
 !insertmacro MUI_PAGE_INSTFILES
@@ -60,7 +61,7 @@ Section
   StrCmp $isolated "yes" complete
   CreateShortcut "$SMPROGRAMS\Cromaleta.lnk" "$INSTDIR\Cromaleta.exe"
   WriteRegStr HKCU "${UNKEY}" "DisplayName" "Cromaleta"
-  WriteRegStr HKCU "${UNKEY}" "DisplayVersion" "0.1.0"
+  WriteRegStr HKCU "${UNKEY}" "DisplayVersion" "0.2.0"
   WriteRegStr HKCU "${UNKEY}" "Publisher" "Cromaleta contributors"
   WriteRegStr HKCU "${UNKEY}" "DisplayIcon" "$INSTDIR\Cromaleta.exe"
   WriteRegStr HKCU "${UNKEY}" "UninstallString" '"$INSTDIR\Uninstall.exe"'
@@ -79,9 +80,14 @@ Section "Uninstall"
     DeleteRegKey HKCU "${UNKEY}"
     Delete "$SMPROGRAMS\Cromaleta.lnk"
     ReadRegStr $R0 HKCU "${CTX}\command" ""
-    StrCmp $R0 '"$INSTDIR\Cromaleta.exe" "%1"' 0 files
+    StrCmp $R0 '"$INSTDIR\Cromaleta.exe" "%1"' 0 quickcheck
       DeleteRegKey HKCU "${CTX}\command"
       DeleteRegKey /ifempty HKCU "${CTX}"
+    quickcheck:
+    ReadRegStr $R0 HKCU "${CTXQUICK}\command" ""
+    StrCmp $R0 '"$INSTDIR\Cromaleta.exe" --quick "%1"' 0 files
+      DeleteRegKey HKCU "${CTXQUICK}\command"
+      DeleteRegKey /ifempty HKCU "${CTXQUICK}"
   files:
   !include "remove-files.nsh"
   Delete "$INSTDIR\Uninstall.exe"

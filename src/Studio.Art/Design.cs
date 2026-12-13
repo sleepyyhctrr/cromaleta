@@ -42,12 +42,33 @@ public record Design
     public double Edge { get; init; } = 5;
     public bool Paper { get; init; } = true;
     public bool FullImage { get; init; }
+    public bool CoverArt { get; init; }
     public string Label { get; init; } = "";
     public string Badge { get; init; } = "";
     public byte[]? Image { get; init; }
     public Layer[] Order { get; init; } = [Layer.Symbol, Layer.Text, Layer.Image, Layer.Badge];
     public Placement[] Positions { get; init; } = [new(), new(), new(), new()];
     public string Title(bool en) => en ? English : Name;
+
+    public Design WithCover(byte[] png, bool autoTint = true)
+    {
+        SafeImage.LoadPng(png);
+        var pos = Positions.ToArray();
+        pos[(int)Layer.Symbol] = pos[(int)Layer.Symbol] with { Visible = false };
+        pos[(int)Layer.Image] = new();
+        var next = this with { Image = png, CoverArt = true, FullImage = false, Positions = pos };
+        if (!autoTint) return next;
+        var palette = SafeImage.Palette(png);
+        if (palette.Length == 0) return next;
+        var primary = ColorsEx.Parse(palette[0]);
+        return next with
+        {
+            Color = ColorsEx.Hex(ColorsEx.Mix(primary, Colors.White, .22)),
+            End = ColorsEx.Hex(ColorsEx.Mix(primary, Colors.Black, .24)),
+            Middle = null,
+            Finish = Finish == Finish.Matte ? Finish.Satin : Finish
+        };
+    }
 
     public Design Validate()
     {

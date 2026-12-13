@@ -15,7 +15,7 @@ internal class Preferences
     public List<string> Favorites { get; set; } = [];
     public List<Design> Presets { get; set; } = [];
     public List<Rule> Rules { get; set; } = [];
-    public string? Releases { get; set; }
+    public string? Releases { get; set; } = UpdateChecker.DefaultRepository;
 }
 
 // Design objects are immutable snapshots. Undo never touches a real folder.

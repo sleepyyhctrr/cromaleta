@@ -40,6 +40,7 @@ internal static class Program
                 cromactl list | verify | history | export <id> <new.png|new.ico>
                 cromactl plan <absolute-folder>... [--recursive]
                 cromactl apply <id> <absolute-folder>... [--recursive] [--yes]
+                cromactl cover <absolute-folder>... [--recursive] [--yes]
                 cromactl undo <operation-guid> --yes
                 """);
                 return 0;
@@ -53,10 +54,28 @@ internal static class Program
             }
             if (args is ["undo", var guid, "--yes"]) { engine.Undo(Guid.Parse(guid)); return 0; }
             bool apply = args[0] == "apply";
-            if ((!apply && args[0] != "plan") || args.Length < (apply ? 3 : 2)) throw new ArgumentException("--help");
+            bool cover = args[0] == "cover";
+            if ((!apply && !cover && args[0] != "plan") || args.Length < (apply ? 3 : 2)) throw new ArgumentException("--help");
             using var cancel = new CancellationTokenSource();
             Console.CancelKeyPress += (_, e) => { e.Cancel = true; cancel.Cancel(); };
             var targets = engine.Plan(args.Skip(apply ? 2 : 1).Where(a => a is not ("--recursive" or "--yes")), args.Contains("--recursive"), cancel.Token);
+            if (cover)
+            {
+                if (targets.Count == 0 || targets.Any(t => t.Error != null))
+                {
+                    foreach (var t in targets) Console.WriteLine($"{t.Error ?? "OK"}  {t.Folder}");
+                    return 2;
+                }
+                var matches = CoverScanner.Scan(targets.Select(t => t.Folder), Catalog.All[0], true, cancel.Token);
+                foreach (var m in matches) Console.WriteLine($"COVER  {Path.GetFileName(m.SourceFile)}  ->  {m.Folder}");
+                if (matches.Count == 0) { Console.WriteLine("No covers found"); return 0; }
+                if (!args.Contains("--yes")) { Console.WriteLine("Preview only"); return 0; }
+                var byFolder = targets.ToDictionary(t => t.Folder, StringComparer.OrdinalIgnoreCase);
+                var coverJobs = matches.Select(m => new Job(m.Folder, m.Style.Name, Painter.Ico(m.Style), byFolder[m.Folder].Revision)).ToList();
+                var coverResults = engine.ApplyAsync(coverJobs, null, cancel.Token).GetAwaiter().GetResult();
+                foreach (var r in coverResults) Console.WriteLine($"{r.Record?.Id.ToString() ?? r.Error}  {r.Folder}");
+                return coverResults.Count == coverJobs.Count && coverResults.All(r => r.Error == null) ? 0 : 2;
+            }
             foreach (var t in targets) Console.WriteLine($"{t.Error ?? (t.HasIni ? "INI" : "OK")}  {t.Folder}");
             if (targets.Count == 0 || targets.Any(t => t.Error != null)) return 2;
             if (!apply || !args.Contains("--yes")) { Console.WriteLine("Preview only"); return 0; }

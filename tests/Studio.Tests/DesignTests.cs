@@ -135,4 +135,54 @@ public sealed class DesignTests : IDisposable
             return 0;
         });
     }
+
+    [Fact]
+    public void CoverArtModeAndAutoTintProduceDistinctIcons()
+    {
+        EngineTests.Sta(() =>
+        {
+            var svg = Path.Combine(temp, "cover.svg");
+            File.WriteAllText(svg, "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect x='0' y='0' width='24' height='24' fill='#2080E0'/></svg>");
+            var png = SafeImage.Import(svg);
+            var baseDesign = Catalog.All[0];
+            var coverDesign = baseDesign.WithCover(png, true).Validate();
+            Assert.True(coverDesign.CoverArt);
+            Assert.False(coverDesign.FullImage);
+            Assert.False(coverDesign.Positions[(int)Layer.Symbol].Visible);
+            Assert.NotEqual(baseDesign.Color, coverDesign.Color);
+            var roundtrip = JsonSerializer.Deserialize<Design>(JsonSerializer.Serialize(coverDesign))!.Validate();
+            Assert.True(roundtrip.CoverArt);
+            var hBase = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(Painter.Png(Painter.Draw(baseDesign, 128))));
+            var hCover = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(Painter.Png(Painter.Draw(roundtrip, 128))));
+            var hFull = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(Painter.Png(Painter.Draw(roundtrip with { FullImage = true, CoverArt = false }, 128))));
+            Assert.NotEqual(hBase, hCover);
+            Assert.NotEqual(hCover, hFull);
+            Assert.True(Painter.Ico(roundtrip).Length > 1000);
+            return 0;
+        });
+    }
+
+    [Fact]
+    public void CoverScannerPrioritizesCoverFilesAndSkipsHiddenOrInternalIcons()
+    {
+        EngineTests.Sta(() =>
+        {
+            var dir1 = Directory.CreateDirectory(Path.Combine(temp, "Album")).FullName;
+            var dir2 = Directory.CreateDirectory(Path.Combine(temp, "EmptyDir")).FullName;
+            var redPng = Painter.Png(Painter.Draw(Catalog.All[2], 128));
+            var bluePng = Painter.Png(Painter.Draw(Catalog.All[1], 128));
+            File.WriteAllBytes(Path.Combine(dir1, "random.png"), bluePng);
+            File.WriteAllBytes(Path.Combine(dir1, "cover.png"), redPng);
+            var hiddenIco = Path.Combine(dir2, "cm-00000000000000000000000000000000.ico");
+            File.WriteAllBytes(hiddenIco, Painter.Ico(Catalog.All[0]));
+            File.SetAttributes(hiddenIco, FileAttributes.Hidden);
+            Assert.EndsWith("cover.png", CoverScanner.FindCoverSource(dir1), StringComparison.OrdinalIgnoreCase);
+            Assert.Null(CoverScanner.FindCoverSource(dir2));
+            var matches = CoverScanner.Scan([dir1, dir2], Catalog.All[0], true, TestContext.Current.CancellationToken);
+            var match = Assert.Single(matches);
+            Assert.Equal(dir1, match.Folder);
+            Assert.True(match.Style.CoverArt);
+            return 0;
+        });
+    }
 }

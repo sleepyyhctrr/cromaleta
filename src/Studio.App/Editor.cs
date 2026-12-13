@@ -153,8 +153,13 @@ internal partial class MainWindow
                         Add(Body(L("Hasta 10 caracteres o emojis. Pulsa Intro para confirmar.", "Up to 10 characters or emoji. Press Enter to commit.")));
                         Pair(label, ActionButton(D.Ink, "\uE790", () => ColorPicker(D.Ink, v => Edit(D with { Ink = v })))); break;
                     case Layer.Image:
-                        Pair(ActionButton(L("Importar", "Import"), "\uE8B5", () => Import()), B(L("Quitar", "Clear"), () => Edit(D with { Image = null, FullImage = false }), null, "Field"));
-                        if (D.Image != null) Add(Gap(Check(L("Reemplazar carpeta", "Replace folder"), D.FullImage, v => Edit(D with { FullImage = v })), 0, 12));
+                        Pair(ActionButton(L("Importar", "Import"), "\uE8B5", () => Import()), B(L("Quitar", "Clear"), () => Edit(D with { Image = null, FullImage = false, CoverArt = false }), null, "Field"));
+                        if (D.Image != null)
+                        {
+                            Add(Gap(Check(L("Carátula en el frente", "Front cover art"), D.CoverArt, v => Edit(D with { CoverArt = v, FullImage = false })), 0, 12));
+                            Add(Gap(Check(L("Reemplazar carpeta", "Replace folder"), D.FullImage, v => Edit(D with { FullImage = v, CoverArt = false })), 0, 8));
+                            Add(Gap(ActionButton(L("Tintar carpeta desde imagen", "Tint folder from image"), "\uE790", () => Edit(D.WithCover(D.Image!, true))), 0, 10));
+                        }
                         if (D.FullImage) return;
                         break;
                 }

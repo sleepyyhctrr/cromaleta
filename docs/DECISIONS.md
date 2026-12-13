@@ -12,4 +12,5 @@
 |2026-12-13|Software WPF y carga diferida|La primera prueba gráfica ocupó unos 550 MiB. El modo software redujo esa cifra a unos 153 MiB en el mismo equipo|
 |2026-12-13|NSIS por usuario y ZIP autónomo|Instalación sin administrador, eliminación con lista de archivos, sin tareas programadas. Actualizar el runtime al reconstruir|
 |2026-12-13|Optimizar sobre .NET 10 / WPF sin migrar a Rust|Los cuellos de botella medidos eran asignaciones puntuales y reconstrucción de vistas; corregirlos redujo asignaciones hasta un 99 % conservando seguridad, pruebas y empaquetado|
-|2026-12-13|Publicación pública autorizada en `sleepyyhctrr/cromaleta`|El propietario autorizó repositorio público y lanzamiento 0.1.0 sin firma digital, manteniendo documentados los límites de QA externa|
+|2026-12-13|Publicación pública autorizada en `sleepyyhctrr/cromaleta`|El propietario autorizó repositorio público y lanzamientos sin firma digital, manteniendo documentados los límites de QA externa|
+|2026-12-13|v0.2.0: Cover Art, Quick Paint, portátil `portable.flag` y actualizaciones manuales|Comprobar versiones y aplicar carátulas siempre requieren acción explícita del usuario; `Studio.Core` permanece sin red|

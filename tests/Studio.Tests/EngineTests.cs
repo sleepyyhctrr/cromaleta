@@ -196,6 +196,21 @@ public sealed class EngineTests : IDisposable
     }
 
     [Fact]
+    public void PortableMarkerSwitchesDefaultDataRoot()
+    {
+        var appDir = Directory.CreateDirectory(Path.Combine(root, "portable-app")).FullName;
+        var localApp = Path.Combine(root, "local-app");
+        Assert.False(Journal.IsPortableDirectory(appDir));
+        Assert.Equal(Path.Combine(localApp, "Cromaleta"), Journal.ResolveDefaultRoot(appDir, localApp));
+        File.WriteAllText(Path.Combine(appDir, Journal.PortableMarker), "");
+        Assert.True(Journal.IsPortableDirectory(appDir));
+        var resolved = Journal.ResolveDefaultRoot(appDir, localApp);
+        Assert.Equal(Path.Combine(appDir, "data"), resolved);
+        var portableJournal = new Journal(resolved);
+        Assert.True(Directory.Exists(portableJournal.Root));
+    }
+
+    [Fact]
     public void JournalCacheTracksUpdatesAndTampering()
     {
         var e = engine.Apply(new(folder, "A", icon));

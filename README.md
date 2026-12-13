@@ -10,10 +10,10 @@
 
 ## Instalar
 
-Versión **0.1.0** para Windows 11 x64 disponible en [GitHub Releases](https://github.com/sleepyyhctrr/cromaleta/releases) (y compilable en local en **artifacts**).
+Versión **0.2.0** para Windows 11 x64 disponible en [GitHub Releases](https://github.com/sleepyyhctrr/cromaleta/releases) (y compilable en local en **artifacts**).
 
-- **Instalador**. Ejecuta `Cromaleta-0.1.0-win-x64-Setup.exe`. Instala para el usuario actual, sin elevación. Cierra la aplicación antes de desinstalar desde Aplicaciones instaladas.
-- **Portable**. Extrae `Cromaleta-0.1.0-win-x64-Portable.zip` en una carpeta nueva. Abre `Cromaleta.exe` desde el directorio extraído. Incluye la CLI y el runtime de .NET. Las preferencias y el historial se mantienen en el perfil local.
+- **Instalador**. Ejecuta `Cromaleta-0.2.0-win-x64-Setup.exe`. Instala para el usuario actual, sin elevación. Cierra la aplicación antes de desinstalar desde Aplicaciones instaladas.
+- **Portable**. Extrae `Cromaleta-0.2.0-win-x64-Portable.zip` en una carpeta nueva. Abre `Cromaleta.exe` desde el directorio extraído. Incluye la CLI y el runtime de .NET. Para modo 100 % portable en USB, crea un archivo vacío `portable.flag` junto a `Cromaleta.exe` y los datos se guardarán en `./data`.
 - Comprueba los SHA-256 con `Get-FileHash` y `SHA256SUMS.txt`. Los paquetes actuales carecen de firma digital. Verifica siempre su procedencia.
 
 ## Primer cambio
@@ -28,12 +28,13 @@ La aplicación guarda un pequeño ICO oculto dentro de cada destino y modifica s
 ## Herramientas
 
 - Colecciones, favoritos, presets editables y packs locales. Las composiciones usan símbolos vectoriales propios.
-- Colores HEX, RGB y HSL, gradientes de dos o tres puntos, texturas, acabados, luces, sombras y formas. Símbolos, texto, emojis, insignias e imágenes en capas.
-- Entrada PNG, JPG, ICO y [SVG restringido](docs/ARCHITECTURE.md). Salida PNG de 512 px e ICO de 16, 24, 32, 48, 64, 128 y 256 px.
+- Colores HEX, RGB y HSL, gradientes de dos o tres puntos, texturas, acabados, luces, sombras y formas. Símbolos, texto, emojis, insignias, imágenes en capas y **modo Carátula (Cover Art)** recortado en el panel frontal con tintado automático.
+- **Auto-carátulas en lote** (detecta `cover`/`poster`/`folder` o el icono de `.exe` por subcarpeta, en la app y vía `cromactl cover`) y **Quick Paint** (`--quick <carpeta>` o `Ctrl+Q`) para aplicar favoritos en 1 clic.
+- **Simulador real de Windows 11 Explorer** (claro/oscuro en 16, 24, 48 y 96 px), entrada PNG, JPG, ICO y [SVG restringido](docs/ARCHITECTURE.md), y salida PNG de 512 px e ICO de 7 resoluciones (16–256 px).
 - Selección múltiple, recursión opcional, diseños fijados por carpeta y reglas bajo demanda. Copias de metadatos y restauración en orden inverso.
-- Español e inglés, tema claro, oscuro o de sistema, buscador de comandos y menú clásico de Explorer opcional.
+- Español e inglés, tema claro, oscuro o de sistema, buscador de comandos, menú contextual opcional (Estudio + Quick Paint), modo portable `portable.flag` y comprobador manual de versiones en Ajustes.
 
-Sin cuentas, suscripciones, anuncios, telemetría ni agente residente. La única salida a la web se inicia expresamente desde Ajustes tras indicar un repositorio de versiones.
+Sin cuentas, suscripciones, anuncios, telemetría ni agente residente. La única salida a la web se inicia expresamente desde Ajustes al pulsar Comprobar versión o Releases.
 
 ![Recorrido de la interfaz real](docs/images/demo.gif)
 
@@ -43,6 +44,7 @@ Sin cuentas, suscripciones, anuncios, telemetría ni agente residente. La única
 ![Editor](docs/images/editor.png)
 ![Capas](docs/images/layers.png)
 ![Escala compacta en inglés](docs/images/small.png)
+![Quick Paint](docs/images/quick.png)
 
 </details>
 
@@ -69,6 +71,6 @@ La primera restauración requiere acceso a NuGet o una caché completa. El progr
 
 ## Estado
 
-Publicado en abierto en [sleepyyhctrr/cromaleta](https://github.com/sleepyyhctrr/cromaleta) bajo licencia MIT. La validación local cubre NTFS, 42 pruebas automatizadas, microbenchmarks y la Shell de Windows. La matriz externa de USB, sincronización, accesibilidad y DPI sigue abierta. El modelado admite hasta ocho formas entre ambos paneles. El proyecto no afirma paridad completa con todas las variantes de editores comerciales.
+Publicado en abierto en [sleepyyhctrr/cromaleta](https://github.com/sleepyyhctrr/cromaleta) bajo licencia MIT. La validación local cubre NTFS, 45 pruebas automatizadas, microbenchmarks y la Shell de Windows. La matriz externa de USB, sincronización, accesibilidad y DPI sigue abierta. El modelado admite hasta ocho formas entre ambos paneles. El proyecto no afirma paridad completa con todas las variantes de editores comerciales.
 
 [Investigación independiente](docs/RESEARCH.md) · [Contribuir](CONTRIBUTING.md) · [Créditos](THIRD_PARTY.md) · [Cambios](CHANGELOG.md)

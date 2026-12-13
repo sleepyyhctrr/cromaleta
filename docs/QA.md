@@ -1,4 +1,4 @@
-# Verificación local · 0.1.0
+# Verificación local · 0.2.0
 
 **Entorno medido.** Windows 11 x64, compilación 26300, volumen local NTFS, SDK 10.0.405, .NET y Windows Desktop 10.0.16. Solo se utilizaron directorios de prueba nuevos bajo el directorio temporal para personalizar carpetas. Los resultados son locales y no predicen el rendimiento en otro equipo.
 
@@ -7,14 +7,14 @@
 |Área|Evidencia|Resultado|
 |---|---|---|
 |Compilador y dependencias|Restauración bloqueada y build Release con advertencias tratadas como errores|0 errores, 0 advertencias|
-|Pruebas automatizadas|xUnit v3 sobre Microsoft.Testing.Platform|42 correctas, ninguna omitida|
+|Pruebas automatizadas|xUnit v3 sobre Microsoft.Testing.Platform|45 correctas, ninguna omitida|
 |Metadatos|UTF-8 con y sin BOM, Unicode, UTF-16LE, comentarios y otras secciones, claves heredadas, sección duplicada, NUL, entrada ilegible|Se conservan los datos no relacionados o se rechaza la operación|
 |Integridad|Comparación byte a byte, dos aplicaciones sucesivas, conflicto externo con icono e INI, archivo bloqueado y solo lectura, enlaces físicos, junction de un ancestro, rutas largas|Restauración en orden inverso o rechazo seguro|
 |Fallo y concurrencia|Registro Pending simulado tras escritura, cambio posterior al plan, cancelación después del primer destino, lote con error parcial|Restauración tras reabrir el diario, omisión del conflicto y conservación de éxitos|
 |Renderizado|64 hashes de miniatura distintos y lectura de los siete cuadros ICO con WIC. Paneles con cuatro modos geométricos, acabados y texturas|Correcto|
 |Importación|PNG, JPEG, SVG estático, ICO, serialización JSON, rechazo de DTD, eventos, imágenes externas, referencias URL y tamaños inválidos|Correcto para los casos cubiertos|
 |Reglas|Nombre, expresión regular, ruta, profundidad, extensión, categoría y carpeta .git|Correcto|
-|Interfaz|Ventana WPF con Dispatcher real. Selección de diseños, edición de ángulo y posición, caras, deshacer y rehacer, guardado y relectura de presets, regla, confirmación, aplicación y retorno desde Historial|Correcto. Se comprueba que las imágenes visibles estén cargadas|
+|Interfaz|Ventana WPF con Dispatcher real. Selección de diseños, edición de ángulo y posición, caras, deshacer y rehacer, guardado y relectura de presets, regla, confirmación, aplicación y retorno desde Historial. Simulador de Windows 11 Explorer, Quick Paint y validación offline de `UpdateChecker`|Correcto. Se comprueba que las imágenes visibles estén cargadas|
 |Shell|SHGetFileInfoW antes y después en un directorio con Unicode. Tras deshacer se volvió a leer el mismo PNG y no quedó ningún archivo en el destino vacío|Correcto. Véanse [las tres imágenes](RESEARCH.md)|
 |Distribución|ZIP extraído y setup en modo aislado. Inicio WPF mediante --smoke-test, verificación de CLI, desinstalación y archivo centinela|Correcto en el entorno local|
 

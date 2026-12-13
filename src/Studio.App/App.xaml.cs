@@ -18,6 +18,26 @@ public partial class App : Application
             RenderOptions.ProcessRenderMode = System.Windows.Interop.RenderMode.SoftwareOnly;
             var studio = new Workspace(smoke ? new Journal(Directory.CreateTempSubdirectory("Cromaleta-package-").FullName) : new Journal());
             Theme(studio.Prefs.Theme);
+            if (!smoke && e.Args is ["--quick", var quickFolder])
+            {
+                QuickWindow? quick = null;
+                quick = new QuickWindow(studio, quickFolder, path =>
+                {
+                    var full = new MainWindow(studio);
+                    MainWindow = full;
+                    full.Show();
+                    full.AddFolders([path]);
+                });
+                MainWindow = quick;
+                DispatcherUnhandledException += (_, args) =>
+                {
+                    studio.Engine.History.Log(args.Exception);
+                    MessageBox.Show(args.Exception.Message, "Cromaleta", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    args.Handled = true;
+                };
+                quick.Show();
+                return;
+            }
             var view = new MainWindow(studio);
             MainWindow = view;
             DispatcherUnhandledException += (_, args) =>

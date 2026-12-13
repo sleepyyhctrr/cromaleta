@@ -15,7 +15,17 @@ public sealed record Entry(Guid Id, Guid Batch, DateTimeOffset Time, string Fold
 
 public sealed class Journal
 {
-    public static string DefaultRoot => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Cromaleta");
+    public const string PortableMarker = "portable.flag";
+    public static bool IsPortableDirectory(string baseDir)
+    {
+        if (string.IsNullOrWhiteSpace(baseDir)) return false;
+        string marker = Path.Combine(baseDir, PortableMarker);
+        return File.Exists(marker) && !File.GetAttributes(marker).HasFlag(FileAttributes.ReparsePoint);
+    }
+    public static string ResolveDefaultRoot(string baseDir, string localAppData) =>
+        IsPortableDirectory(baseDir) ? Path.Combine(baseDir, "data") : Path.Combine(localAppData, "Cromaleta");
+    public static bool IsPortable => IsPortableDirectory(AppContext.BaseDirectory);
+    public static string DefaultRoot => ResolveDefaultRoot(AppContext.BaseDirectory, Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData));
     public string Root { get; }
     private readonly ConcurrentDictionary<Guid, (long WriteTicks, long Length, Entry Entry)> cache = new();
     public Journal(string? root = null)

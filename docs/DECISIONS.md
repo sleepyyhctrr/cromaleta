@@ -1,0 +1,14 @@
+# Registro de decisiones
+
+|Fecha|Acuerdo|Motivo y consecuencia|
+|---|---|---|
+|2026-12-13|Cromaleta, nombre de trabajo|El nombre propuesto coincide con productos existentes. Revisar identidad antes de publicación|
+|2026-12-13|.NET 10 LTS y WPF|Los mismos vectores alimentan vista previa y exportación. La publicación x64 incluye el runtime|
+|2026-12-13|Prism y variante clara|Inspector estable, controles compactos, superficie neutra para evaluar color y símbolo|
+|2026-12-13|Rutas relativas y diario local por GUID|El icono viaja con la carpeta. La recuperación exige conservar el diario y la ubicación original|
+|2026-12-13|Rechazar ambigüedad y repetir validación|Un INI ilegible, modificado desde la vista previa o con secciones duplicadas se debe revisar manualmente|
+|2026-12-13|Conservar iconos previos|Un icono propio anterior sigue respaldando el siguiente paso de deshacer. No se limpia mientras siga referenciado|
+|2026-12-13|Confirmación antes de cada lote|La cancelación se atiende entre carpetas y no revierte automáticamente los éxitos anteriores|
+|2026-12-13|Software WPF y carga diferida|La primera prueba gráfica ocupó unos 550 MiB. El modo software redujo esa cifra a unos 153 MiB en el mismo equipo|
+|2026-12-13|NSIS por usuario y ZIP autónomo|Instalación sin administrador, eliminación con lista de archivos, sin tareas programadas. Actualizar el runtime al reconstruir|
+|2026-12-13|Publicación pendiente de autorización|No hay repositorio remoto ni destino oficial de actualizaciones configurado|

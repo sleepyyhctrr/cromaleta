@@ -1,10 +1,16 @@
-# Seguimiento
-|Entrega|Responsable|Depende de|Aceptación|Estado|
-|---|---|---|---|---|
-|Investigación y arquitectura|Codex|Equipo local|Fuentes y límites trazables|En curso|
-|Motor|Codex|.NET 10|Shell y restauración en temporales|En curso|
-|Pruebas INI|Copilot + Codex|Contrato WithIcon|Pruebas xUnit ejecutadas|Propuesta recibida|
-|Conceptos|Antigravity|Brief original|Tres mockups evaluados|Encargado|
-|Interfaz|Codex|Conceptos y motor|Flujos conectados y capturas|Pendiente|
-|Reglas y lotes|Codex|Motor|Confirmación y cancelación|Pendiente|
-|Distribución|Codex|QA|Portable, instalación y desinstalación verificadas|Pendiente|
+# Registro compartido
+
+|Entrega|Responsable|Depende de|Aceptación y estado|
+|---|---|---|---|
+|0 · Entorno, referencia, colisión de nombre|Codex|Material público|Consultadas ficha, cinco imágenes, publicaciones y alternativas de stack. Sin prueba del binario ajeno|
+|0 · Direcciones de producto|Antigravity y Codex|Brief limpio|Tres SVG revisados y documentados. Elegida Prism|
+|1 · Metadatos y protección|Codex|Win32|ICO real reconocido por Shell y restauración exacta en temporales. Revisado por Antigravity|
+|1 · Pruebas INI|Copilot, integración Codex|Contrato WithIcon|Casos adaptados y ejecutados. Corregido el fallo de BOM|
+|2 · Ventana, navegación y temas|Codex|Conceptos y motor|Recorrido automatizado de la ventana y capturas reales en dos tamaños|
+|3 · Catálogo y editor|Codex|Vectores y WIC|64 miniaturas distintas por hash, 7 niveles ICO, 4 formatos de entrada, capas y packs. Caras y esquinas independientes, ocho formas. Sin comprobación exhaustiva frente al binario comercial|
+|4 · Reglas y CLI|Codex|Plan confirmado|Seis tipos de regla, previsualización, historial y restauración comprobados|
+|4 · Menú y versiones|Codex|HKCU y destino de publicación|Controles implementados. Pendiente ensayo del menú en cuenta desechable y repositorio oficial|
+|5 · QA local|Codex|Release x64|41 pruebas superadas y verificación del recorrido en NTFS. Ver QA.md|
+|5 · QA externa|Laboratorio sin asignar|Medios de prueba y permiso de sincronización|Pendiente. Criterios en handoffs/COMPATIBILITY.md|
+|6 · Distribución privada|Codex|Pruebas|Instalador y ZIP con hashes. Prueba aislada del ciclo de instalación y retirada|
+|6 · Publicación|Propietario|Autorización y revisión de marca|Pendiente. No hay repositorio público ni release creada|

@@ -1,0 +1,52 @@
+#requires -Version 7.0
+param([string]$Compiler = "$PSScriptRoot\..\.tools\nsis\Bin\makensis.exe")
+$ErrorActionPreference='Stop'
+$env:DOTNET_CLI_TELEMETRY_OPTOUT='1'
+Push-Location (Resolve-Path "$PSScriptRoot\..")
+try {
+    $out = Join-Path $PWD 'artifacts'
+    $stage = Join-Path $out ("package-" + [guid]::NewGuid().ToString('N'))
+    $payload = Join-Path $stage 'payload'
+    New-Item $payload -ItemType Directory -Force | Out-Null
+    foreach ($project in 'Studio.App','Studio.Cli') {
+        dotnet publish "src/$project" -c Release -r win-x64 --self-contained true "-p:SatelliteResourceLanguages=es" -o $payload
+        if ($LASTEXITCODE) {throw "publish $project"}
+    }
+    $compilerFile = (Resolve-Path $Compiler).Path
+    $nsis = Split-Path (Split-Path $compilerFile)
+    $cache = (dotnet nuget locals global-packages --list).Split(': ',2)[1]
+    $runtime = (Get-Content "$payload/Cromaleta.runtimeconfig.json" -Raw | ConvertFrom-Json).runtimeOptions.includedFrameworks
+    New-Item "$payload/licenses" -ItemType Directory | Out-Null
+    foreach ($fx in $runtime) {
+        $base = Join-Path $cache ($fx.name.ToLowerInvariant()+'.runtime.win-x64\'+$fx.version)
+        foreach ($notice in Get-ChildItem $base -File | Where-Object Name -Match '^(license|third-party-notices)(\.txt)?$') {
+            Copy-Item $notice.FullName "$payload/licenses/$($fx.name)-$($notice.Name)"
+        }
+    }
+    if ((Get-ChildItem "$payload/licenses").Count -lt 3) { throw 'Missing runtime licenses' }
+    Copy-Item "$nsis/COPYING" "$payload/licenses/NSIS.txt"
+    Copy-Item LICENSE,THIRD_PARTY.md "$payload"
+    Copy-Item 'src/Studio.App/Brand.ico','scripts/Setup.nsi' $stage
+    $remove = @(
+        foreach ($file in Get-ChildItem $payload -Recurse -File) {
+            'Delete "$INSTDIR\' + [IO.Path]::GetRelativePath($payload,$file.FullName) + '"'
+        }
+        foreach ($dir in Get-ChildItem $payload -Recurse -Directory | Sort-Object FullName -Descending) {
+            'RMDir "$INSTDIR\' + [IO.Path]::GetRelativePath($payload,$dir.FullName) + '"'
+        }
+    )
+    $remove | Set-Content "$stage/remove-files.nsh" -Encoding utf8BOM
+    & $compilerFile /V2 "$stage/Setup.nsi"
+    if ($LASTEXITCODE) { throw 'NSIS build failed' }
+    $setup='Cromaleta-0.1.0-win-x64-Setup.exe'
+    $archive='Cromaleta-0.1.0-win-x64-Portable.zip'
+    Copy-Item "$stage/$setup" "$out/$setup" -Force
+    [IO.Compression.ZipFile]::CreateFromDirectory($payload,"$stage/$archive")
+    Copy-Item "$stage/$archive" "$out/$archive" -Force
+    Get-FileHash "$out/$archive","$out/$setup" | ForEach-Object {
+        "$($_.Hash.ToLowerInvariant())  $([IO.Path]::GetFileName($_.Path))"
+    } | Set-Content "$out/SHA256SUMS.txt" -Encoding ascii
+    dotnet restore | Out-Null
+    if ($LASTEXITCODE) {throw 'Restore solution lock files'}
+    Get-Content "$out/SHA256SUMS.txt"
+} finally { Pop-Location }

@@ -1,0 +1,69 @@
+# Guía de uso
+
+## Diseñar
+
+La biblioteca filtra por nombre en cualquiera de los dos idiomas, identificador de símbolo, colección y valor hexadecimal. Pasa el puntero por una miniatura para marcarla con el corazón. El botón de lápiz abre el estudio. La flecha diagonal compara el resultado con el icono que devuelve Windows para la primera carpeta elegida.
+
+En **Superficie**, abre una muestra de color y usa el campo HEX o los controles RGB y HSL. Activa el punto intermedio para crear una transición de tres colores. La paleta extraída de una imagen utiliza sus tonos predominantes con opacidad suficiente. Los acabados y texturas afectan al frente. Para un color sin reflejos selecciona Mate.
+
+En **Silueta**, cambia pestaña y hoja. El contorno personalizado se expresa en comandos geométricos de ruta sobre un espacio de 256 × 256. Por ejemplo, `M10 80 H246 V204 Q246 226 224 226 H32 Q10 226 10 204 Z`. El efecto de recorte abre la forma del símbolo en el panel frontal.
+
+Arrastra la pestaña en horizontal o el frente en vertical en el lienzo central. En Geometría por panel elige Frontal o Posterior. Puedes ajustar su inclinación, las cuatro esquinas por separado y el bisel. Un contorno personalizado se rige por su propia ruta. Usa Añadir forma para incorporar hasta ocho figuras repartidas entre ambos paneles. Elige la operación de recorte, unión, relieve o grabado y modifica posición, tamaño y giro. Si una forma trasera queda oculta, muévela hacia la pestaña o desactiva la hoja interior.
+
+En **Capas**, el primer elemento de la lista se pinta encima. Elige uno y arrástralo sobre el lienzo. Puedes ocultar un elemento con el ojo o ajustar posición, giro, tamaño y opacidad. Para un monograma, oculta el símbolo y escribe hasta diez unidades de texto en la capa Texto. Confirma con Intro. La apariencia de los emojis depende de las fuentes locales. Importar una imagen oculta el símbolo para evitar solapamientos. La opción de reemplazo usa la imagen como base.
+
+Guarda una copia con Ctrl S. En Presets usa el menú de tres puntos para duplicar, exportar o quitar un diseño. El formato .cromapack es JSON e incorpora los gráficos importados como PNG. Importa hasta 256 diseños en una biblioteca de 32 MiB. No compartas arte que no tengas derecho a distribuir.
+
+## Aplicar a varias carpetas
+
+Añade directorios con Ctrl O o arrastrándolos a la ventana. Selecciona un diseño en Biblioteca, vuelve a Mis carpetas y fija el diseño a una fila con el pin. Elige un segundo diseño para las filas sin fijar. Las subcarpetas heredan el diseño de la raíz seleccionada más cercana. El límite de planificación recursiva es de 10 000 directorios.
+
+La vista previa indica INI cuando existe configuración y señala ICO si ya hay una clave de icono. Comprueba los destinos antes de confirmar. Las omisiones se muestran junto a sus motivos. Escape interrumpe el trabajo entre carpetas. Los cambios completados aparecen en Historial. Para restaurar una carpeta personalizada varias veces, revierte primero el cambio más reciente.
+
+El icono tiene ruta relativa. El historial de recuperación utiliza también ubicación e identidad del directorio. Tras un traslado, devuelve la carpeta a su ruta original para deshacer. Evita moverla durante una operación. Si el Explorador tarda en mostrar el resultado, actualiza la vista con F5. No es necesario reiniciarlo.
+
+## Reglas
+
+Selecciona las carpetas en Mis carpetas y activa recursión si corresponde. Elige un diseño y crea una regla. El primer acierto tiene prioridad y la ejecución siempre es manual.
+
+|Criterio|Ejemplo|Interpretación|
+|---|---|---|
+|Nombre exacto|Projects|Ignora mayúsculas y minúsculas|
+|Expresión regular|^Facturas-[0-9]{4}$|Motor sin retroceso y tiempo limitado a 100 ms|
+|Ubicación|Ruta absoluta de la carpeta de proyectos|Incluye la propia carpeta y sus descendientes|
+|Profundidad|1|Hijos directos de la raíz elegida|
+|Extensión|jpg|Algún archivo del nivel actual con esa extensión|
+|Categoría|git|Repositorio con directorio .git|
+
+También se admiten photos, docs, music, finance, code y other. La categoría se infiere por el nombre y las extensiones más frecuentes en los primeros 2000 archivos del nivel. Se excluyen marcadores sin conexión y enlaces. Las reglas conservan una instantánea del diseño elegido al crearlas.
+
+## Atajos
+
+|Atajo|Acción|
+|---|---|
+|Ctrl K|Comandos|
+|Ctrl F|Buscar en Biblioteca|
+|Ctrl O|Abrir carpetas|
+|Ctrl I|Importar imagen|
+|Ctrl S|Guardar preset|
+|Ctrl Z, Ctrl Y|Deshacer y rehacer la edición|
+|Ctrl Intro|Revisar el lote antes de aplicar|
+|Escape|Cerrar diálogo o cancelar entre destinos|
+
+## CLI
+
+Ejecuta estos ejemplos desde el directorio portable extraído, en PowerShell 7. Los destinos se crean expresamente bajo la carpeta temporal.
+
+```powershell
+$demo = [IO.Directory]::CreateTempSubdirectory("Cromaleta-demo-").FullName
+./cromactl.exe list
+./cromactl.exe export camera (Join-Path $demo 'sample.ico')
+./cromactl.exe plan $demo
+./cromactl.exe apply camera $demo
+./cromactl.exe apply camera $demo --yes
+./cromactl.exe history
+```
+
+El primer apply solo muestra la propuesta. Con --yes se modifica el destino y aparece el identificador de operación. Para deshacer, usa `./cromactl.exe undo GUID --yes` sustituyendo GUID por ese identificador. Se admite --recursive con plan o apply y más de una ruta absoluta. Si la planificación emite errores, la CLI no inicia el lote. El código de salida 0 indica éxito, 1 un error general y 2 incidencias de planificación, errores parciales o cancelación de la escritura.
+
+Para probar sin biblioteca persistente, `./cromactl.exe verify` utiliza un directorio temporal exclusivo. Guarda allí el icono y las imágenes de antes, después y restauración. Los ajustes y diarios ordinarios se guardan bajo `%LOCALAPPDATA%\Cromaleta`. No borres ese directorio mientras necesites recuperar iconos anteriores.

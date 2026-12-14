@@ -288,7 +288,17 @@ internal static class Program
                 Console.WriteLine("OK · wheel, assets, tree, palette, global batch, two undos, suggested rules, EN / ES");
             }
             if (args is ["--v03"]) { Studio03(); return 0; }
+            void CheckWelcome(string action, string history)
+            {
+                var hint = Descendants<TextBlock>(window).Single(t => t.IsVisible &&
+                    t.Text.Contains(action, StringComparison.Ordinal) && t.Text.Contains(history, StringComparison.Ordinal));
+                if (!Buttons().Any(b => b.IsVisible && Label(b) == action) ||
+                    !Buttons().Any(b => b.IsVisible && Label(b) == history) ||
+                    hint.ActualHeight + 1 < hint.DesiredSize.Height)
+                    throw new InvalidOperationException("The first-run hint must fit and name visible controls.");
+            }
             Snapshot("library");
+            CheckWelcome("Aplicar a carpeta", "Historial");
             Console.WriteLine($"Private memory {Process.GetCurrentProcess().PrivateMemorySize64 / 1048576d:N1} MiB");
             Click("Fotos"); Snapshot("photo");
             Click("Jardín"); Snapshot("garden"); Click("Fotos");
@@ -314,6 +324,11 @@ internal static class Program
             Click("Fotos"); Click("Ajustes"); Click("Claro"); Click("Biblioteca"); Snapshot("light");
             Click("Ajustes"); Click("English"); Click("Library");
             window.Width = 1024; window.Height = 690; Wait(); Snapshot("small");
+            CheckWelcome("Apply to folder", "History");
+            Click("Got it");
+            if (!new Workspace(new Journal(w.Engine.History.Root)).Prefs.Welcomed ||
+                Buttons().Any(b => Label(b) == "Got it"))
+                throw new InvalidOperationException("Welcome dismissal was not saved.");
             window.Width = 1340; window.Height = 862;
             Click("Settings"); Click("Español"); Click("Oscuro"); Click("Biblioteca"); Click("Aurora");
             Click("Guardar preset · Ctrl S"); Click("Guardar");

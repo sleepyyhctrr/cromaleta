@@ -46,7 +46,11 @@ internal partial class MainWindow
         top.Children.Add(head);
         if (page == 2 && !vm.Prefs.Welcomed)
         {
-            var intro = Body(L("Elige un diseño, ajústalo y selecciona tus carpetas.", "Pick a design, fine-tune it and choose your folders."));
+            var intro = Body(vm.Checked.Count == 0
+                ? L("Elige un diseño y pulsa «Aplicar a carpeta». Podrás revisar el cambio antes de confirmar y deshacerlo en Historial.",
+                    "Pick a design and select “Apply to folder”. You can review the change before confirming and undo it in History.")
+                : L("Elige un diseño y revisa las carpetas antes de confirmar. Puedes restaurar los iconos en Historial.",
+                    "Pick a design and review the folders before confirming. You can restore the icons in History."));
             top.Children.Add(Gap(Split(intro, Key("\uE711", L("Entendido", "Got it"), () => { vm.Prefs.Welcomed = true; vm.Save(); BuildLibrary(); })), 0, 5));
         }
         searchBox = Field(search, L("Buscar diseños", "Search designs"));

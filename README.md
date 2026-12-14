@@ -10,10 +10,10 @@
 
 ## Instalar
 
-Versión **0.3.0** para Windows 11 x64 disponible en [GitHub Releases](https://github.com/sleepyyhctrr/cromaleta/releases) (y compilable en local en **artifacts**).
+Versión **0.3.1** para Windows 11 x64 disponible en [GitHub Releases](https://github.com/sleepyyhctrr/cromaleta/releases) (y compilable en local en **artifacts**).
 
-- **Instalador**. Ejecuta `Cromaleta-0.3.0-win-x64-Setup.exe`. Instala para el usuario actual, sin elevación. Cierra la aplicación antes de desinstalar desde Aplicaciones instaladas.
-- **Portable**. Extrae `Cromaleta-0.3.0-win-x64-Portable.zip` en una carpeta nueva. Abre `Cromaleta.exe` desde el directorio extraído. Incluye la CLI y el runtime de .NET. Para modo 100 % portable en USB, crea un archivo vacío `portable.flag` junto a `Cromaleta.exe` y los datos se guardarán en `./data`.
+- **Instalador**. Ejecuta `Cromaleta-0.3.1-win-x64-Setup.exe`. Instala para el usuario actual, sin elevación. Cierra la aplicación antes de desinstalar desde Aplicaciones instaladas.
+- **Portable**. Extrae `Cromaleta-0.3.1-win-x64-Portable.zip` en una carpeta nueva. Abre `Cromaleta.exe` desde el directorio extraído. Incluye la CLI y el runtime de .NET. Para modo 100 % portable en USB, crea un archivo vacío `portable.flag` junto a `Cromaleta.exe` y los datos se guardarán en `./data`.
 - **Actualizaciones integradas**. Cromaleta detecta nuevas versiones en GitHub Releases (desactivable en Ajustes), comprueba el SHA-256 y prueba el arranque en una ranura separada antes de activar la nueva versión, permitiendo volver a la anterior con un clic.
 - Comprueba los SHA-256 con `Get-FileHash` y `SHA256SUMS.txt`. Los paquetes actuales carecen de firma digital. Verifica siempre su procedencia.
 

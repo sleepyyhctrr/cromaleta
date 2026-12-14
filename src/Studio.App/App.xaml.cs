@@ -1,5 +1,6 @@
 using System.Windows;
 using System.Windows.Media;
+using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 using Studio.Core;
 using Studio.Updates;
@@ -11,6 +12,14 @@ namespace Studio.App;
 public partial class App : Application
 {
     public App() => Motion.Register();
+
+    // Keep the full artwork in Settings and draw a scalable mark in the title bar.
+    internal static DrawingImage CompactLogo => field ??= (DrawingImage)LoadComponent(
+        new Uri("/Cromaleta;component/BrandCompact.xaml", UriKind.Relative));
+
+    internal static BitmapFrame Logo => field ??= new IconBitmapDecoder(
+        new Uri("pack://application:,,,/Cromaleta;component/Brand.ico"),
+        BitmapCreateOptions.None, BitmapCacheOption.OnLoad).Frames.MaxBy(f => f.PixelWidth)!;
 
     protected override void OnStartup(StartupEventArgs e)
     {

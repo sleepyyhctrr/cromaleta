@@ -1,4 +1,3 @@
-using Studio.Art;
 using Studio.Core;
 using Studio.Updates;
 using System.IO;
@@ -71,7 +70,7 @@ internal partial class MainWindow
         var status = T(subtitle, 12, available ? "Accent" : checkFailed ? "Muted" : lastCheck != null ? "Good" : "Muted", true);
         status.TextWrapping = TextWrapping.Wrap;
         var details = Stack(title, Gap(status, 0, 2));
-        var icon = Pic(Thumb(Catalog.All[0]), 44);
+        var icon = Pic(App.Logo, 52);
         var check = ActionButton(L("Buscar ahora", "Check now"), "\uE72C", () => CheckUpdates(false));
         check.IsEnabled = checking == null;
         view.Add(Split(Split(Gap(icon, 0, 0, 12), details, Dock.Left), Gap(check, 8)));

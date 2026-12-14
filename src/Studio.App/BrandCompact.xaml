@@ -1,0 +1,56 @@
+<DrawingImage xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+  <!-- Optical size for the title bar and small Windows icons. Coordinates use a 32-unit grid. -->
+  <DrawingImage.Drawing>
+    <DrawingGroup>
+      <GeometryDrawing Geometry="M9,0 H23 Q32,0 32,9 V23 Q32,32 23,32 H9 Q0,32 0,23 V9 Q0,0 9,0Z">
+        <GeometryDrawing.Brush>
+          <LinearGradientBrush StartPoint="0,0" EndPoint=".2,1">
+            <GradientStop Color="#4A4760" Offset="0"/>
+            <GradientStop Color="#201E32" Offset=".23"/>
+            <GradientStop Color="#100F20" Offset="1"/>
+          </LinearGradientBrush>
+        </GeometryDrawing.Brush>
+      </GeometryDrawing>
+      <!-- Brush behind the palette -->
+      <GeometryDrawing Brush="#A780F6" Geometry="M19.5,20 L25.7,9.5 28,10.5 23.3,20Z"/>
+      <GeometryDrawing Brush="#ECE0FF" Geometry="M24,11.3 25.5,8.6 28.6,10.1 27.1,12.8Z"/>
+      <GeometryDrawing Geometry="M25,9 C22.6,4.6 27.1,5.1 28.3,1.9 C31,6.2 29.8,10.4 27.2,10.1Z">
+        <GeometryDrawing.Brush>
+          <LinearGradientBrush StartPoint=".15,.5" EndPoint="1,.15">
+            <GradientStop Color="#FFD4D2" Offset="0"/>
+            <GradientStop Color="#F19ABD" Offset="1"/>
+          </LinearGradientBrush>
+        </GeometryDrawing.Brush>
+      </GeometryDrawing>
+      <GeometryDrawing Brush="#A54CFF" Geometry="M25,5.2 Q27.9,3.8 28.3,1.9 Q30.3,4.7 29.5,7.8 C27,8.4 28.8,5.5 26.8,6.2 Q25.4,6.7 25,5.2Z"/>
+      <!-- A single large palette keeps the four swatches apart at small sizes. -->
+      <GeometryDrawing Geometry="M4.6,14 C4.6,6.6 10,2.4 16.8,2.4 C25.5,2.4 26.1,13.2 20.1,13.2 Q16,13.3 18.4,17.1 C21,21.5 6,22 4.6,14Z">
+        <GeometryDrawing.Brush>
+          <LinearGradientBrush StartPoint=".4,.2" EndPoint=".5,1">
+            <GradientStop Color="#FFFCF5" Offset="0"/>
+            <GradientStop Color="#FFECE7" Offset=".63"/>
+            <GradientStop Color="#EABFCD" Offset="1"/>
+          </LinearGradientBrush>
+        </GeometryDrawing.Brush>
+      </GeometryDrawing>
+      <GeometryDrawing Brush="#FFAA22"><GeometryDrawing.Geometry><EllipseGeometry Center="8,12.4" RadiusX="1.8" RadiusY="1.8"/></GeometryDrawing.Geometry></GeometryDrawing>
+      <GeometryDrawing Brush="#3886FF"><GeometryDrawing.Geometry><EllipseGeometry Center="10.6,7.9" RadiusX="1.9" RadiusY="1.9"/></GeometryDrawing.Geometry></GeometryDrawing>
+      <GeometryDrawing Brush="#FC538B"><GeometryDrawing.Geometry><EllipseGeometry Center="15.6,5.9" RadiusX="1.9" RadiusY="1.9"/></GeometryDrawing.Geometry></GeometryDrawing>
+      <GeometryDrawing Brush="#9539EE"><GeometryDrawing.Geometry><EllipseGeometry Center="20.2,8.8" RadiusX="1.9" RadiusY="1.9"/></GeometryDrawing.Geometry></GeometryDrawing>
+      <!-- Raised folder lip and blue-violet face -->
+      <GeometryDrawing Geometry="M1,18 Q1,15 4,15 H8.3 C11.5,15 11.6,19.5 15.1,19.1 L27.2,17 Q31,16.3 31,20.1 V23 Q31,31 23,31 H9 Q1,31 1,23Z">
+        <GeometryDrawing.Brush>
+          <LinearGradientBrush StartPoint=".14,0" EndPoint=".68,1">
+            <GradientStop Color="#B7E3FF" Offset="0"/>
+            <GradientStop Color="#9187FF" Offset=".43"/>
+            <GradientStop Color="#6248F1" Offset=".76"/>
+            <GradientStop Color="#4221CE" Offset="1"/>
+          </LinearGradientBrush>
+        </GeometryDrawing.Brush>
+      </GeometryDrawing>
+      <GeometryDrawing Geometry="M1.5,17.8 Q1.6,15.5 4,15.5 H8.3 C11.3,15.5 11.4,20 15.1,19.6 L27.2,17.5 Q30.2,17 30.5,19.7">
+        <GeometryDrawing.Pen><Pen Brush="#C7FFFFFF" Thickness=".85"/></GeometryDrawing.Pen>
+      </GeometryDrawing>
+    </DrawingGroup>
+  </DrawingImage.Drawing>
+</DrawingImage>

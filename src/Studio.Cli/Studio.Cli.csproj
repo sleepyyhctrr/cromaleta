@@ -1,4 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><ApplicationIcon>../Studio.App/Brand.ico</ApplicationIcon></PropertyGroup>
   <PropertyGroup><OutputType>Exe</OutputType><AssemblyName>cromactl</AssemblyName><UseWPF>true</UseWPF></PropertyGroup>
   <ItemGroup><ProjectReference Include="../Studio.Art/Studio.Art.csproj" /></ItemGroup>
   <ItemGroup><ProjectReference Include="../Studio.Updates/Studio.Updates.csproj" /></ItemGroup>

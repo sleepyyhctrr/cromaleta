@@ -46,6 +46,7 @@ internal sealed class QuickWindow : Window
         selected = vm.Current;
 
         Title = "Cromaleta · Quick Paint";
+        Icon = App.Logo;
         FontFamily = new FontFamily("Segoe UI Variable Text, Segoe UI");
         FontSize = 13;
         Width = 408;

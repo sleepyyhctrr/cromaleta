@@ -4,8 +4,9 @@
     <AssemblyName>Cromaleta</AssemblyName>
     <OutputType>WinExe</OutputType>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <ApplicationIcon Condition="Exists('Brand.ico')">Brand.ico</ApplicationIcon>
+    <ApplicationIcon>Brand.ico</ApplicationIcon>
   </PropertyGroup>
+  <ItemGroup><Resource Include="Brand.ico" /></ItemGroup>
   <ItemGroup><ProjectReference Include="../Studio.Art/Studio.Art.csproj" /></ItemGroup>
   <ItemGroup><InternalsVisibleTo Include="Studio.QA" /></ItemGroup>
   <ItemGroup><ProjectReference Include="../Studio.Updates/Studio.Updates.csproj" /></ItemGroup>

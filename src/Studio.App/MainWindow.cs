@@ -50,6 +50,7 @@ internal partial class MainWindow : Window
     {
         vm = model;
         Title = "Cromaleta";
+        Icon = App.Logo;
         FontFamily = Face; FontSize = 13;
         MinWidth = 980; MinHeight = 640;
         Width = Math.Min(1376, SystemParameters.WorkArea.Width * .94);
@@ -169,7 +170,7 @@ internal partial class MainWindow : Window
 
     UIElement TitleBar()
     {
-        var brand = H(Pic(Thumb(Catalog.All[0]), 26), Gap(T("Cromaleta", 15, "Text", true), 9));
+        var brand = H(new Image { Source = App.CompactLogo, Width = 32, Height = 32 }, Gap(T("Cromaleta", 15, "Text", true), 9));
         Button Caption(string glyph, string title, Action run)
         {
             var b = B(I(glyph, 11), run, title);

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1 · 2026-12-14
+
+- Updated the Cromaleta logo in the Windows app, command line executable, installer and README. Folder designs and application behavior are unchanged.
+
 ## 0.3.0 · 2026-12-13
 
 - Added **300 MIT Tabler Icons** translated to Spanish/English (364 searchable symbols total), adaptive small-size contrast, outline/filled styles and simplified legibility at 16–24 px.

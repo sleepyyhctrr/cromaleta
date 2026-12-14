@@ -33,6 +33,34 @@ public static class Catalog
                 Shape = a[3] == "Pastel" ? Shape.Soft : a[3] == "Code" ? Shape.Cut : Shape.Classic
             });
         }
+        // 16 signature physical craft & elemental material folders (clean-room high-craft models, symbol off by default)
+        Placement[] noSymbol = [new(Visible: false), new(), new(), new()];
+        Design Craft(string es, string en, string col, Shape shape, Texture tex, Finish fin, string c1, string c2, double angle = 115, string ink = "#FFFFFF") => new()
+        {
+            Symbol = "spark", Name = es, English = en, Collection = col, Shape = shape, Texture = tex, Finish = fin,
+            Color = c1, End = c2, Angle = angle, Ink = ink, Shadow = .46, Light = .65, Edge = 4.2, Paper = false,
+            Positions = noSymbol
+        };
+        items.AddRange([
+            // Artesanal / Craft tactile physical models
+            Craft("Estuche Cobalto", "Cobalt Vault", "Craft", Shape.Vault, Texture.Brushed, Finish.Metal, "#1C9CF0", "#094A8E", 120),
+            Craft("Portafolio Roble", "Oak Folio", "Craft", Shape.Folio, Texture.Wood, Finish.Satin, "#DF9E4B", "#8F5720", 110),
+            Craft("Cartera Esmeralda", "Emerald Pouch", "Craft", Shape.Pouch, Texture.Leather, Finish.Satin, "#1D9E72", "#0C5B44", 125),
+            Craft("Archivo Coral", "Coral Tray", "Craft", Shape.Tray, Texture.Smooth, Finish.Satin, "#FF8A65", "#D8473F", 115),
+            Craft("Maletín Ámbar", "Amber Satchel", "Craft", Shape.Satchel, Texture.Leather, Finish.Satin, "#F7C948", "#C98516", 115),
+            Craft("Carpeta Pinza", "Ivory Clip", "Craft", Shape.Clip, Texture.Smooth, Finish.Satin, "#F6F7FB", "#D3D7E4", 120, "#232234"),
+            Craft("Folio Hebilla", "Ochre Buckle", "Craft", Shape.Buckle, Texture.Leather, Finish.Satin, "#F2BA3E", "#BA7912", 115),
+            Craft("Prisma Nirela", "Nirela Prism", "Craft", Shape.Prism, Texture.Smooth, Finish.Glass, "#F97066", "#6B46D9", 125),
+            // Elemental / Materials showstoppers
+            Craft("Magma Volcánico", "Volcanic Magma", "Elemental", Shape.Cut, Texture.Magma, Finish.Satin, "#3A1B20", "#171015", 130),
+            Craft("Hielo Ártico", "Arctic Frost", "Elemental", Shape.Classic, Texture.Arctic, Finish.Glass, "#EAF6FF", "#88B9DE", 125, "#1E2D3E"),
+            Craft("Nebulosa Estelar", "Stellar Nebula", "Elemental", Shape.Soft, Texture.Nebula, Finish.Glass, "#2C45B8", "#0C0E2E", 135),
+            Craft("Fibra de Carbono", "Carbon Stealth", "Elemental", Shape.Vault, Texture.Carbon, Finish.Metal, "#3C4250", "#181B23", 125),
+            Craft("Madera Nogal", "Walnut Wood", "Elemental", Shape.Folio, Texture.Wood, Finish.Satin, "#9E663A", "#532E16", 115),
+            Craft("Cuero Borgoña", "Burgundy Leather", "Elemental", Shape.Pouch, Texture.Leather, Finish.Satin, "#A3314A", "#521425", 125),
+            Craft("Titanio Cepillado", "Brushed Titanium", "Elemental", Shape.Tray, Texture.Brushed, Finish.Metal, "#BDC6D4", "#636D7D", 120, "#1E222E"),
+            Craft("Aurora Boreal", "Boreal Aurora", "Elemental", Shape.Prism, Texture.Aurora, Finish.Glass, "#1D617A", "#2C2066", 130)
+        ]);
         using var stream = typeof(Catalog).Assembly.GetManifestResourceStream("Tabler.txt")!;
         using var reader = new System.IO.StreamReader(stream);
         while (reader.ReadLine() is { } line)

@@ -185,4 +185,27 @@ public sealed class DesignTests : IDisposable
             return 0;
         });
     }
+
+    [Fact]
+    public void CraftAndElementalModelsRenderDistinctIconsAndRespectCacheInvalidation()
+    {
+        EngineTests.Sta(() =>
+        {
+            var featured = Catalog.All.Where(d => d.Collection is "Craft" or "Elemental").ToArray();
+            Assert.Equal(16, featured.Length);
+            var hashes = new HashSet<string>();
+            foreach (var d in featured)
+            {
+                var png = Painter.Png(Painter.Draw(d.Validate(), 128));
+                Assert.True(hashes.Add(Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(png))), d.English);
+                Assert.True(Painter.Ico(d).Length > 1000, d.English);
+            }
+            // Verify cache hit + exact invalidation on color/material/shape edits
+            var magma = featured.Single(d => d.Texture == Texture.Magma);
+            Assert.Same(Painter.Draw(magma, 128), Painter.Draw(magma, 128));
+            Assert.NotSame(Painter.Draw(magma, 128), Painter.Draw(magma with { Texture = Texture.Arctic }, 128));
+            Assert.NotSame(Painter.Draw(magma, 128), Painter.Draw(magma with { Shape = Shape.Vault }, 128));
+            return 0;
+        });
+    }
 }

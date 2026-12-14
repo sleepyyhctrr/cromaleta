@@ -9,7 +9,7 @@ try {
     $payload = Join-Path $stage 'payload'
     New-Item $payload -ItemType Directory -Force | Out-Null
     foreach ($project in 'Studio.App','Studio.Cli') {
-        dotnet publish "src/$project" -c Release -r win-x64 --self-contained true "-p:SatelliteResourceLanguages=es" -o $payload
+        dotnet publish "src/$project" -c Release -r win-x64 --self-contained true "-p:SatelliteResourceLanguages=es" "-p:DebugType=none" "-p:DebugSymbols=false" -o $payload
         if ($LASTEXITCODE) {throw "publish $project"}
     }
     $compilerFile = (Resolve-Path $Compiler).Path

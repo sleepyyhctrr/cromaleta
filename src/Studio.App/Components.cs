@@ -14,7 +14,9 @@ namespace Studio.App;
 
 internal partial class MainWindow
 {
-    static Brush C(string key) => key.StartsWith('#') ? new SolidColorBrush(ColorsEx.Parse(key)) : (Brush)Application.Current.Resources[key];
+    static readonly FontFamily IconsFont = new("Segoe Fluent Icons");
+    static readonly Brush SwatchStroke = Painter.Solid(Color.FromArgb(25, 128, 128, 128));
+    static Brush C(string key) => key.StartsWith('#') ? Painter.Solid(ColorsEx.Parse(key)) : (Brush)Application.Current.Resources[key];
     static Thickness M(double left = 0, double top = 0, double right = 0, double bottom = 0) => new(left, top, right, bottom);
     static T Gap<T>(T el, double left = 0, double top = 0, double right = 0, double bottom = 0) where T : FrameworkElement
     { el.Margin = M(left, top, right, bottom); return el; }
@@ -33,7 +35,7 @@ internal partial class MainWindow
     }
     static TextBlock I(string code, double size = 16, string color = "Text")
     {
-        var t = T(code, size, color); t.FontFamily = new FontFamily("Segoe Fluent Icons"); t.TextAlignment = TextAlignment.Center;
+        var t = T(code, size, color); t.FontFamily = IconsFont; t.TextAlignment = TextAlignment.Center;
         t.Width = Math.Ceiling(size + 3); return t;
     }
     static StackPanel Stack(params UIElement[] els)
@@ -152,6 +154,6 @@ internal partial class MainWindow
         return grid;
     }
     static UIElement Swatch(string hex, double diameter = 24)
-        => new Ellipse { Width = diameter, Height = diameter, Fill = C(hex), Stroke = new SolidColorBrush(Color.FromArgb(25, 128, 128, 128)), StrokeThickness = 1 };
+        => new Ellipse { Width = diameter, Height = diameter, Fill = C(hex), Stroke = SwatchStroke, StrokeThickness = 1 };
     static TextBlock Count(int number) => T(number.ToString(), 12, "Muted", true);
 }

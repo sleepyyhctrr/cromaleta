@@ -95,8 +95,10 @@ internal partial class MainWindow
                     }
                     if (D.Fill == Fill.Linear) Slider("Ángulo (°)", "Angle (°)", 0, 360, D.Angle, v => Live(D with { Angle = v }));
                 }
-                Add(Heading(L("Textura", "Texture")));
-                string[] textures = En ? ["Smooth", "Grain", "Stripes", "Dots", "Mesh"] : ["Lisa", "Grano", "Rayas", "Puntos", "Malla"];
+                Add(Heading(L("Material y textura", "Material & texture")));
+                string[] textures = En
+                    ? ["Smooth", "Grain", "Stripes", "Dots", "Mesh", "Volcanic magma", "Arctic frost", "Stellar nebula", "Wood grain", "Pebbled leather", "Brushed metal", "Carbon fiber", "Boreal aurora"]
+                    : ["Lisa", "Grano", "Rayas", "Puntos", "Malla", "Magma volcánico", "Hielo ártico", "Nebulosa estelar", "Madera", "Cuero", "Metal cepillado", "Fibra de carbono", "Aurora boreal"];
                 Add(Choice(textures[(int)D.Texture], textures, i => Edit(D with { Texture = (Texture)i }), (int)D.Texture));
                 Slider("Opacidad (%)", "Opacity (%)", 0, 100, D.Opacity * 100, v => Live(D with { Opacity = v / 100 }));
                 Slider("Sombra (%)", "Shadow (%)", 0, 100, D.Shadow * 100, v => Live(D with { Shadow = v / 100 }));
@@ -105,9 +107,13 @@ internal partial class MainWindow
                 Add(ActionButton(L("Extraer colores", "Extract colors"), "\uE91B", () => Import(null, true)));
                 break;
             case 1:
-                Add(Heading(L("Panel frontal", "Front panel")));
-                string[] shapes = En ? ["Classic", "Soft", "Chamfer", "Card", "Custom", "Windows 11", "File box", "Envelope", "Notebook", "Minimal"] : ["Clásica", "Suave", "Biselada", "Tarjeta", "Personalizada", "Windows 11", "Archivador", "Sobre", "Cuaderno", "Mínima"];
-                var models = new System.Windows.Controls.Primitives.UniformGrid { Columns = 5 };
+                Add(Heading(L("Modelo físico de carpeta", "Physical folder model")));
+                string[] shapes = En
+                    ? ["Classic", "Soft", "Chamfer", "Card", "Custom", "Windows 11", "File box", "Envelope", "Notebook", "Minimal",
+                       "Vault", "Folio", "Pouch", "Tray", "Satchel", "Clip", "Buckle", "Prism"]
+                    : ["Clásica", "Suave", "Biselada", "Tarjeta", "Personalizada", "Windows 11", "Archivador", "Sobre", "Cuaderno", "Mínima",
+                       "Estuche", "Portafolio", "Cartera", "Archivo", "Maletín", "Pinza", "Hebilla", "Prisma"];
+                var models = new System.Windows.Controls.Primitives.UniformGrid { Columns = 6 };
                 foreach (var (index, label) in shapes.Index())
                 {
                     var model = (Shape)index;

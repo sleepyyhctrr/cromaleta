@@ -7,8 +7,8 @@ namespace Studio.Art;
 
 public enum Finish { Satin, Matte, Glass, Metal }
 public enum Fill { Solid, Linear, Radial }
-public enum Texture { Smooth, Grain, Stripes, Dots, Mesh }
-public enum Shape { Classic, Soft, Cut, Card, Custom, Native, Binder, Envelope, Notebook, Minimal }
+public enum Texture { Smooth, Grain, Stripes, Dots, Mesh, Magma, Arctic, Nebula, Wood, Leather, Brushed, Carbon, Aurora }
+public enum Shape { Classic, Soft, Cut, Card, Custom, Native, Binder, Envelope, Notebook, Minimal, Vault, Folio, Pouch, Tray, Satchel, Clip, Buckle, Prism }
 public enum GlyphStyle { Adaptive, Outline, Bold }
 public enum Layer { Symbol, Text, Image, Badge }
 public enum Embellish { Ink, Cutout, Raised, Engraved }

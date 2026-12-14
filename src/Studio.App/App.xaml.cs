@@ -40,7 +40,7 @@ public partial class App : Application
             }
             catch { fallback = true; }
             bool smoke = e.Args is ["--smoke-test"];
-            RenderOptions.ProcessRenderMode = System.Windows.Interop.RenderMode.SoftwareOnly;
+            if (smoke) RenderOptions.ProcessRenderMode = System.Windows.Interop.RenderMode.SoftwareOnly;
             var studio = new Workspace(smoke ? new Journal(Directory.CreateTempSubdirectory("Cromaleta-package-").FullName) : new Journal());
             Motion.Mode = studio.Prefs.MotionMode;
             Theme(studio.Prefs.Theme);

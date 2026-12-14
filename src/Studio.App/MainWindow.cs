@@ -33,16 +33,16 @@ internal partial class MainWindow : Window
     TextBox? searchBox;
     TextBlock? total;
     Button? gridButton, listButton;
-    readonly Dictionary<string, BitmapSource> images = [];
     readonly Dictionary<Design, Button> tiles = [];
     readonly Dictionary<Design, Border> marks = [];
     CancellationTokenSource? active;
     bool busy => active != null;
-    static readonly string[] Collections = Catalog.All.Select(d => d.Collection).Distinct().ToArray();
+    static readonly string[] Collections = [.. Catalog.All.Select(d => d.Collection).Distinct()
+        .OrderBy(c => c == "Craft" ? 0 : c == "Elemental" ? 1 : 2)];
     string[] Selected => vm.Folders.Where(vm.Checked.Contains).ToArray();
     bool HasAssignments => vm.Assigned.Count > 0 && vm.Checked.Overlaps(vm.Assigned.Keys);
     TextBlock? railCount;
-    static FontFamily Face => new("Segoe UI Variable Text, Segoe UI");
+    static readonly FontFamily Face = new("Segoe UI Variable Text, Segoe UI");
 
     [DllImport("dwmapi.dll")] static extern int DwmSetWindowAttribute(nint hwnd, int attribute, ref int value, int size);
 

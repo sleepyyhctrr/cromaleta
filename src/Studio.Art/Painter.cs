@@ -420,10 +420,15 @@ public static class Painter
         var b = d.Fill == Fill.Solid ? a : ColorsEx.Parse(d.End);
         var dark = ColorsEx.Mix(b, Colors.Black, .34);
         var light = ColorsEx.Mix(a, Colors.White, .48);
-        bool isCraft = d.Shape >= Shape.Vault;
+        bool isTactile = TactileModels.IsTactile(d.Shape);
+        bool isCraft = d.Shape >= Shape.Vault && !isTactile;
         var tab = d.Tab;
         Geometry back, front;
-        if (isCraft)
+        if (isTactile)
+        {
+            (back, front) = TactileModels.GetGeometries(d.Shape);
+        }
+        else if (isCraft)
         {
             (back, front) = CraftModels.GetGeometries(d.Shape);
         }
@@ -463,13 +468,17 @@ public static class Painter
         }
 
         back = Sculpt.Compose(d, true, back);
-        var backFill = d.Shape == Shape.Native || isCraft
+        var backFill = d.Shape == Shape.Native || isCraft || isTactile
             ? Grad(ColorsEx.Mix(a, Colors.Black, .22), dark)
             : Grad(a, dark);
         dc.DrawGeometry(backFill, Line(light, .55, 1.6), back);
         Sculpt.Relief(dc, d, true, back);
 
-        if (isCraft)
+        if (isTactile)
+        {
+            TactileModels.DrawBackDetails(dc, d, a, b, dark, light);
+        }
+        else if (isCraft)
         {
             CraftModels.DrawBackDetails(dc, d, a, b, dark, light);
         }
@@ -548,7 +557,11 @@ public static class Painter
             if (d.Finish == Finish.Glass) dc.DrawEllipse(Solid(Colors.White, d.Light * .38), null, new Point(45, 34), 225, 105);
         }
 
-        if (isCraft)
+        if (isTactile)
+        {
+            TactileModels.DrawFrontInterior(dc, d, a, b, dark, light, size);
+        }
+        else if (isCraft)
         {
             CraftModels.DrawFrontInterior(dc, d, a, b, dark, light, size);
         }
@@ -567,7 +580,8 @@ public static class Painter
         Sculpt.Relief(dc, d, false, front);
         dc.Pop();
 
-        // Hardware overlays (clasps, straps, binder clip) wrap cleanly over the front folder lip
-        if (isCraft) CraftModels.DrawFrontOverlay(dc, d, a, b, dark, light, size);
+        // Hardware overlays (clasps, straps, binder clip, spiral, zipper, handles) wrap cleanly over the front folder lip
+        if (isTactile) TactileModels.DrawFrontOverlay(dc, d, a, b, dark, light, size);
+        else if (isCraft) CraftModels.DrawFrontOverlay(dc, d, a, b, dark, light, size);
     }
 }

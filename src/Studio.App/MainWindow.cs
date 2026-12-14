@@ -1,8 +1,10 @@
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Shell;
 using System.Windows.Input;
 using System.Windows.Media;
+using System.Windows.Media.Effects;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 using Studio.Art;
@@ -26,19 +28,23 @@ internal partial class MainWindow : Window
     int page = 2, collection = -1;
     bool stars = false;
     string search = "";
-    Border rail = new(), center = new(), inspector = new(), overlay = new(), toast = new();
+    Border rail = new(), hoverRail = new(), center = new(), inspector = new(), superDock = new(), overlay = new(), toast = new();
     readonly DispatcherTimer timer = new() { Interval = TimeSpan.FromSeconds(4) };
+    readonly DispatcherTimer hoverHide = new() { Interval = TimeSpan.FromMilliseconds(120) };
     ScrollViewer? galleryScroll;
     WrapPanel? gallery;
     TextBox? searchBox;
     TextBlock? total;
     Button? gridButton, listButton;
+    Image? dockArt;
+    TextBlock? dockTitle, dockDestLabel, dockApplyLabel;
+    Button? dockApplyBtn;
     readonly Dictionary<Design, Button> tiles = [];
     readonly Dictionary<Design, Border> marks = [];
     CancellationTokenSource? active;
     bool busy => active != null;
     static readonly string[] Collections = [.. Catalog.All.Select(d => d.Collection).Distinct()
-        .OrderBy(c => c == "Craft" ? 0 : c == "Elemental" ? 1 : 2)];
+        .OrderBy(c => c == "Tactile" ? 0 : c == "Craft" ? 1 : c == "Elemental" ? 2 : 3)];
     string[] Selected => vm.Folders.Where(vm.Checked.Contains).ToArray();
     bool HasAssignments => vm.Assigned.Count > 0 && vm.Checked.Overlaps(vm.Assigned.Keys);
     TextBlock? railCount;
@@ -86,10 +92,17 @@ internal partial class MainWindow : Window
         StateChanged += (_, _) => { if (Content is Grid grid) grid.Margin = new Thickness(WindowState == WindowState.Maximized ? 7 : 0); };
         SourceInitialized += (_, _) => Frame();
         timer.Tick += (_, _) => { timer.Stop(); toast.Visibility = Visibility.Collapsed; };
+        hoverHide.Tick += (_, _) =>
+        {
+            hoverHide.Stop();
+            if (!rail.IsMouseOver && !hoverRail.IsMouseOver) hoverRail.Visibility = Visibility.Collapsed;
+        };
         Design last = D;
         vm.PropertyChanged += (_, _) =>
         {
-            UpdateSelection();
+            bool colorChanged = last.Color != D.Color;
+            if (colorChanged) SyncChroma();
+            UpdateSelection(colorChanged);
             var preview = Painter.Draw(D, 256);
             if (canvasPreview != null) canvasPreview.Source = preview;
             foreach (var sample in samples) sample.Source = Painter.Draw(D, (int)sample.Width);
@@ -100,6 +113,7 @@ internal partial class MainWindow : Window
                 label.Text = D.Title(En);
             }
             UpdateInspector(preview);
+            UpdateSuperDock(preview);
             if (previous != null && ghostArt != null && (last.Color != D.Color || last.End != D.End || last.Middle != D.Middle ||
                 last.Ink != D.Ink || last.Symbol != D.Symbol || last.Shape != D.Shape || last.Finish != D.Finish ||
                 last.Texture != D.Texture || last.Image != D.Image || last.GlyphStyle != D.GlyphStyle))
@@ -118,6 +132,12 @@ internal partial class MainWindow : Window
         };
     }
 
+    void SyncChroma()
+    {
+        App.UpdateChroma(ColorsEx.Parse(D.Color), vm.Prefs.LiveChroma);
+        if (stageAura != null) stageAura.Background = C("ChromaAura");
+    }
+
     void Frame()
     {
         var handle = new System.Windows.Interop.WindowInteropHelper(this).Handle;
@@ -128,55 +148,192 @@ internal partial class MainWindow : Window
         DwmSetWindowAttribute(handle, 33, ref round, sizeof(int));
     }
 
+    void ToggleStudioFloating()
+    {
+        vm.Prefs.StudioFloating = !vm.Prefs.StudioFloating;
+        vm.Save();
+        RefreshAll();
+    }
+
+    void ToggleSuperDock()
+    {
+        vm.Prefs.SuperDock = !vm.Prefs.SuperDock;
+        vm.Save();
+        RefreshAll();
+    }
+
+    void ToggleHoverSidebar()
+    {
+        vm.Prefs.HoverSidebar = !vm.Prefs.HoverSidebar;
+        vm.Save();
+        RefreshAll();
+    }
+
+    void ToggleLiveChroma()
+    {
+        vm.Prefs.LiveChroma = !vm.Prefs.LiveChroma;
+        vm.Save();
+        SyncChroma();
+        RefreshAll();
+    }
+
     public void RefreshAll()
     {
-        Frame(); Background = C("Canvas"); Foreground = C("Text");
-        var root = new Grid { Margin = new Thickness(WindowState == WindowState.Maximized ? 7 : 0) };
-        var layout = new Grid();
-        bool compact = false;
-        layout.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(204) });
+        SyncChroma();
+        Frame();
+        bool floating = vm.Prefs.StudioFloating;
+        bool dockMode = vm.Prefs.SuperDock;
+        Background = C(floating ? "Rail" : "Canvas");
+        Foreground = C("Text");
+        var root = new Grid { Margin = new Thickness(WindowState == WindowState.Maximized ? 7 : 0), Background = Background };
+        var shellHost = new Grid();
+        var layout = new Grid { Margin = floating ? M(8, 0, 8, 8) : new Thickness(0) };
+        bool compactHeight = false;
+        double railWidth = floating ? 58 : (ActualWidth is > 0 and < 1140 ? 176 : 200);
+        double inspWidth = dockMode ? 0 : (ActualWidth is > 0 and < 1140 ? 280 : 308);
+        layout.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(railWidth) });
         layout.ColumnDefinitions.Add(new ColumnDefinition());
-        layout.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(313) });
-        rail = Box(null, "Rail", 0, false, 0); rail.BorderThickness = M(0, 0, 1);
-        center = Box(null, "Canvas", 0, false, 0);
-        inspector = Box(null, "Panel", 0, false, 0); inspector.BorderThickness = M(1);
+        layout.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(inspWidth) });
+
+        rail = Box(null, floating ? "Panel" : "Rail", 0, floating, floating ? 14 : 0);
+        if (!floating) rail.BorderThickness = M(0, 0, 1);
+        else rail.Margin = M(0, 0, 8, 0);
+
+        center = Box(null, "Canvas", 0, floating, floating ? 14 : 0);
+        if (floating && !dockMode) center.Margin = M(0, 0, 8, 0);
+
+        inspector = Box(null, "Panel", 0, floating, floating ? 14 : 0);
+        if (!floating) inspector.BorderThickness = M(1);
+        inspector.Visibility = dockMode ? Visibility.Collapsed : Visibility.Visible;
+
         Grid.SetColumn(center, 1); Grid.SetColumn(inspector, 2);
         layout.Children.Add(rail); layout.Children.Add(center); layout.Children.Add(inspector);
+
+        // Elevated floating sidebar drawer when hovering over compact rail (zero layout shift on the icon grid!)
+        hoverRail = Box(null, "Panel", 0, true, 14);
+        hoverRail.HorizontalAlignment = HorizontalAlignment.Left;
+        hoverRail.VerticalAlignment = VerticalAlignment.Stretch;
+        hoverRail.Margin = M(8, 0, 0, 8);
+        hoverRail.Width = 206;
+        hoverRail.Visibility = Visibility.Collapsed;
+        hoverRail.Effect = new DropShadowEffect { BlurRadius = 28, ShadowDepth = 4, Opacity = App.Dark ? 0.45 : 0.16, Color = Colors.Black };
+        Panel.SetZIndex(hoverRail, 20);
+        if (floating && vm.Prefs.HoverSidebar)
+        {
+            rail.MouseEnter += (_, _) =>
+            {
+                hoverHide.Stop();
+                if (hoverRail.Visibility != Visibility.Visible)
+                {
+                    hoverRail.Child = BuildRailContent(false);
+                    hoverRail.Width = 64;
+                    hoverRail.Visibility = Visibility.Visible;
+                    Motion.SlideWidth(hoverRail, 206, 175);
+                }
+            };
+            rail.MouseLeave += (_, _) => { hoverHide.Stop(); hoverHide.Start(); };
+            hoverRail.MouseEnter += (_, _) => hoverHide.Stop();
+            hoverRail.MouseLeave += (_, _) => { hoverHide.Stop(); hoverHide.Start(); };
+        }
+
+        shellHost.Children.Add(layout);
+        shellHost.Children.Add(hoverRail);
+
+        // Configurable floating Super Dock at bottom center when SuperDock is enabled
+        superDock = new Border
+        {
+            HorizontalAlignment = HorizontalAlignment.Center,
+            VerticalAlignment = VerticalAlignment.Bottom,
+            Margin = M(14, 0, 14, 16),
+            Visibility = dockMode ? Visibility.Visible : Visibility.Collapsed
+        };
+        Panel.SetZIndex(superDock, 15);
+        shellHost.Children.Add(superDock);
+
         void Adapt()
         {
-            layout.ColumnDefinitions[0].Width = new GridLength(ActualWidth < 1140 ? 178 : 204);
-            layout.ColumnDefinitions[2].Width = new GridLength(ActualWidth < 1140 ? 282 : 313);
+            if (!vm.Prefs.StudioFloating)
+                layout.ColumnDefinitions[0].Width = new GridLength(ActualWidth < 1140 ? 176 : 200);
+            if (!vm.Prefs.SuperDock)
+                layout.ColumnDefinitions[2].Width = new GridLength(ActualWidth < 1140 ? 280 : 308);
         }
         layout.SizeChanged += (_, _) =>
         {
             Adapt();
             if (overlay.Child is FrameworkElement card && !busy) card.MaxHeight = Math.Max(340, ActualHeight - 60);
             bool narrow = ActualHeight <= 730;
-            if (compact != narrow) { compact = narrow; BuildRail(); BuildInspector(); }
+            if (compactHeight != narrow) { compactHeight = narrow; BuildRail(); BuildInspector(); }
         };
         var body = new DockPanel();
         body.Children.Add(Docked(TitleBar(), Dock.Top));
-        body.Children.Add(layout);
+        body.Children.Add(shellHost);
         root.Children.Add(body);
         overlay = new Border { Background = new SolidColorBrush(Color.FromArgb(155, 5, 6, 14)), Visibility = Visibility.Collapsed };
         root.Children.Add(overlay);
-        toast = Box(null, "Field", 13); toast.HorizontalAlignment = HorizontalAlignment.Center; toast.VerticalAlignment = VerticalAlignment.Bottom;
-        toast.Visibility = Visibility.Collapsed; toast.Margin = M(10, 0, 10, 26); toast.MaxWidth = 640;
+        toast = Box(null, "Panel", 13, true, 12);
+        toast.HorizontalAlignment = HorizontalAlignment.Center;
+        toast.VerticalAlignment = VerticalAlignment.Bottom;
+        toast.Visibility = Visibility.Collapsed;
+        toast.Margin = M(10, 0, 10, dockMode ? 88 : 24);
+        toast.MaxWidth = 640;
+        toast.Effect = new DropShadowEffect { BlurRadius = 22, ShadowDepth = 4, Opacity = App.Dark ? 0.42 : 0.14, Color = Colors.Black };
         root.Children.Add(toast);
         Content = root;
-        inspectorKey = null; inspectorArt = null; inspectorUndo = null; inspectorRedo = null;
-        BuildRail(); BuildPage(); BuildInspector();
+        inspectorKey = null; inspectorArt = null; inspectorUndo = null; inspectorRedo = null; stageAura = null;
+        dockArt = null; dockTitle = null; dockDestLabel = null; dockApplyLabel = null; dockApplyBtn = null;
+        BuildRail();
+        BuildPage();
+        BuildInspector();
+        BuildSuperDock();
     }
 
     UIElement TitleBar()
     {
-        var brand = H(new Image { Source = App.CompactLogo, Width = 32, Height = 32 }, Gap(T("Cromaleta", 15, "Text", true), 9));
+        // Preserve the official Cromaleta 3D brand logo!
+        var brand = H(new Image { Source = App.CompactLogo, Width = 30, Height = 30 }, Gap(T("Cromaleta", 14.5, "Text", true), 9));
+
+        // Clean centered command trigger (eliminates redundant sidebar search bar)
+        var cmdBtn = B(Split(H(I("\uE721", 13, "Muted"), Gap(T(L("Comandos rápidos…", "Quick commands…"), 12, "Muted"), 7)),
+            Gap(Box(T("Ctrl K", 10.5, "Muted"), "Canvas", 3, true, 5), 14)), Commands, L("Comandos", "Commands") + " · Ctrl K", "Field");
+        cmdBtn.Height = 30; cmdBtn.Width = 232; cmdBtn.Padding = M(10, 0, 6, 0); cmdBtn.BorderBrush = C("Line");
+        cmdBtn.HorizontalContentAlignment = HorizontalAlignment.Stretch;
+        cmdBtn.HorizontalAlignment = HorizontalAlignment.Center;
+
         Button Caption(string glyph, string title, Action run)
         {
             var b = B(I(glyph, 11), run, title);
-            b.Width = 38; b.Height = 29; b.Padding = new Thickness(0);
+            b.Width = 36; b.Height = 29; b.Padding = new Thickness(0);
             return b;
         }
+
+        static UIElement VecIcon(string pathData, string color) => new System.Windows.Shapes.Path
+        {
+            Data = Geometry.Parse(pathData),
+            Stroke = C(color),
+            StrokeThickness = 1.65,
+            StrokeStartLineCap = PenLineCap.Round,
+            StrokeEndLineCap = PenLineCap.Round,
+            StrokeLineJoin = PenLineJoin.Round,
+            Stretch = Stretch.Uniform,
+            Width = 14,
+            Height = 14
+        };
+
+        // Small browser-style top-right Compact / Studio Floating button + Super Dock + Quick UI popover
+        var compactBtn = B(VecIcon("M3,4 H21 V20 H3 Z M9,4 V20", vm.Prefs.StudioFloating ? "ChromaAccent" : "Muted"), ToggleStudioFloating,
+            L("Modo compacto (Studio Floating) · Ctrl B", "Compact mode (Studio Floating) · Ctrl B"),
+            vm.Prefs.StudioFloating ? "ActivePill" : null);
+        compactBtn.Width = 30; compactBtn.Height = 28; compactBtn.Padding = new Thickness(0);
+        if (vm.Prefs.StudioFloating) compactBtn.BorderBrush = C("ChromaRing");
+
+        var dockBtn = B(VecIcon("M3,4 H21 V20 H3 Z M7,16 H17", vm.Prefs.SuperDock ? "ChromaAccent" : "Muted"), ToggleSuperDock,
+            L("Super Dock flotante", "Floating Super Dock"),
+            vm.Prefs.SuperDock ? "ActivePill" : null);
+        dockBtn.Width = 30; dockBtn.Height = 28; dockBtn.Padding = new Thickness(0);
+        if (vm.Prefs.SuperDock) dockBtn.BorderBrush = C("ChromaRing");
+
+        var uiBtn = BuildQuickUiButton();
+
         var max = Caption("\uE922", L("Maximizar", "Maximize"), ToggleMax);
         void Sync()
         {
@@ -192,12 +349,82 @@ internal partial class MainWindow : Window
         var close = Caption("\uE8BB", L("Cerrar", "Close"), Close);
         close.MouseEnter += (_, _) => { close.Background = C("#C63448"); ((TextBlock)close.Content).Foreground = Brushes.White; };
         close.MouseLeave += (_, _) => { close.Background = Brushes.Transparent; ((TextBlock)close.Content).Foreground = C("Text"); };
-        var controls = H(UpdateBadge(), Caption("\uE921", L("Minimizar", "Minimize"), () => WindowState = WindowState.Minimized), max, close);
-        var border = Box(Split(Gap(brand, 16), Gap(controls, 0, 0, 9)), "Rail", 0, false, 0);
-        border.Height = 46; border.BorderThickness = M(0, 0, 0, 1);
+
+        var sep = new Border { Width = 1, Height = 15, Background = C("Line"), Margin = M(6, 0, 4, 0), VerticalAlignment = VerticalAlignment.Center };
+        var controls = H(UpdateBadge(), compactBtn, Gap(dockBtn, 2), Gap(uiBtn, 2), sep,
+            Caption("\uE921", L("Minimizar", "Minimize"), () => WindowState = WindowState.Minimized), max, close);
+
+        var grid = new Grid();
+        grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+        grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+        grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+        var leftWrap = Gap(brand, 14); leftWrap.HorizontalAlignment = HorizontalAlignment.Left;
+        var rightWrap = Gap(controls, 0, 0, 8); rightWrap.HorizontalAlignment = HorizontalAlignment.Right;
+        Grid.SetColumn(leftWrap, 0); Grid.SetColumn(cmdBtn, 1); Grid.SetColumn(rightWrap, 2);
+        grid.Children.Add(leftWrap); grid.Children.Add(cmdBtn); grid.Children.Add(rightWrap);
+
+        var border = Box(grid, "Rail", 0, false, 0);
+        border.Height = 46;
+        border.BorderThickness = M(0, 0, 0, vm.Prefs.StudioFloating ? 0 : 1);
         border.MouseLeftButtonDown += (_, e) => { if (e.ClickCount == 2) ToggleMax(); else if (e.LeftButton == MouseButtonState.Pressed) DragMove(); };
         return border;
     }
+
+    Button BuildQuickUiButton()
+    {
+        var btn = B(I("\uE9E9", 13.5, "Muted"), () => { }, L("Ajustes rápidos de UI", "Quick UI settings"));
+        btn.Width = 30; btn.Height = 28; btn.Padding = new Thickness(0);
+        var popup = new Popup
+        {
+            PopupAnimation = Motion.Enabled ? PopupAnimation.Fade : PopupAnimation.None,
+            PlacementTarget = btn,
+            Placement = PlacementMode.Bottom,
+            HorizontalOffset = -210,
+            VerticalOffset = 6,
+            AllowsTransparency = true,
+            StaysOpen = false
+        };
+        btn.Click += (_, _) =>
+        {
+            var stack = Stack();
+            stack.Children.Add(Gap(T(L("Tema y superficie", "Theme & surface"), 12, "Muted", true), 0, 0, 0, 8));
+            var themeRow = new UniformGrid { Rows = 1, Margin = M(0, 0, 0, 10) };
+            (int Id, string Hex, string Name)[] swatches =
+            [
+                (1, "#141418", L("Carbón", "Carbon")),
+                (2, "#F6F7FA", L("Alabastro", "Alabaster")),
+                (3, "#EFE7DA", L("Arena Nirela", "Nirela Sand")),
+                (4, "#151932", L("Noche Índigo", "Midnight Indigo")),
+                (5, "#112218", L("Bosque", "Forest"))
+            ];
+            foreach (var sw in swatches)
+            {
+                bool activeTheme = vm.Prefs.Theme == sw.Id || (vm.Prefs.Theme == 0 && ((App.Dark && sw.Id == 1) || (!App.Dark && sw.Id == 2)));
+                var dot = new Border
+                {
+                    Width = 22, Height = 22, CornerRadius = new CornerRadius(11),
+                    Background = C(sw.Hex),
+                    BorderBrush = activeTheme ? C("ChromaAccent") : C("Line"),
+                    BorderThickness = new Thickness(activeTheme ? 2.5 : 1.2)
+                };
+                var sb = B(dot, () => { popup.IsOpen = false; vm.Prefs.Theme = sw.Id; vm.Save(); App.Theme(sw.Id); RefreshAll(); }, sw.Name);
+                sb.Padding = new Thickness(3);
+                themeRow.Children.Add(sb);
+            }
+            stack.Children.Add(themeRow);
+            stack.Children.Add(Gap(Check(L("Modo compacto (Studio Floating)", "Compact mode (Studio Floating)"), vm.Prefs.StudioFloating, _ => { popup.IsOpen = false; ToggleStudioFloating(); }), 0, 3, 0, 6));
+            stack.Children.Add(Gap(Check(L("Auto-expandir barra al pasar ratón", "Auto-expand sidebar on hover"), vm.Prefs.HoverSidebar, _ => { popup.IsOpen = false; ToggleHoverSidebar(); }), 0, 2, 0, 6));
+            stack.Children.Add(Gap(Check(L("Super Dock flotante", "Floating Super Dock"), vm.Prefs.SuperDock, _ => { popup.IsOpen = false; ToggleSuperDock(); }), 0, 2, 0, 6));
+            stack.Children.Add(Gap(Check(L("Croma vivo adaptativo", "Adaptive living chroma"), vm.Prefs.LiveChroma, _ => { popup.IsOpen = false; ToggleLiveChroma(); }), 0, 2, 0, 2));
+            var card = Box(stack, "Panel", 14, true, 13);
+            card.Width = 266;
+            card.Effect = new DropShadowEffect { BlurRadius = 24, ShadowDepth = 4, Opacity = App.Dark ? 0.45 : 0.16, Color = Colors.Black };
+            popup.Child = card;
+            popup.IsOpen = true;
+        };
+        return btn;
+    }
+
     void ToggleMax() => WindowState = WindowState == WindowState.Maximized ? WindowState.Normal : WindowState.Maximized;
 
     void RefreshCount()
@@ -207,39 +434,122 @@ internal partial class MainWindow : Window
         railCount.Visibility = vm.Checked.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
     }
 
-    void BuildRail()
+    UIElement BuildRailContent(bool iconOnly)
     {
-        railCount = Count(vm.Checked.Count);
-        RefreshCount();
-        var dock = new DockPanel { Margin = M(12, 18, 12, 16) };
+        var countLabel = Count(vm.Checked.Count);
+        countLabel.Visibility = vm.Checked.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+        if (!iconOnly) railCount = countLabel;
+
+        var dock = new DockPanel { Margin = iconOnly ? M(6, 10, 6, 10) : M(11, 14, 11, 12) };
         Button Nav(int index)
         {
             bool on = index == page;
-            var text = on ? "Accent" : "Muted";
-            var row = H(I(glyphs[index], 16, text), Gap(T(Pages[index], 13, text, on), 10));
-            object content = index == 1 ? Split(row, railCount) : row;
-            var b = B(content, () => Navigate(index), Pages[index], on ? "Tint" : null);
-            b.HorizontalContentAlignment = HorizontalAlignment.Stretch; b.Height = 40; b.Margin = M(0, 1, 0, 1); b.Padding = M(10, 5, 7, 5); return b;
+            var iconColor = on ? "ChromaAccent" : "Muted";
+            var textColor = on ? "Text" : "Muted";
+            object content;
+            if (iconOnly)
+            {
+                content = I(glyphs[index], 16, iconColor);
+            }
+            else
+            {
+                var row = H(I(glyphs[index], 15.5, iconColor), Gap(T(Pages[index], 13, textColor, on), 10));
+                content = index == 1 ? Split(row, countLabel) : row;
+            }
+            var b = B(content, () => { hoverRail.Visibility = Visibility.Collapsed; Navigate(index); }, Pages[index], on ? "ActivePill" : null);
+            b.HorizontalContentAlignment = iconOnly ? HorizontalAlignment.Center : HorizontalAlignment.Stretch;
+            b.Height = 36;
+            b.Margin = M(0, 1.5, 0, 1.5);
+            b.Padding = iconOnly ? new Thickness(0) : M(11, 4, 8, 4);
+            if (on) b.BorderBrush = C("Line");
+            return b;
         }
-        var palette = ActionButton(L("Comandos", "Commands"), "\uE756", Commands);
-        palette.Content = Split(H(I("\uE721", 14, "Muted"), Gap(T(L("Buscar", "Search"), 13, "Muted"), 7)), T("Ctrl K", 11, "Muted"));
-        palette.HorizontalContentAlignment = HorizontalAlignment.Stretch;
-        var nav = Stack(palette);
+        var nav = Stack();
         for (int i = 0; i < 7; i++)
         {
-            if (i == 0 || i == 2 || i == 5) nav.Children.Add(Gap(T(i == 0 ? L("ESPACIO", "WORKSPACE") : i == 2 ? L("CREAR", "CREATE") : L("GESTIÓN", "MANAGE"), 10, "Quiet", true), 11, i == 0 ? 19 : 17, 0, 5));
+            if (!iconOnly && (i == 0 || i == 2 || i == 5))
+                nav.Children.Add(Gap(T(i == 0 ? L("Espacio", "Workspace") : i == 2 ? L("Crear", "Create") : L("Gestión", "Manage"), 11, "Quiet"), 11, i == 0 ? 4 : 15, 0, 5));
             nav.Children.Add(Nav(i));
         }
         var bottom = Stack(Nav(7));
-        if (ActualHeight > 730 || ActualHeight == 0)
+        if (iconOnly)
+        {
+            var addMini = B(I("\uE8E5", 16, "ChromaAccent"), PickFolders, L("Elegir carpetas", "Choose folders"), "Field");
+            addMini.Height = 36; addMini.Padding = new Thickness(0); addMini.BorderBrush = C("Line");
+            bottom.Children.Insert(0, Gap(addMini, 0, 0, 0, 6));
+        }
+        else if (ActualHeight > 730 || ActualHeight == 0)
         {
             var prompt = Body(L("Suelta carpetas aquí o elige desde el equipo.", "Drop folders here or browse your computer."));
-            var add = B(Stack(Gap(I("\uE8E5", 18, "Accent"), 0, 2, 0, 9), prompt), PickFolders, L("Elegir carpetas", "Choose folders"), "Field");
+            prompt.FontSize = 12;
+            var add = B(Stack(Gap(I("\uE8E5", 17, "ChromaAccent"), 0, 1, 0, 7), prompt), PickFolders, L("Elegir carpetas", "Choose folders"), "Field");
             add.HorizontalContentAlignment = HorizontalAlignment.Stretch;
-            add.BorderBrush = C("Line"); add.Padding = new Thickness(14);
-            bottom.Children.Insert(0, Gap(add, 1, 0, 1, 13));
+            add.BorderBrush = C("Line"); add.Padding = new Thickness(12);
+            bottom.Children.Insert(0, Gap(add, 1, 0, 1, 10));
         }
-        dock.Children.Add(Docked(bottom, Dock.Bottom)); dock.Children.Add(Scroll(nav)); rail.Child = dock;
+        dock.Children.Add(Docked(bottom, Dock.Bottom));
+        dock.Children.Add(Scroll(nav));
+        return dock;
+    }
+
+    void BuildRail()
+    {
+        bool iconOnly = vm.Prefs.StudioFloating;
+        rail.Child = BuildRailContent(iconOnly);
+        if (hoverRail.Visibility == Visibility.Visible) hoverRail.Child = BuildRailContent(false);
+    }
+
+    void BuildSuperDock()
+    {
+        if (!vm.Prefs.SuperDock) { superDock.Child = null; return; }
+        dockArt = Pic(Painter.Draw(D, 128), 34);
+        dockTitle = T(D.Title(En), 13, "Text", true);
+        dockTitle.MaxWidth = 148;
+        var swatchBar = H();
+        foreach (var hex in Swatches.Take(5))
+        {
+            var sw = B(Swatch(hex, 16), () => Edit(D with
+            {
+                Color = ColorsEx.Hex(ColorsEx.Mix(ColorsEx.Parse(hex), Colors.White, .26)),
+                End = ColorsEx.Hex(ColorsEx.Mix(ColorsEx.Parse(hex), Colors.Black, .20)),
+                Middle = null
+            }), hex);
+            sw.Padding = new Thickness(3);
+            swatchBar.Children.Add(sw);
+        }
+        var compareBtn = Key("\uE740", L("Comparar y ver tamaños", "Compare and view sizes"), Compare);
+        dockDestLabel = T("", 12, "Muted", true); dockDestLabel.MaxWidth = 120;
+        var destBtn = B(H(I("\uE8B7", 14, "ChromaAccent"), Gap(dockDestLabel, 6)),
+            () => { if (vm.Checked.Count == 0) PickFolders(); else Navigate(1); }, L("Elegir carpetas", "Choose folders"), "Field");
+        destBtn.Height = 33; destBtn.Padding = M(10, 0, 10, 0); destBtn.BorderBrush = C("Line");
+
+        dockApplyBtn = ActionButton("", "\uE73E", () => Apply(false), true, out dockApplyLabel);
+        dockApplyBtn.Height = 34; dockApplyBtn.Padding = M(14, 0, 14, 0);
+
+        var row = H(dockArt, Gap(dockTitle, 10, 0, 12), swatchBar, Gap(compareBtn, 6, 0, 6), destBtn, Gap(dockApplyBtn, 8));
+        var card = Box(row, "Panel", 8, true, 16);
+        card.Padding = M(12, 7, 10, 7);
+        card.Effect = new DropShadowEffect { BlurRadius = 28, ShadowDepth = 6, Opacity = App.Dark ? 0.50 : 0.16, Color = Colors.Black };
+        superDock.Child = card;
+        SyncSuperDockDestination();
+    }
+
+    void UpdateSuperDock(BitmapSource preview)
+    {
+        if (dockArt != null) dockArt.Source = preview;
+        if (dockTitle != null) dockTitle.Text = D.Title(En);
+    }
+
+    void SyncSuperDockDestination()
+    {
+        if (dockDestLabel == null || dockApplyBtn == null || dockApplyLabel == null) return;
+        int n = vm.Checked.Count;
+        string? single = n == 1 ? vm.Checked.First() : null;
+        dockDestLabel.Text = n == 0 ? L("Elegir carpetas", "Choose folders") : single != null ? Path.GetFileName(single) : L($"{n} carpetas", $"{n} folders");
+        string action = n == 0 ? L("Aplicar a carpeta", "Apply to folder") : L("Aplicar cambios", "Apply changes");
+        dockApplyLabel.Text = action;
+        System.Windows.Automation.AutomationProperties.SetName(dockApplyBtn, action);
+        dockApplyBtn.ToolTip = action;
     }
 
     void Navigate(int index)
@@ -258,8 +568,8 @@ internal partial class MainWindow : Window
         gallery = null; tiles.Clear(); marks.Clear(); pending.Clear(); tileEntries.Clear(); emptyState = null; emptyTitle = null; visibleTiles = 0; searchBox = null; canvasPreview = null; samples.Clear();
         if (page == 2 || page == 4) { BuildLibrary(); return; }
         var body = Stack();
-        var head = Split(T(Pages[page], 26, "Text", true), Key("\uE74E", L("Guardar preset", "Save preset"), SavePreset));
-        body.Children.Add(Gap(head, 0, 0, 0, 13));
+        var head = Split(T(Pages[page], 25, "Text", true), Key("\uE74E", L("Guardar preset", "Save preset"), SavePreset));
+        body.Children.Add(Gap(head, 0, 0, 0, 12));
         switch (page)
         {
             case 0: Home(body); break;
@@ -269,7 +579,7 @@ internal partial class MainWindow : Window
             case 6: History(body); break;
             case 7: Settings(body); break;
         }
-        center.Child = Scroll(Gap(body, 24, 20, 24, 26));
+        center.Child = Scroll(Gap(body, 24, 20, 24, vm.Prefs.SuperDock ? 88 : 26));
     }
 
     public void Alert(string message, bool error = false)
@@ -290,8 +600,9 @@ internal partial class MainWindow : Window
             dock.Children.Add(Docked(Gap(buttons, 0, 18), Dock.Bottom));
         }
         dock.Children.Add(Scroll(body));
-        var card = Box(dock, "Panel", 21, true, 14); card.Width = width; card.MaxHeight = Math.Max(360, ActualHeight - 88);
+        var card = Box(dock, "Panel", 21, true, 16); card.Width = width; card.MaxHeight = Math.Max(360, ActualHeight - 88);
         card.VerticalAlignment = VerticalAlignment.Center; card.HorizontalAlignment = HorizontalAlignment.Center;
+        card.Effect = new DropShadowEffect { BlurRadius = 32, ShadowDepth = 8, Opacity = App.Dark ? 0.55 : 0.18, Color = Colors.Black };
         overlay.Child = card; overlay.Visibility = Visibility.Visible; KeyboardNavigation.SetTabNavigation(card, KeyboardNavigationMode.Cycle);
         Motion.Enter(card, 7); close.Focus();
     }
@@ -315,6 +626,8 @@ internal partial class MainWindow : Window
         switch (e.Key)
         {
             case KeyCode.K: Commands(); break;
+            case KeyCode.N: OpenNewStyledFolder(); break;
+            case KeyCode.B: ToggleStudioFloating(); break;
             case KeyCode.O: PickFolders(); break;
             case KeyCode.S: SavePreset(); break;
             case KeyCode.I: Import(); break;
@@ -338,7 +651,11 @@ internal partial class MainWindow : Window
         var input = Field("", L("Buscar una acción", "Find a command"));
         var rows = Stack();
         var items = Pages.Select((label, i) => (label, "", (Action)(() => Navigate(i)))).ToList();
-        items.AddRange([(L("Elegir carpetas","Choose folders"),"Ctrl O",PickFolders),(L("Importar imagen","Import image"),"Ctrl I",()=>Import()),
+        items.AddRange([(L("Nueva carpeta con diseño","New styled folder"),"Ctrl N",()=>OpenNewStyledFolder()),
+            (L("Modo compacto (Studio Floating)","Compact mode (Studio Floating)"),"Ctrl B",ToggleStudioFloating),
+            (L("Super Dock flotante","Floating Super Dock"),"",ToggleSuperDock),
+            (L("Croma vivo","Living chroma"),"",ToggleLiveChroma),
+            (L("Elegir carpetas","Choose folders"),"Ctrl O",PickFolders),(L("Importar imagen","Import image"),"Ctrl I",()=>Import()),
             (L("Guardar preset","Save preset"),"Ctrl S",SavePreset),(L("Vista previa / Explorer","Preview / Explorer"),"Ctrl P",Compare),
             ("Quick Paint","Ctrl Q",OpenQuickPaint),(L("Rueda y paletas","Wheel & palettes"),"",Palettes),
             (L("Cambiar tema global","Change global theme"),"",GlobalTheme),(L("Mis iconos","My icons"),"",OpenPersonal),(L("Auto-carátulas","Auto-covers"),"",AutoCovers),
@@ -357,6 +674,26 @@ internal partial class MainWindow : Window
         input.KeyDown += (_, e) => { if (e.Key == KeyCode.Enter && rows.Children.Count > 0) ((Button)rows.Children[0]).RaiseEvent(new RoutedEventArgs(Button.ClickEvent)); };
         Filter(); Modal(L("Comandos", "Commands"), Stack(Gap(input, 0, 0, 0, 10), rows)); input.Focus();
     }
+    internal void OpenNewStyledFolder(string? parentDir = null)
+    {
+        if (parentDir == null)
+        {
+            if (Selected.Length == 1 && Directory.Exists(Selected[0])) parentDir = Selected[0];
+            else
+            {
+                var dialog = new OpenFolderDialog { Title = L("¿Dónde quieres crear la nueva carpeta?", "Where should the new folder be created?") };
+                if (dialog.ShowDialog(this) != true) return;
+                parentDir = dialog.FolderName;
+            }
+        }
+        var win = new NewFolderWindow(vm, parentDir, created =>
+        {
+            Alert(L("Carpeta creada · ", "Folder created · ") + Path.GetFileName(created));
+            if (page == 6) BuildPage();
+        }, null, false) { Owner = this };
+        win.ShowDialog();
+    }
+
     void OpenQuickPaint()
     {
         if (Selected.Length == 0) { PickFolders(); if (Selected.Length == 0) return; }

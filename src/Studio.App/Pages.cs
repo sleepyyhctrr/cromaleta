@@ -134,11 +134,13 @@ internal partial class MainWindow
     }
     const string MenuKey = @"Software\Classes\Directory\shell\Cromaleta";
     const string QuickMenuKey = @"Software\Classes\Directory\shell\CromaletaQuick";
+    const string NewMenuKey = @"Software\Classes\Directory\Background\shell\CromaletaNew";
     void ChangeContextMenu(bool enable)
     {
         string exe = Path.Combine(Installation.Root, "Cromaleta.exe");
         string command = "\"" + exe + "\" \"%1\"";
         string quickCommand = "\"" + exe + "\" --quick \"%1\"";
+        string newCommand = "\"" + exe + "\" --new \"%V\"";
         using (var existing = Registry.CurrentUser.OpenSubKey(MenuKey))
             if (enable && existing != null) throw new IOException(L("La entrada ya existe.", "Entry already exists."));
         using (var key = Registry.CurrentUser.OpenSubKey(MenuKey + @"\command"))
@@ -151,6 +153,9 @@ internal partial class MainWindow
             using var qk = Registry.CurrentUser.CreateSubKey(QuickMenuKey);
             qk.SetValue("", "Cromaleta · Quick Paint"); qk.SetValue("Icon", "\"" + exe + "\",0");
             using var qsub = qk.CreateSubKey("command"); qsub.SetValue("", quickCommand);
+            using var nk = Registry.CurrentUser.CreateSubKey(NewMenuKey);
+            nk.SetValue("", L("Nueva carpeta con Cromaleta", "New folder with Cromaleta")); nk.SetValue("Icon", "\"" + exe + "\",0");
+            using var nsub = nk.CreateSubKey("command"); nsub.SetValue("", newCommand);
         }
         else
         {
@@ -162,15 +167,30 @@ internal partial class MainWindow
                 Registry.CurrentUser.DeleteSubKey(QuickMenuKey + @"\command", false);
                 Registry.CurrentUser.DeleteSubKey(QuickMenuKey, false);
             }
+            using var nkey = Registry.CurrentUser.OpenSubKey(NewMenuKey + @"\command");
+            if (nkey == null || (string?)nkey.GetValue("") == newCommand)
+            {
+                Registry.CurrentUser.DeleteSubKey(NewMenuKey + @"\command", false);
+                Registry.CurrentUser.DeleteSubKey(NewMenuKey, false);
+            }
         }
         BuildPage();
     }
     void Settings(StackPanel panel)
     {
         UpdateSection(panel);
-        panel.Children.Add(Heading(L("Apariencia", "Appearance")));
-        panel.Children.Add(Box(Tabs(En ? ["System", "Dark", "Light"] : ["Sistema", "Oscuro", "Claro"], vm.Prefs.Theme,
-            i => { vm.Prefs.Theme = i; vm.Save(); App.Theme(i); RefreshAll(); }), "Field", 3));
+        panel.Children.Add(Heading(L("Apariencia y temas", "Appearance & themes")));
+        void SetTheme(int id) { vm.Prefs.Theme = id; vm.Save(); App.Theme(id); RefreshAll(); }
+        panel.Children.Add(Box(Tabs(En ? ["System", "Dark", "Light"] : ["Sistema", "Oscuro", "Claro"],
+            vm.Prefs.Theme <= 2 ? vm.Prefs.Theme : -1, SetTheme), "Field", 3));
+        panel.Children.Add(Gap(Box(Tabs(En ? ["Nirela Sand", "Midnight Indigo", "Forest"] : ["Arena Nirela", "Noche Índigo", "Bosque"],
+            vm.Prefs.Theme >= 3 ? vm.Prefs.Theme - 3 : -1, i => SetTheme(i + 3)), "Field", 3), 0, 7));
+
+        panel.Children.Add(Heading(L("Interfaz y espacio de trabajo", "Interface & workspace")));
+        panel.Children.Add(Gap(Check(L("Modo compacto (Studio Floating)", "Compact mode (Studio Floating)"), vm.Prefs.StudioFloating, _ => ToggleStudioFloating()), 0, 4, 0, 8));
+        panel.Children.Add(Gap(Check(L("Auto-expandir barra lateral al acercar el ratón", "Auto-expand sidebar on mouse hover"), vm.Prefs.HoverSidebar, _ => ToggleHoverSidebar()), 0, 2, 0, 8));
+        panel.Children.Add(Gap(Check(L("Super Dock flotante (oculta el inspector lateral)", "Floating Super Dock (hides right inspector)"), vm.Prefs.SuperDock, _ => ToggleSuperDock()), 0, 2, 0, 8));
+        panel.Children.Add(Gap(Check(L("Croma vivo (halo y aro adaptados a la carpeta)", "Living chroma (halo & ring tinted to active folder)"), vm.Prefs.LiveChroma, _ => ToggleLiveChroma()), 0, 2, 0, 4));
         panel.Children.Add(Heading(L("Animaciones", "Animations")));
         panel.Children.Add(Box(Tabs(En ? ["System", "Fluid", "Reduced"] : ["Sistema", "Fluidas", "Reducidas"], vm.Prefs.MotionMode,
             i =>
@@ -192,8 +212,8 @@ internal partial class MainWindow
         panel.Children.Add(Heading(L("Explorador de Windows", "File Explorer")));
         using var entry = Registry.CurrentUser.OpenSubKey(MenuKey + @"\command");
         var enabled = entry != null;
-        panel.Children.Add(Body(L("Añade «Cromaleta» y «Cromaleta · Quick Paint» en «Mostrar más opciones» solo para este usuario. Quítalo aquí antes de mover el ejecutable.",
-            "Adds «Cromaleta» and «Cromaleta · Quick Paint» under Show more options for the current user. Remove it here before moving the executable.")));
+        panel.Children.Add(Body(L("Añade «Cromaleta», «Cromaleta · Quick Paint» y «Nueva carpeta con Cromaleta» (al hacer clic derecho en el espacio vacío de cualquier carpeta o del Escritorio, bajo «Mostrar más opciones» / Shift+Clic derecho) solo para este usuario. Quítalo aquí antes de mover el ejecutable.",
+            "Adds «Cromaleta», «Cromaleta · Quick Paint», and «New folder with Cromaleta» (right-click empty space inside any folder or Desktop under Show more options / Shift+Right-click) for the current user. Remove it here before moving the executable.")));
         panel.Children.Add(Gap(ActionButton(enabled ? L("Quitar acceso", "Remove shortcut") : L("Añadir acceso", "Add shortcut"), "\uE8B7", () => ChangeContextMenu(!enabled)), 0, 8));
         panel.Children.Add(Heading(L("Datos y copias locales", "Local data and backups")));
         panel.Children.Add(Body(Journal.IsPortable

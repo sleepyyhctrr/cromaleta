@@ -9,12 +9,19 @@ namespace Studio.App;
 
 internal partial class MainWindow
 {
-    Design Silhouette(Shape shape) => D with
+    Design Silhouette(Shape shape)
     {
-        Shape = shape, Front = new(), Rear = new(), FullImage = false,
-        Paper = shape <= Shape.Custom && D.Paper,
-        Tab = shape == Shape.Native ? 0 : D.Tab
-    };
+        var pos = shape >= Shape.CodeGrid
+            ? [D.Positions[0] with { Visible = false }, D.Positions[1], D.Positions[2], D.Positions[3]]
+            : D.Positions;
+        return D with
+        {
+            Shape = shape, Front = new(), Rear = new(), FullImage = false,
+            Paper = shape <= Shape.Custom && D.Paper,
+            Tab = shape == Shape.Native ? 0 : D.Tab,
+            Positions = pos
+        };
+    }
 
     UIElement GlyphStyles() => Stack(Heading(L("Trazo del símbolo", "Symbol style")),
         Box(Tabs(En ? ["Adaptive", "Outline", "Bold"] : ["Adaptativo", "Línea", "Intenso"],

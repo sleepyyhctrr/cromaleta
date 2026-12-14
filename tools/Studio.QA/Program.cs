@@ -374,7 +374,15 @@ internal static class Program
             qbmp.Render(qvis);
             File.WriteAllBytes(Path.Combine(output, "quick.png"), Painter.Png(qbmp));
             quick.Close();
-            Console.WriteLine("OK · Explorer simulator, Quick Paint, updater safety");
+            // Verify NewFolderWindow (--new) visual capture
+            var newWin = new NewFolderWindow(w, temp, null, null, false) { Left = -3800, Top = 30, ShowInTaskbar = false, ShowActivated = false };
+            newWin.Show(); Wait(180);
+            var nvis = (FrameworkElement)newWin.Content;
+            var nbmp = new RenderTargetBitmap((int)nvis.ActualWidth, (int)nvis.ActualHeight, 96, 96, PixelFormats.Pbgra32);
+            nbmp.Render(nvis);
+            File.WriteAllBytes(Path.Combine(output, "new-folder.png"), Painter.Png(nbmp));
+            newWin.Close();
+            Console.WriteLine("OK · Explorer simulator, Quick Paint, New Styled Folder, updater safety");
             var group = Directory.CreateDirectory(Path.Combine(temp, "Batch"));
             for (int i = 0; i < 50; i++) Directory.CreateDirectory(Path.Combine(group.FullName, i.ToString("D2")));
             var icon = Painter.Ico(Catalog.All[0]);
@@ -387,6 +395,20 @@ internal static class Program
             Console.WriteLine($"Undo 50 in {sw.ElapsedMilliseconds} ms");
             if (Directory.GetFiles(group.FullName, "*", SearchOption.AllDirectories).Length != 0) throw new Exception("Batch artifacts");
             Click("Mis carpetas"); Click("Vaciar selección"); Click("Biblioteca");
+            // Verify v0.4 Studio Floating, Super Dock, and Studio Themes
+            Click("Código · Commits");
+            Click("Modo compacto (Studio Floating) · Ctrl B");
+            if (!w.Prefs.StudioFloating) throw new Exception("StudioFloating toggle");
+            Snapshot("floating");
+            Click("Super Dock flotante");
+            if (!w.Prefs.SuperDock) throw new Exception("SuperDock toggle");
+            Snapshot("superdock");
+            Click("Super Dock flotante");
+            Click("Modo compacto (Studio Floating) · Ctrl B");
+            Click("Ajustes"); Click("Arena Nirela"); Click("Biblioteca");
+            if (w.Prefs.Theme != 3) throw new Exception("Arena theme");
+            Snapshot("arena");
+            Click("Ajustes"); Click("Oscuro"); Click("Biblioteca");
             Studio03();
             return 0;
         }

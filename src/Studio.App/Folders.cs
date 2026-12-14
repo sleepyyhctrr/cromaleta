@@ -32,8 +32,9 @@ internal partial class MainWindow
     void FolderPage(StackPanel panel)
     {
         var choose = ActionButton(L("Añadir carpetas", "Add folders"), "\uE710", PickFolders, true);
+        var create = ActionButton(L("Nueva carpeta", "New folder"), "\uE8F4", () => OpenNewStyledFolder());
         panel.Children.Add(Gap(Body(L("Suelta carpetas y elige un diseño en la biblioteca. Usa el pin para fijar el diseño actual a una carpeta.", "Drop folders and select a design from the library. Pin the current design to a specific folder.")), 0, 0, 0, 14));
-        panel.Children.Add(Split(choose, Gap(Check(L("Incluir subcarpetas", "Include subfolders"), vm.Recursive, v => vm.Recursive = v), 14)));
+        panel.Children.Add(Split(H(choose, Gap(create, 8)), Gap(Check(L("Incluir subcarpetas", "Include subfolders"), vm.Recursive, v => vm.Recursive = v), 14)));
         if (vm.Folders.Count != 0)
         {
             var all = Check(L("Todas", "All"), vm.Checked.Count == vm.Folders.Count, on =>

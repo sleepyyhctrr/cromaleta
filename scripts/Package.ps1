@@ -39,8 +39,8 @@ try {
     $remove | Set-Content "$stage/remove-files.nsh" -Encoding utf8BOM
     & $compilerFile /V2 "$stage/Setup.nsi"
     if ($LASTEXITCODE) { throw 'NSIS build failed' }
-    $setup='Cromaleta-0.3.2-win-x64-Setup.exe'
-    $archive='Cromaleta-0.3.2-win-x64-Portable.zip'
+    $setup='Cromaleta-0.4.0-win-x64-Setup.exe'
+    $archive='Cromaleta-0.4.0-win-x64-Portable.zip'
     Copy-Item "$stage/$setup" "$out/$setup" -Force
     [IO.Compression.ZipFile]::CreateFromDirectory($payload,"$stage/$archive")
     Copy-Item "$stage/$archive" "$out/$archive" -Force

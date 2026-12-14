@@ -84,9 +84,9 @@ internal partial class MainWindow
         => ActionButton(label, code, click, primary, out _);
     static Button ActionButton(string label, string code, Action click, bool primary, out TextBlock caption)
     {
-        var color = primary ? "#FFFFFF" : "Text";
-        caption = T(label, 13, color, true);
-        var button = B(H(I(code, 15, color), Gap(caption, 7)), click, label, primary ? "Primary" : "Field");
+        var fg = primary ? "CtaFg" : "Text";
+        caption = T(label, 13, fg, true);
+        var button = B(H(I(code, 15, fg), Gap(caption, 7)), click, label, primary ? "CtaBg" : "Field");
         button.Height = 37;
         if (!primary) button.BorderBrush = C("Line");
         return button;
@@ -147,8 +147,10 @@ internal partial class MainWindow
         var grid = new UniformGrid { Rows = 1 };
         foreach (var (index, label) in labels.Index())
         {
-            var b = B(T(label, 12, active == index ? "Accent" : "Muted", true), () => select(index), label, active == index ? "Tint" : null);
+            bool on = active == index;
+            var b = B(T(label, 12, on ? "Text" : "Muted", on), () => select(index), label, on ? "ActivePill" : null);
             b.Padding = new Thickness(3, 6, 3, 6);
+            if (on) b.BorderBrush = C("Line");
             grid.Children.Add(b);
         }
         return grid;

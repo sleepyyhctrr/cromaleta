@@ -51,9 +51,9 @@
    <Setter Property="HorizontalContentAlignment" Value="Center"/><Setter Property="Cursor" Value="Hand"/>
    <Setter Property="Template">
     <Setter.Value><ControlTemplate TargetType="Button">
-     <Border x:Name="body" CornerRadius="8" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Background="{TemplateBinding Background}">
+     <Border x:Name="body" CornerRadius="9" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Background="{TemplateBinding Background}">
       <Grid>
-       <Border x:Name="hover" Background="{DynamicResource Hover}" CornerRadius="7" Opacity="0" IsHitTestVisible="False"/>
+       <Border x:Name="hover" Background="{DynamicResource Hover}" CornerRadius="8" Opacity="0" IsHitTestVisible="False"/>
        <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="{TemplateBinding Padding}" RecognizesAccessKey="False"/>
       </Grid>
      </Border>
@@ -83,8 +83,8 @@
      <TextBlock x:Name="check" Text="&#xE73E;" FontFamily="Segoe Fluent Icons" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="11" Visibility="Hidden"/>
     </Border><ContentPresenter Margin="9,0,0,0" VerticalAlignment="Center"/></StackPanel>
     <ControlTemplate.Triggers>
-     <Trigger Property="IsChecked" Value="True"><Setter TargetName="box" Property="Background" Value="{DynamicResource Primary}"/><Setter TargetName="box" Property="BorderBrush" Value="{DynamicResource Primary}"/><Setter TargetName="check" Property="Visibility" Value="Visible"/></Trigger>
-     <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="box" Property="BorderBrush" Value="{DynamicResource Accent}"/></Trigger>
+     <Trigger Property="IsChecked" Value="True"><Setter TargetName="box" Property="Background" Value="{DynamicResource ChromaAccent}"/><Setter TargetName="box" Property="BorderBrush" Value="{DynamicResource ChromaAccent}"/><Setter TargetName="check" Property="Visibility" Value="Visible"/></Trigger>
+     <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="box" Property="BorderBrush" Value="{DynamicResource ChromaAccent}"/></Trigger>
     </ControlTemplate.Triggers>
    </ControlTemplate></Setter.Value></Setter>
   </Style>
@@ -94,10 +94,10 @@
      <Border VerticalAlignment="Center" Height="4" Background="{DynamicResource Line}" CornerRadius="2" Margin="6,0"/>
      <Track x:Name="PART_Track" VerticalAlignment="Center" Height="20">
       <Track.DecreaseRepeatButton><RepeatButton Command="Slider.DecreaseLarge"><RepeatButton.Template>
-       <ControlTemplate TargetType="RepeatButton"><Grid Background="Transparent"><Border Height="4" CornerRadius="2" Background="{DynamicResource Accent}"/></Grid></ControlTemplate>
+       <ControlTemplate TargetType="RepeatButton"><Grid Background="Transparent"><Border Height="4" CornerRadius="2" Background="{DynamicResource ChromaAccent}"/></Grid></ControlTemplate>
       </RepeatButton.Template></RepeatButton></Track.DecreaseRepeatButton>
       <Track.Thumb><Thumb Width="18" Height="18" Cursor="Hand"><Thumb.Template><ControlTemplate TargetType="Thumb">
-       <Ellipse Fill="{DynamicResource Accent}" Stroke="{DynamicResource Field}" StrokeThickness="3"/>
+       <Ellipse Fill="{DynamicResource ChromaAccent}" Stroke="{DynamicResource Field}" StrokeThickness="3"/>
       </ControlTemplate></Thumb.Template></Thumb></Track.Thumb>
       <Track.IncreaseRepeatButton><RepeatButton Command="Slider.IncreaseLarge" Opacity="0"/></Track.IncreaseRepeatButton>
      </Track>

@@ -19,7 +19,8 @@ internal partial class MainWindow
     {
         var size = interactive ? 218 : 154;
         var art = canvasPreview = Pic(Painter.Draw(D, 256), size);
-        var board = new Grid { Height = size + 20, Background = Pattern(), ClipToBounds = true };
+        var board = new Grid { Height = size + 24, Background = C("Card"), ClipToBounds = true };
+        board.Children.Add(new Border { Background = C("ChromaAura"), IsHitTestVisible = false });
         board.Children.Add(art);
         var expand = Key("\uE740", L("Comparar tamaños", "Compare sizes"), Compare);
         expand.HorizontalAlignment = HorizontalAlignment.Right; expand.VerticalAlignment = VerticalAlignment.Top;
@@ -107,25 +108,43 @@ internal partial class MainWindow
                 Add(ActionButton(L("Extraer colores", "Extract colors"), "\uE91B", () => Import(null, true)));
                 break;
             case 1:
-                Add(Heading(L("Modelo físico de carpeta", "Physical folder model")));
-                string[] shapes = En
+                string[] allShapes = En
                     ? ["Classic", "Soft", "Chamfer", "Card", "Custom", "Windows 11", "File box", "Envelope", "Notebook", "Minimal",
-                       "Vault", "Folio", "Pouch", "Tray", "Satchel", "Clip", "Buckle", "Prism"]
+                       "Vault", "Folio", "Pouch", "Tray", "Satchel", "Clip", "Buckle", "Prism",
+                       "Commits", "Zipper", "Parcel", "Spiral", "Crop", "Kintsugi",
+                       "Clapper", "Vinyl", "Polaroid", "Swatches", "Cassette", "Sketchpad",
+                       "Pass", "Wallet", "Basket", "Calendar", "Blueprint", "Book",
+                       "Terminal", "Circuit", "Server", "Cartridge", "Vault Lock", "Cloud",
+                       "Briefcase", "Airmail", "Lab Flask", "Botanical", "Capsule", "Origami"]
                     : ["Clásica", "Suave", "Biselada", "Tarjeta", "Personalizada", "Windows 11", "Archivador", "Sobre", "Cuaderno", "Mínima",
-                       "Estuche", "Portafolio", "Cartera", "Archivo", "Maletín", "Pinza", "Hebilla", "Prisma"];
-                var models = new System.Windows.Controls.Primitives.UniformGrid { Columns = 6 };
-                foreach (var (index, label) in shapes.Index())
+                       "Estuche", "Portafolio", "Cartera", "Archivo", "Maletín", "Pinza", "Hebilla", "Prisma",
+                       "Commits", "Cremallera", "Paquete", "Espiral", "Recorte", "Kintsugi",
+                       "Claqueta", "Vinilo", "Polaroid", "Muestrario", "Casete", "Boceto",
+                       "Billete", "Tarjeta", "Cesta", "Calendario", "Planos", "Libro",
+                       "Terminal", "Circuito", "Servidor", "Cartucho", "Bóveda", "Nube",
+                       "Maletín Pro", "Postal", "Matraz", "Botánica", "Cápsula", "Origami"];
+                void AddModelGroup(string title, int from, int count)
                 {
-                    var model = (Shape)index;
-                    var icon = Pic(Painter.Draw(Silhouette(model) with { Image = null, Label = "", Badge = "" }, 96), 48);
-                    var name = T(label, 11, D.Shape == model ? "Accent" : "Muted");
-                    name.TextAlignment = TextAlignment.Center;
-                    var button = B(Stack(icon, name), () => Edit(Silhouette(model)), label, D.Shape == model ? "Tint" : "Card");
-                    button.Padding = new Thickness(2, 6, 2, 6);
-                    button.BorderBrush = C(D.Shape == model ? "Accent" : "Line");
-                    models.Children.Add(Gap(button, 2, 2, 2, 2));
+                    Add(Heading(title));
+                    var grid = new System.Windows.Controls.Primitives.UniformGrid { Columns = 6 };
+                    for (int index = from; index < from + count; index++)
+                    {
+                        var model = (Shape)index;
+                        var label = allShapes[index];
+                        bool on = D.Shape == model;
+                        var icon = Pic(Painter.Draw(Silhouette(model) with { Image = null, Label = "", Badge = "" }, 96), 46);
+                        var name = T(label, 11, on ? "Text" : "Muted", on);
+                        name.TextAlignment = TextAlignment.Center;
+                        var button = B(Stack(icon, name), () => Edit(Silhouette(model)), label, on ? "ChromaTint" : null);
+                        button.Padding = new Thickness(2, 6, 2, 6);
+                        button.BorderBrush = on ? C("ChromaRing") : Brushes.Transparent;
+                        grid.Children.Add(Gap(button, 2, 2, 2, 2));
+                    }
+                    Add(grid);
                 }
-                Add(models);
+                AddModelGroup(L("Modelos táctiles (30)", "Tactile storytelling models (30)"), 18, 30);
+                AddModelGroup(L("Artesanales (8)", "Craft physical models (8)"), 10, 8);
+                AddModelGroup(L("Siluetas base (10)", "Base silhouettes (10)"), 0, 10);
                 if (D.Shape == Shape.Native)
                 {
                     Add(Gap(ActionButton(L("Base limpia de un color", "Clean single-color base"), "\uE790", () =>

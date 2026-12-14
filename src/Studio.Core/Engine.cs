@@ -14,6 +14,64 @@ public sealed class Engine(Journal journal)
     private const FileAttributes Mark = FileAttributes.Hidden | FileAttributes.System;
     [DllImport("shell32.dll", CharSet = CharSet.Unicode)]
     private static extern void SHChangeNotify(int what, uint flags, string path, nint other);
+    [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+    private static extern bool CreateDirectoryW(string path, nint security);
+    private static readonly HashSet<string> ReservedDeviceNames = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "CON", "PRN", "AUX", "NUL",
+        "COM1", "COM2", "COM3", "COM4", "COM5", "COM6", "COM7", "COM8", "COM9",
+        "LPT1", "LPT2", "LPT3", "LPT4", "LPT5", "LPT6", "LPT7", "LPT8", "LPT9"
+    };
+    private static readonly char[] InvalidNameChars = Path.GetInvalidFileNameChars();
+
+    public static string ValidateNewFolderName(string rawName)
+    {
+        var name = rawName?.Trim() ?? "";
+        if (name.Length == 0 || name.Length > 120)
+            throw new ArgumentException("Folder name must be 1–120 characters.");
+        if (name is "." or ".." || name[^1] is '.' or ' ' || name[0] == '.')
+            throw new ArgumentException("Invalid folder name.");
+        if (name.IndexOfAny(InvalidNameChars) >= 0 || name.Contains('\\') || name.Contains('/'))
+            throw new ArgumentException("Folder name contains invalid characters.");
+        var stem = name.Contains('.') ? name[..name.IndexOf('.')] : name;
+        if (ReservedDeviceNames.Contains(stem))
+            throw new ArgumentException("Reserved Windows device name.");
+        if (name.Equals("$RECYCLE.BIN", StringComparison.OrdinalIgnoreCase) ||
+            name.Equals("SYSTEM VOLUME INFORMATION", StringComparison.OrdinalIgnoreCase) ||
+            name.Equals("RECOVERY", StringComparison.OrdinalIgnoreCase) ||
+            name.Equals("WINDOWSAPPS", StringComparison.OrdinalIgnoreCase) ||
+            name.Equals("BOOT", StringComparison.OrdinalIgnoreCase) ||
+            name.Equals("EFI", StringComparison.OrdinalIgnoreCase))
+            throw new UnauthorizedAccessException("Protected folder name.");
+        return name;
+    }
+
+    public Entry CreateStyledFolder(string parentDir, string folderName, string style, byte[] icon, string symbol = "")
+    {
+        var cleanName = ValidateNewFolderName(folderName);
+        string childPath;
+        using (var parent = FolderLease.Open(parentDir, journal.Root))
+        {
+            childPath = Path.Combine(parent.Folder, cleanName);
+            if (!CreateDirectoryW(@"\\?\" + childPath, 0))
+            {
+                int err = Marshal.GetLastWin32Error();
+                if (err == 183) throw new IOException("A folder or file with that name already exists.");
+                throw new System.ComponentModel.Win32Exception(err);
+            }
+        }
+        try
+        {
+            var entry = Apply(new Job(childPath, style, icon, Symbol: symbol));
+            SHChangeNotify(0x00000008, 0x0005 | 0x2000, childPath, 0); // SHCNE_MKDIR
+            return entry;
+        }
+        catch
+        {
+            try { if (Directory.Exists(childPath) && !Directory.EnumerateFileSystemEntries(childPath).Any()) Directory.Delete(childPath, false); } catch { }
+            throw;
+        }
+    }
     private static void Notify(string folder)
     {
         const uint pathW = 0x0005 | 0x2000;

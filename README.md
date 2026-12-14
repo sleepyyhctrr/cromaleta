@@ -10,17 +10,17 @@
 
 ## Instalar
 
-Versión **0.3.2** para Windows 11 x64 disponible en [GitHub Releases](https://github.com/sleepyyhctrr/cromaleta/releases) (y compilable en local en **artifacts**).
+Versión **0.4.0** para Windows 11 x64 disponible en [GitHub Releases](https://github.com/sleepyyhctrr/cromaleta/releases) (y compilable en local en **artifacts**).
 
-- **Instalador**. Ejecuta `Cromaleta-0.3.2-win-x64-Setup.exe`. Instala para el usuario actual, sin elevación. Cierra la aplicación antes de desinstalar desde Aplicaciones instaladas.
-- **Portable**. Extrae `Cromaleta-0.3.2-win-x64-Portable.zip` en una carpeta nueva. Abre `Cromaleta.exe` desde el directorio extraído. Incluye la CLI y el runtime de .NET. Para modo 100 % portable en USB, crea un archivo vacío `portable.flag` junto a `Cromaleta.exe` y los datos se guardarán en `./data`.
+- **Instalador**. Ejecuta `Cromaleta-0.4.0-win-x64-Setup.exe`. Instala para el usuario actual, sin elevación. Cierra la aplicación antes de desinstalar desde Aplicaciones instaladas.
+- **Portable**. Extrae `Cromaleta-0.4.0-win-x64-Portable.zip` en una carpeta nueva. Abre `Cromaleta.exe` desde el directorio extraído. Incluye la CLI y el runtime de .NET. Para modo 100 % portable en USB, crea un archivo vacío `portable.flag` junto a `Cromaleta.exe` y los datos se guardarán en `./data`.
 - **Actualizaciones integradas**. Cromaleta detecta nuevas versiones en GitHub Releases (desactivable en Ajustes), comprueba el SHA-256 y prueba el arranque en una ranura separada antes de activar la nueva versión, permitiendo volver a la anterior con un clic.
 - Comprueba los SHA-256 con `Get-FileHash` y `SHA256SUMS.txt`. Los paquetes actuales carecen de firma digital. Verifica siempre su procedencia.
 
 ## Primer cambio
 
 1. Crea una carpeta vacía de prueba y suéltala en Cromaleta.
-2. En **Biblioteca**, elige una de las 80 composiciones (incluyendo los modelos físicos artesanales y materiales elementales) o importa una imagen. Pulsa **Estudio de diseño** para editar sus capas.
+2. En **Biblioteca**, elige una de las **110 composiciones** (incluyendo **30 modelos táctiles**, artesanales y materiales elementales) o importa una imagen. También puedes crear una carpeta nueva ya estilizada desde el Explorador (**clic derecho en espacio vacío → Nueva carpeta con Cromaleta**) o con **`Ctrl+N`**.
 3. Pulsa **Aplicar cambios**. Revisa los destinos, las excepciones y los avisos de iconos anteriores. Confirma la operación.
 4. Abre **Historial** y usa la flecha de restauración para recuperar el estado anterior.
 
@@ -29,11 +29,13 @@ La aplicación guarda un pequeño ICO oculto dentro de cada destino y modifica s
 ## Herramientas
 
 - **364 símbolos buscables** (64 composiciones originales + 300 símbolos MIT de Tabler traducidos al español, con estilo contorno, relleno y ajuste adaptativo en tamaños pequeños), favoritos, presets editables, **Mis iconos** reutilizables y packs `.cromapack`.
-- **18 modelos físicos de carpeta y 13 materiales procedimentales** (Estuche, Portafolio, Cartera, Archivo, Maletín, Pinza, Hebilla, Prisma, Windows 11, Archivador, Sobre, Cuaderno, Mínima, Clásica, Suave, Biselada, Tarjeta y ruta SVG personalizada; además de Magma volcánico, Hielo ártico, Nebulosa, Madera, Cuero, Metal cepillado, Fibra de carbono y Aurora boreal).
+- **48 modelos físicos de carpeta y 13 materiales procedimentales**: **30 nuevos modelos táctiles** (*Código · Commits, Archivo · ZIP, Descargas · Paquete, Notas · Espiral, Capturas · Recorte, Cristal · Hojas, Cine · Claqueta, Música · Vinilo, Fotos · Polaroid, Diseño · Muestrario, Audio · Casete, Dibujo · Boceto, Viajes · Billete, Finanzas · Tarjeta, Compras · Cesta, Agenda · Calendario, Planos · Blueprint, Libros · Biblioteca, Terminal · Consola, Hardware · Circuito, Servidores · Rack, Juegos · Cartucho, Privado · Bóveda, Nube · Sincro, Trabajo · Maletín, Correo · Postal, Ciencia · Matraz, Personal · Botánica, Futuro · Cápsula, Arte · Origami*), 8 artesanales y 10 siluetas base, combinables con 13 materiales (Magma, Ártico, Nebulosa, Madera, Cuero, Cepillado, Carbono, Aurora…) y 364 símbolos.
+- **UI de estudio de diseño personalizable**: **5 temas curados + Sistema** (*Carbón*, *Alabastro*, *Arena Nirela*, *Noche Índigo*, *Bosque*), **Croma vivo** adaptativo al color de la carpeta activa, **Modo compacto (Studio Floating)** con botón rápido arriba a la derecha (`Ctrl+B`), **barra lateral auto-expandible al pasar el ratón** y **Super Dock flotante** panorámico.
+- **Crear carpetas con diseño al instante**: menú contextual opcional en el fondo de cualquier carpeta o del Escritorio (**Nueva carpeta con Cromaleta**, `--new "%V"`), atajo `Ctrl+N` y diálogo rápido con Presets primero, recoloración instantánea y registro automático en Historial.
 - **Rueda cromática y paletas con armonías** (Monocromática, Análoga, Complementaria, Triádica y Tetrádica de 2 a 12 tonos), colores HEX/RGB/HSL, degradados, texturas, acabados, capas, **modo Carátula (Cover Art)** y reparto de paletas en lote.
 - **Explorador de árbol virtualizado**, **Tema global** reversible para carpetas ya estilizadas, **14 detectores de stack de proyecto** en Reglas inteligentes, **Auto-carátulas** (`Mis carpetas` y `cromactl cover`) y **Quick Paint** (`--quick <carpeta>` o `Ctrl+Q`).
 - **Simulador real de Windows 11 Explorer** (claro/oscuro en 16, 24, 48 y 96 px), entrada PNG, JPG, ICO y [SVG estático ampliado](docs/ARCHITECTURE.md) (degradados locales y transformaciones sin scripts ni red), y salida PNG de 512 px e ICO de 7 resoluciones (16–256 px).
-- Español e inglés, tema claro/oscuro/sistema, bordes redondeados nativos de Windows 11, animaciones **Sistema / Fluidas / Reducidas**, buscador de comandos, menú contextual opcional (Estudio + Quick Paint), modo portable `portable.flag` y **actualizador integrado con verificación SHA-256 y rollback**.
+- Español e inglés, bordes redondeados nativos de Windows 11, animaciones **Sistema / Fluidas / Reducidas**, buscador de comandos (`Ctrl+K`), menú contextual opcional por usuario (Estudio + Quick Paint + Nueva carpeta), modo portable `portable.flag` y **actualizador integrado con verificación SHA-256 y rollback**.
 
 Sin cuentas, suscripciones, anuncios, telemetría ni agente residente. Las consultas a GitHub Releases pueden desactivarse en Ajustes y nunca descargan nada sin tu confirmación.
 
@@ -41,12 +43,16 @@ Sin cuentas, suscripciones, anuncios, telemetría ni agente residente. Las consu
 
 <details><summary>Más capturas de la ventana</summary>
 
-![Tema claro](docs/images/light.png)
+![Studio Floating con Croma vivo](docs/images/floating.png)
+![Super Dock flotante panorámico](docs/images/superdock.png)
+![Tema claro Alabastro](docs/images/light.png)
+![Tema Arena Nirela](docs/images/arena.png)
+![Nueva carpeta con diseño](docs/images/new-folder.png)
 ![Editor](docs/images/editor.png)
 ![Capas](docs/images/layers.png)
 ![Escala compacta en inglés](docs/images/small.png)
 ![Rueda cromática y paletas](docs/images/wheel.png)
-![Modelos de carpeta y Windows 11](docs/images/models.png)
+![Modelos táctiles y físicos](docs/images/models.png)
 ![Actualizaciones integradas y animaciones](docs/images/updates.png)
 ![Quick Paint](docs/images/quick.png)
 

@@ -208,4 +208,54 @@ public sealed class DesignTests : IDisposable
             return 0;
         });
     }
+
+    [Fact]
+    public void ThirtyTactileStorytellingModelsRenderDistinctIconsAndValidIco()
+    {
+        EngineTests.Sta(() =>
+        {
+            var tactile = Catalog.All.Where(d => d.Collection == "Tactile").ToArray();
+            Assert.Equal(30, tactile.Length);
+            var hashes = new HashSet<string>();
+            foreach (var d in tactile)
+            {
+                Assert.False(d.Positions[(int)Layer.Symbol].Visible, d.English);
+                var png = Painter.Png(Painter.Draw(d.Validate(), 128));
+                Assert.True(hashes.Add(Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(png))), d.English);
+                Assert.True(Painter.Ico(d).Length > 1000, d.English);
+            }
+            // Verify tactile model adapts dynamically to color and material edits
+            var code = tactile.Single(d => d.Shape == Shape.CodeGrid);
+            var recolored = code with { Color = "#FF6A2B", End = "#8E1E10" };
+            Assert.NotEqual(
+                Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(Painter.Png(Painter.Draw(code, 128)))),
+                Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(Painter.Png(Painter.Draw(recolored, 128)))));
+            return 0;
+        });
+    }
+
+    [Fact]
+    public void CreateStyledFolderValidatesCreatesAppliesAndRestores()
+    {
+        var engine = new Engine(new Journal(Path.Combine(temp, "history-new")));
+        var parent = Directory.CreateDirectory(Path.Combine(temp, "Workspace")).FullName;
+        var design = Catalog.All.First(d => d.Shape == Shape.CodeGrid);
+        var ico = EngineTests.Sta(() => Painter.Ico(design));
+
+        // Reject invalid, traversal, reserved, and protected folder names
+        foreach (var bad in new[] { "", "   ", ".", "..", "a\\b", "a/b", "bad:name", "CON", "nul.txt", "trailing.", ".hidden", "$RECYCLE.BIN" })
+            Assert.ThrowsAny<Exception>(() => engine.CreateStyledFolder(parent, bad, design.Name, ico));
+
+        var entry = engine.CreateStyledFolder(parent, "Proyectos IA", design.Name, ico);
+        Assert.True(Directory.Exists(entry.Folder));
+        Assert.True(File.Exists(Path.Combine(entry.Folder, "desktop.ini")));
+        Assert.Equal(Phase.Applied, entry.State);
+
+        // Must never overwrite an existing folder with the same name
+        Assert.Throws<IOException>(() => engine.CreateStyledFolder(parent, "Proyectos IA", design.Name, ico));
+
+        // Undo restores the created folder back to plain state cleanly
+        engine.Undo(entry.Id);
+        Assert.Empty(Directory.GetFiles(entry.Folder));
+    }
 }

@@ -15,27 +15,32 @@ internal partial class MainWindow
 {
     static readonly string[] Swatches = ["#9577F5", "#5188F5", "#27B8BA", "#45C486", "#F8B84D", "#FF8755", "#EE6689", "#8B91A6"];
     Image? inspectorArt, ghostArt;
+    Border? stageAura;
+    int stageBackdrop; // 0 auto, 1 Explorer dark, 2 Explorer light
+    int stageSizeIdx;
+    static readonly int[] StageSizes = [256, 48, 32, 16];
     Button? inspectorUndo, inspectorRedo;
-    (bool, bool, bool, Fill, Finish)? inspectorKey;
+    (int, bool, bool, Fill, Finish)? inspectorKey;
     Design? displayed;
     TextBlock? designTitle, designCollection;
     Border? colorFields, quickSymbols;
-    static (bool Dark, DrawingBrush Brush)? patternCache;
+    static (int Theme, DrawingBrush Brush)? patternCache;
     static DrawingBrush Pattern()
     {
-        if (patternCache is { } cached && cached.Dark == App.Dark) return cached.Brush;
-        var g = new GeometryDrawing(C("Grid"), null, new EllipseGeometry(new Point(2, 2), 1, 1));
-        var brush = new DrawingBrush(g) { TileMode = TileMode.Tile, ViewportUnits = BrushMappingMode.Absolute, Viewport = new Rect(0, 0, 14, 14), ViewboxUnits = BrushMappingMode.Absolute, Viewbox = new Rect(0, 0, 14, 14) };
+        if (patternCache is { } cached && cached.Theme == App.CurrentTheme) return cached.Brush;
+        var g = new GeometryDrawing(C("Grid"), null, new EllipseGeometry(new Point(2, 2), 0.9, 0.9));
+        var brush = new DrawingBrush(g) { TileMode = TileMode.Tile, ViewportUnits = BrushMappingMode.Absolute, Viewport = new Rect(0, 0, 16, 16), ViewboxUnits = BrushMappingMode.Absolute, Viewbox = new Rect(0, 0, 16, 16) };
         brush.Freeze();
-        patternCache = (App.Dark, brush);
+        patternCache = (App.CurrentTheme, brush);
         return brush;
     }
     Action? refreshDestination;
-    (bool, bool, bool, Fill, Finish) InspectorSignature()
-        => (App.Dark, En, ActualHeight is > 0 and < 760, D.Fill, D.Finish);
+    (int, bool, bool, Fill, Finish) InspectorSignature()
+        => (App.CurrentTheme, En, ActualHeight is > 0 and < 760, D.Fill, D.Finish);
 
     void RefreshDestination()
     {
+        SyncSuperDockDestination();
         if (inspectorKey != InspectorSignature() || displayed != D) BuildInspector();
         else refreshDestination?.Invoke();
     }
@@ -65,28 +70,65 @@ internal partial class MainWindow
         var title = Split(T(L("Inspector", "Inspector"), 17, "Text", true), H(undo, redo));
         panel.Children.Add(Docked(Gap(title, 20, 17, 17, 11), Dock.Top));
         var section = Stack();
-        var field = new Grid { Height = ActualHeight is > 0 and < 760 ? 138 : 183, Background = Pattern(), ClipToBounds = true };
-        var art = inspectorArt = Pic(preview ?? Painter.Draw(D, 256), field.Height - 16);
+        double stageHeight = ActualHeight is > 0 and < 760 ? 142 : 186;
+        var field = new Grid { Height = stageHeight, ClipToBounds = true };
+        void ApplyStageBg()
+        {
+            field.Background = stageBackdrop switch
+            {
+                1 => C("#19191B"),
+                2 => C("#F5F6F8"),
+                _ => C("Card")
+            };
+        }
+        ApplyStageBg();
+        stageAura = new Border { Background = C("ChromaAura"), IsHitTestVisible = false };
+        field.Children.Add(stageAura);
+        double artBase = stageHeight - 24;
+        double VisualSize(int px) => px == 256 ? artBase : px == 48 ? 64 : px == 32 ? 44 : 26;
+        var art = inspectorArt = Pic(preview ?? Painter.Draw(D, StageSizes[stageSizeIdx]), VisualSize(StageSizes[stageSizeIdx]));
         field.Children.Add(art);
         ghostArt = Pic(null, art.Width);
         ghostArt.Opacity = 0; ghostArt.IsHitTestVisible = false; ghostArt.Visibility = Visibility.Collapsed;
         field.Children.Add(ghostArt);
         var zoom = Key("\uE740", L("Comparar y ver tamaños", "Compare and view sizes"), Compare);
         zoom.VerticalAlignment = VerticalAlignment.Top; zoom.HorizontalAlignment = HorizontalAlignment.Right;
-        field.Children.Add(Gap(zoom, 0, 5, 4));
-        var badge = Box(T("256 px", 11, "Muted"), "Field", 4, false, 5);
-        badge.HorizontalAlignment = HorizontalAlignment.Left; badge.VerticalAlignment = VerticalAlignment.Bottom;
-        field.Children.Add(Gap(badge, 9, 0, 0, 9));
-        section.Children.Add(Box(field, "Canvas", 0, true, 12));
-        var edit = Key("\uE70F", Pages[3], () => Navigate(3), "Accent");
-        var name = Stack(designTitle = T(D.Title(En), 18, "Text", true), Gap(designCollection = T(D.Collection, 12, "Muted"), 0, 2));
+        field.Children.Add(Gap(zoom, 0, 6, 6));
+        string BgText() => stageBackdrop == 0 ? L("Fondo: Auto", "BG: Auto") : stageBackdrop == 1 ? L("Exp. Oscuro", "Dark Exp.") : L("Exp. Claro", "Light Exp.");
+        var bgCaption = T(BgText(), 10.5, "Muted");
+        var bgBtn = B(bgCaption, () =>
+        {
+            stageBackdrop = (stageBackdrop + 1) % 3;
+            bgCaption.Text = BgText();
+            ApplyStageBg();
+        }, L("Probar sobre Explorador oscuro o claro", "Preview on dark or light Explorer"), "Field");
+        bgBtn.Padding = M(7, 3, 7, 3); bgBtn.BorderBrush = C("Line");
+        bgBtn.HorizontalAlignment = HorizontalAlignment.Left; bgBtn.VerticalAlignment = VerticalAlignment.Top;
+        field.Children.Add(Gap(bgBtn, 8, 8));
+        var szCaption = T($"{StageSizes[stageSizeIdx]} px", 10.5, "Muted");
+        var szBtn = B(szCaption, () =>
+        {
+            stageSizeIdx = (stageSizeIdx + 1) % StageSizes.Length;
+            int px = StageSizes[stageSizeIdx];
+            szCaption.Text = $"{px} px";
+            double vis = VisualSize(px);
+            art.Width = vis; art.Height = vis;
+            art.Source = Painter.Draw(D, px);
+        }, L("Cambiar tamaño de vista previa", "Cycle preview scale"), "Field");
+        szBtn.Padding = M(7, 3, 7, 3); szBtn.BorderBrush = C("Line");
+        szBtn.HorizontalAlignment = HorizontalAlignment.Left; szBtn.VerticalAlignment = VerticalAlignment.Bottom;
+        field.Children.Add(Gap(szBtn, 8, 0, 0, 8));
+        section.Children.Add(Box(field, "Canvas", 0, true, 14));
+        var edit = Key("\uE70F", Pages[3], () => Navigate(3), "ChromaAccent");
+        var name = Stack(designTitle = T(D.Title(En), 17, "Text", true), Gap(designCollection = T(D.Collection, 12, "Muted"), 0, 2));
         section.Children.Add(Gap(Split(name, edit), 0, 13));
         section.Children.Add(RuleLine());
-        section.Children.Add(Split(T(L("Relleno", "Fill"), 14, "Text", true), FillChoice()));
-        section.Children.Add(Gap(colorFields = new Border { Child = ColorBoxes() }, 0, 11));
+        section.Children.Add(Split(T(L("Relleno", "Fill"), 13.5, "Text", true), FillChoice()));
+        section.Children.Add(Gap(colorFields = new Border { Child = ColorBoxes() }, 0, 10));
         section.Children.Add(Gap(PaletteRow(Swatches), 0, 10));
-        var paletteLink = B(Split(T(L("Rueda y paletas", "Wheel & palettes"), 13, "Accent", true), I("\uE76C", 11, "Accent")), () => Palettes(), L("Rueda y paletas", "Wheel & palettes"), "Tint");
+        var paletteLink = B(Split(T(L("Rueda y paletas", "Wheel & palettes"), 12.5, "Text", true), I("\uE76C", 11, "Muted")), () => Palettes(), L("Rueda y paletas", "Wheel & palettes"), "Field");
         paletteLink.HorizontalContentAlignment = HorizontalAlignment.Stretch;
+        paletteLink.BorderBrush = C("Line");
         section.Children.Add(Gap(paletteLink, 0, 8));
         section.Children.Add(Heading(L("Acabado", "Finish")));
         section.Children.Add(Box(Tabs(En ? ["Satin", "Matte", "Glass", "Metal"] : ["Satén", "Mate", "Cristal", "Metal"], (int)D.Finish,

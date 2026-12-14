@@ -13,6 +13,10 @@ internal class Preferences
     public bool English { get; set; } = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName != "es";
     public bool List { get; set; }
     public bool Welcomed { get; set; }
+    public bool StudioFloating { get; set; }
+    public bool HoverSidebar { get; set; } = true;
+    public bool SuperDock { get; set; }
+    public bool LiveChroma { get; set; } = true;
     public List<string> Favorites { get; set; } = [];
     public List<Palette> Palettes { get; set; } = [];
     public List<Design> Personal { get; set; } = [];
@@ -57,7 +61,7 @@ internal sealed class Workspace : INotifyPropertyChanged
         {
             revision = LastRevision();
             Prefs = revision != null ? Read<Preferences>(file) : new Preferences();
-            if (Prefs.Rules == null || Prefs.Presets == null || Prefs.Favorites == null || Prefs.Theme is < 0 or > 2 ||
+            if (Prefs.Rules == null || Prefs.Presets == null || Prefs.Favorites == null || Prefs.Theme is < 0 or > 5 ||
                 Prefs.MotionMode is < 0 or > 2 || Prefs.Rules.Count > 100 || Prefs.Presets.Count > 256) throw new InvalidDataException("Preferences");
             if (Prefs.Palettes is not { Count: <= 128 } || Prefs.Personal is not { Count: <= 128 })
                 throw new InvalidDataException("Library limits");

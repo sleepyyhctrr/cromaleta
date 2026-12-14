@@ -84,4 +84,54 @@ internal static class Motion
         fade.Completed += (_, _) => done();
         visual.BeginAnimation(UIElement.OpacityProperty, fade);
     }
+
+    internal static void Lift(UIElement visual, bool raised)
+    {
+        if (!Enabled)
+        {
+            if (visual.RenderTransform is TransformGroup) visual.RenderTransform = Transform.Identity;
+            return;
+        }
+        ScaleTransform sc;
+        TranslateTransform tr;
+        if (visual.RenderTransform is TransformGroup { Children.Count: 2 } g &&
+            g.Children[0] is ScaleTransform s0 && g.Children[1] is TranslateTransform t0)
+        {
+            sc = s0; tr = t0;
+        }
+        else
+        {
+            sc = new ScaleTransform(1, 1);
+            tr = new TranslateTransform(0, 0);
+            var group = new TransformGroup();
+            group.Children.Add(sc);
+            group.Children.Add(tr);
+            visual.RenderTransformOrigin = new Point(.5, .5);
+            visual.RenderTransform = group;
+        }
+        double targetScale = raised ? 1.055 : 1.0;
+        double targetY = raised ? -3.5 : 0;
+        int ms = raised ? 140 : 160;
+        sc.BeginAnimation(ScaleTransform.ScaleXProperty, new DoubleAnimation(targetScale, TimeSpan.FromMilliseconds(ms)) { DecelerationRatio = .85 });
+        sc.BeginAnimation(ScaleTransform.ScaleYProperty, new DoubleAnimation(targetScale, TimeSpan.FromMilliseconds(ms)) { DecelerationRatio = .85 });
+        tr.BeginAnimation(TranslateTransform.YProperty, new DoubleAnimation(targetY, TimeSpan.FromMilliseconds(ms)) { DecelerationRatio = .85 });
+    }
+
+    internal static void SlideWidth(FrameworkElement element, double target, int milliseconds = 195)
+    {
+        double from = double.IsNaN(element.Width) ? element.ActualWidth : element.Width;
+        if (!Enabled || from <= 0 || Math.Abs(from - target) < 1)
+        {
+            element.BeginAnimation(FrameworkElement.WidthProperty, null);
+            element.Width = target;
+            return;
+        }
+        var anim = new DoubleAnimation(from, target, TimeSpan.FromMilliseconds(milliseconds))
+        {
+            DecelerationRatio = .85,
+            FillBehavior = FillBehavior.HoldEnd
+        };
+        anim.Completed += (_, _) => { element.BeginAnimation(FrameworkElement.WidthProperty, null); element.Width = target; };
+        element.BeginAnimation(FrameworkElement.WidthProperty, anim);
+    }
 }

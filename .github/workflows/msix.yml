@@ -1,0 +1,28 @@
+name: Build MSIX (Microsoft Store)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  msix:
+    runs-on: windows-2025
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - name: Build and pack MSIX
+        shell: pwsh
+        run: pwsh -NoProfile -File scripts/Package-Msix.ps1
+      - name: Upload MSIX artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Cromaleta-MSIX
+          path: |
+            artifacts/Cromaleta-*-win-x64.msix
+            artifacts/MSStore-Logo-300x300.png
+          if-no-files-found: error

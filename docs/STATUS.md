@@ -2,6 +2,12 @@
 
 **[Cromaleta 0.4.0](https://github.com/sleepyyhctrr/cromaleta/releases/tag/v0.4.0)** presenta un rediseño completo de la interfaz de estudio, **30 nuevos modelos táctiles** (48 modelos físicos y 110 diseños totales en Biblioteca), **5 temas curados + Sistema** con **Croma vivo**, **Studio Floating** con barra auto-expandible al pasar el ratón, **Super Dock flotante** y **creación instantánea de carpetas con diseño** (`--new "%V"`, `Ctrl+N` y menú contextual del fondo de carpetas/Escritorio). Los ejecutables carecen de firma digital.
 
+## Distribución mediante WinGet
+
+- Pull Request oficial abierta en [microsoft/winget-pkgs#506485](https://github.com/microsoft/winget-pkgs/pull/506485) desde el [fork de WinGet](https://github.com/sleepyyhctrr/winget-pkgs) (`new-package/nirela-cromaleta-0.4.0`). Los 4 manifiestos de `Nirela.Cromaleta 0.4.0` pasaron `winget validate` (`v1.30.320`) y el SHA-256 coincide con el instalador oficial publicado.
+- En el ensayo temporal en `windows-2025`, WinGet descargó, verificó el SHA-256 y lanzó `Cromaleta-0.4.0-win-x64-Setup.exe /S` correctamente, quedando pausado por el diálogo de SmartScreen (binario sin firmar). La rama temporal `verify/nirela-cromaleta-0.4.0` ya se eliminó del fork.
+- **Acción humana pendiente:** revisar los comentarios del bot de **Microsoft CLA** en la PR #506485 y completar la firma personal del CLA si lo solicita. Una vez aprobada, comprobar con `winget show --id Nirela.Cromaleta --exact --source winget`.
+
 ## Verificado
 
 - SDK 10.0.405, Windows 11 x64, compilación Release (`-warnaserror`: 0 errores, 0 advertencias). **118 pruebas automatizadas** superadas (0 errores, 0 omitidas), incluyendo unicidad y cobertura a 24×24 px + ICO de 7 tamaños para los **48 modelos físicos** (10 base + 8 artesanales + **30 nuevos modelos táctiles** en `TactileModels.cs`, **110 diseños** totales en Biblioteca) y creación segura de carpetas con diseño (`Engine.CreateStyledFolder`, validación de nombres, no sobrescritura y deshacer).

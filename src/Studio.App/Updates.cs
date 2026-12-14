@@ -21,6 +21,7 @@ internal partial class MainWindow
 
     internal void StartUpdates()
     {
+        if (Installation.IsPackaged) return;
         updateTimer.Tick += (_, _) => CheckUpdates(true);
         Closed += (_, _) => { checking?.Cancel(); updateTimer.Stop(); };
         if (vm.Prefs.AutoUpdates && vm.RecoveryMessage == null)
@@ -60,6 +61,13 @@ internal partial class MainWindow
         if (page != 7 || updatePanel == null) return;
         var view = updatePanel.Children;
         view.Clear();
+        if (Installation.IsPackaged)
+        {
+            var storeTitle = T("Cromaleta  " + UpdateChecker.CurrentVersion, 16, "Text", true);
+            var storeSub = T("Windows x64", 12, "Muted", true);
+            view.Add(Split(Gap(Pic(App.Logo, 52), 0, 0, 12), Stack(storeTitle, Gap(storeSub, 0, 2)), Dock.Left));
+            return;
+        }
         bool available = latest?.IsNewer == true;
         var title = T("Cromaleta  " + UpdateChecker.CurrentVersion, 16, "Text", true);
         string subtitle = checking != null ? L("Buscando actualizaciones…", "Checking for updates…")

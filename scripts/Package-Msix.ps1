@@ -1,0 +1,77 @@
+#requires -Version 7.0
+param(
+    [string]$IdentityName = 'Nirela.Cromaleta',
+    [string]$Publisher = 'CN=3FBA1171-022C-4DC1-9817-69E74947FF5B',
+    [string]$PublisherDisplayName = 'Nirela',
+    [string]$MakeAppx = ''
+)
+$ErrorActionPreference = 'Stop'
+$env:DOTNET_CLI_TELEMETRY_OPTOUT = '1'
+Push-Location (Resolve-Path "$PSScriptRoot\..")
+try {
+    $ver = ([xml](Get-Content 'Directory.Build.props' -Raw)).Project.PropertyGroup.Version.Trim()
+    $msixVer = "$ver.0"
+    $out = Join-Path $PWD 'artifacts'
+    $stage = Join-Path $out ("msix-" + [guid]::NewGuid().ToString('N'))
+    $payload = Join-Path $stage 'payload'
+    $assets = Join-Path $payload 'Assets'
+    New-Item $assets -ItemType Directory -Force | Out-Null
+
+    foreach ($project in 'Studio.App', 'Studio.Cli') {
+        dotnet publish "src/$project" -c Release -r win-x64 --self-contained true "-p:SatelliteResourceLanguages=es" "-p:DebugType=none" "-p:DebugSymbols=false" -o $payload
+        if ($LASTEXITCODE) { throw "publish $project" }
+    }
+
+    Copy-Item LICENSE, THIRD_PARTY.md $payload
+
+    # Generate official Microsoft Store visual assets from docs/images/logo.png
+    Add-Type -AssemblyName System.Drawing
+    $src = [System.Drawing.Image]::FromFile((Resolve-Path 'docs\images\logo.png').Path)
+    try {
+        function Save-Tile([string]$Path, [int]$W, [int]$H, [int]$Pad) {
+            $bmp = New-Object System.Drawing.Bitmap($W, $H)
+            $g = [System.Drawing.Graphics]::FromImage($bmp)
+            $g.Clear([System.Drawing.Color]::Transparent)
+            $g.InterpolationMode = [System.Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
+            $g.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::HighQuality
+            $g.PixelOffsetMode = [System.Drawing.Drawing2D.PixelOffsetMode]::HighQuality
+            $side = [Math]::Min($W, $H) - ($Pad * 2)
+            $x = [int](($W - $side) / 2)
+            $y = [int](($H - $side) / 2)
+            $g.DrawImage($src, $x, $y, $side, $side)
+            $bmp.Save($Path, [System.Drawing.Imaging.ImageFormat]::Png)
+            $g.Dispose(); $bmp.Dispose()
+        }
+        Save-Tile (Join-Path $assets 'StoreLogo.png') 50 50 3
+        Save-Tile (Join-Path $assets 'Square44x44Logo.png') 44 44 2
+        Save-Tile (Join-Path $assets 'Square150x150Logo.png') 150 150 16
+        Save-Tile (Join-Path $assets 'Wide310x150Logo.png') 310 150 18
+        Save-Tile (Join-Path $out 'MSStore-Logo-300x300.png') 300 300 24
+    } finally {
+        $src.Dispose()
+    }
+
+    $manifest = (Get-Content 'scripts\AppxManifest.xml' -Raw -Encoding utf8)
+    $manifest = $manifest.Replace('__IDENTITY_NAME__', $IdentityName).Replace('__PUBLISHER__', $Publisher).Replace('__PUBLISHER_DISPLAY__', $PublisherDisplayName).Replace('__VERSION__', $msixVer)
+    [IO.File]::WriteAllText((Join-Path $payload 'AppxManifest.xml'), $manifest, [Text.UTF8Encoding]::new($false))
+
+    if (-not $MakeAppx) {
+        $found = Get-ChildItem 'C:\Program Files (x86)\Windows Kits\10\bin' -Filter 'makeappx.exe' -Recurse -ErrorAction SilentlyContinue |
+            Where-Object FullName -like '*\x64\*' | Sort-Object FullName -Descending | Select-Object -First 1
+        if ($found) { $MakeAppx = $found.FullName }
+    }
+
+    $msixOut = Join-Path $out "Cromaleta-$ver-win-x64.msix"
+    if ($MakeAppx -and (Test-Path -LiteralPath $MakeAppx)) {
+        & $MakeAppx pack /d $payload /p $msixOut /o
+        if ($LASTEXITCODE) { throw 'makeappx pack failed' }
+        $hash = (Get-FileHash -LiteralPath $msixOut -Algorithm SHA256).Hash.ToLowerInvariant()
+        Write-Output "MSIX created: $msixOut"
+        Write-Output "SHA-256: $hash"
+    } else {
+        Write-Output "MSIX payload staged cleanly at: $payload"
+        Write-Output "Install Windows 11 SDK (makeappx.exe) or run on GitHub Actions windows-2025 to pack $msixOut"
+    }
+} finally {
+    Pop-Location
+}

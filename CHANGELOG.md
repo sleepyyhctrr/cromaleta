@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.2 · 2026-12-14
+
+- **Performance & de-bloat pass:** enabled hardware GPU rendering for normal runs (`SoftwareOnly` kept only for `--smoke-test`), added frozen brush/transform/geometry caches and bounded LRU caches for `Painter.Draw` and `Painter.Ico`, shared a single `DrawingGroup` across large ICO resolutions (`48–256 px`), replaced 7-pass shadow loop with a single smooth radial shadow, rewrote image palette extraction without LINQ (`stackalloc` histogram), fixed `WrapPanel.ItemHeight` and in-place favorite toggling in Library (`Search 8` 52× faster / 10× fewer allocations; `Edit 20` 78× faster; `Grain 20` >700× faster), and stripped `.pdb` debug symbols from packaged releases.
+- **8 tactile physical folder models (`CraftModels`):** Vault, Folio, Pouch, Tray, Satchel, Clip, Buckle and Prism — 100% original, colorable with any hue/gradient and combinable with all 364 symbols.
+- **8 high-resolution procedural surface materials (`Materials`):** Volcanic Magma, Arctic Frost, Stellar Nebula, Wood Grain, Pebbled Leather, Brushed Metal, Carbon Fiber and Boreal Aurora.
+- **16 featured Craft & Elemental presets** at the top of the Library (80 distinct built-in designs total) plus refined first-run onboarding hint verified in Spanish and English (`116/116` tests passing).
+
 ## 0.3.1 · 2026-12-14
 
 - Updated the Cromaleta logo in the Windows app, command line executable, installer and README. Folder designs and application behavior are unchanged.

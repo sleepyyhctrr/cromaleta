@@ -10,17 +10,17 @@
 
 ## Instalar
 
-Versión **0.3.1** para Windows 11 x64 disponible en [GitHub Releases](https://github.com/sleepyyhctrr/cromaleta/releases) (y compilable en local en **artifacts**).
+Versión **0.3.2** para Windows 11 x64 disponible en [GitHub Releases](https://github.com/sleepyyhctrr/cromaleta/releases) (y compilable en local en **artifacts**).
 
-- **Instalador**. Ejecuta `Cromaleta-0.3.1-win-x64-Setup.exe`. Instala para el usuario actual, sin elevación. Cierra la aplicación antes de desinstalar desde Aplicaciones instaladas.
-- **Portable**. Extrae `Cromaleta-0.3.1-win-x64-Portable.zip` en una carpeta nueva. Abre `Cromaleta.exe` desde el directorio extraído. Incluye la CLI y el runtime de .NET. Para modo 100 % portable en USB, crea un archivo vacío `portable.flag` junto a `Cromaleta.exe` y los datos se guardarán en `./data`.
+- **Instalador**. Ejecuta `Cromaleta-0.3.2-win-x64-Setup.exe`. Instala para el usuario actual, sin elevación. Cierra la aplicación antes de desinstalar desde Aplicaciones instaladas.
+- **Portable**. Extrae `Cromaleta-0.3.2-win-x64-Portable.zip` en una carpeta nueva. Abre `Cromaleta.exe` desde el directorio extraído. Incluye la CLI y el runtime de .NET. Para modo 100 % portable en USB, crea un archivo vacío `portable.flag` junto a `Cromaleta.exe` y los datos se guardarán en `./data`.
 - **Actualizaciones integradas**. Cromaleta detecta nuevas versiones en GitHub Releases (desactivable en Ajustes), comprueba el SHA-256 y prueba el arranque en una ranura separada antes de activar la nueva versión, permitiendo volver a la anterior con un clic.
 - Comprueba los SHA-256 con `Get-FileHash` y `SHA256SUMS.txt`. Los paquetes actuales carecen de firma digital. Verifica siempre su procedencia.
 
 ## Primer cambio
 
 1. Crea una carpeta vacía de prueba y suéltala en Cromaleta.
-2. En **Biblioteca**, elige una de las 64 composiciones o importa una imagen. Pulsa **Estudio de diseño** para editar sus capas.
+2. En **Biblioteca**, elige una de las 80 composiciones (incluyendo los modelos físicos artesanales y materiales elementales) o importa una imagen. Pulsa **Estudio de diseño** para editar sus capas.
 3. Pulsa **Aplicar cambios**. Revisa los destinos, las excepciones y los avisos de iconos anteriores. Confirma la operación.
 4. Abre **Historial** y usa la flecha de restauración para recuperar el estado anterior.
 
@@ -29,7 +29,7 @@ La aplicación guarda un pequeño ICO oculto dentro de cada destino y modifica s
 ## Herramientas
 
 - **364 símbolos buscables** (64 composiciones originales + 300 símbolos MIT de Tabler traducidos al español, con estilo contorno, relleno y ajuste adaptativo en tamaños pequeños), favoritos, presets editables, **Mis iconos** reutilizables y packs `.cromapack`.
-- **10 siluetas de carpeta** (incluyendo **Windows 11** limpia de un color, Archivador, Sobre, Cuaderno, Mínima, Clásica, Suave, Biselada, Tarjeta y ruta SVG personalizada) con proporciones adaptadas al tamaño nativo de Windows.
+- **18 modelos físicos de carpeta y 13 materiales procedimentales** (Estuche, Portafolio, Cartera, Archivo, Maletín, Pinza, Hebilla, Prisma, Windows 11, Archivador, Sobre, Cuaderno, Mínima, Clásica, Suave, Biselada, Tarjeta y ruta SVG personalizada; además de Magma volcánico, Hielo ártico, Nebulosa, Madera, Cuero, Metal cepillado, Fibra de carbono y Aurora boreal).
 - **Rueda cromática y paletas con armonías** (Monocromática, Análoga, Complementaria, Triádica y Tetrádica de 2 a 12 tonos), colores HEX/RGB/HSL, degradados, texturas, acabados, capas, **modo Carátula (Cover Art)** y reparto de paletas en lote.
 - **Explorador de árbol virtualizado**, **Tema global** reversible para carpetas ya estilizadas, **14 detectores de stack de proyecto** en Reglas inteligentes, **Auto-carátulas** (`Mis carpetas` y `cromactl cover`) y **Quick Paint** (`--quick <carpeta>` o `Ctrl+Q`).
 - **Simulador real de Windows 11 Explorer** (claro/oscuro en 16, 24, 48 y 96 px), entrada PNG, JPG, ICO y [SVG estático ampliado](docs/ARCHITECTURE.md) (degradados locales y transformaciones sin scripts ni red), y salida PNG de 512 px e ICO de 7 resoluciones (16–256 px).

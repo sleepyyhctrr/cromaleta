@@ -132,7 +132,7 @@
       "studio.art": {
         "type": "Project",
         "dependencies": {
-          "Studio.Core": "[0.3.1, )"
+          "Studio.Core": "[0.3.2, )"
         }
       },
       "studio.core": {
@@ -141,7 +141,7 @@
       "studio.updates": {
         "type": "Project",
         "dependencies": {
-          "Studio.Core": "[0.3.1, )"
+          "Studio.Core": "[0.3.2, )"
         }
       }
     }

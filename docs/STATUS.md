@@ -1,13 +1,13 @@
 # Estado · 2026-12-14
 
-**[Cromaleta 0.3.1](https://github.com/sleepyyhctrr/cromaleta/releases/tag/v0.3.1)** solo cambia el logo respecto a [0.3.0](https://github.com/sleepyyhctrr/cromaleta/releases/tag/v0.3.0). La barra usa una versión vectorial de 32 unidades. El ICO incluye diez tamaños de 16 a 256 px. Hasta 40 px usa la marca compacta. Ajustes y los tamaños mayores conservan el dibujo completo. Se mantienen los diseños de las carpetas, el motor, la biblioteca y el actualizador originales. Los ejecutables carecen de firma digital.
+**[Cromaleta 0.3.2](https://github.com/sleepyyhctrr/cromaleta/releases/tag/v0.3.2)** optimiza el motor de render, la galería y el empaquetado respecto a [0.3.1](https://github.com/sleepyyhctrr/cromaleta/releases/tag/v0.3.1) (GPU por defecto en uso real, caché LRU en `Painter`/`Ico`, búsqueda en galería 52× más rápida, edición 78× más rápida y paquetes sin `.pdb`), e incorpora **8 modelos físicos táctiles** (`Vault`, `Folio`, `Pouch`, `Tray`, `Satchel`, `Clip`, `Buckle`, `Prism`), **8 materiales procedimentales** (`Magma`, `Arctic`, `Nebula`, `Wood`, `Leather`, `Brushed`, `Carbon`, `Aurora`) y 16 diseños artesanales y elementales al inicio de la Biblioteca (80 en total). Los ejecutables carecen de firma digital.
 
 ## Verificado
 
-- SDK 10.0.405, Windows 11 x64, compilación Release (`-warnaserror`: 0 errores, 0 advertencias). **115 pruebas automatizadas** superadas (0 errores, 0 omitidas).
-- Capturas WPF en ambos temas e idiomas. Los píxeles bajo la barra coinciden con 0.3.0 en las siete vistas comparables. Ajustes muestra también el logo completo y la versión. Comprobados los diez tamaños incrustados en ambos ejecutables y el instalador.
-- Ventana WPF real en español e inglés, tema claro y oscuro, rueda cromática, paletas, biblioteca personal, modelos, árbol de 1 001 carpetas (13 filas materializadas), tema global, dos restauraciones consecutivas, Quick Paint, simulador Explorer y actualización visual verificada en capturas.
-- Paquetes 0.3.1 validados con scripts/Test-Package.ps1 en directorios temporales. Studio.QA de 0.3.0 con un canal simulado y los ZIP reales de ambas versiones rechazó el paquete alterado, completó 0.3.0 → 0.3.1 → 0.3.0 → 0.3.1 y conservó los datos portables. Se probaron el arranque de la ventana y la CLI.
+- SDK 10.0.405, Windows 11 x64, compilación Release (`-warnaserror`: 0 errores, 0 advertencias). **116 pruebas automatizadas** superadas (0 errores, 0 omitidas).
+- Microbenchmarks `Studio.QA --bench`: `Search 8` `7,50 ms` (`184 KiB`), `Edit 20` `0,39 ms` (`51,1 KiB`), `ICO with PNG` `0,01 ms` (`2,5 KiB`), `Grain 20` `0,06 ms` (`37,7 KiB`).
+- Capturas WPF en ambos temas e idiomas (`library`, `light`, `models`, `models-en`, `editor`, `layers`, `wheel`, `updates`, `small`) verificando los 18 modelos físicos, los 13 materiales, el aviso inicial refinado (`Aplicar a carpeta` / `Historial`), árbol de 1 001 carpetas, lote de 50 carpetas y restauraciones.
+- Paquetes 0.3.2 (`Setup.exe` y `Portable.zip`) validados con `scripts/Test-Package.ps1` y `scripts/Test-Update.ps1` en directorios temporales aislados (rechazo de ZIP alterado, ciclo `0.3.2 → v0.3.3 → 0.3.2 → v0.3.3`, GUI, CLI y conservación de datos portables tras desinstalación).
 - Guía didáctica interactiva local generada en `artifacts/Cromaleta-por-dentro.html` (no rastreada en Git).
 
 ## Difusión y mantenimiento

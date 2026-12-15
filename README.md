@@ -10,12 +10,16 @@
 
 ## Instalar
 
-Versión **0.4.0** para Windows 11 x64 disponible en [GitHub Releases](https://github.com/sleepyyhctrr/cromaleta/releases) (y compilable en local en **artifacts**).
+[![Descargar en Microsoft Store](https://get.microsoft.com/images/es-es%20dark.svg)](https://apps.microsoft.com/detail/9P7XBX272WJV)
+
+Versión **0.4.0** para Windows 11 x64 disponible en [Microsoft Store](https://apps.microsoft.com/detail/9P7XBX272WJV) (firmada por Microsoft, sin avisos de SmartScreen) y [GitHub Releases](https://github.com/sleepyyhctrr/cromaleta/releases).
+
+- **Microsoft Store (recomendado)**. Instala y actualiza automáticamente desde [Microsoft Store](https://apps.microsoft.com/detail/9P7XBX272WJV) con firma oficial, sin avisos de SmartScreen.
 
 - **Instalador**. Ejecuta `Cromaleta-0.4.0-win-x64-Setup.exe`. Instala para el usuario actual, sin elevación. Cierra la aplicación antes de desinstalar desde Aplicaciones instaladas.
 - **Portable**. Extrae `Cromaleta-0.4.0-win-x64-Portable.zip` en una carpeta nueva. Abre `Cromaleta.exe` desde el directorio extraído. Incluye la CLI y el runtime de .NET. Para modo 100 % portable en USB, crea un archivo vacío `portable.flag` junto a `Cromaleta.exe` y los datos se guardarán en `./data`.
 - **Actualizaciones integradas**. Cromaleta detecta nuevas versiones en GitHub Releases (desactivable en Ajustes), comprueba el SHA-256 y prueba el arranque en una ranura separada antes de activar la nueva versión, permitiendo volver a la anterior con un clic.
-- Comprueba los SHA-256 con `Get-FileHash` y `SHA256SUMS.txt`. Los paquetes actuales carecen de firma digital. Verifica siempre su procedencia.
+- Comprueba los SHA-256 con `Get-FileHash` y `SHA256SUMS.txt`. Los paquetes directos de GitHub carecen de firma digital; la versión de Microsoft Store sí está firmada por Microsoft. Verifica siempre su procedencia.
 
 ## Primer cambio
 

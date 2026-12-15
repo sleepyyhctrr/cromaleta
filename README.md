@@ -4,7 +4,7 @@
 
 **Reconoce tus carpetas de Windows 11 de un vistazo.** Elige un diseño, ajústalo y revisa cómo quedará cada destino antes de aplicar el cambio. La personalización permanece al cerrar la aplicación.
 
-[Guía de uso](docs/GUIDE.md) · [Hoja de ruta](docs/ROADMAP.md) · [Arquitectura](docs/ARCHITECTURE.md) · [Pruebas y límites](docs/QA.md) · [Recuperación](SECURITY.md) · [MIT](LICENSE) · [Apoyar en Ko-fi](https://ko-fi.com/sleepyhctrr)
+[Guía de uso](docs/GUIDE.md) · [Hoja de ruta](docs/ROADMAP.md) · [Arquitectura](docs/ARCHITECTURE.md) · [Pruebas y límites](docs/QA.md) · [Recuperación](SECURITY.md) · [MIT](LICENSE) · [Apoyar en Ko-fi](https://ko-fi.com/sleepyyhctrr)
 
 ![Biblioteca de Cromaleta en tema oscuro](docs/images/library.png)
 
@@ -89,6 +89,6 @@ Publicado en abierto en [sleepyyhctrr/cromaleta](https://github.com/sleepyyhctrr
 
 Si Cromaleta te ahorra tiempo y quieres apoyar el desarrollo (y futuros ports a Linux y macOS), puedes invitarme a un café en Ko-fi:
 
-[![Apoyar en Ko-fi](https://img.shields.io/badge/Ko--fi-Apoyar%20el%20proyecto-FF5E5B?style=flat-square&logo=ko-fi&logoColor=white)](https://ko-fi.com/sleepyhctrr)
+[![Apoyar en Ko-fi](https://img.shields.io/badge/Ko--fi-Apoyar%20el%20proyecto-FF5E5B?style=flat-square&logo=ko-fi&logoColor=white)](https://ko-fi.com/sleepyyhctrr)
 
 [Investigación independiente](docs/RESEARCH.md) · [Contribuir](CONTRIBUTING.md) · [Créditos](THIRD_PARTY.md) · [Cambios](CHANGELOG.md)

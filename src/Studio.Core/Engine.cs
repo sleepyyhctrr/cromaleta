@@ -63,7 +63,7 @@ public sealed class Engine(Journal journal)
         try
         {
             var entry = Apply(new Job(childPath, style, icon, Symbol: symbol));
-            SHChangeNotify(0x00000008, 0x0005 | 0x2000, childPath, 0); // SHCNE_MKDIR
+            SHChangeNotify(0x00000008, PathFlush, childPath, 0); // SHCNE_MKDIR
             return entry;
         }
         catch
@@ -72,12 +72,14 @@ public sealed class Engine(Journal journal)
             throw;
         }
     }
+    private const uint PathFlush = 0x0005 | 0x1000; // SHCNF_PATHW | SHCNF_FLUSH
     private static void Notify(string folder)
     {
-        const uint pathW = 0x0005 | 0x2000;
-        SHChangeNotify(0x00000800, pathW, folder, 0);
-        SHChangeNotify(0x00002000, pathW, folder, 0);
-        SHChangeNotify(0x00001000, pathW, Path.GetDirectoryName(folder)!, 0);
+        // Explorer must re-read the folder's desktop.ini and icon resource before returning.
+        SHChangeNotify(0x00001000, PathFlush, folder, 0); // SHCNE_UPDATEDIR
+        SHChangeNotify(0x00002000, PathFlush, folder, 0); // SHCNE_UPDATEITEM
+        if (Path.GetDirectoryName(folder) is { Length: > 0 } parent)
+            SHChangeNotify(0x00001000, PathFlush, parent, 0); // SHCNE_UPDATEDIR parent
     }
 
     private static string Revision(FolderLease lease, byte[]? ini)
@@ -188,51 +190,59 @@ public sealed class Engine(Journal journal)
     public Entry Apply(Job job, Guid? batch = null)
     {
         CheckIcon(job.Icon);
-        using var gate = journal.Lock();
-        using var lease = FolderLease.Open(job.Folder, journal.Root);
-        var before = FolderLease.Read(lease.Ini);
-        if (job.Revision != null && Revision(lease, before) != job.Revision) throw Conflict();
-        if (job.ManagedId is Guid expected) CheckManaged(lease, before, expected);
-        var attr = before == null ? 0 : File.GetAttributes(lease.Ini);
-        if (attr.HasFlag(FileAttributes.ReadOnly)) throw new UnauthorizedAccessException("Read-only desktop.ini");
-        Guid id = Guid.NewGuid();
-        var e = new Entry(id, batch ?? Guid.NewGuid(), DateTimeOffset.UtcNow, lease.Folder,
-            lease.Identity, File.GetAttributes(lease.Folder), attr, before,
-            DesktopIni.WithIcon(before, $"cm-{id:N}.ico"), Journal.Hash(job.Icon), job.Style, Symbol: job.Symbol);
-        var icon = Path.Combine(e.Folder, e.IconName);
-        if (File.Exists(icon) || Directory.Exists(icon)) throw new IOException("Icon collision");
-        journal.Save(e);
-        try
+        Entry result;
+        using (var gate = journal.Lock())
         {
-            Journal.WriteNew(icon, job.Icon);
-            FolderLease.SetFileFlags(icon, Mark, job.Icon);
-            Replace(lease.Ini, e.Before, e.After);
-            FolderLease.SetFileFlags(lease.Ini, attr | Mark, e.After);
-            File.SetAttributes(lease.Folder, File.GetAttributes(lease.Folder) | FileAttributes.ReadOnly);
-            if (!Same(FolderLease.Read(lease.Ini), e.After)) throw Conflict();
-            journal.Save(e = e with { State = Phase.Applied });
-            Notify(lease.Folder);
-            return e;
-        }
-        catch
-        {
-            try { RestoreLocked(lease, e with { State = Phase.Pending }); }
-            catch (Exception failure)
+            using var lease = FolderLease.Open(job.Folder, journal.Root);
+            var before = FolderLease.Read(lease.Ini);
+            if (job.Revision != null && Revision(lease, before) != job.Revision) throw Conflict();
+            if (job.ManagedId is Guid expected) CheckManaged(lease, before, expected);
+            var attr = before == null ? 0 : File.GetAttributes(lease.Ini);
+            if (attr.HasFlag(FileAttributes.ReadOnly)) throw new UnauthorizedAccessException("Read-only desktop.ini");
+            Guid id = Guid.NewGuid();
+            var e = new Entry(id, batch ?? Guid.NewGuid(), DateTimeOffset.UtcNow, lease.Folder,
+                lease.Identity, File.GetAttributes(lease.Folder), attr, before,
+                DesktopIni.WithIcon(before, $"cm-{id:N}.ico"), Journal.Hash(job.Icon), job.Style, Symbol: job.Symbol);
+            var icon = Path.Combine(e.Folder, e.IconName);
+            if (File.Exists(icon) || Directory.Exists(icon)) throw new IOException("Icon collision");
+            journal.Save(e);
+            try
             {
-                journal.Log(failure);
-                throw new IOException($"Manual review required / Revisar en Historial · {e.Id} · {failure.Message}", failure);
+                Journal.WriteNew(icon, job.Icon);
+                FolderLease.SetFileFlags(icon, Mark, job.Icon);
+                Replace(lease.Ini, e.Before, e.After);
+                FolderLease.SetFileFlags(lease.Ini, attr | Mark, e.After);
+                File.SetAttributes(lease.Folder, File.GetAttributes(lease.Folder) | FileAttributes.ReadOnly);
+                if (!Same(FolderLease.Read(lease.Ini), e.After)) throw Conflict();
+                result = e with { State = Phase.Applied };
+                journal.Save(result);
             }
-            throw;
+            catch
+            {
+                try { RestoreLocked(lease, e with { State = Phase.Pending }); }
+                catch (Exception failure)
+                {
+                    journal.Log(failure);
+                    throw new IOException($"Manual review required / Revisar en Historial · {e.Id} · {failure.Message}", failure);
+                }
+                throw;
+            }
         }
+        Notify(result.Folder);
+        return result;
     }
 
     public void Undo(Guid id)
     {
-        using var gate = journal.Lock();
-        var e = journal.Load(id);
-        if (e.State == Phase.Restored) throw new InvalidOperationException("Already restored");
-        using var lease = FolderLease.Open(e.Folder, journal.Root);
-        RestoreLocked(lease, e);
+        Entry e;
+        using (var gate = journal.Lock())
+        {
+            e = journal.Load(id);
+            if (e.State == Phase.Restored) throw new InvalidOperationException("Already restored");
+            using var lease = FolderLease.Open(e.Folder, journal.Root);
+            RestoreLocked(lease, e);
+        }
+        Notify(e.Folder);
     }
 
     private void RestoreLocked(FolderLease lease, Entry e)
@@ -251,7 +261,6 @@ public sealed class Engine(Journal journal)
         File.SetAttributes(lease.Folder, (attr & ~FileAttributes.ReadOnly) | (e.Attributes & FileAttributes.ReadOnly));
         if (bytes != null) Replace(icon, bytes, null);
         journal.Save(e with { State = Phase.Restored });
-        Notify(lease.Folder);
     }
 
     private static bool Same(byte[]? a, byte[]? b) => a == null ? b == null : b != null && a.AsSpan().SequenceEqual(b);

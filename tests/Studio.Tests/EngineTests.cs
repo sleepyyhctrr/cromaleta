@@ -119,6 +119,18 @@ public sealed class EngineTests : IDisposable
     }
 
     [Fact]
+    public void ShellIconReflectsApplyAndUndoImmediately() => Sta(() =>
+    {
+        var before = Painter.Png(ShellIcon.Read(folder));
+        var e = engine.Apply(new(folder, "A", icon));
+        var applied = Painter.Png(ShellIcon.Read(folder));
+        Assert.False(applied.SequenceEqual(before));
+        engine.Undo(e.Id);
+        Assert.True(Painter.Png(ShellIcon.Read(folder)).SequenceEqual(before));
+        return true;
+    });
+
+    [Fact]
     public void MalformedAndReadOnlyLeaveNoTraces()
     {
         var ini = Path.Combine(folder, "desktop.ini");

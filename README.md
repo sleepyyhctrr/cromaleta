@@ -12,12 +12,12 @@
 
 [![Descargar en Microsoft Store](https://get.microsoft.com/images/es-es%20dark.svg)](https://apps.microsoft.com/detail/9P7XBX272WJV)
 
-Versión **0.4.0** para Windows 11 x64 disponible en [Microsoft Store](https://apps.microsoft.com/detail/9P7XBX272WJV) (firmada por Microsoft, sin avisos de SmartScreen) y [GitHub Releases](https://github.com/sleepyyhctrr/cromaleta/releases).
+Versión **1.0.0** para Windows 11 x64 disponible en [GitHub Releases](https://github.com/sleepyyhctrr/cromaleta/releases) y en [Microsoft Store](https://apps.microsoft.com/detail/9P7XBX272WJV) (edición firmada por Microsoft, sin avisos de SmartScreen; la ficha de la Store puede tardar en reflejar esta versión).
 
 - **Microsoft Store (recomendado)**. Instala y actualiza automáticamente desde [Microsoft Store](https://apps.microsoft.com/detail/9P7XBX272WJV) con firma oficial, sin avisos de SmartScreen.
 
-- **Instalador**. Ejecuta `Cromaleta-0.4.0-win-x64-Setup.exe`. Instala para el usuario actual, sin elevación. Cierra la aplicación antes de desinstalar desde Aplicaciones instaladas.
-- **Portable**. Extrae `Cromaleta-0.4.0-win-x64-Portable.zip` en una carpeta nueva. Abre `Cromaleta.exe` desde el directorio extraído. Incluye la CLI y el runtime de .NET. Para modo 100 % portable en USB, crea un archivo vacío `portable.flag` junto a `Cromaleta.exe` y los datos se guardarán en `./data`.
+- **Instalador**. Ejecuta `Cromaleta-1.0.0-win-x64-Setup.exe`. Instala para el usuario actual, sin elevación. Cierra la aplicación antes de desinstalar desde Aplicaciones instaladas.
+- **Portable**. Extrae `Cromaleta-1.0.0-win-x64-Portable.zip` en una carpeta nueva. Abre `Cromaleta.exe` desde el directorio extraído. Incluye la CLI y el runtime de .NET. Para modo 100 % portable en USB, crea un archivo vacío `portable.flag` junto a `Cromaleta.exe` y los datos se guardarán en `./data`.
 - **Actualizaciones integradas**. Cromaleta detecta nuevas versiones en GitHub Releases (desactivable en Ajustes), comprueba el SHA-256 y prueba el arranque en una ranura separada antes de activar la nueva versión, permitiendo volver a la anterior con un clic.
 - Comprueba los SHA-256 con `Get-FileHash` y `SHA256SUMS.txt`. Los paquetes directos de GitHub carecen de firma digital; la versión de Microsoft Store sí está firmada por Microsoft. Verifica siempre su procedencia.
 
@@ -85,7 +85,7 @@ La primera restauración requiere acceso a NuGet o una caché completa. El progr
 
 ## Estado
 
-Publicado en abierto en [sleepyyhctrr/cromaleta](https://github.com/sleepyyhctrr/cromaleta) bajo licencia MIT. La validación local cubre NTFS, 115 pruebas automatizadas, microbenchmarks, actualización/rollback aislado y la Shell de Windows. La matriz externa de USB, sincronización, accesibilidad y DPI sigue abierta. El modelado admite hasta ocho formas entre ambos paneles. El proyecto no afirma paridad completa con todas las variantes de editores comerciales.
+Publicado en abierto en [sleepyyhctrr/cromaleta](https://github.com/sleepyyhctrr/cromaleta) bajo licencia MIT. La validación local cubre NTFS, 119 pruebas automatizadas, microbenchmarks, actualización/rollback aislado y la Shell de Windows. La matriz externa de USB, sincronización, accesibilidad y DPI sigue abierta. El modelado admite hasta ocho formas entre ambos paneles. El proyecto no afirma paridad completa con todas las variantes de editores comerciales.
 
 Si Cromaleta te ahorra tiempo y quieres apoyar el desarrollo (y futuros ports a Linux y macOS), puedes invitarme a un café en Ko-fi:
 

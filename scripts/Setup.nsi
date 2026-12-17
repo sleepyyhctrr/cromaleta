@@ -4,7 +4,7 @@ RequestExecutionLevel user
 !include "LogicLib.nsh"
 !include "FileFunc.nsh"
 Name "Cromaleta"
-OutFile "Cromaleta-0.4.0-win-x64-Setup.exe"
+OutFile "Cromaleta-1.0.0-win-x64-Setup.exe"
 InstallDir "$LOCALAPPDATA\Programs\Cromaleta"
 SetCompressor /SOLID zlib
 !define MUI_ICON "Brand.ico"
@@ -13,10 +13,10 @@ SetCompressor /SOLID zlib
 !define CTX "Software\Classes\Directory\shell\Cromaleta"
 !define CTXQUICK "Software\Classes\Directory\shell\CromaletaQuick"
 !define CTXNEW "Software\Classes\Directory\Background\shell\CromaletaNew"
-VIProductVersion "0.4.0.0"
+VIProductVersion "1.0.0.0"
 VIAddVersionKey "ProductName" "Cromaleta"
 VIAddVersionKey "FileDescription" "Cromaleta Setup"
-VIAddVersionKey "FileVersion" "0.4.0"
+VIAddVersionKey "FileVersion" "1.0.0"
 VIAddVersionKey "LegalCopyright" "Cromaleta contributors"
 !insertmacro MUI_PAGE_WELCOME
 !insertmacro MUI_PAGE_INSTFILES
@@ -62,7 +62,7 @@ Section
   StrCmp $isolated "yes" complete
   CreateShortcut "$SMPROGRAMS\Cromaleta.lnk" "$INSTDIR\Cromaleta.exe"
   WriteRegStr HKCU "${UNKEY}" "DisplayName" "Cromaleta"
-  WriteRegStr HKCU "${UNKEY}" "DisplayVersion" "0.4.0"
+  WriteRegStr HKCU "${UNKEY}" "DisplayVersion" "1.0.0"
   WriteRegStr HKCU "${UNKEY}" "Publisher" "Cromaleta contributors"
   WriteRegStr HKCU "${UNKEY}" "DisplayIcon" "$INSTDIR\Cromaleta.exe"
   WriteRegStr HKCU "${UNKEY}" "UninstallString" '"$INSTDIR\Uninstall.exe"'

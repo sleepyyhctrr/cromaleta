@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.0 · 2026-12-18
+
+- **First stable 1.0 release:** Cromaleta is now distributed through the [Microsoft Store](https://apps.microsoft.com/detail/9P7XBX272WJV) (signed by Microsoft) alongside the self-contained Windows 11 x64 installer and portable ZIP, with an MSIX packaging workflow and updated screenshot/demo website.
+- **Explorer refresh fix:** applying or undoing a folder design now sends synchronous `SHCNE_UPDATEDIR` and `SHCNE_UPDATEITEM` notifications for the target folder and its parent, after releasing journal locks and directory handles. Custom icons appear immediately in open Explorer views without needing to reapply or restart Explorer.
+- **Verification:** `119/119` automated tests passing (including an immediate Shell icon apply/undo regression test), full `Studio.QA`, package/installer verification and isolated updater rollback cycle.
+
 ## 0.4.0 · 2026-12-14
 
 - **Studio UI redesign with own identity:** refined zero-clutter borderless gallery canvas, official 3D Cromaleta logo preserved, unified centered command trigger (`Ctrl+K`, removing duplicate sidebar search), micro-lift tile hover animations, and live Explorer backdrop (`Auto / Dark / Light`) + scale (`256 / 48 / 32 / 16 px`) toggles directly inside the Inspector preview stage.

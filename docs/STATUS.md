@@ -2,6 +2,10 @@
 
 **[Cromaleta 0.4.0](https://github.com/sleepyyhctrr/cromaleta/releases/tag/v0.4.0)** presenta un rediseño completo de la interfaz de estudio, **30 nuevos modelos táctiles** (48 modelos físicos y 110 diseños totales en Biblioteca), **5 temas curados + Sistema** con **Croma vivo**, **Studio Floating** con barra auto-expandible al pasar el ratón, **Super Dock flotante** y **creación instantánea de carpetas con diseño** (`--new "%V"`, `Ctrl+N` y menú contextual del fondo de carpetas/Escritorio). Los ejecutables carecen de firma digital.
 
+## Chino simplificado
+
+La compilación Release terminó sin advertencias y pasaron las 118 pruebas automatizadas y la ejecución completa de Studio.QA. Para repetir las comprobaciones de idioma, ejecuta `dotnet run --project tools/Studio.QA -c Release -- --zh` en Windows. Se comprueban las preferencias anteriores, el cambio de idioma, los nombres del catálogo y la búsqueda en chino. Las capturas `library-zh` y `dark-zh` muestran la interfaz en los temas claro y oscuro. Queda pendiente revisar el escalado alto y el uso con lector de pantalla.
+
 ## Distribución mediante WinGet
 
 - Pull Request oficial abierta en [microsoft/winget-pkgs#506485](https://github.com/microsoft/winget-pkgs/pull/506485) desde el [fork de WinGet](https://github.com/sleepyyhctrr/winget-pkgs) (`new-package/nirela-cromaleta-0.4.0`). Los 4 manifiestos de `Nirela.Cromaleta 0.4.0` pasaron `winget validate` (`v1.30.320`) y el SHA-256 coincide con el instalador oficial publicado.

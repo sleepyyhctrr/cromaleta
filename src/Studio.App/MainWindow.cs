@@ -20,10 +20,9 @@ internal partial class MainWindow : Window
 {
     readonly Workspace vm;
     Design D => vm.Current;
-    bool En => vm.En;
-    string L(string es, string en) => vm.Tr(es, en);
-    string[] Pages => En ? ["Home", "My folders", "Library", "Design studio", "Presets", "Smart rules", "History", "Settings"]
-        : ["Inicio", "Mis carpetas", "Biblioteca", "Estudio de diseño", "Presets", "Reglas inteligentes", "Historial", "Ajustes"];
+    UiLanguage Lang => vm.Language;
+    string L(string es, string en, string? zh = null) => Lang.Tr(es, en, zh);
+    string[] Pages => Lang.Labels(["Inicio", "Mis carpetas", "Biblioteca", "Estudio de diseño", "Presets", "Reglas inteligentes", "Historial", "Ajustes"], ["Home", "My folders", "Library", "Design studio", "Presets", "Smart rules", "History", "Settings"]);
     static readonly string[] glyphs = ["\uE80F", "\uE8B7", "\uE8F1", "\uE790", "\uE74E", "\uE945", "\uE81C", "\uE713"];
     int page = 2, collection = -1;
     bool stars = false;
@@ -48,7 +47,7 @@ internal partial class MainWindow : Window
     string[] Selected => vm.Folders.Where(vm.Checked.Contains).ToArray();
     bool HasAssignments => vm.Assigned.Count > 0 && vm.Checked.Overlaps(vm.Assigned.Keys);
     TextBlock? railCount;
-    static readonly FontFamily Face = new("Segoe UI Variable Text, Segoe UI");
+    static readonly FontFamily Face = new("Segoe UI Variable Text, Segoe UI, Microsoft YaHei UI, Microsoft YaHei");
 
     [DllImport("dwmapi.dll")] static extern int DwmSetWindowAttribute(nint hwnd, int attribute, ref int value, int size);
 
@@ -110,7 +109,7 @@ internal partial class MainWindow : Window
             foreach (var (icon, label) in sharedRows)
             {
                 icon.Source = preview;
-                label.Text = D.Title(En);
+                label.Text = Lang.Title(D);
             }
             UpdateInspector(preview);
             UpdateSuperDock(preview);
@@ -503,7 +502,7 @@ internal partial class MainWindow : Window
     {
         if (!vm.Prefs.SuperDock) { superDock.Child = null; return; }
         dockArt = Pic(Painter.Draw(D, 128), 34);
-        dockTitle = T(D.Title(En), 13, "Text", true);
+        dockTitle = T(Lang.Title(D), 13, "Text", true);
         dockTitle.MaxWidth = 148;
         var swatchBar = H();
         foreach (var hex in Swatches.Take(5))
@@ -537,7 +536,7 @@ internal partial class MainWindow : Window
     void UpdateSuperDock(BitmapSource preview)
     {
         if (dockArt != null) dockArt.Source = preview;
-        if (dockTitle != null) dockTitle.Text = D.Title(En);
+        if (dockTitle != null) dockTitle.Text = Lang.Title(D);
     }
 
     void SyncSuperDockDestination()
@@ -545,7 +544,7 @@ internal partial class MainWindow : Window
         if (dockDestLabel == null || dockApplyBtn == null || dockApplyLabel == null) return;
         int n = vm.Checked.Count;
         string? single = n == 1 ? vm.Checked.First() : null;
-        dockDestLabel.Text = n == 0 ? L("Elegir carpetas", "Choose folders") : single != null ? Path.GetFileName(single) : L($"{n} carpetas", $"{n} folders");
+        dockDestLabel.Text = n == 0 ? L("Elegir carpetas", "Choose folders") : single != null ? Path.GetFileName(single) : L($"{n} carpetas", $"{n} folders", $"{n} 个文件夹");
         string action = n == 0 ? L("Aplicar a carpeta", "Apply to folder") : L("Aplicar cambios", "Apply changes");
         dockApplyLabel.Text = action;
         System.Windows.Automation.AutomationProperties.SetName(dockApplyBtn, action);
@@ -657,7 +656,7 @@ internal partial class MainWindow : Window
             (L("Croma vivo","Living chroma"),"",ToggleLiveChroma),
             (L("Elegir carpetas","Choose folders"),"Ctrl O",PickFolders),(L("Importar imagen","Import image"),"Ctrl I",()=>Import()),
             (L("Guardar preset","Save preset"),"Ctrl S",SavePreset),(L("Vista previa / Explorer","Preview / Explorer"),"Ctrl P",Compare),
-            ("Quick Paint","Ctrl Q",OpenQuickPaint),(L("Rueda y paletas","Wheel & palettes"),"",Palettes),
+            (Lang.Text("Quick Paint"),"Ctrl Q",OpenQuickPaint),(L("Rueda y paletas","Wheel & palettes"),"",Palettes),
             (L("Cambiar tema global","Change global theme"),"",GlobalTheme),(L("Mis iconos","My icons"),"",OpenPersonal),(L("Auto-carátulas","Auto-covers"),"",AutoCovers),
             (L("Aplicar","Apply"),"Ctrl ↵",()=>Apply(false)),
             (L("Deshacer edición","Undo edit"),"Ctrl Z",()=>Step(false)),(L("Rehacer edición","Redo edit"),"Ctrl Y",()=>Step(true))]);

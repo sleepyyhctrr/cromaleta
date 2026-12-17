@@ -11,6 +11,17 @@ internal class Preferences
     public int Theme { get; set; }
     public int MotionMode { get; set; }
     public bool English { get; set; } = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName != "es";
+    // Older libraries only have English. Keep that flag as the fallback for older app versions.
+    public bool SimplifiedChinese { get; set; }
+    internal UiLanguage Language
+    {
+        get => SimplifiedChinese ? UiLanguage.SimplifiedChinese : English ? UiLanguage.English : UiLanguage.Spanish;
+        set { SimplifiedChinese = value == UiLanguage.SimplifiedChinese; English = value != UiLanguage.Spanish; }
+    }
+    internal static Preferences CreateDefault() => new()
+    {
+        Language = Localization.DefaultFor(System.Globalization.CultureInfo.CurrentUICulture)
+    };
     public bool List { get; set; }
     public bool Welcomed { get; set; }
     public bool StudioFloating { get; set; }
@@ -36,8 +47,16 @@ internal sealed class Workspace : INotifyPropertyChanged
     public Dictionary<string, Design> Assigned { get; } = new(StringComparer.OrdinalIgnoreCase);
     public HashSet<string> Checked { get; } = new(StringComparer.OrdinalIgnoreCase);
     public bool Recursive;
-    public bool En => Prefs.English;
-    public string Tr(string es, string en) => En ? en : es;
+    public UiLanguage Language => Prefs.Language;
+    public string Tr(string es, string en) => Language.Tr(es, en);
+    public void SelectLanguage(UiLanguage language)
+    {
+        var previous = Prefs.Language;
+        Prefs.Language = language;
+        try { Save(); }
+        catch { Prefs.Language = previous; throw; }
+    }
+
     private readonly Stack<Design> undo = new(), redo = new();
     private readonly string file;
     private byte[]? revision;
@@ -60,7 +79,7 @@ internal sealed class Workspace : INotifyPropertyChanged
         try
         {
             revision = LastRevision();
-            Prefs = revision != null ? Read<Preferences>(file) : new Preferences();
+            Prefs = revision != null ? Read<Preferences>(file) : Preferences.CreateDefault();
             if (Prefs.Rules == null || Prefs.Presets == null || Prefs.Favorites == null || Prefs.Theme is < 0 or > 5 ||
                 Prefs.MotionMode is < 0 or > 2 || Prefs.Rules.Count > 100 || Prefs.Presets.Count > 256) throw new InvalidDataException("Preferences");
             if (Prefs.Palettes is not { Count: <= 128 } || Prefs.Personal is not { Count: <= 128 })
@@ -73,7 +92,7 @@ internal sealed class Workspace : INotifyPropertyChanged
         catch (Exception ex)
         {
             journal.Log(ex);
-            Prefs = new Preferences();
+            Prefs = Preferences.CreateDefault();
             RecoveryMessage = Tr("Biblioteca dañada o bloqueada. Solo lectura. El historial sigue disponible.",
                 "Library damaged or locked. Read only. History is still available.");
         }

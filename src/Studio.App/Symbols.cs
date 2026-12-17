@@ -24,7 +24,7 @@ internal partial class MainWindow
     }
 
     UIElement GlyphStyles() => Stack(Heading(L("Trazo del símbolo", "Symbol style")),
-        Box(Tabs(En ? ["Adaptive", "Outline", "Bold"] : ["Adaptativo", "Línea", "Intenso"],
+        Box(Tabs(Lang.Labels(["Adaptativo", "Línea", "Intenso"], ["Adaptive", "Outline", "Bold"]),
             (int)D.GlyphStyle, i => Edit(D with { GlyphStyle = (GlyphStyle)i })), "Field", 3));
 
     void Symbols(bool badge)
@@ -42,7 +42,7 @@ internal partial class MainWindow
             grid.Children.Clear();
             string term = field.Text.Trim();
             var matches = Catalog.Names.Where(pair =>
-                CultureInfo.InvariantCulture.CompareInfo.IndexOf($"{pair.Key} {pair.Value.Es} {pair.Value.En}", term,
+                CultureInfo.InvariantCulture.CompareInfo.IndexOf($"{pair.Key} {pair.Value.Es} {pair.Value.En} {Chinese.Symbol(pair.Key)}", term,
                     CompareOptions.IgnoreCase | CompareOptions.IgnoreNonSpace) >= 0).ToArray();
             foreach (var (symbol, _) in matches.Skip(offset).Take(pageSize))
             {
@@ -54,7 +54,7 @@ internal partial class MainWindow
                 };
                 var selected = (badge ? D.Badge : D.Symbol) == symbol;
                 var b = B(path, () => { Dismiss(); if (badge) Edit(D with { Badge = symbol }); else SetSymbol(symbol); },
-                    Catalog.Title(symbol, En), selected ? "Tint" : "Field");
+                    Lang.Symbol(symbol), selected ? "Tint" : "Field");
                 b.Height = 48;
                 if (selected) b.BorderBrush = C("Accent");
                 grid.Children.Add(Gap(b, 2, 2, 2, 2));
@@ -65,7 +65,7 @@ internal partial class MainWindow
         }
         field.TextChanged += (_, _) => { offset = 0; Draw(); };
         Draw();
-        var body = Stack(Body(L("Busca en español o inglés · Cámara, avión, notebook…", "Search in English or Spanish · Camera, avión, notebook…")),
+        var body = Stack(Body(L("Busca en español, inglés o chino · Cámara, avión, 笔记本…", "Search in English, Spanish or Chinese · Camera, avión, 笔记本…")),
             Gap(field, 0, 7, 0, 12), grid, Gap(Split(count, H(back, next)), 2, 9));
         if (!badge)
             body.Children.Add(ActionButton(L("Sin símbolo", "No symbol"), "\uE711", () =>

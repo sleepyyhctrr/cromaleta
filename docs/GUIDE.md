@@ -1,8 +1,14 @@
 # Guía de uso
 
+## Idioma y búsqueda
+
+En **Ajustes → Idioma** puedes elegir español, inglés o chino simplificado (**简体中文**). Cromaleta conserva el idioma que ya tenías guardado. Si aún no hay una preferencia y Windows está en chino simplificado, la aplicación se abre en ese idioma.
+
+Puedes buscar diseños y símbolos por su nombre en los tres idiomas sin cambiar la interfaz. Prueba a escribir `场记板` en la Biblioteca para encontrar la claqueta o `相机` en el selector de símbolos para encontrar la cámara. Los nombres que elijas para tus diseños se mantienen al cambiar de idioma.
+
 ## Diseñar
 
-La biblioteca filtra por nombre en cualquiera de los dos idiomas, identificador de símbolo, colección y valor hexadecimal. Incluye 64 composiciones originales, **300 símbolos MIT de Tabler** buscables en español e inglés y la pestaña **Mis iconos** para reutilizar imágenes importadas sin depender del archivo original. Pasa el puntero por una miniatura para marcarla con el corazón. El botón de lápiz abre el estudio. La flecha diagonal compara el resultado con el icono que devuelve Windows para la primera carpeta elegida.
+La biblioteca también filtra por identificador de símbolo, colección y valor hexadecimal. Incluye 64 composiciones originales, **300 símbolos MIT de Tabler** y la pestaña **Mis iconos** para reutilizar imágenes importadas sin depender del archivo original. Pasa el puntero por una miniatura para marcarla con el corazón. El botón de lápiz abre el estudio. La flecha diagonal compara el resultado con el icono que devuelve Windows para la primera carpeta elegida.
 
 En **Superficie**, abre una muestra de color o pulsa **Rueda y paletas** para usar la rueda cromática interactiva (arrastrable o con flechas de teclado), HEX, RGB y HSL, generar paletas automáticas por armonía (*Monocromática, Análoga, Complementaria, Triádica, Tetrádica*, de 2 a 12 tonos), editar muestras individualmente, guardar paletas propias y repartirlas entre varias carpetas. Activa el punto intermedio para crear una transición de tres colores. La paleta extraída de una imagen utiliza sus tonos predominantes con opacidad suficiente. Los acabados y texturas afectan al frente. Para un color sin reflejos selecciona Mate.
 

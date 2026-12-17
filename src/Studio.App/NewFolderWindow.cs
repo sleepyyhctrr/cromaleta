@@ -36,8 +36,8 @@ internal sealed class NewFolderWindow : Window
 
     public string? CreatedFolder { get; private set; }
 
-    private bool En => vm.En;
-    private string L(string es, string en) => vm.Tr(es, en);
+    private UiLanguage Lang => vm.Language;
+    private string L(string es, string en, string? zh = null) => Lang.Tr(es, en, zh);
     private static Brush C(string key) => key.StartsWith('#') ? Painter.Solid(ColorsEx.Parse(key)) : (Brush)Application.Current.Resources[key];
 
     [StructLayout(LayoutKind.Sequential)]
@@ -59,7 +59,7 @@ internal sealed class NewFolderWindow : Window
 
         Title = L("Nueva carpeta · Cromaleta", "New folder · Cromaleta");
         Icon = App.Logo;
-        FontFamily = new FontFamily("Segoe UI Variable Text, Segoe UI");
+        FontFamily = new FontFamily("Segoe UI Variable Text, Segoe UI, Microsoft YaHei UI, Microsoft YaHei");
         FontSize = 13;
         Width = 448;
         SizeToContent = SizeToContent.Height;
@@ -190,7 +190,7 @@ internal sealed class NewFolderWindow : Window
         AutomationProperties.SetName(nameBox, L("Nombre de la nueva carpeta", "New folder name"));
         nameBox.TextChanged += (_, _) => ValidateInput();
 
-        styleLabel = new TextBlock { Text = selected.Title(En), FontSize = 12, FontWeight = FontWeights.SemiBold, Foreground = C("ChromaAccent"), Margin = new Thickness(0, 6, 0, 0) };
+        styleLabel = new TextBlock { Text = Lang.Title(selected), FontSize = 12, FontWeight = FontWeights.SemiBold, Foreground = C("ChromaAccent"), Margin = new Thickness(0, 6, 0, 0) };
         statusLabel = new TextBlock { Text = "", FontSize = 11.5, Foreground = C("Muted"), TextTrimming = TextTrimming.CharacterEllipsis, Margin = new Thickness(0, 2, 0, 0) };
 
         var inputCol = new StackPanel { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(12, 0, 0, 0) };
@@ -267,7 +267,7 @@ internal sealed class NewFolderWindow : Window
         DockPanel.SetDock(createButton, Dock.Right);
         footer.Children.Add(createButton);
         if (openInStudio != null) footer.Children.Add(studioBtn);
-        else footer.Children.Add(new TextBlock { Text = "Enter", FontSize = 11, Foreground = C("Muted"), VerticalAlignment = VerticalAlignment.Center });
+        else footer.Children.Add(new TextBlock { Text = Lang.Text("Enter"), FontSize = 11, Foreground = C("Muted"), VerticalAlignment = VerticalAlignment.Center });
         body.Children.Add(footer);
 
         root.Child = body;
@@ -280,8 +280,8 @@ internal sealed class NewFolderWindow : Window
     }
 
     private string[] TabLabels() => hasPresets
-        ? (En ? ["Presets", "Tactile", "Craft", "Classics"] : ["Presets", "Táctiles", "Artesanal", "Clásicos"])
-        : (En ? ["Tactile", "Craft", "Elemental", "Classics"] : ["Táctiles", "Artesanal", "Elemental", "Clásicos"]);
+        ? (Lang.Labels(["Presets", "Táctiles", "Artesanal", "Clásicos"], ["Presets", "Tactile", "Craft", "Classics"]))
+        : (Lang.Labels(["Táctiles", "Artesanal", "Elemental", "Clásicos"], ["Tactile", "Craft", "Elemental", "Classics"]));
 
     private void RebuildTabs()
     {
@@ -338,7 +338,7 @@ internal sealed class NewFolderWindow : Window
             stack.Children.Add(new Image { Width = 50, Height = 50, Stretch = Stretch.Uniform, Source = Painter.Draw(d, 128) });
             stack.Children.Add(new TextBlock
             {
-                Text = d.Title(En),
+                Text = Lang.Title(d),
                 FontSize = 10.5,
                 Foreground = C("Text"),
                 TextAlignment = TextAlignment.Center,
@@ -354,9 +354,9 @@ internal sealed class NewFolderWindow : Window
                 BorderThickness = new Thickness(1.25),
                 Padding = new Thickness(4, 6, 4, 6),
                 Margin = new Thickness(2),
-                ToolTip = d.Title(En)
+                ToolTip = Lang.Title(d)
             };
-            AutomationProperties.SetName(btn, d.Title(En));
+            AutomationProperties.SetName(btn, Lang.Title(d));
             btn.Click += (_, _) => Select(d);
             tileButtons[d] = btn;
             grid.Children.Add(btn);
@@ -371,7 +371,7 @@ internal sealed class NewFolderWindow : Window
         heroAura.Background = C("ChromaAura");
         heroArt.Source = Painter.Draw(d, 160);
         if (heroArt.IsLoaded) Motion.Select(heroArt);
-        styleLabel.Text = d.Title(En) + " · " + d.Color;
+        styleLabel.Text = Lang.Title(d) + " · " + d.Color;
         styleLabel.Foreground = C("ChromaAccent");
         if (updateTiles) HighlightTiles();
     }
@@ -413,7 +413,7 @@ internal sealed class NewFolderWindow : Window
         catch (Exception ex)
         {
             statusLabel.Foreground = C("Danger");
-            statusLabel.Text = ex.Message;
+            statusLabel.Text = Lang.Text(ex.Message);
             createButton.IsEnabled = false;
         }
     }
@@ -432,7 +432,7 @@ internal sealed class NewFolderWindow : Window
             var folderName = nameBox.Text;
             var icon = Painter.Ico(design);
             var entry = await Task.Run(() => vm.Engine.CreateStyledFolder(
-                parentDir, folderName, design.Title(En), icon, design.Positions[0].Visible ? design.Symbol : ""));
+                parentDir, folderName, Lang.Title(design), icon, design.Positions[0].Visible ? design.Symbol : ""));
             CreatedFolder = entry.Folder;
             onCreated?.Invoke(entry.Folder);
             Close();
@@ -441,7 +441,7 @@ internal sealed class NewFolderWindow : Window
         {
             vm.Engine.History.Log(ex);
             statusLabel.Foreground = C("Danger");
-            statusLabel.Text = ex.Message;
+            statusLabel.Text = Lang.Text(ex.Message);
             busy = false;
             nameBox.IsEnabled = true;
             ValidateInput();

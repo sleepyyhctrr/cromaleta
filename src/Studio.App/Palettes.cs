@@ -78,7 +78,7 @@ internal partial class MainWindow
         {
             sliders.Children.Clear();
             mode.Child = Tabs(["HSL", "RGB"], rgb ? 1 : 0, i => { rgb = i == 1; ShowChannels(); Paint(); });
-            string[] labels = rgb ? ["R", "G", "B"] : En ? ["Hue", "Saturation", "Lightness"] : ["Tono", "Saturación", "Luminosidad"];
+            string[] labels = rgb ? ["R", "G", "B"] : Lang.Labels(["Tono", "Saturación", "Luminosidad"], ["Hue", "Saturation", "Lightness"]);
             for (int i = 0; i < 3; i++)
             {
                 int n = i;
@@ -129,8 +129,7 @@ internal partial class MainWindow
         body.Children.Add(Split(Gap(left, 0, 0, 27), right, Dock.Left));
         if (paletteMode)
         {
-            string[] types = En ? ["Monochromatic", "Analogous", "Complementary", "Triadic", "Tetradic"] :
-                ["Monocromática", "Análoga", "Complementaria", "Triádica", "Tetrádica"];
+            string[] types = Lang.Labels(["Monocromática", "Análoga", "Complementaria", "Triádica", "Tetrádica"], ["Monochromatic", "Analogous", "Complementary", "Triadic", "Tetradic"]);
             var type = Choice(types[1], types, i => harmony = (Harmony)i, 1);
             var amount = Box(null, "Field", 0, false); amount.Width = 68;
             void UpdateCount()

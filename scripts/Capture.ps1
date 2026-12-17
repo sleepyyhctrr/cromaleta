@@ -4,7 +4,7 @@ Push-Location (Resolve-Path "$PSScriptRoot/..")
 try {
     dotnet run --project tools/Studio.QA -c Release
     if ($LASTEXITCODE) {throw 'QA'}
-    foreach ($name in 'library','light','editor','layers','small') {
+    foreach ($name in 'library','light','editor','layers','small','library-zh') {
         Copy-Item -LiteralPath "artifacts/qa/$name.png" -Destination "docs/images/$name.png"
     }
     $frames = 'library','photo','garden','editor','angle','glass','layers','moved','list','light'

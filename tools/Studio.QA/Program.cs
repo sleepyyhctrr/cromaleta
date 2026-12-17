@@ -49,7 +49,7 @@ internal static class Program
         var output = Path.GetFullPath("artifacts/qa");
         Directory.CreateDirectory(output);
         var w = new Workspace(new Journal(Path.Combine(temp, "state")));
-        w.Prefs.English = false; w.Prefs.Theme = 1; App.Theme(1);
+        w.Prefs.Language = UiLanguage.Spanish; w.Prefs.Theme = 1; App.Theme(1);
         var sw = Stopwatch.StartNew();
         var window = new MainWindow(w)
         {
@@ -297,6 +297,35 @@ internal static class Program
                     hint.ActualHeight + 1 < hint.DesiredSize.Height)
                     throw new InvalidOperationException("The first-run hint must fit and name visible controls.");
             }
+            void CheckChinese()
+            {
+                LanguageChecks.Run();
+                Click("Settings"); Click("简体中文"); Click("图标库");
+                CheckWelcome("应用到文件夹", "历史记录");
+                if (new Workspace(w.Engine.History).Language != UiLanguage.SimplifiedChinese)
+                    throw new InvalidOperationException("Chinese language preference was not saved.");
+                var search = Descendants<TextBox>(window).Single(t => t.IsVisible && t.ToolTip as string == "搜索设计");
+                search.Text = "场记板"; Wait();
+                if (!Buttons().Any(b => Label(b) == "电影场记板") || Buttons().Any(b => Label(b) == "照片"))
+                    throw new InvalidOperationException("Chinese gallery filter");
+                search.Clear(); Wait();
+                Snapshot("library-zh");
+                Click("更多符号");
+                var symbols = Descendants<TextBox>(window).Single(t => t.IsVisible && t.ToolTip as string == "搜索符号");
+                symbols.Text = "相机"; Wait();
+                if (!Buttons().Any(b => Label(b) == "相机")) throw new InvalidOperationException("Chinese symbol search");
+                Click("关闭");
+                Click("设置"); Click("深色"); Click("图标库"); Snapshot("dark-zh");
+                Click("设置"); Click("浅色"); Click("English"); Click("Library");
+                if (new Workspace(w.Engine.History).Language != UiLanguage.English)
+                    throw new InvalidOperationException("Switching back to English failed.");
+            }
+            if (args is ["--zh"])
+            {
+                Click("Ajustes"); Click("Claro"); Click("English"); Click("Library");
+                CheckChinese();
+                return 0;
+            }
             Snapshot("library");
             CheckWelcome("Aplicar a carpeta", "Historial");
             Console.WriteLine($"Private memory {Process.GetCurrentProcess().PrivateMemorySize64 / 1048576d:N1} MiB");
@@ -325,6 +354,7 @@ internal static class Program
             Click("Ajustes"); Click("English"); Click("Library");
             window.Width = 1024; window.Height = 690; Wait(); Snapshot("small");
             CheckWelcome("Apply to folder", "History");
+            CheckChinese();
             Click("Got it");
             if (!new Workspace(new Journal(w.Engine.History.Root)).Prefs.Welcomed ||
                 Buttons().Any(b => Label(b) == "Got it"))

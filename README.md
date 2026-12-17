@@ -39,7 +39,7 @@ La aplicación guarda un pequeño ICO oculto dentro de cada destino y modifica s
 - **Rueda cromática y paletas con armonías** (Monocromática, Análoga, Complementaria, Triádica y Tetrádica de 2 a 12 tonos), colores HEX/RGB/HSL, degradados, texturas, acabados, capas, **modo Carátula (Cover Art)** y reparto de paletas en lote.
 - **Explorador de árbol virtualizado**, **Tema global** reversible para carpetas ya estilizadas, **14 detectores de stack de proyecto** en Reglas inteligentes, **Auto-carátulas** (`Mis carpetas` y `cromactl cover`) y **Quick Paint** (`--quick <carpeta>` o `Ctrl+Q`).
 - **Simulador real de Windows 11 Explorer** (claro/oscuro en 16, 24, 48 y 96 px), entrada PNG, JPG, ICO y [SVG estático ampliado](docs/ARCHITECTURE.md) (degradados locales y transformaciones sin scripts ni red), y salida PNG de 512 px e ICO de 7 resoluciones (16–256 px).
-- Español e inglés, bordes redondeados nativos de Windows 11, animaciones **Sistema / Fluidas / Reducidas**, buscador de comandos (`Ctrl+K`), menú contextual opcional por usuario (Estudio + Quick Paint + Nueva carpeta), modo portable `portable.flag` y **actualizador integrado con verificación SHA-256 y rollback**.
+- Español, inglés y chino simplificado, bordes redondeados nativos de Windows 11, animaciones **Sistema / Fluidas / Reducidas**, buscador de comandos (`Ctrl+K`), menú contextual opcional por usuario (Estudio + Quick Paint + Nueva carpeta), modo portable `portable.flag` y **actualizador integrado con verificación SHA-256 y rollback**.
 
 Sin cuentas, suscripciones, anuncios, telemetría ni agente residente. Las consultas a GitHub Releases pueden desactivarse en Ajustes y nunca descargan nada sin tu confirmación.
 
@@ -55,6 +55,7 @@ Sin cuentas, suscripciones, anuncios, telemetría ni agente residente. Las consu
 ![Editor](docs/images/editor.png)
 ![Capas](docs/images/layers.png)
 ![Escala compacta en inglés](docs/images/small.png)
+![Biblioteca en chino simplificado](docs/images/library-zh.png)
 ![Rueda cromática y paletas](docs/images/wheel.png)
 ![Modelos táctiles y físicos](docs/images/models.png)
 ![Actualizaciones integradas y animaciones](docs/images/updates.png)

@@ -28,7 +28,7 @@ internal partial class MainWindow
         var chosen = new HashSet<Rule>(candidates);
         var body = Stack(Body(L("Se añaden al final. Puedes cambiar su prioridad después.", "Added at the end. You can reorder them later.")));
         foreach (var r in candidates)
-            body.Children.Add(Gap(Split(Check(r.Value + "   ·   " + r.Style.Title(En), true, v =>
+            body.Children.Add(Gap(Split(Check(r.Value + "   ·   " + Lang.Title(r.Style), true, v =>
             {
                 if (v) chosen.Add(r); else chosen.Remove(r);
             }), Pic(Thumb(r.Style), 32)), 0, 6));
@@ -90,7 +90,7 @@ internal partial class MainWindow
         catch (OperationCanceledException) { return; }
         finally { End(); }
         var nodes = plan.DistinctBy(t => t.Folder, StringComparer.OrdinalIgnoreCase)
-            .Select(t => new Branch(t, vm.Checked.Contains(t.Folder), En)).OrderBy(n => n.Name, StringComparer.CurrentCultureIgnoreCase).ToList();
+            .Select(t => new Branch(t, vm.Checked.Contains(t.Folder), Lang)).OrderBy(n => n.Name, StringComparer.CurrentCultureIgnoreCase).ToList();
         var map = nodes.ToDictionary(n => n.Target.Folder, StringComparer.OrdinalIgnoreCase);
         var top = new List<Branch>();
         foreach (var node in nodes)
@@ -115,7 +115,7 @@ internal partial class MainWindow
         void UpdateCount()
         {
             int n = nodes.Count(x => x.Chosen);
-            counter.Text = L($"{n} de {nodes.Count} · {nodes.Count(x => !x.Enabled)} omitidas", $"{n} of {nodes.Count} · {nodes.Count(x => !x.Enabled)} skipped");
+            counter.Text = L($"{n} de {nodes.Count} · {nodes.Count(x => !x.Enabled)} omitidas", $"{n} of {nodes.Count} · {nodes.Count(x => !x.Enabled)} skipped", $"已选 {n} / {nodes.Count} 项 · 已跳过 {nodes.Count(x => !x.Enabled)} 项");
         }
         void Draw()
         {
@@ -156,17 +156,17 @@ internal partial class MainWindow
     }
 }
 
-internal sealed class Branch(Target target, bool chosen, bool en) : INotifyPropertyChanged
+internal sealed class Branch(Target target, bool chosen, UiLanguage language) : INotifyPropertyChanged
 {
     public event PropertyChangedEventHandler? PropertyChanged;
     public Target Target { get; } = target;
     public List<Branch> Children { get; } = [];
     public string Name => Path.GetFileName(Target.Folder);
-    public string Hint => Target.Error == null ? Target.Folder : Target.Folder + "\n" + Target.Error;
+    public string Hint => Target.Error == null ? Target.Folder : Target.Folder + "\n" + language.Error(Target.Error);
     public bool Enabled => Target.Error == null;
-    public string Status => !Enabled ? (en ? "Skipped" : "Omitida") : Target.HasIcon ? (en ? "Custom" : "Personalizada") : "";
-    public string ToggleLabel => en ? "Expand or collapse" : "Expandir o contraer";
-    public string SelectLabel => en ? "Select or clear branch" : "Marcar o quitar rama";
+    public string Status => !Enabled ? language.Tr("Omitida", "Skipped") : Target.HasIcon ? language.Tr("Personalizada", "Custom") : "";
+    public string ToggleLabel => language.Tr("Expandir o contraer", "Expand or collapse");
+    public string SelectLabel => language.Tr("Marcar o quitar rama", "Select or clear branch");
     public bool Expanded { get; set; }
     public string Chevron => Expanded ? "\uE70D" : "\uE76C";
     public Visibility Toggle => Children.Count == 0 ? Visibility.Hidden : Visibility.Visible;

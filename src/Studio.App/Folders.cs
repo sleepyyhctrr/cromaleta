@@ -26,7 +26,7 @@ internal partial class MainWindow
         }
         Navigate(1);
         var errors = list.Where(t => t.Error != null).ToArray();
-        if (errors.Length > 0) Alert($"{errors.Length} · {errors[0].Error}", true);
+        if (errors.Length > 0) Alert($"{errors.Length} · {Lang.Error(errors[0].Error)}", true);
     }
     readonly List<(Image Icon, TextBlock Name)> sharedRows = [];
     void FolderPage(StackPanel panel)
@@ -67,7 +67,7 @@ internal partial class MainWindow
                     BuildPage(); RefreshDestination();
                 }, pin ? "Accent" : "Muted");
                 var remove = Key("\uE711", L("Quitar de la lista", "Remove from list"), () => { vm.Folders.Remove(path); vm.Checked.Remove(path); vm.Assigned.Remove(path); Navigate(1); });
-                var caption = T(art.Title(En) + (pin ? L(" · Fijado", " · Pinned") : ""), 12, "Accent");
+                var caption = T(Lang.Title(art) + (pin ? L(" · Fijado", " · Pinned") : ""), 12, "Accent");
                 if (!pin) sharedRows.Add((icon, caption));
                 var name = Stack(T(Path.GetFileName(path), 14, "Text", true), Gap(T(path, 12, "Muted"), 0, 2), caption);
                 name.ToolTip = path;
@@ -121,7 +121,7 @@ internal partial class MainWindow
             End();
             BuildPage();
             BuildInspector();
-            if (found > 0) Alert(L($"{found} carátulas detectadas · pulsa Aplicar para revisar", $"{found} covers detected · click Apply to review"));
+            if (found > 0) Alert(L($"{found} carátulas detectadas · pulsa Aplicar para revisar", $"{found} covers detected · click Apply to review", $"找到 {found} 张封面 · 点击“应用”查看修改"));
             else Alert(L("No se encontraron imágenes ni ejecutables en las carpetas seleccionadas.", "No cover images or executables found in selected folders."), true);
         }
         catch (OperationCanceledException) { }
@@ -162,7 +162,7 @@ internal partial class MainWindow
                             style = Palette.Tint(style, palette[colorIndex++ % palette.Length]);
                         candidates.Add(new(t, style));
                     }
-                    catch (Exception ex) { candidates.Add(new(t with { Error = ex.Message }, null)); }
+                    catch (Exception ex) { candidates.Add(new(t with { Error = Lang.Text(ex.Message) }, null)); }
                 }
                 return candidates;
             }, token);
@@ -176,7 +176,7 @@ internal partial class MainWindow
         var accepted = plan.Where(p => p.Style != null).ToArray();
         var n = accepted.Length;
         var panel = Stack(Body(L($"{n} cambios · {plan.Count - n} omitidas. Se guardará una copia de los metadatos antes de escribir.",
-            $"{n} changes · {plan.Count - n} skipped. Metadata will be backed up before writing.")));
+            $"{n} changes · {plan.Count - n} skipped. Metadata will be backed up before writing.", $"将修改 {n} 个文件夹，跳过 {plan.Count - n} 个。写入前会备份原有的图标设置。")));
         var list = new ListBox { Background = C("Canvas"), Foreground = C("Text"), BorderThickness = new Thickness(0), Height = Math.Clamp(plan.Count * 55 + 4, 110, 330), Margin = M(0, 12), FontSize = 13 };
         ScrollViewer.SetHorizontalScrollBarVisibility(list, ScrollBarVisibility.Disabled);
         VirtualizingPanel.SetIsVirtualizing(list, true);
@@ -184,19 +184,19 @@ internal partial class MainWindow
         list.ItemTemplate = (DataTemplate)FindResource("PlanTemplate");
         list.ItemContainerStyle = (Style)FindResource("BranchContainer");
         var samples = new Dictionary<Design, System.Windows.Media.Imaging.BitmapSource>();
-        list.ItemsSource = plan.Select(p => new PlanRow(p.Target, p.Style, En, samples)).ToArray();
+        list.ItemsSource = plan.Select(p => new PlanRow(p.Target, p.Style, Lang, samples)).ToArray();
         panel.Children.Add(list);
         if (accepted.Any(p => p.Target.HasIni)) panel.Children.Add(Body(L("[INI] Ya existe desktop.ini. [INI + ICO] Hay un icono personalizado. Se conservarán las demás opciones.", "[INI] A desktop.ini exists. [INI + ICO] A custom icon is present. Other settings will be preserved.")));
         if (n == 0) { Modal(L("Sin cambios", "No changes"), panel, null, null, 620); return; }
-        Modal(L("Revisar operación", "Review changes"), panel, () => { Dismiss(); Execute(accepted); }, L($"Aplicar a {n}", $"Apply to {n}"), 640);
+        Modal(L("Revisar operación", "Review changes"), panel, () => { Dismiss(); Execute(accepted); }, L($"Aplicar a {n}", $"Apply to {n}", $"应用到 {n} 个文件夹"), 640);
     }
-    sealed class PlanRow(Target target, Design? style, bool en,
+    sealed class PlanRow(Target target, Design? style, UiLanguage language,
         Dictionary<Design, System.Windows.Media.Imaging.BitmapSource> samples)
     {
         public string Name => Path.GetFileName(target.Folder);
         public string Folder => target.Folder;
-        public string Label => style == null ? target.Error ?? (en ? "Unmatched" : "Sin regla")
-            : style.Title(en) + " · " + style.Color;
+        public string Label => style == null ? language.Error(target.Error) ?? language.Tr("Sin regla", "Unmatched")
+            : language.Title(style) + " · " + style.Color;
         public string Marker => target.HasIcon ? "[INI + ICO]" : target.HasIni ? "[INI]" : "";
         public string Details => Folder + "\n" + Label;
         public System.Windows.Media.Imaging.BitmapSource? Preview
@@ -237,16 +237,16 @@ internal partial class MainWindow
                     rendered.Add(d, ico = Painter.Ico(d));
                     await Dispatcher.Yield(DispatcherPriority.Background);
                 }
-                jobs.Add(new Job(p.Target.Folder, d.Title(En), ico, p.Target.Revision, p.Target.ManagedId, d.Positions[0].Visible ? d.Symbol : ""));
+                jobs.Add(new Job(p.Target.Folder, Lang.Title(d), ico, p.Target.Revision, p.Target.ManagedId, d.Positions[0].Visible ? d.Symbol : ""));
             }
             bar.IsIndeterminate = false; bar.Maximum = jobs.Count;
             var results = await vm.Engine.ApplyAsync(jobs, new Progress<ProgressInfo>(p => bar.Value = p.Done), token);
             var errors = results.Where(r => r.Error != null).ToArray();
             int ok = results.Count - errors.Length;
             End(); Navigate(6);
-            var msg = L($"{ok} aplicadas · {errors.Length} errores · {jobs.Count - results.Count} sin procesar", $"{ok} applied · {errors.Length} errors · {jobs.Count - results.Count} unprocessed");
+            var msg = L($"{ok} aplicadas · {errors.Length} errores · {jobs.Count - results.Count} sin procesar", $"{ok} applied · {errors.Length} errors · {jobs.Count - results.Count} unprocessed", $"已应用 {ok} 项 · 失败 {errors.Length} 项 · 未处理 {jobs.Count - results.Count} 项");
             if (errors.Length == 0) Alert(msg);
-            else Modal(msg, Body(string.Join("\n\n", errors.Select(r => r.Folder + "\n" + r.Error))), null, null, 610);
+            else Modal(msg, Body(string.Join("\n\n", errors.Select(r => r.Folder + "\n" + Lang.Error(r.Error)))), null, null, 610);
         }
         finally { if (busy) End(); }
     }
@@ -265,7 +265,7 @@ internal partial class MainWindow
         if (latest.FirstOrDefault() is { } last)
         {
             var batch = latest.Where(x => x.Batch == last.Batch).ToArray();
-            if (batch.Length > 1) panel.Children.Add(Gap(ActionButton(L($"Revertir último lote ({batch.Length})", $"Undo last batch ({batch.Length})"), "\uE7A7", () => Restore(batch)), 0, 14));
+            if (batch.Length > 1) panel.Children.Add(Gap(ActionButton(L($"Revertir último lote ({batch.Length})", $"Undo last batch ({batch.Length})", $"撤销上一批修改（{batch.Length} 项）"), "\uE7A7", () => Restore(batch)), 0, 14));
         }
         foreach (var entry in entries.Take(historyLimit))
         {
@@ -300,13 +300,13 @@ internal partial class MainWindow
                 {
                     if (token.IsCancellationRequested) break;
                     try { await Task.Run(() => vm.Engine.Undo(e.Id)); ok++; }
-                    catch (Exception ex) { vm.Engine.History.Log(ex); errors.Add(e.Folder + "\n" + ex.Message); }
+                    catch (Exception ex) { vm.Engine.History.Log(ex); errors.Add(e.Folder + "\n" + Lang.Text(ex.Message)); }
                     bar.Value++;
                 }
             }
             finally { End(); BuildPage(); }
             if (errors.Count > 0) Modal(L("Revisar conflictos", "Review conflicts"), Body(string.Join("\n", errors)));
-            else Alert(L($"{ok} restauradas", $"{ok} restored"));
+            else Alert(L($"{ok} restauradas", $"{ok} restored", $"已恢复 {ok} 个文件夹"));
         }, L("Restaurar", "Restore"));
     }
 }

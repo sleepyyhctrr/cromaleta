@@ -371,6 +371,30 @@ internal static partial class Program
                     hint.ActualHeight + 1 < hint.DesiredSize.Height)
                     throw new InvalidOperationException("The first-run hint must fit and name visible controls.");
             }
+            if (args is ["--store"])
+            {
+                window.Width = 1440; window.Height = 900; Wait();
+                void CaptureListing(string lang, string photo, string wheel, string use, string symbols, string close,
+                    string studio, string shape, string settings, string dark, string library, string compare)
+                {
+                    Click(photo); Wait(450); Snapshot(lang + "-library");
+                    Click(wheel); Snapshot(lang + "-wheel"); Click(use);
+                    Click(symbols); Wait(480); Snapshot(lang + "-symbols"); Click(close);
+                    Click(settings); Click(dark); Click(studio); Click(shape); Wait(900); Snapshot(lang + "-studio");
+                    Click(compare); Snapshot(lang + "-sizes"); Click(close);
+                    Click(library); Wait(450); Snapshot(lang + "-dark");
+                }
+                Click("Ajustes"); Click("Claro"); Click("Biblioteca");
+                CaptureListing("es", "Fotos", "Rueda y paletas", "Usar color", "Más símbolos", "Cerrar",
+                    "Estudio de diseño", "Silueta", "Ajustes", "Oscuro", "Biblioteca", "Comparar y ver tamaños");
+                Click("Ajustes"); Click("Claro"); Click("English"); Click("Library");
+                CaptureListing("en", "Photos", "Wheel & palettes", "Use color", "More symbols", "Close",
+                    "Design studio", "Shape", "Settings", "Dark", "Library", "Compare and view sizes");
+                Click("Settings"); Click("Light"); Click("简体中文"); Click("图标库");
+                CaptureListing("zh", "照片", "色轮与调色板", "使用此颜色", "更多符号", "关闭",
+                    "设计工作室", "造型", "设置", "深色", "图标库", "查看并对比尺寸");
+                return 0;
+            }
             void CheckChinese()
             {
                 LanguageChecks.Run();

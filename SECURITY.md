@@ -1,6 +1,6 @@
 # Security and recovery
 
-**Cromaleta 1.0.0** is an open-source release for Windows 10 x64 (1809 or later) and Windows 11 x64. The direct GitHub packages (installer and portable ZIP) are **unsigned**. The Microsoft Store edition is a separate MSIX package signed and distributed by Microsoft; its public listing may lag behind the latest GitHub release until Store certification completes. Report a suspected vulnerability through private vulnerability reporting on the hosting repository once enabled, or contact the maintainer directly. Never include a real backup, journal, local path, access token, personal screenshot or account name in a public issue.
+**Cromaleta 1.1.x** is an open-source release for Windows 10 x64 (1809 or later) and Windows 11 x64. The direct GitHub packages (installer and portable ZIP) are **unsigned**. The Microsoft Store edition is a separate MSIX package signed and distributed by Microsoft; its public listing may lag behind the latest GitHub release until Store certification completes. Report a suspected vulnerability through private vulnerability reporting on the hosting repository once enabled, or contact the maintainer directly. Never include a real backup, journal, local path, access token, personal screenshot or account name in a public issue.
 
 ## Recovery
 

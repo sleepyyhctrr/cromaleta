@@ -2,11 +2,11 @@
 
 ## Idioma y búsqueda
 
-En la compilación de `main`, desde **Ajustes → Idioma** puedes elegir español, inglés o chino simplificado (**简体中文**). Se respeta el idioma guardado. En una instalación nueva se elige el del sistema si está disponible. Busca **相机** en los símbolos o **计算器** en la Biblioteca sin cambiar la interfaz. Los nombres de tus presets se conservan.
+Desde **Ajustes → Idioma** puedes elegir español, inglés o chino simplificado (**简体中文**). Se respeta el idioma guardado. En una instalación nueva se elige el del sistema si está disponible. Busca **相机** en los símbolos o **计算器** en la Biblioteca sin cambiar la interfaz. Los nombres de tus presets se conservan.
 
 ![Biblioteca en chino simplificado](images/library-zh.png)
 
-Desde **Biblioteca** o **Presets**, puedes pulsar **Packs comunitarios** para descargar diseños o proponer los tuyos. La [galería](https://sleepyyhctrr.github.io/cromaleta/packs/es/) comprueba el archivo en el navegador y abre un borrador de GitHub que tú revisas y envías. La versión 1.0.0 publicada se ofrece en español e inglés y permite acceder a la galería desde la web.
+Desde **Biblioteca** o **Presets**, puedes pulsar **Packs comunitarios** para descargar diseños o proponer los tuyos. La [galería](https://sleepyyhctrr.github.io/cromaleta/packs/es/) comprueba el archivo en el navegador y abre un borrador de GitHub que tú revisas y envías.
 
 ## Diseñar
 

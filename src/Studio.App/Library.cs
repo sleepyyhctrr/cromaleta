@@ -225,9 +225,7 @@ internal partial class MainWindow
             Button icon = null!;
             icon = own ? Key("\uE712", L("Opciones", "Options"), () => ManagePersonal(d)) : page == 2 ? Key(fav ? "\uEB52" : "\uEB51", L("Favorito", "Favorite"), () =>
             {
-                bool nowFav = !vm.Prefs.Favorites.Remove(fkey);
-                if (nowFav) vm.Prefs.Favorites.Add(fkey);
-                vm.Save();
+                bool nowFav = vm.ToggleFavorite(fkey);
                 if (stars) { var offset = previewScroll!.VerticalOffset; FillGallery(); previewScroll.ScrollToVerticalOffset(offset); return; }
                 icon.Content = I(nowFav ? "\uEB52" : "\uEB51", 14, nowFav ? "ChromaAccent" : "Muted");
                 icon.Opacity = nowFav || area.IsMouseOver ? 1 : 0;

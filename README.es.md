@@ -12,23 +12,23 @@
 
 ![Biblioteca de Cromaleta en tema oscuro](docs/images/library.png)
 
-[Probar la demo](https://sleepyyhctrr.github.io/cromaleta/es/) · [Galería de packs](https://sleepyyhctrr.github.io/cromaleta/packs/es/) · [Descargas y sumas de comprobación](https://github.com/sleepyyhctrr/cromaleta/releases/tag/v1.0.0)
+[Probar la demo](https://sleepyyhctrr.github.io/cromaleta/es/) · [Galería de packs](https://sleepyyhctrr.github.io/cromaleta/packs/es/) · [Descargas y sumas de comprobación](https://github.com/sleepyyhctrr/cromaleta/releases/tag/v1.1.0)
 
-## Novedades en el código fuente
+## Novedades de la 1.1.0
 
-Al [compilar desde `main`](#compilar-y-probar), puedes abrir **Packs comunitarios** desde Biblioteca o Presets. [Descarga un pack o comparte el tuyo](https://sleepyyhctrr.github.io/cromaleta/packs/es/) mediante una propuesta en GitHub. Para importar uno, elige **Presets → Importar pack** y revisa los diseños.
+Puedes abrir **Packs comunitarios** desde Biblioteca o Presets. [Descarga un pack o comparte el tuyo](https://sleepyyhctrr.github.io/cromaleta/packs/es/) mediante una propuesta en GitHub. Para importar uno, elige **Presets → Importar pack** y revisa los diseños.
 
-Gracias a [@yaoiyiXu](https://github.com/sleepyyhctrr/cromaleta/pull/5) por la traducción al chino simplificado y la búsqueda en tres idiomas. Prueba **Ajustes → Idioma → 简体中文**. Los paquetes publicados de 1.0.0 siguen en español e inglés.
+Gracias a [@yaoiyiXu](https://github.com/sleepyyhctrr/cromaleta/pull/5) por la traducción al chino simplificado y la búsqueda en tres idiomas. Prueba **Ajustes → Idioma → 简体中文**. Busca «Música», «Music» o «音乐» sin cambiar de idioma.
 
 ## Instalar
 
 [![Descargar en Microsoft Store](https://get.microsoft.com/images/es-es%20dark.svg)](https://apps.microsoft.com/detail/9P7XBX272WJV)
 
-**Cromaleta 1.0.0** es la primera versión estable para Windows 10 x64 (1809 o posterior) y Windows 11 x64. Los paquetes del instalador y del ZIP portable se publican en [GitHub Releases](https://github.com/sleepyyhctrr/cromaleta/releases) sin firma digital. La edición de [Microsoft Store](https://apps.microsoft.com/detail/9P7XBX272WJV) es un paquete MSIX independiente firmado por Microsoft; su ficha puede seguir mostrando 0.4.0 hasta que se complete la revisión de la 1.0.0.
+**Cromaleta 1.1.0** está disponible para Windows 10 x64 (1809 o posterior) y Windows 11 x64. Los paquetes del instalador y del ZIP portable se publican en [GitHub Releases](https://github.com/sleepyyhctrr/cromaleta/releases) sin firma digital. La edición de [Microsoft Store](https://apps.microsoft.com/detail/9P7XBX272WJV) es un paquete MSIX independiente firmado por Microsoft. La ficha puede tardar en reflejar la versión de GitHub.
 
 - **Microsoft Store (recomendado)**. Instala y actualiza automáticamente desde [Microsoft Store](https://apps.microsoft.com/detail/9P7XBX272WJV) con firma oficial de Microsoft. En la edición de Store las actualizaciones las gestiona la Store y Windows no permite registrar el menú contextual clásico del Explorador, así que crea carpetas con diseño desde **Mis carpetas** o con `Ctrl+N`.
-- **Instalador**. Ejecuta `Cromaleta-1.0.0-win-x64-Setup.exe`. Instala para el usuario actual, sin elevación. Cierra la aplicación antes de desinstalar desde Aplicaciones instaladas.
-- **Portable**. Extrae `Cromaleta-1.0.0-win-x64-Portable.zip` en una carpeta nueva. Abre `Cromaleta.exe` desde el directorio extraído. Incluye la CLI y el runtime de .NET. Para modo 100 % portable en USB, crea un archivo vacío `portable.flag` junto a `Cromaleta.exe` y los datos se guardarán en `./data`.
+- **Instalador**. Ejecuta `Cromaleta-1.1.0-win-x64-Setup.exe`. Instala para el usuario actual, sin elevación. Cierra la aplicación antes de desinstalar desde Aplicaciones instaladas.
+- **Portable**. Extrae `Cromaleta-1.1.0-win-x64-Portable.zip` en una carpeta nueva. Abre `Cromaleta.exe` desde el directorio extraído. Incluye la CLI y el runtime de .NET. Para modo 100 % portable en USB, crea un archivo vacío `portable.flag` junto a `Cromaleta.exe` y los datos se guardarán en `./data`.
 - **Actualizaciones integradas**. En las ediciones instalada y portable, Cromaleta detecta nuevas versiones en GitHub Releases (desactivable en Ajustes), comprueba el SHA-256 y prueba el arranque en una ranura separada antes de activar la nueva versión, permitiendo volver a la anterior con un clic.
 - Comprueba los SHA-256 con `Get-FileHash` y `SHA256SUMS.txt`. Los paquetes directos de GitHub carecen de firma digital; la edición de Microsoft Store está firmada por Microsoft. Verifica siempre su procedencia.
 

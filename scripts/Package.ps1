@@ -26,6 +26,11 @@ try {
     }
     if ((Get-ChildItem "$payload/licenses").Count -lt 3) { throw 'Missing runtime licenses' }
     Copy-Item "$nsis/COPYING" "$payload/licenses/NSIS.txt"
+    # Released v1 updaters accept only these two subdirectories. App translations
+    # are compiled into Cromaleta.dll, independently of WPF satellite resources.
+    foreach ($dir in Get-ChildItem $payload -Directory) {
+        if ($dir.Name -cnotin 'es','licenses') { throw "Incompatible update directory: $($dir.Name)" }
+    }
     Copy-Item LICENSE,THIRD_PARTY.md "$payload"
     'cromaleta-win-x64-v1' | Set-Content -LiteralPath "$payload/Cromaleta.distribution" -Encoding ascii -NoNewline
     Copy-Item 'src/Studio.App/Brand.ico','scripts/Setup.nsi' $stage

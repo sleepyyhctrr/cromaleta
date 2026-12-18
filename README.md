@@ -25,16 +25,16 @@ Cromaleta is a free, open-source folder icon editor for Windows. Design icons of
 
 [![Get it from Microsoft Store](https://get.microsoft.com/images/en-us%20dark.svg)](https://apps.microsoft.com/detail/9P7XBX272WJV)
 
-[**Version 1.0.0**](https://github.com/sleepyyhctrr/cromaleta/releases/tag/v1.0.0) · Windows 11 x64 and Windows 10 x64 (1809 or later) · English and Spanish
+[**Version 1.1.0**](https://github.com/sleepyyhctrr/cromaleta/releases/tag/v1.1.0) · Windows 11 x64 and Windows 10 x64 (1809 or later) · English, Spanish and Simplified Chinese
 
-**New in `main`** · [Simplified Chinese](docs/GUIDE.zh-CN.md) and multilingual search are now available when you build from source. Choose **Settings → Language → 简体中文** and try searching for 音乐, Music or Música.
+**The Chinese Update** · [Simplified Chinese](docs/GUIDE.zh-CN.md) and multilingual search are now available in the app. Choose **Settings → Language → 简体中文** and try searching for 音乐, Music or Música.
 
 - **[Microsoft Store](https://apps.microsoft.com/detail/9P7XBX272WJV)** · Microsoft signs and updates this edition. Check the version and system requirements on the Store listing before installing. Use **My folders** or `Ctrl+N` to create a styled folder. The classic Explorer context menu is unavailable in this edition.
-- **[Installer](https://github.com/sleepyyhctrr/cromaleta/releases/download/v1.0.0/Cromaleta-1.0.0-win-x64-Setup.exe)** · Install for your Windows account without administrator rights.
-- **[Portable ZIP](https://github.com/sleepyyhctrr/cromaleta/releases/download/v1.0.0/Cromaleta-1.0.0-win-x64-Portable.zip)** · Extract to a new folder and run `Cromaleta.exe`. To keep settings and history alongside the app, create an empty `portable.flag` file next to the executable before first launch.
+- **[Installer](https://github.com/sleepyyhctrr/cromaleta/releases/download/v1.1.0/Cromaleta-1.1.0-win-x64-Setup.exe)** · Install for your Windows account without administrator rights.
+- **[Portable ZIP](https://github.com/sleepyyhctrr/cromaleta/releases/download/v1.1.0/Cromaleta-1.1.0-win-x64-Portable.zip)** · Extract to a new folder and run `Cromaleta.exe`. To keep settings and history alongside the app, create an empty `portable.flag` file next to the executable before first launch.
 
 > [!IMPORTANT]
-> **Both GitHub downloads are unsigned.** Before running either, compare its SHA-256 hash from PowerShell’s `Get-FileHash` with [SHA256SUMS.txt](https://github.com/sleepyyhctrr/cromaleta/releases/download/v1.0.0/SHA256SUMS.txt).
+> **Both GitHub downloads are unsigned.** Before running either, compare its SHA-256 hash from PowerShell’s `Get-FileHash` with [SHA256SUMS.txt](https://github.com/sleepyyhctrr/cromaleta/releases/download/v1.1.0/SHA256SUMS.txt).
 
 <details>
 <summary>Updates and Windows compatibility</summary>
@@ -107,7 +107,7 @@ Cromaleta backs up the folder’s metadata, saves a hidden ICO file and updates 
 
 **[Share a pack](https://sleepyyhctrr.github.io/cromaleta/packs/#share).** Save your designs with `Ctrl+S` and export them from **Presets**. The gallery checks the file in your browser and prepares a GitHub issue. Attach your pack and submit the issue for maintainer review. Only include artwork you have permission to publish.
 
-For **1.0.0**, use the gallery links above. If you build from [`main`](https://github.com/sleepyyhctrr/cromaleta/commit/b3daa238fb3649fe99287bd3d5f0c8c73a974858), you can also select **Community packs** in **Library** or **Presets**.
+Open the gallery from **Library** or **Presets** with **Community packs**.
 
 ## Build and contribute
 
@@ -130,7 +130,7 @@ dotnet run --project src/Studio.App -c Release
 
 [Contributing](CONTRIBUTING.md) · [Report a bug](https://github.com/sleepyyhctrr/cromaleta/issues) · [Roadmap](docs/ROADMAP.md) · [Changelog](CHANGELOG.md) · [All releases](https://github.com/sleepyyhctrr/cromaleta/releases)
 
-Thanks to [@yaoiyiXu](https://github.com/yaoiyiXu) for the [Simplified Chinese interface and multilingual search in PR #5](https://github.com/sleepyyhctrr/cromaleta/pull/5). Version 1.0.0 ships in English and Spanish only.
+Thanks to [@yaoiyiXu](https://github.com/yaoiyiXu) for the [Simplified Chinese interface and multilingual search in PR #5](https://github.com/sleepyyhctrr/cromaleta/pull/5).
 
 Cromaleta is released under the [MIT license](LICENSE). The symbol library includes [Tabler Icons](https://github.com/tabler/tabler-icons) by Paweł Kuna. See [third-party notices](THIRD_PARTY.md).
 

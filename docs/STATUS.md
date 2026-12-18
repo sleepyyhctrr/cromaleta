@@ -1,13 +1,13 @@
 # Estado · 2026-12-18
 
-## Cambios de main posteriores a 1.0.0
+## Cromaleta 1.1.0 · mantenimiento
 
 - [@yaoiyiXu](https://github.com/sleepyyhctrr/cromaleta/pull/5) aportó la traducción al chino simplificado y la búsqueda multilingüe. Se adaptaron al catálogo de 1.0.0 y a los nuevos mensajes. [Guía en chino](GUIDE.zh-CN.md).
 - Biblioteca y Presets abren la galería con **Packs comunitarios**. Las 24 descargas públicas coincidieron con los archivos del sitio y el lector de Cromaleta validó sus 154 entradas.
-- Windows 11 x64, compilación 26300. Compilación Release limpia y 156 pruebas superadas. Se comprobaron los tres idiomas, el cambio de idioma guardado, las búsquedas y los temas claro y oscuro. La prueba de interfaz incluyó un lote de 50 carpetas aplicado y deshecho en un directorio temporal.
+- Windows 11 x64, compilación 26300. Compilación Release limpia y 158 pruebas superadas. Se comprobaron los tres idiomas, el cambio de idioma guardado, las búsquedas y los temas claro y oscuro. La prueba de interfaz incluyó un lote de 50 carpetas aplicado y deshecho en un directorio temporal.
 - Se redujo el espaciado de la barra estrecha para evitar el recorte de «Reglas inteligentes». Se probaron las propiedades de accesibilidad del botón al 150 %. Las capturas renderizadas al 200 % no cubren cambios de DPI entre monitores, Narrador ni hardware adicional.
 
-Los binarios publicados de 1.0.0 conservan los dos idiomas originales. Estos cambios de main aún no forman parte de una nueva descarga.
+Con la 1.1.0 se priorizan correcciones y parches de seguridad. Se verificaron la recuperación tras escrituras en conflicto, el ciclo completo de actualización desde el ZIP público de 1.0.0 y el manifiesto trilingüe del MSIX. La certificación y la disponibilidad en Microsoft Store se comprueban por separado. [Resultados](QA.md).
 
 ## Cromaleta 1.0.0 para Windows x64
 

@@ -1,4 +1,14 @@
-# Verificación local · 1.0.0
+# Verificación local · 1.1.0
+
+Windows 11 x64, compilación 26300. SDK 10.0.405. Las operaciones de prueba se realizaron en carpetas temporales nuevas.
+
+- Restauración de dependencias con `--locked-mode`, compilación Release con advertencias tratadas como errores y 158 pruebas superadas. Dos instancias con revisiones diferentes conservaron sus datos al rechazar la escritura obsoleta.
+- Interfaz WPF en los tres idiomas. Se comprobaron búsquedas multilingües, persistencia del idioma, temas claro y oscuro, movimiento, aplicación y restauración en el Explorador. El modo `--store` captura la biblioteca en ambos temas, el estudio, la rueda, los símbolos y la comparación de tamaños en cada idioma.
+- Pruebas de presentación para las compilaciones 17763 y 19045 sobre Windows 11. Sigue pendiente la validación en Windows 10 físico.
+- ZIP e instalador x64 verificados en aislamiento, incluida la conservación de archivos ajenos al desinstalar. La prueba con el cliente de 1.0.0 y el ZIP candidato rechazó la descarga alterada y completó 1.0.0 → 1.1.0 → 1.0.0 → 1.1.0 con los datos portables intactos. Se repitió el ciclo desde 1.1.0 con una versión de prueba 1.1.1.
+- MSIX x64 1.1.0.0 creado con MakeAppx. Se comprobaron identidad, idiomas, recursos de WPF y ausencia del marcador del actualizador de GitHub. Quedan pendientes la instalación firmada de Microsoft Store y las comprobaciones físicas de USB, sincronización entre equipos, lector de pantalla y cambios de escala entre monitores.
+
+## Resultados históricos · 1.0.0
 
 **Entorno medido.** Windows 11 x64, compilación 26300, volumen local NTFS, SDK 10.0.405, .NET y Windows Desktop 10.0.16. Solo se utilizaron directorios de prueba nuevos bajo el directorio temporal para personalizar carpetas. Los resultados son locales y no predicen el rendimiento en otro equipo.
 

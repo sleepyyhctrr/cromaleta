@@ -18,10 +18,13 @@ try {
     New-Item $assets -ItemType Directory -Force | Out-Null
 
     foreach ($project in 'Studio.App', 'Studio.Cli') {
-        dotnet publish "src/$project" -c Release -r win-x64 --self-contained true "-p:SatelliteResourceLanguages=es" "-p:DebugType=none" "-p:DebugSymbols=false" -o $payload
+        dotnet publish "src/$project" -c Release -r win-x64 --self-contained true "-p:DebugType=none" "-p:DebugSymbols=false" -o $payload
         if ($LASTEXITCODE) { throw "publish $project" }
     }
 
+    foreach ($language in 'es', 'zh-Hans') {
+        if (!(Test-Path "$payload/$language/PresentationFramework.resources.dll")) { throw "Missing WPF resources for $language" }
+    }
     Copy-Item LICENSE, THIRD_PARTY.md $payload
     $cache = (dotnet nuget locals global-packages --list).Split(': ',2)[1]
     $runtime = (Get-Content "$payload/Cromaleta.runtimeconfig.json" -Raw | ConvertFrom-Json).runtimeOptions.includedFrameworks

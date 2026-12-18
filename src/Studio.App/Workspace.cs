@@ -114,17 +114,38 @@ internal sealed class Workspace : INotifyPropertyChanged
         Journal.Atomic(file, data, revision != null);
         revision = System.Security.Cryptography.SHA256.HashData(data);
     }
-    public void Change<T>(List<T> list, T item, bool remove = false)
+    public bool ToggleFavorite(string key)
     {
-        if (!remove && list.Count >= 128) throw new InvalidDataException("Max. 128");
-        int index = remove ? list.IndexOf(item) : list.Count;
-        if (remove) list.RemoveAt(index); else list.Add(item);
+        bool remove = Prefs.Favorites.Contains(key);
+        Change(Prefs.Favorites, key, remove, int.MaxValue);
+        return !remove;
+    }
+
+    public void MoveRuleUp(int index)
+    {
+        var rules = Prefs.Rules;
+        if (index < 1 || index >= rules.Count) throw new ArgumentOutOfRangeException(nameof(index));
+        void Swap() => (rules[index - 1], rules[index]) = (rules[index], rules[index - 1]);
+        Swap();
         try { Save(); }
-        catch
-        {
-            if (remove) list.Insert(index, item); else list.RemoveAt(index);
-            throw;
-        }
+        catch { Swap(); throw; }
+    }
+
+    public void RemoveAt<T>(List<T> list, int index)
+    {
+        var removed = list[index];
+        list.RemoveAt(index);
+        try { Save(); }
+        catch { list.Insert(index, removed); throw; }
+    }
+
+    public void Change<T>(List<T> list, T item, bool remove = false, int limit = 128)
+    {
+        if (remove) { RemoveAt(list, list.IndexOf(item)); return; }
+        if (list.Count >= limit) throw new InvalidDataException($"Max. {limit}");
+        list.Add(item);
+        try { Save(); }
+        catch { list.RemoveAt(list.Count - 1); throw; }
     }
 
     public void Edit(Design design, bool remember = true)

@@ -46,7 +46,7 @@ internal partial class MainWindow
         var export = ActionButton(L("Exportar", "Export"), "\uE74E", () => ExportPack([d]));
         var delete = ActionButton(L("Eliminar", "Delete"), "\uE74D", () => Modal(L("Eliminar preset", "Delete preset"), Body(d.Name), () =>
         {
-            vm.Prefs.Presets.Remove(d); vm.Save(); Dismiss(); BuildPage();
+            vm.Change(vm.Prefs.Presets, d, remove: true); Dismiss(); BuildPage();
         }, L("Eliminar", "Delete")));
         Modal(d.Name, Stack(duplicate, Gap(export, 0, 9, 0, 9), delete));
     }
@@ -110,9 +110,7 @@ internal partial class MainWindow
         panel.Children.Add(Gap(ActionButton(L("Añadir con diseño actual", "Add with current design"), "\uE710", () =>
         {
             var rule = new Rule((MatchKind)kind, input.Text.Trim(), D).Validate();
-            if (vm.Prefs.Rules.Count >= 100) throw new InvalidDataException("Max. 100");
-            vm.Prefs.Rules.Add(rule);
-            try { vm.Save(); } catch { vm.Prefs.Rules.RemoveAt(vm.Prefs.Rules.Count - 1); throw; }
+            vm.Change(vm.Prefs.Rules, rule, limit: 100);
             BuildPage();
         }), 0, 10));
         panel.Children.Add(Gap(ActionButton(L("Añadir reglas sugeridas", "Add suggested rules"), "\uE945", SuggestRules), 0, 8));
@@ -122,11 +120,11 @@ internal partial class MainWindow
         {
             var up = Key("\uE70E", L("Subir", "Move up"), () =>
             {
-                vm.Prefs.Rules.RemoveAt(index); vm.Prefs.Rules.Insert(index - 1, r); vm.Save(); BuildPage();
+                vm.MoveRuleUp(index); BuildPage();
             });
             up.IsEnabled = index > 0;
             var remove = Key("\uE74D", L("Eliminar regla", "Delete rule"), () => Modal(L("Eliminar regla", "Delete rule"), Body(r.Value), () =>
-            { vm.Prefs.Rules.RemoveAt(index); vm.Save(); Dismiss(); BuildPage(); }));
+            { vm.RemoveAt(vm.Prefs.Rules, index); Dismiss(); BuildPage(); }));
             panel.Children.Add(Gap(Box(Split(Split(Gap(Pic(Thumb(r.Style), 38), 0, 0, 10), Stack(T(types[(int)r.Kind] + " · " + r.Value, 13, "Text", true),
                 T(Lang.Title(r.Style), 12, "Muted")), Dock.Left), H(up, remove))), 0, 4));
         }
@@ -259,7 +257,12 @@ internal partial class MainWindow
         try { Process.Start(new ProcessStartInfo(uri) { UseShellExecute = true }); }
         catch (Exception ex) when (ex is System.ComponentModel.Win32Exception or InvalidOperationException)
         {
-            Clipboard.SetText(uri);
+            try { Clipboard.SetText(uri); }
+            catch (System.Runtime.InteropServices.ExternalException)
+            {
+                Modal(L("Abrir enlace", "Open link", "打开链接"), Field(uri, L("Enlace", "Link", "链接")), null, null, 610);
+                return;
+            }
             Alert(L("No se pudo abrir el navegador. Enlace copiado al portapapeles.", "Could not open the browser. Link copied to clipboard."), true);
         }
     }

@@ -76,8 +76,16 @@ internal partial class MainWindow
         var top = Stack();
         var action = page == 2 ? ActionButton(L("Importar", "Import"), "\uE8B5", () => Import()) :
             ActionButton(L("Importar pack", "Import pack"), "\uE8B5", LoadPack);
+        const string galleryUrl = "https://sleepyyhctrr.github.io/cromaleta/packs/";
+        var packs = ActionButton(L("Packs comunitarios", "Community packs"), "\uE774",
+            () => OpenLink(En ? galleryUrl : galleryUrl + "es/"));
+        var hintText = L("Abre la web para descargar packs o compartir los tuyos.",
+            "Open the website to download packs or share your own.");
+        packs.ToolTip = hintText;
+        System.Windows.Automation.AutomationProperties.SetHelpText(packs, hintText);
         total = Count(0);
-        var head = Split(H(T(Pages[page], 25, "Text", true), Gap(Box(total, "Field", 4, true, 7), 10, 4)), action);
+        var head = Split(H(T(Pages[page], 25, "Text", true), Gap(Box(total, "Field", 4, true, 7), 10, 4)),
+            H(packs, Gap(action, 8)));
         top.Children.Add(head);
         if (page == 2 && !vm.Prefs.Welcomed)
         {

@@ -1,8 +1,16 @@
 # Guía de uso
 
+## Idioma y búsqueda
+
+En la compilación de `main`, desde **Ajustes → Idioma** puedes elegir español, inglés o chino simplificado (**简体中文**). Se respeta el idioma guardado. En una instalación nueva se elige el del sistema si está disponible. Busca **相机** en los símbolos o **计算器** en la Biblioteca sin cambiar la interfaz. Los nombres de tus presets se conservan.
+
+![Biblioteca en chino simplificado](images/library-zh.png)
+
+Desde **Biblioteca** o **Presets**, puedes pulsar **Packs comunitarios** para descargar diseños o proponer los tuyos. La [galería](https://sleepyyhctrr.github.io/cromaleta/packs/es/) comprueba el archivo en el navegador y abre un borrador de GitHub que tú revisas y envías. La versión 1.0.0 publicada se ofrece en español e inglés y permite acceder a la galería desde la web.
+
 ## Diseñar
 
-La biblioteca filtra por nombre en cualquiera de los dos idiomas, identificador de símbolo, colección, modelo táctil, material y valor hexadecimal. Reúne **70 diseños curados con siluetas distintas**: todos usan un modelo físico y ocultan el símbolo plano por defecto, sin duplicados de silueta ni variantes de color repetidas. En el editor están disponibles **85 formas** —**10 siluetas base** y **75 modelos físicos** (**37 objetos táctiles**, **30 táctiles clásicos** y **8 artesanales**)—, **13 materiales** (Lisa, Grano, Rayas, Puntos, Malla, Magma volcánico, Hielo ártico, Nebulosa estelar, Madera, Cuero, Metal cepillado, Fibra de carbono y Aurora boreal) y **355 símbolos** (55 propios + 300 MIT de Tabler) buscables en español e inglés, además de la pestaña **Mis iconos** para reutilizar imágenes importadas sin depender del archivo original. Pasa el puntero por una miniatura para marcarla con el corazón. El botón de lápiz abre el estudio. La flecha diagonal compara el resultado con el icono que devuelve Windows para la primera carpeta elegida.
+La biblioteca filtra por nombre en cualquiera de los tres idiomas, identificador de símbolo, colección, modelo táctil, material y valor hexadecimal. Reúne **70 diseños curados con siluetas distintas**: todos usan un modelo físico y ocultan el símbolo plano por defecto, sin duplicados de silueta ni variantes de color repetidas. En el editor están disponibles **85 formas** —**10 siluetas base** y **75 modelos físicos** (**37 objetos táctiles**, **30 táctiles clásicos** y **8 artesanales**)—, **13 materiales** (Lisa, Grano, Rayas, Puntos, Malla, Magma volcánico, Hielo ártico, Nebulosa estelar, Madera, Cuero, Metal cepillado, Fibra de carbono y Aurora boreal) y **355 símbolos** (55 propios + 300 MIT de Tabler) buscables en español, inglés y chino simplificado, además de la pestaña **Mis iconos** para reutilizar imágenes importadas sin depender del archivo original. Pasa el puntero por una miniatura para marcarla con el corazón. El botón de lápiz abre el estudio. La flecha diagonal compara el resultado con el icono que devuelve Windows para la primera carpeta elegida.
 
 Al filtrar con el buscador, las fichas coincidentes se recolocan desde arriba a la izquierda y las miniaturas pendientes se cargan cuando vuelven a ser visibles. La búsqueda y la selección son más fluidas: ocho cambios de búsqueda con la cola de WPF procesada entre teclas bajaron de 53,1 a 8,7 ms en la comparativa local; la ráfaga sintética de filtrado alcanzó 111,1×, pero no representa la velocidad de toda la aplicación. Consulta [rendimiento y límites](PERFORMANCE.md) para las cifras, la metodología y sus límites.
 

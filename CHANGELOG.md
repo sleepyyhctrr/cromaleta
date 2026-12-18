@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Added Simplified Chinese and multilingual design and symbol search, contributed by [@yaoiyiXu](https://github.com/sleepyyhctrr/cromaleta/pull/5) and adapted to the 1.0 catalog. Existing language preferences and custom names are preserved.
+- Added a **Community packs** button to Library and Presets. It opens the [gallery](https://sleepyyhctrr.github.io/cromaleta/packs/) in your browser on request.
+
 ## 1.0.0 · 2026-12-18
 
 Cromaleta’s first stable release brings a new tactile library to Windows File Explorer. The previous public version was 0.4.0.

@@ -23,13 +23,13 @@ internal partial class MainWindow
         foreach (int i in new[] { 2, 3, 4, 5, 6 }) panel.Children.Add(Gap(ActionButton(Pages[i], glyphs[i], () => Navigate(i)), 0, 3, 0, 4));
         panel.Children.Add(Heading(L("Tu biblioteca", "Your library")));
         panel.Children.Add(Body(L($"{Catalog.All.Count} diseños · {vm.Prefs.Favorites.Count} favoritos · {vm.Prefs.Presets.Count} presets",
-            $"{Catalog.All.Count} designs · {vm.Prefs.Favorites.Count} favorites · {vm.Prefs.Presets.Count} presets")));
+            $"{Catalog.All.Count} designs · {vm.Prefs.Favorites.Count} favorites · {vm.Prefs.Presets.Count} presets", $"{Catalog.All.Count} 款设计 · {vm.Prefs.Favorites.Count} 个收藏 · {vm.Prefs.Presets.Count} 个预设")));
     }
 
     void SavePreset() => SaveCopy(D);
     void SaveCopy(Design design)
     {
-        var name = Field(design.Title(En), L("Nombre", "Name")); name.MaxLength = 60;
+        var name = Field(Lang.Title(design), L("Nombre", "Name")); name.MaxLength = 60;
         Modal(L("Guardar como preset", "Save as preset"), name, () =>
         {
             var label = name.Text.Trim();
@@ -73,7 +73,7 @@ internal partial class MainWindow
         var designs = new List<Design>();
         foreach (var item in items)
         {
-            var raw = item.Validate().Title(En);
+            var raw = item.Validate().Title(Lang != UiLanguage.Spanish);
             var label = raw[..Math.Min(raw.Length, 60)];
             var name = label; int i = 1;
             while (!used.Add(name)) name = label + " " + (++i);
@@ -85,9 +85,8 @@ internal partial class MainWindow
 
     void Rules(StackPanel panel)
     {
-        string[] types = En ? ["Exact name", "Regular expression", "Location", "Depth", "Extension", "Category", "Project type"] :
-            ["Nombre exacto", "Expresión regular", "Ubicación", "Profundidad", "Extensión", "Categoría", "Tipo de proyecto"];
-        string[] hints = ["Projects", "^Photos.*", L("Ruta absoluta", "Absolute path"), "0, 1, 2…", "png, md, jpg…", "git, photos, docs, music, finance, code, video, downloads, backup, other", string.Join(", ", Rule.Projects)];
+        string[] types = Lang.Labels(["Nombre exacto", "Expresión regular", "Ubicación", "Profundidad", "Extensión", "Categoría", "Tipo de proyecto"], ["Exact name", "Regular expression", "Location", "Depth", "Extension", "Category", "Project type"]);
+        string[] hints = [Lang == UiLanguage.SimplifiedChinese ? "项目" : "Projects", Lang == UiLanguage.SimplifiedChinese ? "^照片.*" : "^Photos.*", L("Ruta absoluta", "Absolute path"), "0, 1, 2…", "png, md, jpg…", "git, photos, docs, music, finance, code, video, downloads, backup, other", string.Join(", ", Rule.Projects)];
         panel.Children.Add(Body(L("La primera regla que coincida fija el diseño. Solo se ejecutan bajo demanda sobre la selección de Mis carpetas.",
             "The first match sets the design. Rules run on demand on the selection in My folders.")));
         int kind = 0;
@@ -129,7 +128,7 @@ internal partial class MainWindow
             var remove = Key("\uE74D", L("Eliminar regla", "Delete rule"), () => Modal(L("Eliminar regla", "Delete rule"), Body(r.Value), () =>
             { vm.Prefs.Rules.RemoveAt(index); vm.Save(); Dismiss(); BuildPage(); }));
             panel.Children.Add(Gap(Box(Split(Split(Gap(Pic(Thumb(r.Style), 38), 0, 0, 10), Stack(T(types[(int)r.Kind] + " · " + r.Value, 13, "Text", true),
-                T(r.Style.Title(En), 12, "Muted")), Dock.Left), H(up, remove))), 0, 4));
+                T(Lang.Title(r.Style), 12, "Muted")), Dock.Left), H(up, remove))), 0, 4));
         }
         panel.Children.Add(Gap(Check(L("Incluir subcarpetas", "Include subfolders"), vm.Recursive, v => vm.Recursive = v), 0, 13));
         panel.Children.Add(Gap(ActionButton(L("Previsualizar reglas", "Preview rules"), "\uE945", () => Apply(true), true), 0, 15));
@@ -153,7 +152,7 @@ internal partial class MainWindow
             k.SetValue("", "Cromaleta"); k.SetValue("Icon", "\"" + exe + "\",0");
             using var sub = k.CreateSubKey("command"); sub.SetValue("", command);
             using var qk = Registry.CurrentUser.CreateSubKey(QuickMenuKey);
-            qk.SetValue("", "Cromaleta · Quick Paint"); qk.SetValue("Icon", "\"" + exe + "\",0");
+            qk.SetValue("", Lang.Text("Cromaleta · Quick Paint")); qk.SetValue("Icon", "\"" + exe + "\",0");
             using var qsub = qk.CreateSubKey("command"); qsub.SetValue("", quickCommand);
             using var nk = Registry.CurrentUser.CreateSubKey(NewMenuKey);
             nk.SetValue("", L("Nueva carpeta con Cromaleta", "New folder with Cromaleta")); nk.SetValue("Icon", "\"" + exe + "\",0");
@@ -183,9 +182,9 @@ internal partial class MainWindow
         UpdateSection(panel);
         panel.Children.Add(Heading(L("Apariencia y temas", "Appearance & themes")));
         void SetTheme(int id) { vm.Prefs.Theme = id; vm.Save(); App.Theme(id); RefreshAll(); }
-        panel.Children.Add(Box(Tabs(En ? ["System", "Dark", "Light"] : ["Sistema", "Oscuro", "Claro"],
+        panel.Children.Add(Box(Tabs(Lang.Labels(["Sistema", "Oscuro", "Claro"], ["System", "Dark", "Light"]),
             vm.Prefs.Theme <= 2 ? vm.Prefs.Theme : -1, SetTheme), "Field", 3));
-        panel.Children.Add(Gap(Box(Tabs(En ? ["Nirela Sand", "Midnight Indigo", "Forest"] : ["Arena Nirela", "Noche Índigo", "Bosque"],
+        panel.Children.Add(Gap(Box(Tabs(Lang.Labels(["Arena Nirela", "Noche Índigo", "Bosque"], ["Nirela Sand", "Midnight Indigo", "Forest"]),
             vm.Prefs.Theme >= 3 ? vm.Prefs.Theme - 3 : -1, i => SetTheme(i + 3)), "Field", 3), 0, 7));
 
         panel.Children.Add(Heading(L("Interfaz y espacio de trabajo", "Interface & workspace")));
@@ -194,7 +193,7 @@ internal partial class MainWindow
         panel.Children.Add(Gap(Check(L("Super Dock flotante (oculta el inspector lateral)", "Floating Super Dock (hides right inspector)"), vm.Prefs.SuperDock, _ => ToggleSuperDock()), 0, 2, 0, 8));
         panel.Children.Add(Gap(Check(L("Croma vivo (halo y aro adaptados a la carpeta)", "Living chroma (halo & ring tinted to active folder)"), vm.Prefs.LiveChroma, _ => ToggleLiveChroma()), 0, 2, 0, 4));
         panel.Children.Add(Heading(L("Animaciones", "Animations")));
-        panel.Children.Add(Box(Tabs(En ? ["System", "Fluid", "Reduced"] : ["Sistema", "Fluidas", "Reducidas"], vm.Prefs.MotionMode,
+        panel.Children.Add(Box(Tabs(Lang.Labels(["Sistema", "Fluidas", "Reducidas"], ["System", "Fluid", "Reduced"]), vm.Prefs.MotionMode,
             i =>
             {
                 var old = vm.Prefs.MotionMode;
@@ -210,7 +209,8 @@ internal partial class MainWindow
         if (SystemParameters.HighContrast)
             panel.Children.Add(Body(L("El contraste alto de Windows desactiva el movimiento.", "Windows high contrast turns motion off.")));
         panel.Children.Add(Heading(L("Idioma", "Language")));
-        panel.Children.Add(Box(Tabs(["Español", "English"], En ? 1 : 0, i => { vm.Prefs.English = i == 1; vm.Save(); RefreshAll(); }), "Field", 3));
+        panel.Children.Add(Box(Tabs(["Español", "English", "简体中文"], (int)Lang,
+            i => { vm.SelectLanguage((UiLanguage)i); RefreshAll(); }), "Field", 3));
         ExplorerSection(panel);
         panel.Children.Add(Heading(L("Datos y copias locales", "Local data and backups")));
         panel.Children.Add(Body(Journal.IsPortable

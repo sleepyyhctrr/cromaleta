@@ -71,9 +71,9 @@ internal partial class MainWindow
         bool available = latest?.IsNewer == true;
         var title = T("Cromaleta  " + UpdateChecker.CurrentVersion, 16, "Text", true);
         string subtitle = checking != null ? L("Buscando actualizaciones…", "Checking for updates…")
-            : available ? L($"Disponible · {latest!.Tag}", $"Available · {latest!.Tag}")
+            : available ? L($"Disponible · {latest!.Tag}", $"Available · {latest!.Tag}", $"有新版本 · {latest!.Tag}")
             : checkFailed ? L("Sin conexión al servicio de versiones", "Update service unavailable")
-            : lastCheck != null ? L($"Al día · comprobado a las {lastCheck:t}", $"Up to date · checked at {lastCheck:t}")
+            : lastCheck != null ? L($"Al día · comprobado a las {lastCheck:t}", $"Up to date · checked at {lastCheck:t}", $"已是最新版本 · 上次检查时间 {lastCheck:t}")
             : L("Canal estable · Windows x64", "Stable channel · Windows x64");
         var status = T(subtitle, 12, available ? "Accent" : checkFailed ? "Muted" : lastCheck != null ? "Good" : "Muted", true);
         status.TextWrapping = TextWrapping.Wrap;
@@ -106,7 +106,7 @@ internal partial class MainWindow
                 view.Add(notes);
             }
             if (release.Asset != null && Delivery.Packaged)
-                view.Add(Gap(ActionButton(L($"Actualizar a {release.Tag}", $"Update to {release.Tag}") +
+                view.Add(Gap(ActionButton(L($"Actualizar a {release.Tag}", $"Update to {release.Tag}", $"更新到 {release.Tag}") +
                     $"   ·   {release.Asset.Size / 1048576d:N1} MiB", "\uE898", () => ConfirmUpdate(release), true), 0, 14));
             else view.Add(Gap(Body(release.Asset == null
                 ? L("El paquete para Windows aún no está listo. Prueba más tarde.", "The Windows package is still being prepared. Try again later.")
@@ -130,7 +130,7 @@ internal partial class MainWindow
         try
         {
             var previous = Delivery.PreviousVersion();
-            if (previous != null) view.Add(Gap(ActionButton(L($"Volver a {previous}", $"Return to {previous}"), "\uE7A7",
+            if (previous != null) view.Add(Gap(ActionButton(L($"Volver a {previous}", $"Return to {previous}", $"回退到 {previous}"), "\uE7A7",
                 () => ConfirmUpdate(null)), 0, 10));
         }
         catch (Exception ex) { vm.Engine.History.Log(ex); }
@@ -165,7 +165,7 @@ internal partial class MainWindow
             : L("Se descargará el paquete oficial. Cromaleta comprobará su huella SHA-256 y probará el arranque antes de activarlo.",
                 "Cromaleta will download the official package, verify its SHA-256 digest and test startup before switching.");
         Modal(release == null ? L("Volver a la versión anterior", "Return to previous version") :
-            L($"Instalar {release.Tag}", $"Install {release.Tag}"),
+            L($"Instalar {release.Tag}", $"Install {release.Tag}", $"安装 {release.Tag}"),
             Stack(Body(text), Gap(Body(L("Se conservarán tu biblioteca y el historial. Guarda los diseños sin guardar antes de reiniciar.",
                 "Your library and history will stay in place. Save any unfinished designs before restarting.")), 0, 12)),
             () => { Dismiss(); ChangeVersion(release); },

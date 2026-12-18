@@ -65,7 +65,7 @@ public partial class App : Application, System.ComponentModel.INotifyPropertyCha
                 DispatcherUnhandledException += (_, args) =>
                 {
                     studio.Engine.History.Log(args.Exception);
-                    MessageBox.Show(args.Exception.Message, "Cromaleta", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    MessageBox.Show(studio.Language.Text(args.Exception.Message), "Cromaleta", MessageBoxButton.OK, MessageBoxImage.Warning);
                     args.Handled = true;
                 };
                 creator.Show();
@@ -86,7 +86,7 @@ public partial class App : Application, System.ComponentModel.INotifyPropertyCha
                 DispatcherUnhandledException += (_, args) =>
                 {
                     studio.Engine.History.Log(args.Exception);
-                    MessageBox.Show(args.Exception.Message, "Cromaleta", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    MessageBox.Show(studio.Language.Text(args.Exception.Message), "Cromaleta", MessageBoxButton.OK, MessageBoxImage.Warning);
                     args.Handled = true;
                 };
                 quick.Show();
@@ -97,7 +97,7 @@ public partial class App : Application, System.ComponentModel.INotifyPropertyCha
             DispatcherUnhandledException += (_, args) =>
             {
                 studio.Engine.History.Log(args.Exception);
-                view.Alert(args.Exception.Message, true);
+                view.Alert(studio.Language.Text(args.Exception.Message), true);
                 args.Handled = true;
             };
             if (smoke)

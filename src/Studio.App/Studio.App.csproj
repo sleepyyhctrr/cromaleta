@@ -9,5 +9,6 @@
   <ItemGroup><Resource Include="Brand.ico" /></ItemGroup>
   <ItemGroup><ProjectReference Include="../Studio.Art/Studio.Art.csproj" /></ItemGroup>
   <ItemGroup><InternalsVisibleTo Include="Studio.QA" /></ItemGroup>
+  <ItemGroup><InternalsVisibleTo Include="Studio.Tests" /></ItemGroup>
   <ItemGroup><ProjectReference Include="../Studio.Updates/Studio.Updates.csproj" /></ItemGroup>
 </Project>

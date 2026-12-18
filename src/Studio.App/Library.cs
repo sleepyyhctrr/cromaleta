@@ -78,7 +78,7 @@ internal partial class MainWindow
             ActionButton(L("Importar pack", "Import pack"), "\uE8B5", LoadPack);
         const string galleryUrl = "https://sleepyyhctrr.github.io/cromaleta/packs/";
         var packs = ActionButton(L("Packs comunitarios", "Community packs"), "\uE774",
-            () => OpenLink(En ? galleryUrl : galleryUrl + "es/"));
+            () => OpenLink(Lang == UiLanguage.Spanish ? galleryUrl + "es/" : galleryUrl));
         var hintText = L("Abre la web para descargar packs o compartir los tuyos.",
             "Open the website to download packs or share your own.");
         packs.ToolTip = hintText;
@@ -114,7 +114,7 @@ internal partial class MainWindow
         top.Children.Add(Gap(Split(searchPanel, Gap(mode, 10)), 0, 12, 0, 10));
         if (page == 2)
         {
-            var opts = new[] { L("Colecciones", "Collections") }.Concat(Collections).ToArray();
+            var opts = new[] { L("Colecciones", "Collections") }.Concat(Collections.Select(c => Lang.Category(c))).ToArray();
             var choose = Choice(opts[Math.Max(0, collection + 1)], opts, i => { collection = i - 1; stars = false; BuildLibrary(); }, collection + 1);
             choose.Width = 132;
             Button Chip(string label, bool on, Action act, string? iconCode = null)
@@ -192,20 +192,20 @@ internal partial class MainWindow
         foreach (var d in source)
         {
             var pic = Pic(null, rowMode ? 50 : 94);
-            var label = T(d.Title(En), 12.5, "Text", false); label.TextAlignment = TextAlignment.Center;
+            var label = T(Lang.Title(d), 12.5, "Text", false); label.TextAlignment = TextAlignment.Center;
             UIElement content;
             if (rowMode)
             {
                 label.TextAlignment = TextAlignment.Left;
                 label.FontWeight = FontWeights.SemiBold;
-                content = Split(Gap(pic, 18, 0, 18), Stack(Gap(label, 0, 11), Gap(T(d.Collection + "   ·   " + d.Color, 11.5, "Muted"), 0, 2)), Dock.Left);
+                content = Split(Gap(pic, 18, 0, 18), Stack(Gap(label, 0, 11), Gap(T(Lang.Category(d.Collection) + "   ·   " + d.Color, 11.5, "Muted"), 0, 2)), Dock.Left);
             }
             else
             {
                 content = Stack(Gap(pic, 0, 14), Gap(label, 8, 4, 8));
             }
             // Borderless floating studio tiles (zero box-in-box fatigue!)
-            var tile = B(content, () => vm.Edit(d), d.Title(En));
+            var tile = B(content, () => vm.Edit(d), Lang.Title(d));
             tile.Background = rowMode ? C("Card") : Brushes.Transparent;
             tile.Height = rowMode ? 64 : 142;
             tile.Padding = new Thickness(0);
@@ -260,7 +260,7 @@ internal partial class MainWindow
             area.Children.Add(icon);
             pending.Add((pic, d, 128));
             tiles[d] = tile; marks[d] = check;
-            tileEntries.Add(new(area, $"{d.Name} {d.English} {d.Collection} {d.Color} {d.End} {d.Symbol} {d.Shape} {d.Texture}"));
+            tileEntries.Add(new(area, $"{Chinese.SearchTerms(d)} {d.Name} {d.English} {d.Collection} {d.Color} {d.End} {d.Symbol} {d.Shape} {d.Texture}"));
             gallery.Children.Add(area);
         }
         FilterGallery();

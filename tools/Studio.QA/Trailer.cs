@@ -349,7 +349,7 @@ internal sealed class MediaSession
         string Ls(string es, string enText) => en ? enText : es;
 
         var vm = new Workspace(new Journal(Path.Combine(stateRoot, "state")));
-        vm.Prefs.English = en; vm.Prefs.Theme = 1; vm.Prefs.Welcomed = true;
+        vm.Prefs.Language = en ? UiLanguage.English : UiLanguage.Spanish; vm.Prefs.Theme = 1; vm.Prefs.Welcomed = true;
         App.Theme(1);
         var window = new MainWindow(vm)
         {
@@ -584,7 +584,7 @@ internal sealed class MediaSession
 
             // ================= STILLS PHASE (1600 x 1000) =================
             window.Width = 1600; window.Height = 1000;
-            vm.Prefs.English = en; vm.Prefs.Theme = 1; vm.Prefs.StudioFloating = false; vm.Prefs.SuperDock = false;
+            vm.Prefs.Language = en ? UiLanguage.English : UiLanguage.Spanish; vm.Prefs.Theme = 1; vm.Prefs.StudioFloating = false; vm.Prefs.SuperDock = false;
             vm.Save();
             App.Theme(1);
             window.RefreshAll();

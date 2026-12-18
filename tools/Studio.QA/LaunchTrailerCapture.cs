@@ -247,7 +247,7 @@ internal static class LaunchTrailerCapture
         public Session(string stateDir, string captureRoot, string? stillDir)
         {
             Vm = new Workspace(new Journal(Path.Combine(stateDir, "state")));
-            Vm.Prefs.English = En; Vm.Prefs.Theme = 1; Vm.Prefs.Welcomed = true; Vm.Prefs.AutoUpdates = false;
+            Vm.Prefs.Language = En ? UiLanguage.English : UiLanguage.Spanish; Vm.Prefs.Theme = 1; Vm.Prefs.Welcomed = true; Vm.Prefs.AutoUpdates = false;
             App.Theme(1);
             bool onScreen = Environment.GetEnvironmentVariable("LT_ONSCREEN") == "1";
             Window = new MainWindow(Vm)

@@ -15,7 +15,7 @@ internal partial class MainWindow
         Face CurrentFace() => rear ? D.Rear : D.Front;
         void SetFace(Face face, bool redraw = false) => Edit(rear ? D with { Rear = face } : D with { Front = face }, redraw);
         Add(Heading(L("Geometría por panel", "Panel geometry")));
-        Add(Box(Tabs(En ? ["Front", "Back"] : ["Frontal", "Posterior"], rear ? 1 : 0, i => { rear = i == 1; RebuildEditor(); }), "Field", 3));
+        Add(Box(Tabs(Lang.Labels(["Frontal", "Posterior"], ["Front", "Back"]), rear ? 1 : 0, i => { rear = i == 1; RebuildEditor(); }), "Field", 3));
         Add(Range(L("Inclinación (°)", "Tilt (°)"), -12, 12, CurrentFace().Tilt, 1, v => SetFace(CurrentFace() with { Tilt = v })));
         if (D.Shape <= Shape.Custom && (rear || D.Shape != Shape.Custom))
         {
@@ -24,7 +24,7 @@ internal partial class MainWindow
             if (CurrentFace().Corners != null)
             {
                 Add(Gap(Check(L("Bisel recto", "Chamfer"), CurrentFace().Bevel, v => SetFace(CurrentFace() with { Bevel = v })), 0, 10));
-                string[] corners = En ? ["Top left", "Top right", "Bottom right", "Bottom left"] : ["Superior izquierda", "Superior derecha", "Inferior derecha", "Inferior izquierda"];
+                string[] corners = Lang.Labels(["Superior izquierda", "Superior derecha", "Inferior derecha", "Inferior izquierda"], ["Top left", "Top right", "Bottom right", "Bottom left"]);
                 foreach (var (index, name) in corners.Index())
                     Add(Range(name, 0, 36, CurrentFace().Corners![index], 1, v =>
                     {
@@ -45,8 +45,8 @@ internal partial class MainWindow
         Add(insert);
         if (D.Stamps.Length == 0) return;
         stampIndex = Math.Clamp(stampIndex, 0, D.Stamps.Length - 1);
-        string[] shapes = En ? ["Circle", "Square", "Star", "Heart", "Bolt", "Hexagon"] : ["Círculo", "Cuadrado", "Estrella", "Corazón", "Rayo", "Hexágono"];
-        string[] modes = En ? ["Cut", "Add", "Emboss", "Engrave"] : ["Recortar", "Unir", "Relieve", "Grabar"];
+        string[] shapes = Lang.Labels(["Círculo", "Cuadrado", "Estrella", "Corazón", "Rayo", "Hexágono"], ["Circle", "Square", "Star", "Heart", "Bolt", "Hexagon"]);
+        string[] modes = Lang.Labels(["Recortar", "Unir", "Relieve", "Grabar"], ["Cut", "Add", "Emboss", "Engrave"]);
         var labels = D.Stamps.Select((s, i) => $"{i + 1} · {(s.Rear ? L("Posterior", "Back") : L("Frontal", "Front"))} · {shapes[(int)s.Shape]}").ToArray();
         Stamp S() => D.Stamps[stampIndex];
         void Change(Stamp stamp, bool refresh = false)

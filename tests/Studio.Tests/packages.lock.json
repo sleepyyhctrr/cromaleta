@@ -129,6 +129,13 @@
           "xunit.v3.runner.common": "[4.0.4]"
         }
       },
+      "Cromaleta": {
+        "type": "Project",
+        "dependencies": {
+          "Studio.Art": "[0.4.0, )",
+          "Studio.Updates": "[0.4.0, )"
+        }
+      },
       "studio.art": {
         "type": "Project",
         "dependencies": {

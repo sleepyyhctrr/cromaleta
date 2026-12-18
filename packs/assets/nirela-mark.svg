@@ -1,0 +1,5 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" role="img" aria-label="Nirela">
+  <rect x="4" y="4" width="56" height="56" rx="16" fill="#1D1A27"/>
+  <path d="M15 36C20 20 27 20 32 32C37 44 44 44 49 28" stroke="#FDFBF7" stroke-width="6.2" stroke-linecap="round"/>
+  <circle cx="49" cy="18.5" r="4.6" fill="#F97066"/>
+</svg>

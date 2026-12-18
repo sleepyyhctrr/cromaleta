@@ -7,6 +7,7 @@ using System.Windows.Input;
 using System.Windows.Documents;
 using System.Windows.Controls.Primitives;
 using System.Windows.Shapes;
+using Studio.App.Platform;
 using Studio.Art;
 using Button = System.Windows.Controls.Button;
 
@@ -14,9 +15,9 @@ namespace Studio.App;
 
 internal partial class MainWindow
 {
-    static readonly FontFamily IconsFont = new("Segoe Fluent Icons");
+    static readonly FontFamily IconsFont = UiFonts.Icons;
     static readonly Brush SwatchStroke = Painter.Solid(Color.FromArgb(25, 128, 128, 128));
-    static Brush C(string key) => key.StartsWith('#') ? Painter.Solid(ColorsEx.Parse(key)) : (Brush)Application.Current.Resources[key];
+    static Brush C(string key) => App.BrushFor(key);
     static Thickness M(double left = 0, double top = 0, double right = 0, double bottom = 0) => new(left, top, right, bottom);
     static T Gap<T>(T el, double left = 0, double top = 0, double right = 0, double bottom = 0) where T : FrameworkElement
     { el.Margin = M(left, top, right, bottom); return el; }
@@ -127,19 +128,31 @@ internal partial class MainWindow
         button.HorizontalContentAlignment = HorizontalAlignment.Stretch;
         button.BorderBrush = C("Line");
         button.Height = 35;
-        var popup = new Popup { PopupAnimation = Motion.Enabled ? PopupAnimation.Fade : PopupAnimation.None, PlacementTarget = button, Placement = PlacementMode.Bottom, AllowsTransparency = true, StaysOpen = false, VerticalOffset = 3 };
-        var stack = Stack();
-        foreach (var (index, opt) in options.Index())
+        // Capture the option order now, but build the WPF rows only if the menu is opened.
+        var labels = options as string[] ?? options.ToArray();
+        Popup? menu = null;
+        Popup CreateMenu()
         {
-            var row = B(T(opt, 13, selected == index ? "Accent" : "Text"), () => { popup.IsOpen = false; caption.Text = opt; select(index); }, opt, selected == index ? "Tint" : null);
-            row.HorizontalContentAlignment = HorizontalAlignment.Left;
-            stack.Children.Add(row);
+            var popup = new Popup { PopupAnimation = Motion.Enabled ? PopupAnimation.Fade : PopupAnimation.None, PlacementTarget = button, Placement = PlacementMode.Bottom, AllowsTransparency = true, StaysOpen = false, VerticalOffset = 3 };
+            var stack = Stack();
+            foreach (var (index, opt) in labels.Index())
+            {
+                var row = B(T(opt, 13, selected == index ? "Accent" : "Text"), () => { popup.IsOpen = false; caption.Text = opt; select(index); }, opt, selected == index ? "Tint" : null);
+                row.HorizontalContentAlignment = HorizontalAlignment.Left;
+                stack.Children.Add(row);
+            }
+            var card = Box(Scroll(stack), "Panel", 5, true, 9); card.MaxHeight = 320;
+            card.SetValue(TextElement.ForegroundProperty, C("Text"));
+            popup.Child = card;
+            card.PreviewKeyDown += (_, e) => { if (e.Key == System.Windows.Input.Key.Escape) popup.IsOpen = false; };
+            return popup;
         }
-        var card = Box(Scroll(stack), "Panel", 5, true, 9); card.MaxHeight = 320;
-        card.SetValue(TextElement.ForegroundProperty, C("Text"));
-        popup.Child = card;
-        button.Click += (_, _) => { card.MinWidth = button.ActualWidth; popup.IsOpen = true; };
-        card.PreviewKeyDown += (_, e) => { if (e.Key == System.Windows.Input.Key.Escape) popup.IsOpen = false; };
+        button.Click += (_, _) =>
+        {
+            menu ??= CreateMenu();
+            ((FrameworkElement)menu.Child).MinWidth = button.ActualWidth;
+            menu.IsOpen = true;
+        };
         return button;
     }
     static UniformGrid Tabs(string[] labels, int active, Action<int> select)

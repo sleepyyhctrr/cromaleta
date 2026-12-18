@@ -12,7 +12,7 @@ using System.Windows.Threading;
 using System.Diagnostics;
 using System.Text;
 
-internal static class Program
+internal static partial class Program
 {
     static IEnumerable<T> Descendants<T>(DependencyObject root) where T : DependencyObject
     {
@@ -24,7 +24,12 @@ internal static class Program
     [STAThread]
     static int Main(string[] args)
     {
+        long startTime = Stopwatch.GetTimestamp();
         Console.OutputEncoding = Encoding.UTF8;
+        if (args is ["--media", var mediaOut, var mediaLang, var mediaRoot])
+            return MediaSession.Run(mediaOut, mediaLang, mediaRoot);
+        if (args is ["--launch-media", var launchOut, var launchRoot])
+            return LaunchTrailerCapture.Run(launchOut, launchRoot);
         if (args is ["--update-cycle", var install, var archive, var tag])
         {
             UpdateScenario.Test(install, archive, tag).GetAwaiter().GetResult();
@@ -42,11 +47,16 @@ internal static class Program
             return release.Asset == null ? 1 : 0;
         }
         if (Environment.GetEnvironmentVariable("CROMALETA_BENCH_GPU") != "1") RenderOptions.ProcessRenderMode = System.Windows.Interop.RenderMode.SoftwareOnly;
-        var app = new App(); app.InitializeComponent();
+        bool legacyUi = args is ["--verify-win10", "17763" or "19045"];
+        if (args.FirstOrDefault() == "--verify-win10" && !legacyUi)
+            throw new ArgumentException("--verify-win10 17763|19045");
+        var app = legacyUi ? new App { PlatformBuild = int.Parse(args[1]) } : new App();
+        app.InitializeComponent();
         SynchronizationContext.SetSynchronizationContext(new DispatcherSynchronizationContext(Dispatcher.CurrentDispatcher));
         // Keep all user data separate from a real installation.
         var temp = Directory.CreateTempSubdirectory("Cromaleta-UI-").FullName;
         var output = Path.GetFullPath("artifacts/qa");
+        if (legacyUi) output = Path.Combine(output, $"policy-{app.PlatformBuild}");
         Directory.CreateDirectory(output);
         var w = new Workspace(new Journal(Path.Combine(temp, "state")));
         w.Prefs.English = false; w.Prefs.Theme = 1; App.Theme(1);
@@ -61,6 +71,9 @@ internal static class Program
             ShowInTaskbar = false,
             ShowActivated = false
         };
+        double ready = 0;
+        if (args is ["--perf"])
+            window.ContentRendered += (_, _) => ready = Stopwatch.GetElapsedTime(startTime).TotalMilliseconds;
         window.Show();
         void Wait(int delay = 130)
         {
@@ -95,6 +108,18 @@ internal static class Program
         try
         {
             Wait(300);
+            if (legacyUi || args is ["--verify-ui"])
+            {
+                VerifyUi(window, w, Click, Wait, Label, Snapshot);
+                if (legacyUi) VerifyClassicUi(window, w, temp, Click, Wait, Label, Snapshot);
+                return 0;
+            }
+            if (args is ["--perf"])
+            {
+                Perf.Run(w, window, () => Descendants<TextBox>(window).First(), temp, ready, Wait,
+                    name => Buttons().First(b => Label(b) == name));
+                return 0;
+            }
             Console.WriteLine($"Ready incl. 300 ms settle {sw.ElapsedMilliseconds} ms. Working set {Process.GetCurrentProcess().WorkingSet64 / 1048576d:N1} MiB");
             if(args is ["--bench"]){Bench.Run(w,window,Descendants<TextBox>(window).First(),temp);return 0;}
             if (args is ["--motion"])
@@ -213,7 +238,7 @@ internal static class Program
                 Click("Biblioteca"); Click("Fotos"); Click("Mis iconos"); Click("Opciones"); Click("Usar solo la imagen");
                 if (w.Current.Image == null || w.Current.Symbol != "camera" || w.Current.Positions[0].Visible) throw new Exception("Reuse");
                 Click("Biblioteca"); Click("Fotos");
-                if (w.Current.Image != null || !w.Current.Positions[0].Visible) throw new Exception("Stale design after selecting library item");
+                if (w.Current.Image != null || w.Current.Positions[0].Visible || w.Current.Shape != Shape.CameraLens) throw new Exception("Stale design after selecting library item");
                 string root = Directory.CreateDirectory(Path.Combine(temp, "Colecciones")).FullName;
                 var a = Directory.CreateDirectory(Path.Combine(root, "Discos")).FullName;
                 var b = Directory.CreateDirectory(Path.Combine(root, "Portadas")).FullName;
@@ -254,7 +279,7 @@ internal static class Program
                 if (w.Engine.History.List().Count(e => e.State == Phase.Applied) != 3) throw new Exception("Premature global write");
                 Click("Aplicar a 3"); Until(() => Buttons().Any(x => Label(x) == "Revertir último lote (3)"));
                 var second = w.Engine.History.List().Where(e => e.State == Phase.Applied).Take(3).ToArray();
-                if (second.Any(e => e.Symbol != "camera" || e.Batch == first[0].Batch)) throw new Exception("Global theme");
+                if (second.Any(e => e.Symbol != "" || !e.Style.Contains("Jard") || e.Batch == first[0].Batch)) throw new Exception("Global theme");
                 for (int i = 1; i >= 0; i--)
                 {
                     Click("Revertir último lote (3)"); Click("Restaurar");
@@ -288,6 +313,55 @@ internal static class Program
                 Console.WriteLine("OK · wheel, assets, tree, palette, global batch, two undos, suggested rules, EN / ES");
             }
             if (args is ["--v03"]) { Studio03(); return 0; }
+            void Launch100()
+            {
+                // v1.0.0 launch capture: a multi-folder batch plus one moved folder that must
+                // appear greyed out with manual-restore copy instead of a broken Undo button.
+                window.Width = 1340; window.Height = 862; Wait(160);
+                var batchRoot = Directory.CreateDirectory(Path.Combine(temp, "Lote v1.0.0")).FullName;
+                var specs = new (string Name, string Design)[]
+                {
+                    ("Proyectos 2026", "Projects"), ("Fotos del viaje", "Instant Photo"), ("Facturas 2026", "Invoices"),
+                    ("Música", "Music"), ("Viajes", "Boarding Pass"), ("Código", "Code")
+                };
+                var batch = Guid.NewGuid();
+                var created = new List<Entry>();
+                foreach (var (name, designName) in specs)
+                {
+                    var dir = Directory.CreateDirectory(Path.Combine(batchRoot, name)).FullName;
+                    var style = Catalog.All.Single(d => d.English == designName);
+                    created.Add(w.Engine.Apply(new Job(dir, style.Title(false), Painter.Ico(style), Symbol: style.Symbol), batch));
+                }
+                var movedEntry = created[2];
+                var movedPath = movedEntry.Folder + " (movida)";
+                Directory.Move(movedEntry.Folder, movedPath);
+                if (w.Engine.CanRestoreAtOriginalLocation(movedEntry)) throw new Exception("Moved folder not detected");
+
+                Click("Settings"); Click("Español"); Click("Oscuro"); Click("Historial"); Wait(240);
+                var texts = Descendants<TextBlock>(window).Where(t => t.IsVisible).Select(t => t.Text).ToArray();
+                if (!texts.Any(t => t.Contains("Carpeta movida · restaurar a mano", StringComparison.Ordinal)))
+                    throw new Exception("Missing Spanish moved-folder status");
+                if (!Buttons().Any(b => Label(b) == "Revertir último lote (6)"))
+                    throw new Exception("Missing batch undo action");
+                var restoreButtons = Buttons().Count(b => Label(b) == "Restaurar");
+                if (restoreButtons != 5) throw new Exception($"Expected 5 restore buttons for the moved batch, got {restoreButtons}");
+                Snapshot("history-moved");
+
+                Click("Ajustes"); Click("Claro"); Click("English"); Click("History"); Wait(220);
+                var enTexts = Descendants<TextBlock>(window).Where(t => t.IsVisible).Select(t => t.Text).ToArray();
+                if (!enTexts.Any(t => t.Contains("Folder moved · restore manually", StringComparison.Ordinal)))
+                    throw new Exception("Missing English moved-folder status");
+                if (Buttons().Count(b => Label(b) == "Restore") != 5)
+                    throw new Exception("English restore count mismatch");
+                Snapshot("history-moved-en");
+
+                // Returning the original folder restores its identity; every batch entry can then be undone cleanly.
+                Directory.Move(movedPath, movedEntry.Folder);
+                foreach (var entry in created) w.Engine.Undo(entry.Id);
+                if (Directory.EnumerateFiles(batchRoot, "*", SearchOption.AllDirectories).Any()) throw new Exception("Launch batch restore leftovers");
+                Directory.Delete(batchRoot, true);
+                Console.WriteLine("OK · v1.0.0 moved-folder history state and batch undo capture");
+            }
             void CheckWelcome(string action, string history)
             {
                 var hint = Descendants<TextBlock>(window).Single(t => t.IsVisible &&
@@ -396,7 +470,7 @@ internal static class Program
             if (Directory.GetFiles(group.FullName, "*", SearchOption.AllDirectories).Length != 0) throw new Exception("Batch artifacts");
             Click("Mis carpetas"); Click("Vaciar selección"); Click("Biblioteca");
             // Verify v0.4 Studio Floating, Super Dock, and Studio Themes
-            Click("Código · Commits");
+            Click("Fotos · Polaroid");
             Click("Modo compacto (Studio Floating) · Ctrl B");
             if (!w.Prefs.StudioFloating) throw new Exception("StudioFloating toggle");
             Snapshot("floating");
@@ -410,6 +484,7 @@ internal static class Program
             Snapshot("arena");
             Click("Ajustes"); Click("Oscuro"); Click("Biblioteca");
             Studio03();
+            Launch100();
             return 0;
         }
         catch (Exception ex) { Console.Error.WriteLine(ex); Snapshot("failure"); return 1; }

@@ -115,14 +115,24 @@ internal partial class MainWindow
                        "Clapper", "Vinyl", "Polaroid", "Swatches", "Cassette", "Sketchpad",
                        "Pass", "Wallet", "Basket", "Calendar", "Blueprint", "Book",
                        "Terminal", "Circuit", "Server", "Cartridge", "Vault Lock", "Cloud",
-                       "Briefcase", "Airmail", "Lab Flask", "Botanical", "Capsule", "Origami"]
+                       "Briefcase", "Airmail", "Lab Flask", "Botanical", "Capsule", "Origami",
+                       "Calculator", "Clipboard", "Geometry Kit", "Lab Glass", "Diploma", "Language Cards",
+                       "Camera Lens", "Paint Palette", "Cash Envelope", "Film Strip", "Canvas Easel", "Brush Roll",
+                       "Recipe Tin", "Toolbox", "First Aid", "Plant Pot", "Fish Tank", "Suitcase", "Lunchbox", "Coffee Maker",
+                       "Piggy Bank", "Ledger", "Cash Register", "Coin Jar", "Safe Box", "Certificate",
+                       "Apple Crate", "Invoice Folder", "Snow Globe", "Umbrella", "Pumpkin", "Gift Box", "Love Letter", "Cake Stand", "Passport", "Alarm Clock", "Party Popper"]
                     : ["Clásica", "Suave", "Biselada", "Tarjeta", "Personalizada", "Windows 11", "Archivador", "Sobre", "Cuaderno", "Mínima",
                        "Estuche", "Portafolio", "Cartera", "Archivo", "Maletín", "Pinza", "Hebilla", "Prisma",
                        "Commits", "Cremallera", "Paquete", "Espiral", "Recorte", "Kintsugi",
                        "Claqueta", "Vinilo", "Polaroid", "Muestrario", "Casete", "Boceto",
                        "Billete", "Tarjeta", "Cesta", "Calendario", "Planos", "Libro",
                        "Terminal", "Circuito", "Servidor", "Cartucho", "Bóveda", "Nube",
-                       "Maletín Pro", "Postal", "Matraz", "Botánica", "Cápsula", "Origami"];
+                       "Maletín Pro", "Postal", "Matraz", "Botánica", "Cápsula", "Origami",
+                       "Calculadora", "Tablilla", "Juego de geometría", "Cristalería", "Diploma", "Cartas de idioma",
+                       "Objetivo de cámara", "Paleta de pintor", "Sobre con billete", "Tira de película", "Lienzo", "Estuche de pinceles",
+                       "Caja de recetas", "Caja de herramientas", "Botiquín", "Maceta", "Pecera", "Maleta", "Fiambrera", "Cafetera",
+                       "Hucha", "Libro mayor", "Caja registradora", "Tarro de monedas", "Caja fuerte", "Certificado",
+                       "Caja de manzanas", "Carpeta de facturas", "Bola de nieve", "Paraguas", "Calabaza", "Caja de regalo", "Carta de amor", "Tarta", "Pasaporte", "Despertador", "Cañón de confeti"];
                 void AddModelGroup(string title, int from, int count)
                 {
                     Add(Heading(title));
@@ -132,7 +142,15 @@ internal partial class MainWindow
                         var model = (Shape)index;
                         var label = allShapes[index];
                         bool on = D.Shape == model;
-                        var icon = Pic(Painter.Draw(Silhouette(model) with { Image = null, Label = "", Badge = "" }, 96), 46);
+                        var sample = Catalog.All.FirstOrDefault(x => x.Shape == model);
+                        var preview = Silhouette(model) with
+                        {
+                            Image = null, Label = "", Badge = "",
+                            Color = sample?.Color ?? D.Color, End = sample?.End ?? D.End,
+                            Texture = sample?.Texture ?? Texture.Smooth, Finish = sample?.Finish ?? Finish.Satin
+                        };
+                        var icon = Pic(null, 46);
+                        pending.Add((icon, preview, 96));
                         var name = T(label, 11, on ? "Text" : "Muted", on);
                         name.TextAlignment = TextAlignment.Center;
                         var button = B(Stack(icon, name), () => Edit(Silhouette(model)), label, on ? "ChromaTint" : null);
@@ -142,7 +160,8 @@ internal partial class MainWindow
                     }
                     Add(grid);
                 }
-                AddModelGroup(L("Modelos táctiles (30)", "Tactile storytelling models (30)"), 18, 30);
+                AddModelGroup(L("Táctiles · objetos (37)", "Tactile · objects (37)"), 48, 37);
+                AddModelGroup(L("Táctiles · clásicos (30)", "Tactile · classics (30)"), 18, 30);
                 AddModelGroup(L("Artesanales (8)", "Craft physical models (8)"), 10, 8);
                 AddModelGroup(L("Siluetas base (10)", "Base silhouettes (10)"), 0, 10);
                 if (D.Shape == Shape.Native)
@@ -188,7 +207,7 @@ internal partial class MainWindow
                     var up = Key("\uE70E", L("Subir", "Move up"), () => Move(1)); up.IsEnabled = index < 3;
                     var down = Key("\uE70D", L("Bajar", "Move down"), () => Move(-1)); down.IsEnabled = index > 0;
                     var pos = D.Positions[(int)k];
-                    var show = Key(pos.Visible ? "\uE890" : "\uED1A", L("Visibilidad", "Visibility"), () => Place(k, pos with { Visible = !pos.Visible }, true));
+                    var show = Key(pos.Visible ? "\uE890" : "\uE7B3", L("Visibilidad", "Visibility"), () => Place(k, pos with { Visible = !pos.Visible }, true));
                     var pick = B(T(names[(int)k], 13, k == layer ? "Accent" : "Text", true), () => { layer = k; RebuildEditor(); }, names[(int)k]);
                     pick.HorizontalContentAlignment = HorizontalAlignment.Left;
                     Add(Gap(Box(Split(pick, H(up, down, show)), k == layer ? "Tint" : "Card", 2, false, 8), 0, 0, 0, 4));

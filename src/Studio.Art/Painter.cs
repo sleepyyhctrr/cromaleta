@@ -5,7 +5,6 @@ using System.IO;
 using System.Globalization;
 using System.Collections.Concurrent;
 using System.Runtime.CompilerServices;
-using System.Text;
 
 namespace Studio.Art;
 
@@ -50,11 +49,34 @@ public static class Painter
     // Frozen brush cache + bounded render/ICO LRU caches for instant repeated draws
     private static readonly ConcurrentDictionary<uint, Brush> SolidCache = new();
     private static readonly object CacheLock = new();
-    private static readonly Dictionary<string, LinkedListNode<(string Key, BitmapSource Value)>> DrawCache = new();
-    private static readonly LinkedList<(string Key, BitmapSource Value)> DrawLru = new();
-    private const int DrawCacheCapacity = 220;
-    private static readonly Dictionary<string, LinkedListNode<(string Key, byte[] Value)>> IcoCache = new();
-    private static readonly LinkedList<(string Key, byte[] Value)> IcoLru = new();
+    private readonly record struct DrawKey(int Size, RenderKey Design);
+    private sealed class BitmapLru(int capacity)
+    {
+        private readonly Dictionary<DrawKey, LinkedListNode<(DrawKey Key, BitmapSource Value)>> index = [];
+        private readonly LinkedList<(DrawKey Key, BitmapSource Value)> order = [];
+
+        internal BitmapSource? Get(DrawKey key)
+        {
+            if (!index.TryGetValue(key, out var node)) return null;
+            order.Remove(node);
+            order.AddFirst(node);
+            return node.Value.Value;
+        }
+
+        internal void Add(DrawKey key, BitmapSource bitmap)
+        {
+            if (index.ContainsKey(key)) return;
+            index[key] = order.AddFirst((key, bitmap));
+            if (order.Count <= capacity) return;
+            index.Remove(order.Last!.Value.Key);
+            order.RemoveLast();
+        }
+    }
+
+    // Exports are 1–4 MiB each. Keep recent exports without evicting interactive previews.
+    private static readonly BitmapLru Previews = new(220), Exports = new(4);
+    private static readonly Dictionary<RenderKey, LinkedListNode<(RenderKey Key, byte[] Value)>> IcoCache = new();
+    private static readonly LinkedList<(RenderKey Key, byte[] Value)> IcoLru = new();
     private const int IcoCacheCapacity = 32;
 
     private static T Freeze<T>(T item) where T : Freezable { item.Freeze(); return item; }
@@ -165,47 +187,64 @@ public static class Painter
                 dc.DrawEllipse(TexturePen.Brush, null, new Point(i, j), 2, 2);
     }, 256);
 
-    private static string DesignKey(Design d)
+    // Keys outlive editor snapshots in the LRU. Never keep a source image alive via a key.
+    // Identity tokens distinguish equal-sized PNGs even if their object hashes collide.
+    private static readonly ConditionalWeakTable<byte[], object> Images = new();
+    private static readonly ConditionalWeakTable<Design, RenderKey> Keys = new();
+    private sealed class RenderKey : IEquatable<RenderKey>
     {
-        var sb = new StringBuilder(160);
-        sb.Append((int)d.Shape).Append('|').Append((int)d.Fill).Append('|').Append((int)d.Finish).Append('|')
-          .Append((int)d.Texture).Append('|').Append((int)d.Effect).Append('|').Append((int)d.GlyphStyle).Append('|')
-          .Append(d.Symbol).Append('|').Append(d.Color).Append('|').Append(d.End).Append('|').Append(d.Middle ?? "").Append('|')
-          .Append(d.Ink).Append('|').Append(d.Label).Append('|').Append(d.Badge).Append('|')
-          .Append(d.Paper ? '1' : '0').Append(d.FullImage ? '1' : '0').Append(d.CoverArt ? '1' : '0').Append('|')
-          .Append(d.Angle.ToString("G6", CultureInfo.InvariantCulture)).Append('|')
-          .Append(d.Stop.ToString("G5", CultureInfo.InvariantCulture)).Append('|')
-          .Append(d.Shadow.ToString("G4", CultureInfo.InvariantCulture)).Append('|')
-          .Append(d.Light.ToString("G4", CultureInfo.InvariantCulture)).Append('|')
-          .Append(d.Opacity.ToString("G4", CultureInfo.InvariantCulture)).Append('|')
-          .Append(d.Flap.ToString("G4", CultureInfo.InvariantCulture)).Append('|')
-          .Append(d.Tab.ToString("G4", CultureInfo.InvariantCulture)).Append('|')
-          .Append(d.Edge.ToString("G4", CultureInfo.InvariantCulture));
-        if (d.Shape == Shape.Custom) sb.Append('|').Append(d.Outline);
-        foreach (var l in d.Order) sb.Append((int)l);
-        foreach (var p in d.Positions)
-            sb.Append(';').Append(p.Visible ? '1' : '0').Append(',')
-              .Append(p.X.ToString("G4", CultureInfo.InvariantCulture)).Append(',')
-              .Append(p.Y.ToString("G4", CultureInfo.InvariantCulture)).Append(',')
-              .Append(p.Scale.ToString("G4", CultureInfo.InvariantCulture)).Append(',')
-              .Append(p.Angle.ToString("G4", CultureInfo.InvariantCulture)).Append(',')
-              .Append(p.Opacity.ToString("G4", CultureInfo.InvariantCulture));
-        static void AppendFace(StringBuilder b, Face f)
+        private readonly Design appearance;
+        private readonly object? image;
+        private readonly Layer[] order;
+        private readonly Placement[] positions;
+        private readonly Stamp[] stamps;
+        private readonly double[]? front, rear;
+        private readonly int hash;
+
+        internal RenderKey(Design d)
         {
-            if (f.Tilt == 0 && f.Corners == null && !f.Bevel) return;
-            b.Append('|').Append(f.Tilt.ToString("G4", CultureInfo.InvariantCulture)).Append(f.Bevel ? 'B' : 'R');
-            if (f.Corners != null) foreach (var c in f.Corners) b.Append(',').Append(c.ToString("G4", CultureInfo.InvariantCulture));
+            // Generated record equality covers all scalar properties, including future ones.
+            // Compare the arrays structurally, and omit nonvisual names and collections.
+            appearance = d with
+            {
+                Name = "", English = "", Collection = "", Image = null,
+                Order = [], Positions = [], Stamps = [],
+                Front = d.Front with { Corners = null }, Rear = d.Rear with { Corners = null }
+            };
+            image = d.Image == null ? null : Images.GetValue(d.Image, static _ => new object());
+            order = d.Order.ToArray();
+            positions = d.Positions.ToArray();
+            stamps = d.Stamps.ToArray();
+            front = d.Front.Corners?.ToArray();
+            rear = d.Rear.Corners?.ToArray();
+            var code = new HashCode();
+            code.Add(appearance);
+            code.Add(image);
+            foreach (var p in positions) code.Add(p);
+            foreach (var s in stamps) code.Add(s);
+            hash = code.ToHashCode();
         }
-        AppendFace(sb, d.Front);
-        AppendFace(sb, d.Rear);
-        foreach (var s in d.Stamps)
-            sb.Append('#').Append(s.Rear ? '1' : '0').Append((int)s.Mode).Append((int)s.Shape).Append(',')
-              .Append(s.X.ToString("G4", CultureInfo.InvariantCulture)).Append(',')
-              .Append(s.Y.ToString("G4", CultureInfo.InvariantCulture)).Append(',')
-              .Append(s.Size.ToString("G4", CultureInfo.InvariantCulture)).Append(',')
-              .Append(s.Rotation.ToString("G4", CultureInfo.InvariantCulture));
-        if (d.Image != null) sb.Append("@img").Append(RuntimeHelpers.GetHashCode(d.Image)).Append(':').Append(d.Image.Length);
-        return sb.ToString();
+
+        private bool SameArrays(Layer[] layers, Placement[] places, Stamp[] shapes, double[]? a, double[]? b) =>
+            order.AsSpan().SequenceEqual(layers) && positions.AsSpan().SequenceEqual(places) &&
+            stamps.AsSpan().SequenceEqual(shapes) && front.AsSpan().SequenceEqual(a) && rear.AsSpan().SequenceEqual(b);
+
+        internal bool Matches(Design d) => SameArrays(d.Order, d.Positions, d.Stamps, d.Front.Corners, d.Rear.Corners);
+        public bool Equals(RenderKey? other) => ReferenceEquals(this, other) ||
+            other != null && image == other.image && appearance == other.appearance &&
+            SameArrays(other.order, other.positions, other.stamps, other.front, other.rear);
+        public override bool Equals(object? obj) => obj is RenderKey other && Equals(other);
+        public override int GetHashCode() => hash;
+    }
+
+    private static RenderKey DesignKey(Design design)
+    {
+        var key = Keys.GetValue(design, static d => new RenderKey(d));
+        if (key.Matches(design)) return key;
+        // The init-only properties are stable, but a caller may have changed an array in place.
+        key = new RenderKey(design);
+        Keys.AddOrUpdate(design, key);
+        return key;
     }
 
     public static byte[] Png(BitmapSource source)
@@ -293,15 +332,11 @@ public static class Painter
     public static BitmapSource Draw(Design d, int size)
     {
         if (size is < 8 or > 1024) throw new ArgumentOutOfRangeException(nameof(size));
-        var cacheKey = $"{size}|{DesignKey(d)}";
+        var cacheKey = new DrawKey(size, DesignKey(d));
+        var cache = size <= 256 ? Previews : Exports;
         lock (CacheLock)
         {
-            if (DrawCache.TryGetValue(cacheKey, out var node))
-            {
-                DrawLru.Remove(node);
-                DrawLru.AddFirst(node);
-                return node.Value.Value;
-            }
+            if (cache.Get(cacheKey) is { } hit) return hit;
         }
         var scale = SizeScales.TryGetValue(size, out var cachedScale) ? cachedScale : Freeze(new ScaleTransform(size / 256d, size / 256d));
         var bmp = SafeImage.Rasterize(dc =>
@@ -310,20 +345,7 @@ public static class Painter
             RenderScene(dc, d, size);
             dc.Pop();
         }, size);
-        lock (CacheLock)
-        {
-            if (!DrawCache.ContainsKey(cacheKey))
-            {
-                var node = DrawLru.AddFirst((cacheKey, bmp));
-                DrawCache[cacheKey] = node;
-                while (DrawLru.Count > DrawCacheCapacity)
-                {
-                    var old = DrawLru.Last!;
-                    DrawLru.RemoveLast();
-                    DrawCache.Remove(old.Value.Key);
-                }
-            }
-        }
+        lock (CacheLock) cache.Add(cacheKey, bmp);
         return bmp;
     }
 
@@ -420,11 +442,16 @@ public static class Painter
         var b = d.Fill == Fill.Solid ? a : ColorsEx.Parse(d.End);
         var dark = ColorsEx.Mix(b, Colors.Black, .34);
         var light = ColorsEx.Mix(a, Colors.White, .48);
-        bool isTactile = TactileModels.IsTactile(d.Shape);
-        bool isCraft = d.Shape >= Shape.Vault && !isTactile;
+        bool isV2 = TactileV2.IsV2(d.Shape);
+        bool isTactile = TactileModels.IsTactile(d.Shape) && !isV2;
+        bool isCraft = d.Shape >= Shape.Vault && !isTactile && !isV2;
         var tab = d.Tab;
         Geometry back, front;
-        if (isTactile)
+        if (isV2)
+        {
+            (back, front) = TactileV2.GetGeometries(d.Shape);
+        }
+        else if (isTactile)
         {
             (back, front) = TactileModels.GetGeometries(d.Shape);
         }
@@ -468,13 +495,17 @@ public static class Painter
         }
 
         back = Sculpt.Compose(d, true, back);
-        var backFill = d.Shape == Shape.Native || isCraft || isTactile
+        var backFill = d.Shape == Shape.Native || isCraft || isTactile || isV2
             ? Grad(ColorsEx.Mix(a, Colors.Black, .22), dark)
             : Grad(a, dark);
         dc.DrawGeometry(backFill, Line(light, .55, 1.6), back);
         Sculpt.Relief(dc, d, true, back);
 
-        if (isTactile)
+        if (isV2)
+        {
+            TactileV2.DrawBackDetails(dc, d, a, b, dark, light, size);
+        }
+        else if (isTactile)
         {
             TactileModels.DrawBackDetails(dc, d, a, b, dark, light);
         }
@@ -557,7 +588,11 @@ public static class Painter
             if (d.Finish == Finish.Glass) dc.DrawEllipse(Solid(Colors.White, d.Light * .38), null, new Point(45, 34), 225, 105);
         }
 
-        if (isTactile)
+        if (isV2)
+        {
+            TactileV2.DrawFrontInterior(dc, d, a, b, dark, light, size);
+        }
+        else if (isTactile)
         {
             TactileModels.DrawFrontInterior(dc, d, a, b, dark, light, size);
         }
@@ -581,7 +616,8 @@ public static class Painter
         dc.Pop();
 
         // Hardware overlays (clasps, straps, binder clip, spiral, zipper, handles) wrap cleanly over the front folder lip
-        if (isTactile) TactileModels.DrawFrontOverlay(dc, d, a, b, dark, light, size);
+        if (isV2) TactileV2.DrawFrontOverlay(dc, d, a, b, dark, light, size);
+        else if (isTactile) TactileModels.DrawFrontOverlay(dc, d, a, b, dark, light, size);
         else if (isCraft) CraftModels.DrawFrontOverlay(dc, d, a, b, dark, light, size);
     }
 }

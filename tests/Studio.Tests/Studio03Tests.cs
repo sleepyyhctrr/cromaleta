@@ -87,6 +87,37 @@ public sealed class Studio03Tests : IDisposable
     }
 
     [Fact]
+    public void ContentRulesShareOneFolderOnlyAndPreserveFirstMatch()
+    {
+        Rule Missing(string ext) => new(MatchKind.Content, ext, Catalog.All[0]);
+        var image = new Rule(MatchKind.Content, "..JpG", Catalog.All[1]);
+        var text = new Rule(MatchKind.Content, "txt", Catalog.All[2]);
+        var name = new Rule(MatchKind.Name, Path.GetFileName(temp), Catalog.All[3]);
+        var sub = Directory.CreateDirectory(Path.Combine(temp, "not-a-file.jpg")).FullName;
+        File.WriteAllBytes(Path.Combine(sub, "nested.jpg"), []);
+        File.WriteAllBytes(Path.Combine(temp, "readme.TxT"), []);
+        Rule[] rules = [Missing(".mp4"), image, text];
+        Assert.False(image.Matches(temp, 0));
+        Assert.Equal(text.Style, Rule.FirstStyle(rules, temp, 0));
+        Assert.Equal(image.Style, Rule.FirstStyle(rules, sub, 1));
+        File.WriteAllBytes(Path.Combine(temp, "añadida.JPG"), []);
+        Assert.Equal(image.Style, Rule.FirstStyle(rules, temp, 0));
+        Assert.Equal(text.Style, Rule.FirstStyle([Missing("zip"), text, image], temp, 0));
+        Assert.Equal(name.Style, Rule.FirstStyle([Missing("zip"), name, image], temp, 0));
+        Assert.True(image.Matches(temp, 0));
+    }
+
+    [Fact]
+    public void NonContentMatchDoesNotEnumerateAnUnavailableFolder()
+    {
+        var path = Path.Combine(temp, "absent");
+        var name = new Rule(MatchKind.Name, "absent", Catalog.All[0]);
+        var content = new Rule(MatchKind.Content, "png", Catalog.All[1]);
+        Assert.Equal(name.Style, Rule.FirstStyle([name, content], path, 0));
+        Assert.Throws<DirectoryNotFoundException>(() => Rule.FirstStyle([content, name], path, 0));
+    }
+
+    [Fact]
     public void DoesNotMistakeNestedProjectsOrLookalikesForProjects()
     {
         Directory.CreateDirectory(Path.Combine(temp, "Cargo.toml"));
@@ -101,7 +132,7 @@ public sealed class Studio03Tests : IDisposable
     {
         EngineTests.Sta(() =>
         {
-            Assert.Equal(364, Catalog.Names.Count);
+            Assert.Equal(355, Catalog.Names.Count);
             Assert.Equal(182, Catalog.Filled.Count);
             foreach (var key in Catalog.Glyphs.Keys)
             {
@@ -114,6 +145,26 @@ public sealed class Studio03Tests : IDisposable
             }
             return 0;
         });
+    }
+
+    [Fact]
+    public void RetiredSymbolsStillLoadInSavedDesigns()
+    {
+        string[] oldKeys = ["lock", "sun", "moon", "lab", "chart", "users", "box", "term", "bug", "globe", "headphones", "photo", "disc", "bolt", "pixel", "rocket", "cup", "flag", "bike", "coffee", "flower", "paw", "peak", "wave", "pine", "drop", "gem", "time", "layers", "palette"];
+        foreach (string key in oldKeys)
+        {
+            Assert.False(Catalog.Names.ContainsKey(key));
+            new Design { Symbol = key, Badge = key }.Validate();
+        }
+    }
+
+    [Fact]
+    public void CatalogUsesEachPhysicalModelOnce()
+    {
+        Assert.Equal(85, Enum.GetValues<Shape>().Length);
+        Assert.Equal(70, Catalog.All.Count);
+        Assert.Equal(Catalog.All.Count, Catalog.All.Select(d => d.Shape).Distinct().Count());
+        Assert.All(Catalog.All, d => Assert.True(d.Shape >= Shape.Vault, d.English));
     }
 
     [Fact]

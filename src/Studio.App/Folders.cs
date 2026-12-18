@@ -187,6 +187,9 @@ internal partial class MainWindow
         list.ItemsSource = plan.Select(p => new PlanRow(p.Target, p.Style, En, samples)).ToArray();
         panel.Children.Add(list);
         if (accepted.Any(p => p.Target.HasIni)) panel.Children.Add(Body(L("[INI] Ya existe desktop.ini. [INI + ICO] Hay un icono personalizado. Se conservarán las demás opciones.", "[INI] A desktop.ini exists. [INI + ICO] A custom icon is present. Other settings will be preserved.")));
+        if (accepted.Any(p => p.Target.InGitRepository))
+            panel.Children.Add(Body(L("Git ignorará desktop.ini y cm-*.ico mediante .git/info/exclude. Estas reglas locales se conservan al deshacer.",
+                "Git will ignore desktop.ini and cm-*.ico via .git/info/exclude. These local rules remain after undo.")));
         if (n == 0) { Modal(L("Sin cambios", "No changes"), panel, null, null, 620); return; }
         Modal(L("Revisar operación", "Review changes"), panel, () => { Dismiss(); Execute(accepted); }, L($"Aplicar a {n}", $"Apply to {n}"), 640);
     }
@@ -253,8 +256,8 @@ internal partial class MainWindow
     int historyLimit = 50, folderLimit = 50;
     void History(StackPanel panel)
     {
-        panel.Children.Add(Body(L("Deshaz primero el último cambio de cada carpeta. Si el contenido ha cambiado, la restauración se detendrá.",
-            "Undo the latest change per folder first. Restoration stops if the contents have changed.")));
+        panel.Children.Add(Body(L("Deshaz primero el último cambio de cada carpeta. Si el contenido ha cambiado, la restauración se detendrá; si la carpeta se movió, la fila aparece en gris para restaurarla a mano.",
+            "Undo the latest change per folder first. Restoration stops if the contents have changed; if the folder was moved, its row appears greyed out for manual restoration.")));
         var entries = vm.Engine.History.List();
         if (entries.Count == 0)
         {
@@ -262,6 +265,15 @@ internal partial class MainWindow
             panel.Children.Add(Body(L("Aquí podrás revertir tus cambios.", "You can undo your changes here."))); return;
         }
         var latest = entries.Where(x => x.State != Phase.Restored).DistinctBy(x => x.Folder, StringComparer.OrdinalIgnoreCase).ToArray();
+        var locationCache = new Dictionary<string, bool>(StringComparer.OrdinalIgnoreCase);
+        bool Moved(Entry entry)
+        {
+            if (entry.State == Phase.Restored) return false;
+            var key = entry.Folder + "\u0000" + entry.Identity;
+            if (!locationCache.TryGetValue(key, out var moved))
+                locationCache[key] = moved = !vm.Engine.CanRestoreAtOriginalLocation(entry);
+            return moved;
+        }
         if (latest.FirstOrDefault() is { } last)
         {
             var batch = latest.Where(x => x.Batch == last.Batch).ToArray();
@@ -269,17 +281,25 @@ internal partial class MainWindow
         }
         foreach (var entry in entries.Take(historyLimit))
         {
+            var moved = Moved(entry);
             var text = entry.State switch
             {
                 Phase.Applied => L("Aplicado", "Applied"),
                 Phase.Restored => L("Restaurado", "Restored"),
                 _ => L("Interrumpido", "Interrupted")
             };
-            var row = Stack(T(Path.GetFileName(entry.Folder) + "   ·   " + entry.Style, 14, "Text", true),
-                Gap(T(entry.Folder, 12, "Muted"), 0, 3), Gap(T($"{entry.Time.LocalDateTime:g}   ·   {text}", 12, entry.State == Phase.Applied ? "Good" : "Muted"), 0, 5));
-            row.ToolTip = entry.Folder;
+            var status = moved ? L("Carpeta movida · restaurar a mano", "Folder moved · restore manually") : text;
+            var row = Stack(T(Path.GetFileName(entry.Folder) + "   ·   " + entry.Style, 14, moved ? "Quiet" : "Text", !moved),
+                Gap(T(entry.Folder, 12, moved ? "Quiet" : "Muted"), 0, 3),
+                Gap(T($"{entry.Time.LocalDateTime:g}   ·   {status}", 12, moved ? "Quiet" : entry.State == Phase.Applied ? "Good" : "Muted"), 0, 5));
+            row.ToolTip = moved
+                ? entry.Folder + "\n" + L("La carpeta original ya no está en esa ruta o el volumen no coincide. Cromaleta no tocará otra carpeta en su lugar.",
+                    "The original folder is no longer at that path or the volume does not match. Cromaleta will not touch a different folder in its place.")
+                : entry.Folder;
             FrameworkElement el = row;
-            if (latest.Contains(entry))
+            if (moved)
+                el.Opacity = 0.78;
+            else if (latest.Contains(entry))
                 el = Split(row, Key("\uE7A7", L("Restaurar", "Restore"), () => Restore([entry]), "Accent"));
             panel.Children.Add(Gap(Box(el), 0, 10));
         }

@@ -78,7 +78,13 @@ internal sealed class FolderLease : IDisposable
         part.Equals("BOOT", StringComparison.OrdinalIgnoreCase) ||
         part.Equals("EFI", StringComparison.OrdinalIgnoreCase);
 
-    internal static FolderLease Open(string folder, string history)
+    internal static FolderLease Open(string folder, string history) => OpenCore(folder, history, null);
+
+    // Keep the normal ban on styling .git. Only GitExclude can inspect these metadata paths.
+    internal static FolderLease OpenGitMetadata(string directory, string history, string gitRoot)
+        => OpenCore(directory, history, gitRoot);
+
+    private static FolderLease OpenCore(string folder, string history, string? gitRoot)
     {
         if (string.IsNullOrWhiteSpace(folder) || !Path.IsPathFullyQualified(folder) ||
             folder[0] is '\\' or '/' || folder[1] != ':' ||
@@ -125,7 +131,8 @@ internal sealed class FolderLease : IDisposable
                 if (native.Length != path.Length + 4 || !native[..4].SequenceEqual(@"\\?\") ||
                     !native[4..].Equals(path.AsSpan(), StringComparison.OrdinalIgnoreCase))
                     throw new UnauthorizedAccessException("Aliased path");
-                if (IsProtectedSegment(part) || Inside(path, cleanHistory))
+                if ((IsProtectedSegment(part) && !path.Equals(gitRoot, StringComparison.OrdinalIgnoreCase)) ||
+                    Inside(path, cleanHistory))
                     throw new UnauthorizedAccessException("Protected directory");
                 for (int i = 0; i < Protected.Length; i++)
                     if (Inside(path, Protected[i]))
@@ -169,6 +176,22 @@ internal sealed class FolderLease : IDisposable
         }
         finally { ArrayPool<byte>.Shared.Return(buffer); }
         File.SetAttributes(h, flags);
+    }
+
+    // Hold one exclusive, non-following handle from inspection through append. Never truncate
+    // an existing exclude file or write through a link, including a second NTFS hard link.
+    internal void AppendGitExclusions(Func<byte[], byte[]> suffix)
+    {
+        using var h = CreateFileW(@"\\?\" + Path.Combine(Folder, "exclude"),
+            0xC0000000, FileShare.None, 0, 4, 0x00200000, 0);
+        var info = Inspect(h);
+        if (info.Links != 1 || info.High != 0 || info.Low > 1024 * 1024 ||
+            (info.Attributes & (FileAttributes.Directory | FileAttributes.Encrypted | FileAttributes.ReadOnly)) != 0)
+            return;
+        byte[] existing = new byte[info.Low];
+        ReadAll(h, existing);
+        var extra = suffix(existing);
+        if (extra.Length != 0) RandomAccess.Write(h, extra, existing.Length);
     }
 
     internal static byte[]? Read(string file, int limit = DesktopIni.Limit)

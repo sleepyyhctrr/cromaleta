@@ -1,5 +1,4 @@
 using System.IO;
-using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
@@ -8,6 +7,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shell;
+using Studio.App.Platform;
 using Studio.Art;
 using Studio.Core;
 
@@ -31,13 +31,6 @@ internal sealed class QuickWindow : Window
     private string L(string es, string en) => vm.Tr(es, en);
     private static Brush C(string key) => key.StartsWith('#') ? new SolidColorBrush(ColorsEx.Parse(key)) : (Brush)Application.Current.Resources[key];
 
-    [StructLayout(LayoutKind.Sequential)]
-    private struct POINT { public int X, Y; }
-    [DllImport("user32.dll")]
-    private static extern bool GetCursorPos(out POINT pt);
-    [DllImport("dwmapi.dll")]
-    private static extern int DwmSetWindowAttribute(nint hwnd, int attribute, ref int value, int size);
-
     public QuickWindow(Workspace workspace, string targetFolder, Action<string>? onOpenStudio = null, bool positionAtCursor = true)
     {
         vm = workspace;
@@ -47,7 +40,7 @@ internal sealed class QuickWindow : Window
 
         Title = "Cromaleta · Quick Paint";
         Icon = App.Logo;
-        FontFamily = new FontFamily("Segoe UI Variable Text, Segoe UI");
+        FontFamily = UiFonts.Text;
         FontSize = 13;
         Width = 408;
         SizeToContent = SizeToContent.Height;
@@ -71,17 +64,7 @@ internal sealed class QuickWindow : Window
             CornerRadius = new CornerRadius(12)
         });
 
-        SourceInitialized += (_, _) =>
-        {
-            var handle = new System.Windows.Interop.WindowInteropHelper(this).Handle;
-            int dark = App.Dark ? 1 : 0;
-            if (handle != 0)
-            {
-                DwmSetWindowAttribute(handle, 20, ref dark, sizeof(int));
-                int round = 2;
-                DwmSetWindowAttribute(handle, 33, ref round, sizeof(int));
-            }
-        };
+        SourceInitialized += (_, _) => WindowFrame.Apply(this, App.Dark);
 
         PreviewKeyDown += (_, e) =>
         {
@@ -90,20 +73,7 @@ internal sealed class QuickWindow : Window
         };
 
         BuildPalette();
-        BuildUi();
-
-        if (positionAtCursor && GetCursorPos(out var pt))
-        {
-            Loaded += (_, _) =>
-            {
-                var dpi = VisualTreeHelper.GetDpi(this);
-                double cx = pt.X / dpi.DpiScaleX;
-                double cy = pt.Y / dpi.DpiScaleY;
-                var area = SystemParameters.WorkArea;
-                Left = Math.Clamp(cx - Width / 2, area.Left + 12, area.Right - Width - 12);
-                Top = Math.Clamp(cy - 44, area.Top + 12, area.Bottom - ActualHeight - 12);
-            };
-        }
+        BuildUi(positionAtCursor);
     }
 
     private void BuildPalette()
@@ -128,7 +98,7 @@ internal sealed class QuickWindow : Window
         if (palette.Count > 0) selected = palette[0];
     }
 
-    private void BuildUi()
+    private void BuildUi(bool positionAtCursor)
     {
         var planned = vm.Engine.Plan([folder], false).FirstOrDefault();
         validatedTarget = planned is { Error: null } ? planned : null;
@@ -174,7 +144,7 @@ internal sealed class QuickWindow : Window
         if (beforeBmp != null)
         {
             icons.Children.Add(new Image { Width = 44, Height = 44, Stretch = Stretch.Uniform, Source = beforeBmp, VerticalAlignment = VerticalAlignment.Center });
-            icons.Children.Add(new TextBlock { Text = "\uE72A", FontFamily = new FontFamily("Segoe Fluent Icons"), FontSize = 13, Foreground = C("Muted"), Margin = new Thickness(10, 0, 10, 0), VerticalAlignment = VerticalAlignment.Center });
+            icons.Children.Add(new TextBlock { Text = "\uE72A", FontFamily = UiFonts.Icons, FontSize = 13, Foreground = C("Muted"), Margin = new Thickness(10, 0, 10, 0), VerticalAlignment = VerticalAlignment.Center });
         }
         icons.Children.Add(afterPreview);
         DockPanel.SetDock(icons, Dock.Left);
@@ -260,8 +230,7 @@ internal sealed class QuickWindow : Window
         footer.Children.Add(leftActions);
         body.Children.Add(footer);
 
-        root.Child = body;
-        Content = root;
+        WindowFrame.FitPopup(this, root, body, positionAtCursor, 44);
         Select(selected);
     }
 
@@ -269,7 +238,7 @@ internal sealed class QuickWindow : Window
     {
         var b = new Button
         {
-            Content = new TextBlock { Text = glyph, FontFamily = new FontFamily("Segoe Fluent Icons"), FontSize = 14, Foreground = C("Muted"), TextAlignment = TextAlignment.Center },
+            Content = new TextBlock { Text = glyph, FontFamily = UiFonts.Icons, FontSize = 14, Foreground = C("Muted"), TextAlignment = TextAlignment.Center },
             Width = 30, Height = 30, Padding = new Thickness(4), ToolTip = tip
         };
         AutomationProperties.SetName(b, tip);

@@ -91,6 +91,46 @@ public sealed class DesignTests : IDisposable
     }
 
     [Fact]
+    public void RenderCacheDistinguishesFacesPrecisionAndChangedArrays()
+    {
+        EngineTests.Sta(() =>
+        {
+            var face = new Face(Tilt: 8, Corners: [6, 12, 14, 9]);
+            var first = new Design { Front = face };
+            var back = new Design { Rear = face };
+            var a = Painter.Draw(first, 128);
+            Assert.NotEqual(Painter.Png(a), Painter.Png(Painter.Draw(back, 128)));
+            Assert.NotEqual(Painter.Ico(first), Painter.Ico(back));
+            Assert.NotSame(a, Painter.Draw(first with { Angle = 75.00001 }, 128));
+            Assert.Same(a, Painter.Draw(new Design { Name = "Renamed", Front = new(8, [6, 12, 14, 9]) }, 128));
+            first.Front.Corners![0] = 33;
+            var changed = Painter.Draw(first, 128);
+            Assert.NotSame(a, changed);
+            first.Positions[0] = new(Visible: false);
+            Assert.NotEqual(Painter.Png(changed), Painter.Png(Painter.Draw(first, 128)));
+            return 0;
+        });
+    }
+
+    [Fact]
+    public void LargeExportsRecycleWithoutDisplacingThumbnail()
+    {
+        EngineTests.Sta(() =>
+        {
+            var d = new Design { Label = "QA" };
+            var thumb = Painter.Draw(d, 128);
+            var export = Painter.Draw(d, 512);
+            Assert.Same(export, Painter.Draw(d, 512));
+            for (int i = 0; i < 5; i++) Painter.Draw(d with { Angle = i }, 512);
+            Assert.Same(thumb, Painter.Draw(d, 128));
+            var regenerated = Painter.Draw(d, 512);
+            Assert.NotSame(export, regenerated);
+            Assert.Equal(Painter.Png(export), Painter.Png(regenerated));
+            return 0;
+        });
+    }
+
+    [Fact]
     public void DtdAndInvalidImports()
     {
         var file = Path.Combine(temp, "reject.svg");
@@ -192,7 +232,7 @@ public sealed class DesignTests : IDisposable
         EngineTests.Sta(() =>
         {
             var featured = Catalog.All.Where(d => d.Collection is "Craft" or "Elemental").ToArray();
-            Assert.Equal(16, featured.Length);
+            Assert.Equal(7, featured.Length);
             var hashes = new HashSet<string>();
             foreach (var d in featured)
             {
@@ -215,7 +255,7 @@ public sealed class DesignTests : IDisposable
         EngineTests.Sta(() =>
         {
             var tactile = Catalog.All.Where(d => d.Collection == "Tactile").ToArray();
-            Assert.Equal(30, tactile.Length);
+            Assert.Equal(8, tactile.Length);
             var hashes = new HashSet<string>();
             foreach (var d in tactile)
             {
@@ -225,7 +265,7 @@ public sealed class DesignTests : IDisposable
                 Assert.True(Painter.Ico(d).Length > 1000, d.English);
             }
             // Verify tactile model adapts dynamically to color and material edits
-            var code = tactile.Single(d => d.Shape == Shape.CodeGrid);
+            var code = tactile.Single(d => d.Shape == Shape.Polaroid);
             var recolored = code with { Color = "#FF6A2B", End = "#8E1E10" };
             Assert.NotEqual(
                 Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(Painter.Png(Painter.Draw(code, 128)))),

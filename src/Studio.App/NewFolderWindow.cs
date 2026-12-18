@@ -1,5 +1,4 @@
 using System.IO;
-using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
@@ -7,6 +6,7 @@ using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Shell;
+using Studio.App.Platform;
 using Studio.Art;
 using Studio.Core;
 
@@ -38,14 +38,7 @@ internal sealed class NewFolderWindow : Window
 
     private bool En => vm.En;
     private string L(string es, string en) => vm.Tr(es, en);
-    private static Brush C(string key) => key.StartsWith('#') ? Painter.Solid(ColorsEx.Parse(key)) : (Brush)Application.Current.Resources[key];
-
-    [StructLayout(LayoutKind.Sequential)]
-    private struct POINT { public int X, Y; }
-    [DllImport("user32.dll")]
-    private static extern bool GetCursorPos(out POINT pt);
-    [DllImport("dwmapi.dll")]
-    private static extern int DwmSetWindowAttribute(nint hwnd, int attribute, ref int value, int size);
+    private static Brush C(string key) => App.BrushFor(key);
 
     public NewFolderWindow(Workspace workspace, string targetParentDir, Action<string>? onFolderCreated = null, Action<string, Design>? onOpenStudio = null, bool positionAtCursor = true)
     {
@@ -59,7 +52,7 @@ internal sealed class NewFolderWindow : Window
 
         Title = L("Nueva carpeta · Cromaleta", "New folder · Cromaleta");
         Icon = App.Logo;
-        FontFamily = new FontFamily("Segoe UI Variable Text, Segoe UI");
+        FontFamily = UiFonts.Text;
         FontSize = 13;
         Width = 448;
         SizeToContent = SizeToContent.Height;
@@ -83,17 +76,7 @@ internal sealed class NewFolderWindow : Window
             CornerRadius = new CornerRadius(14)
         });
 
-        SourceInitialized += (_, _) =>
-        {
-            var handle = new System.Windows.Interop.WindowInteropHelper(this).Handle;
-            int dark = App.Dark ? 1 : 0;
-            if (handle != 0)
-            {
-                DwmSetWindowAttribute(handle, 20, ref dark, sizeof(int));
-                int round = 2;
-                DwmSetWindowAttribute(handle, 33, ref round, sizeof(int));
-            }
-        };
+        SourceInitialized += (_, _) => WindowFrame.Apply(this, App.Dark);
 
         PreviewKeyDown += (_, e) =>
         {
@@ -101,19 +84,10 @@ internal sealed class NewFolderWindow : Window
             else if (e.Key == Key.Enter && !busy && createButton.IsEnabled) { CreateNow(); e.Handled = true; }
         };
 
-        BuildUi();
+        BuildUi(positionAtCursor);
 
         Loaded += (_, _) =>
         {
-            if (positionAtCursor && GetCursorPos(out var pt))
-            {
-                var dpi = VisualTreeHelper.GetDpi(this);
-                double cx = pt.X / dpi.DpiScaleX;
-                double cy = pt.Y / dpi.DpiScaleY;
-                var area = SystemParameters.WorkArea;
-                Left = Math.Clamp(cx - Width / 2, area.Left + 12, area.Right - Width - 12);
-                Top = Math.Clamp(cy - 48, area.Top + 12, area.Bottom - ActualHeight - 12);
-            }
             nameBox.Focus();
             nameBox.SelectAll();
         };
@@ -132,7 +106,7 @@ internal sealed class NewFolderWindow : Window
         return baseName;
     }
 
-    private void BuildUi()
+    private void BuildUi(bool positionAtCursor)
     {
         string parentLabel = Path.GetFileName(parentDir);
         if (string.IsNullOrWhiteSpace(parentLabel)) parentLabel = parentDir;
@@ -150,7 +124,7 @@ internal sealed class NewFolderWindow : Window
         // Header (real Cromaleta 3D logo + draggable bar)
         var closeBtn = new Button
         {
-            Content = new TextBlock { Text = "\uE8BB", FontFamily = new FontFamily("Segoe Fluent Icons"), FontSize = 13, Foreground = C("Muted") },
+            Content = new TextBlock { Text = "\uE8BB", FontFamily = UiFonts.Icons, FontSize = 13, Foreground = C("Muted") },
             Width = 30, Height = 30, Padding = new Thickness(0), ToolTip = L("Cerrar", "Close")
         };
         AutomationProperties.SetName(closeBtn, L("Cerrar", "Close"));
@@ -270,8 +244,7 @@ internal sealed class NewFolderWindow : Window
         else footer.Children.Add(new TextBlock { Text = "Enter", FontSize = 11, Foreground = C("Muted"), VerticalAlignment = VerticalAlignment.Center });
         body.Children.Add(footer);
 
-        root.Child = body;
-        Content = root;
+        WindowFrame.FitPopup(this, root, body, positionAtCursor, 48);
 
         RebuildTabs();
         RebuildGrid();

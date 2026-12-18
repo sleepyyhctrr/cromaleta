@@ -4,6 +4,7 @@ $ErrorActionPreference='Stop'
 $env:DOTNET_CLI_TELEMETRY_OPTOUT='1'
 Push-Location (Resolve-Path "$PSScriptRoot\..")
 try {
+    $ver = ([xml](Get-Content 'Directory.Build.props' -Raw)).Project.PropertyGroup.Version.Trim()
     $out = Join-Path $PWD 'artifacts'
     $stage = Join-Path $out ("package-" + [guid]::NewGuid().ToString('N'))
     $payload = Join-Path $stage 'payload'
@@ -37,17 +38,17 @@ try {
         }
     )
     $remove | Set-Content "$stage/remove-files.nsh" -Encoding utf8BOM
-    & $compilerFile /V2 "$stage/Setup.nsi"
+    & $compilerFile /V2 "/DAPP_VERSION=$ver" "$stage/Setup.nsi"
     if ($LASTEXITCODE) { throw 'NSIS build failed' }
-    $setup='Cromaleta-1.0.0-win-x64-Setup.exe'
-    $archive='Cromaleta-1.0.0-win-x64-Portable.zip'
+    $setup="Cromaleta-$ver-win-x64-Setup.exe"
+    $archive="Cromaleta-$ver-win-x64-Portable.zip"
     Copy-Item "$stage/$setup" "$out/$setup" -Force
     [IO.Compression.ZipFile]::CreateFromDirectory($payload,"$stage/$archive")
     Copy-Item "$stage/$archive" "$out/$archive" -Force
     Get-FileHash "$out/$archive","$out/$setup" | ForEach-Object {
         "$($_.Hash.ToLowerInvariant())  $([IO.Path]::GetFileName($_.Path))"
     } | Set-Content "$out/SHA256SUMS.txt" -Encoding ascii
-    dotnet restore | Out-Null
+    dotnet restore --force-evaluate | Out-Null
     if ($LASTEXITCODE) {throw 'Restore solution lock files'}
     Get-Content "$out/SHA256SUMS.txt"
 } finally { Pop-Location }

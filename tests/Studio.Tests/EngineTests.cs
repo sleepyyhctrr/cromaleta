@@ -77,6 +77,42 @@ public sealed class EngineTests : IDisposable
     }
 
     [Fact]
+    public void ShellIconReflectsApplyAndUndoImmediately() => Sta(() =>
+    {
+        var before = Painter.Png(ShellIcon.Read(folder));
+        var e = engine.Apply(new(folder, "A", icon));
+        var applied = Painter.Png(ShellIcon.Read(folder));
+        Assert.False(applied.SequenceEqual(before));
+        engine.Undo(e.Id);
+        Assert.True(Painter.Png(ShellIcon.Read(folder)).SequenceEqual(before));
+        return true;
+    });
+
+    [Fact]
+    public void MovedFolderIsFlaggedAndReplacementLeftUntouched()
+    {
+        var e = engine.Apply(new(folder, "A", icon));
+        Assert.True(engine.CanRestoreAtOriginalLocation(e));
+        var moved = folder + " movida";
+        Directory.Move(folder, moved);
+        Assert.False(engine.CanRestoreAtOriginalLocation(e));
+        Assert.Throws<IOException>(() => engine.Undo(e.Id));
+        // A different folder created at the old path has another identity and must never receive the old undo.
+        var replacement = Directory.CreateDirectory(folder).FullName;
+        Assert.False(engine.CanRestoreAtOriginalLocation(e));
+        Assert.Throws<IOException>(() => engine.Undo(e.Id));
+        Assert.Empty(Directory.EnumerateFileSystemEntries(replacement));
+        Assert.True(File.Exists(Path.Combine(moved, "desktop.ini")));
+        Assert.Single(Directory.GetFiles(moved, e.IconName));
+        // Bringing the original folder back restores its identity and unlocks exact Undo.
+        Directory.Delete(replacement);
+        Directory.Move(moved, folder);
+        Assert.True(engine.CanRestoreAtOriginalLocation(e));
+        engine.Undo(e.Id);
+        Assert.Empty(Directory.EnumerateFileSystemEntries(folder));
+    }
+
+    [Fact]
     public void InterruptedAfterIni()
     {
         var e = engine.Apply(new(folder, "A", icon));
@@ -119,18 +155,6 @@ public sealed class EngineTests : IDisposable
     }
 
     [Fact]
-    public void ShellIconReflectsApplyAndUndoImmediately() => Sta(() =>
-    {
-        var before = Painter.Png(ShellIcon.Read(folder));
-        var e = engine.Apply(new(folder, "A", icon));
-        var applied = Painter.Png(ShellIcon.Read(folder));
-        Assert.False(applied.SequenceEqual(before));
-        engine.Undo(e.Id);
-        Assert.True(Painter.Png(ShellIcon.Read(folder)).SequenceEqual(before));
-        return true;
-    });
-
-    [Fact]
     public void MalformedAndReadOnlyLeaveNoTraces()
     {
         var ini = Path.Combine(folder, "desktop.ini");
@@ -143,6 +167,110 @@ public sealed class EngineTests : IDisposable
         Assert.Single(Directory.GetFiles(folder));
         Assert.Empty(engine.History.List());
         Assert.Throws<InvalidDataException>(() => engine.Apply(new(folder, "A", [1, 2])));
+    }
+
+    [Fact]
+    public void GitRepositoriesGetLocalExcludeWithoutTouchingGitignore()
+    {
+        var parent = Directory.CreateDirectory(Path.Combine(root, "Proyectos")).FullName;
+        var plain = Directory.CreateDirectory(Path.Combine(parent, "Notas")).FullName;
+        var repo = Directory.CreateDirectory(Path.Combine(parent, "Repo")).FullName;
+        var gitDir = Directory.CreateDirectory(Path.Combine(repo, ".git")).FullName;
+        var infoDir = Directory.CreateDirectory(Path.Combine(gitDir, "info")).FullName;
+        var excludeFile = Path.Combine(infoDir, "exclude");
+        File.WriteAllText(excludeFile, "# keep\n*.log\n");
+        var gitignore = Path.Combine(repo, ".gitignore");
+        File.WriteAllText(gitignore, "node_modules\n");
+        var src = Directory.CreateDirectory(Path.Combine(repo, "src")).FullName;
+
+        // Recursive planning includes repositories and their folders, but still skips the internal .git directory.
+        var list = engine.Plan([parent], true, TestContext.Current.CancellationToken);
+        Assert.Equal(4, list.Count);
+        Assert.All(list, t => Assert.Null(t.Error));
+        Assert.DoesNotContain(list, t => t.Folder.Equals(Path.Combine(repo, ".git"), StringComparison.OrdinalIgnoreCase));
+
+        Assert.True(list.Single(t => t.Folder == src).InGitRepository);
+        Assert.False(list.Single(t => t.Folder == plain).InGitRepository);
+        var entry = engine.Apply(new(src, "A", icon));
+        Assert.True(File.Exists(Path.Combine(src, entry.IconName)));
+        var exclude = File.ReadAllText(excludeFile);
+        Assert.Contains("# keep", exclude);
+        Assert.Contains("*.log", exclude);
+        Assert.Contains("desktop.ini", exclude);
+        Assert.Contains("cm-*.ico", exclude);
+        Assert.Equal("node_modules\n", File.ReadAllText(gitignore));
+
+        // Applying again inside the same repo is idempotent and keeps the original owner content.
+        var repoEntry = engine.Apply(new(repo, "B", icon));
+        var lines = File.ReadAllText(excludeFile).Replace("\r\n", "\n").Split('\n').Select(l => l.Trim()).ToArray();
+        Assert.Equal(1, lines.Count(l => l == "desktop.ini"));
+        Assert.Equal(1, lines.Count(l => l == "cm-*.ico"));
+        Assert.Equal("node_modules\n", File.ReadAllText(gitignore));
+
+        // Linked worktrees resolve .git file -> gitdir -> commondir for the shared local exclude.
+        var common = Directory.CreateDirectory(Path.Combine(root, "main", ".git")).FullName;
+        Directory.CreateDirectory(Path.Combine(common, "info"));
+        var worktreeGit = Directory.CreateDirectory(Path.Combine(common, "worktrees", "demo")).FullName;
+        File.WriteAllText(Path.Combine(worktreeGit, "commondir"), "../..");
+        var worktree = Directory.CreateDirectory(Path.Combine(parent, "Worktree")).FullName;
+        File.WriteAllText(Path.Combine(worktree, ".git"), $"gitdir: {worktreeGit}\n");
+        File.WriteAllText(Path.Combine(worktreeGit, "gitdir"), Path.Combine(worktree, ".git") + "\n");
+        var worktreeEntry = engine.Apply(new(worktree, "A", icon));
+        var commonExclude = File.ReadAllText(Path.Combine(common, "info", "exclude"));
+        Assert.Contains("desktop.ini", commonExclude);
+        Assert.Contains("cm-*.ico", commonExclude);
+        engine.Undo(worktreeEntry.Id);
+        engine.Undo(repoEntry.Id);
+        engine.Undo(entry.Id);
+    }
+
+    [Fact]
+    public void GitInfoJunctionCannotRedirectExclusions()
+    {
+        var git = Directory.CreateDirectory(Path.Combine(folder, ".git")).FullName;
+        var link = Path.Combine(git, "info");
+        var outside = Directory.CreateDirectory(Path.Combine(root, "unrelated")).FullName;
+        var start = new System.Diagnostics.ProcessStartInfo("cmd.exe") { UseShellExecute = false, CreateNoWindow = true };
+        foreach (var arg in new[] { "/d", "/c", "mklink", "/J", link, outside }) start.ArgumentList.Add(arg);
+        using var proc = System.Diagnostics.Process.Start(start)!;
+        proc.WaitForExit();
+        Assert.Equal(0, proc.ExitCode);
+        try
+        {
+            var entry = engine.Apply(new(folder, "A", icon));
+            engine.Undo(entry.Id);
+            Assert.Empty(Directory.GetFileSystemEntries(outside));
+        }
+        finally { Directory.Delete(link); }
+    }
+
+    [Fact]
+    public void GitPointerWithoutBacklinkCannotChangeAnotherRepository()
+    {
+        var git = Directory.CreateDirectory(Path.Combine(root, "other", ".git")).FullName;
+        var admin = Directory.CreateDirectory(Path.Combine(git, "worktrees", "sample")).FullName;
+        File.WriteAllText(Path.Combine(admin, "commondir"), "../..");
+        File.WriteAllText(Path.Combine(folder, ".git"), $"gitdir: {admin}\n");
+        var entry = engine.Apply(new(folder, "A", icon));
+        Assert.False(Directory.Exists(Path.Combine(git, "info")));
+        engine.Undo(entry.Id);
+    }
+
+    [Fact]
+    public void GitExcludePreservesLinkedOrUnknownMetadata()
+    {
+        var info = Directory.CreateDirectory(Path.Combine(folder, ".git", "info")).FullName;
+        string exclude = Path.Combine(info, "exclude");
+        string other = Path.Combine(root, "external");
+        File.WriteAllText(other, "original");
+        Assert.True(CreateHardLinkW(exclude, other, 0));
+        engine.Undo(engine.Apply(new(folder, "A", icon)).Id);
+        Assert.Equal("original", File.ReadAllText(other));
+        File.Delete(exclude);
+        byte[] binary = [0xFF, 0xFE, 1, 0];
+        File.WriteAllBytes(exclude, binary);
+        engine.Undo(engine.Apply(new(folder, "A", icon)).Id);
+        Assert.Equal(binary, File.ReadAllBytes(exclude));
     }
 
     [Fact]

@@ -20,10 +20,11 @@ internal partial class MainWindow
     int stageSizeIdx;
     static readonly int[] StageSizes = [256, 48, 32, 16];
     Button? inspectorUndo, inspectorRedo;
-    (int, bool, bool, Fill, Finish)? inspectorKey;
+    (int, bool, bool, Fill)? inspectorKey;
     Design? displayed;
     TextBlock? designTitle, designCollection;
-    Border? colorFields, quickSymbols;
+    Border? colorFields, quickSymbols, finishOptions;
+    TextBlock? editGlyph;
     static (int Theme, DrawingBrush Brush)? patternCache;
     static DrawingBrush Pattern()
     {
@@ -35,8 +36,8 @@ internal partial class MainWindow
         return brush;
     }
     Action? refreshDestination;
-    (int, bool, bool, Fill, Finish) InspectorSignature()
-        => (App.CurrentTheme, En, ActualHeight is > 0 and < 760, D.Fill, D.Finish);
+    (int, bool, bool, Fill) InspectorSignature()
+        => (App.CurrentTheme, En, ActualHeight is > 0 and < 760, D.Fill);
 
     void RefreshDestination()
     {
@@ -54,6 +55,11 @@ internal partial class MainWindow
             if (displayed.Collection != D.Collection) designCollection!.Text = D.Collection;
             if (displayed.Color != D.Color || displayed.End != D.End) colorFields!.Child = ColorBoxes();
             if (displayed.Symbol != D.Symbol) quickSymbols!.Child = QuickSymbols();
+            if (displayed.Finish != D.Finish)
+            {
+                finishOptions!.Child = FinishTabs();
+                editGlyph!.Foreground = C("ChromaAccent");
+            }
             displayed = D;
             inspectorArt.Source = preview;
             inspectorUndo!.IsEnabled = vm.CanUndo;
@@ -120,6 +126,7 @@ internal partial class MainWindow
         field.Children.Add(Gap(szBtn, 8, 0, 0, 8));
         section.Children.Add(Box(field, "Canvas", 0, true, 14));
         var edit = Key("\uE70F", Pages[3], () => Navigate(3), "ChromaAccent");
+        editGlyph = (TextBlock)edit.Content;
         var name = Stack(designTitle = T(D.Title(En), 17, "Text", true), Gap(designCollection = T(D.Collection, 12, "Muted"), 0, 2));
         section.Children.Add(Gap(Split(name, edit), 0, 13));
         section.Children.Add(RuleLine());
@@ -131,8 +138,7 @@ internal partial class MainWindow
         paletteLink.BorderBrush = C("Line");
         section.Children.Add(Gap(paletteLink, 0, 8));
         section.Children.Add(Heading(L("Acabado", "Finish")));
-        section.Children.Add(Box(Tabs(En ? ["Satin", "Matte", "Glass", "Metal"] : ["Satén", "Mate", "Cristal", "Metal"], (int)D.Finish,
-            i => Edit(D with { Finish = (Finish)i })), "Field", 3, true, 9));
+        section.Children.Add(finishOptions = Box(FinishTabs(), "Field", 3, true, 9));
         section.Children.Add(Heading(L("Símbolo", "Symbol")));
         section.Children.Add(quickSymbols = new Border { Child = QuickSymbols() });
         var open = ActionButton(L("Editar capas y efectos", "Edit layers and effects"), "\uE8FD", () => { editorTab = 2; Navigate(3); });
@@ -176,6 +182,9 @@ internal partial class MainWindow
         inspectorKey = InspectorSignature();
         inspector.Child = panel;
     }
+
+    UniformGrid FinishTabs() => Tabs(En ? ["Satin", "Matte", "Glass", "Metal"] : ["Satén", "Mate", "Cristal", "Metal"],
+        (int)D.Finish, i => Edit(D with { Finish = (Finish)i }));
 
     UniformGrid QuickSymbols()
     {

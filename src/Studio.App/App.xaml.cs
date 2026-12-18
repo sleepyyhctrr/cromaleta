@@ -6,12 +6,18 @@ using Studio.Core;
 using Studio.Updates;
 using System.IO;
 using Microsoft.Win32;
+using Studio.App.Platform;
 
 namespace Studio.App;
 
-public partial class App : Application
+public partial class App : Application, System.ComponentModel.INotifyPropertyChanged
 {
     public App() => Motion.Register();
+
+    // Studio.QA can exercise older presentation policies without spoofing the OS or
+    // changing the build reported to the updater, file engine or feedback tools.
+    internal int PlatformBuild { get; init; } = Environment.OSVersion.Version.Build;
+    internal static int WindowsBuild => (Current as App)?.PlatformBuild ?? Environment.OSVersion.Version.Build;
 
     // Keep the full artwork in Settings and draw a scalable mark in the title bar.
     internal static DrawingImage CompactLogo => field ??= (DrawingImage)LoadComponent(
@@ -121,9 +127,24 @@ public partial class App : Application
 
     public static bool Dark { get; private set; }
     public static int CurrentTheme { get; private set; }
+    private static ResourceDictionary? themeResources;
     private static Color? LastChroma;
     private static bool LastLiveChroma = true;
     private static int LastChromaTheme = -1;
+    // Code-created controls take a snapshot. Only the XAML slider and checkbox templates
+    // observe the live accent. Replacing four application resources invalidates every window.
+    private static Brush accent = Brushes.Transparent, ring = Brushes.Transparent,
+        tint = Brushes.Transparent, glow = Brushes.Transparent;
+    public Brush LiveAccent => accent;
+    public event System.ComponentModel.PropertyChangedEventHandler? PropertyChanged;
+    internal static Brush BrushFor(string key) => key switch
+    {
+        "ChromaAccent" => accent,
+        "ChromaRing" => ring,
+        "ChromaTint" => tint,
+        "ChromaAura" => glow,
+        _ => key.StartsWith('#') ? Studio.Art.Painter.Solid(Studio.Art.ColorsEx.Parse(key)) : (Brush)Current.Resources[key]
+    };
 
     private static bool WantsDark(int theme) => theme switch
     {
@@ -152,12 +173,19 @@ public partial class App : Application
             // Bosque · serene botanical dark
             _ => ["#0B120E", "#0F1913", "#111C15", "#15231A", "#19291F", "#253A2D", "#EFF8F2", "#88A492", "#6CE0A4", "#2CA56D", "#172E22", "#14C3F0D6", "#FFA2A2", "#6CE0A4", "#24382B", "#5B7565", "#EFF8F2", "#0B120E", "#0B120E"]
         };
+        // Publish the palette in a single resource invalidation, with no partially applied theme.
+        var resources = new ResourceDictionary { ["IconTypeface"] = UiFonts.Icons };
         for (int i = 0; i < names.Length; i++)
         {
             var brush = new SolidColorBrush((Color)ColorConverter.ConvertFromString(palette[i]));
             brush.Freeze();
-            Current.Resources[names[i]] = brush;
+            resources[names[i]] = brush;
         }
+        var merged = Current.Resources.MergedDictionaries;
+        int index = themeResources == null ? -1 : merged.IndexOf(themeResources);
+        if (index < 0) merged.Add(resources);
+        else merged[index] = resources;
+        themeResources = resources;
         LastChromaTheme = -1;
         UpdateChroma(LastChroma, LastLiveChroma);
     }
@@ -176,9 +204,10 @@ public partial class App : Application
         double clampedS = live && source.HasValue ? Math.Clamp(s, 0.42, 0.85) : s;
         var readable = live && source.HasValue ? Studio.Art.ColorsEx.FromHsl(h, clampedS, clampedL) : baseAccent;
 
-        var accentBrush = new SolidColorBrush(readable); accentBrush.Freeze();
-        var ringBrush = new SolidColorBrush(Color.FromArgb(live ? (byte)155 : (byte)110, readable.R, readable.G, readable.B)); ringBrush.Freeze();
-        var tintBrush = new SolidColorBrush(Color.FromArgb(Dark ? (byte)28 : (byte)22, readable.R, readable.G, readable.B)); tintBrush.Freeze();
+        var oldAccent = accent;
+        accent = Studio.Art.Painter.Solid(readable);
+        ring = Studio.Art.Painter.Solid(Color.FromArgb(live ? (byte)155 : (byte)110, readable.R, readable.G, readable.B));
+        tint = Studio.Art.Painter.Solid(Color.FromArgb(Dark ? (byte)28 : (byte)22, readable.R, readable.G, readable.B));
         var aura = new RadialGradientBrush
         {
             Center = new Point(0.5, 0.46),
@@ -193,9 +222,8 @@ public partial class App : Application
         aura.GradientStops.Add(new GradientStop(Color.FromArgb(0, raw.R, raw.G, raw.B), 1));
         aura.Freeze();
 
-        Current.Resources["ChromaAccent"] = accentBrush;
-        Current.Resources["ChromaRing"] = ringBrush;
-        Current.Resources["ChromaTint"] = tintBrush;
-        Current.Resources["ChromaAura"] = aura;
+        glow = aura;
+        if (accent != oldAccent && Current is App app)
+            app.PropertyChanged?.Invoke(app, new(nameof(LiveAccent)));
     }
 }

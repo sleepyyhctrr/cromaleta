@@ -17,7 +17,13 @@ public enum Shape
     Clapper, Vinyl, Polaroid, PaletteDeck, Tape, Sketch,
     Pass, Wallet, Basket, Calendar, Blueprint, LibraryBook,
     Terminal, Circuit, Server, Cartridge, ShieldVault, CloudDock,
-    Briefcase, Airmail, LabFlask, Botanical, Capsule, Origami
+    Briefcase, Airmail, LabFlask, Botanical, Capsule, Origami,
+    // 37 tactile physical models v2 (v1.0.0 tactile overhaul): desk, studio, home, finance and seasonal objects
+    CalculatorDesk, Clipboard, GeometryKit, LabGlass, Diploma, LanguageCards,
+    CameraLens, PaintPalette, MoneyEnvelope, FilmStrip, CanvasEasel, BrushRoll,
+    RecipeTin, Toolbox, FirstAid, PlantPot, FishTank, Suitcase, Lunchbox, CoffeeMaker,
+    PiggyBank, Ledger, CashRegister, CoinJar, SafeBox, Certificate,
+    AppleCrate, InvoiceFolder, SnowGlobe, Umbrella, Pumpkin, GiftBox, LoveLetter, CakeStand, Passport, AlarmClock, PartyPopper
 }
 public enum GlyphStyle { Adaptive, Outline, Bold }
 public enum Layer { Symbol, Text, Image, Badge }

@@ -1,10 +1,12 @@
-using System.Windows;
+﻿using System.Windows;
 using System.Windows.Controls;
 using System.Text.Json;
 using System.IO;
 using System.Diagnostics;
 using Studio.Art;
 using Studio.Core;
+using Studio.Core.Platform;
+using Studio.Updates;
 using Microsoft.Win32;
 
 namespace Studio.App;
@@ -209,12 +211,7 @@ internal partial class MainWindow
             panel.Children.Add(Body(L("El contraste alto de Windows desactiva el movimiento.", "Windows high contrast turns motion off.")));
         panel.Children.Add(Heading(L("Idioma", "Language")));
         panel.Children.Add(Box(Tabs(["Español", "English"], En ? 1 : 0, i => { vm.Prefs.English = i == 1; vm.Save(); RefreshAll(); }), "Field", 3));
-        panel.Children.Add(Heading(L("Explorador de Windows", "File Explorer")));
-        using var entry = Registry.CurrentUser.OpenSubKey(MenuKey + @"\command");
-        var enabled = entry != null;
-        panel.Children.Add(Body(L("Añade «Cromaleta», «Cromaleta · Quick Paint» y «Nueva carpeta con Cromaleta» (al hacer clic derecho en el espacio vacío de cualquier carpeta o del Escritorio, bajo «Mostrar más opciones» / Shift+Clic derecho) solo para este usuario. Quítalo aquí antes de mover el ejecutable.",
-            "Adds «Cromaleta», «Cromaleta · Quick Paint», and «New folder with Cromaleta» (right-click empty space inside any folder or Desktop under Show more options / Shift+Right-click) for the current user. Remove it here before moving the executable.")));
-        panel.Children.Add(Gap(ActionButton(enabled ? L("Quitar acceso", "Remove shortcut") : L("Añadir acceso", "Add shortcut"), "\uE8B7", () => ChangeContextMenu(!enabled)), 0, 8));
+        ExplorerSection(panel);
         panel.Children.Add(Heading(L("Datos y copias locales", "Local data and backups")));
         panel.Children.Add(Body(Journal.IsPortable
             ? L("Modo portable activo (portable.flag detectado). Preferencias e historial se guardan en la carpeta data junto al ejecutable.",
@@ -223,6 +220,48 @@ internal partial class MainWindow
                 "Icons travel with folders. Keep history files to restore originals. For 100% USB portable mode, place an empty «portable.flag» file next to Cromaleta.exe.")));
         panel.Children.Add(Gap(ActionButton(L("Guardar copia", "Save backup"), "\uE74E", Backup), 0, 10));
         panel.Children.Add(Gap(ActionButton(L("Abrir datos locales", "Open local data"), "\uE8B7", () => Process.Start(new ProcessStartInfo(vm.Engine.History.Root) { UseShellExecute = true })), 0, 7));
+        FeedbackSection(panel);
+    }
+    void ExplorerSection(StackPanel panel)
+    {
+        panel.Children.Add(Heading(L("Explorador de Windows", "File Explorer")));
+        if (Installation.IsPackaged)
+        {
+            // MSIX redirects HKCU writes to a private hive, so the classic Explorer entries would never appear.
+            panel.Children.Add(Body(L("En la versión de Microsoft Store, Windows no permite añadir el menú contextual clásico. Crea carpetas con diseño desde «Mis carpetas» o con Ctrl+N.",
+                "In the Microsoft Store version, Windows does not allow the classic context menu. Create styled folders from My folders or with Ctrl+N.")));
+            return;
+        }
+        using var entry = Registry.CurrentUser.OpenSubKey(MenuKey + @"\command");
+        var enabled = entry != null;
+        bool modernMenu = WindowsSupport.IsWindows11OrLater(App.WindowsBuild);
+        panel.Children.Add(Body(modernMenu
+            ? L("Añade «Cromaleta», «Cromaleta · Quick Paint» y «Nueva carpeta con Cromaleta» (clic derecho en el espacio vacío de cualquier carpeta o del Escritorio, bajo «Mostrar más opciones» o con Shift+Clic derecho) solo para este usuario. Quítalo aquí antes de mover el ejecutable.",
+                "Adds «Cromaleta», «Cromaleta · Quick Paint», and «New folder with Cromaleta» (right-click empty space inside any folder or Desktop, under Show more options or with Shift+Right-click) for the current user. Remove it here before moving the executable.")
+            : L("Añade «Cromaleta», «Cromaleta · Quick Paint» y «Nueva carpeta con Cromaleta» (clic derecho en el espacio vacío de cualquier carpeta o del Escritorio) solo para este usuario. Quítalo aquí antes de mover el ejecutable.",
+                "Adds «Cromaleta», «Cromaleta · Quick Paint», and «New folder with Cromaleta» (right-click empty space inside any folder or Desktop) for the current user. Remove it here before moving the executable.")));
+        panel.Children.Add(Gap(ActionButton(enabled ? L("Quitar acceso", "Remove shortcut") : L("Añadir acceso", "Add shortcut"), "\uE8B7", () => ChangeContextMenu(!enabled)), 0, 8));
+    }
+    void FeedbackSection(StackPanel panel)
+    {
+        panel.Children.Add(Heading(L("Ayuda y comentarios", "Help & feedback")));
+        panel.Children.Add(Body(L("Al reportar un problema se abre un borrador en GitHub con la versión, el canal y la compilación de Windows. Revísalo antes de publicarlo.",
+            "Reporting a problem opens a GitHub draft with the app version, distribution channel and Windows build. Review it before posting.")));
+        var channel = Feedback.Channel(Installation.IsPackaged, Journal.IsPortable);
+        panel.Children.Add(Gap(ActionButton(L("Reportar un problema", "Report a problem"), "\uEBE8",
+            () => OpenLink(Feedback.IssueUrl(UpdateChecker.CurrentVersion, channel, Environment.OSVersion.Version))), 0, 8));
+        panel.Children.Add(Gap(ActionButton(L("Proponer una idea", "Suggest an idea"), "\uEA80", () => OpenLink(Feedback.IdeasUrl)), 0, 7));
+        if (Installation.IsPackaged)
+            panel.Children.Add(Gap(ActionButton(L("Valorar en Microsoft Store", "Rate on Microsoft Store"), "\uE734", () => OpenLink(Feedback.StoreReviewUri)), 0, 7));
+    }
+    void OpenLink(string uri)
+    {
+        try { Process.Start(new ProcessStartInfo(uri) { UseShellExecute = true }); }
+        catch (Exception ex) when (ex is System.ComponentModel.Win32Exception or InvalidOperationException)
+        {
+            Clipboard.SetText(uri);
+            Alert(L("No se pudo abrir el navegador. Enlace copiado al portapapeles.", "Could not open the browser. Link copied to clipboard."), true);
+        }
     }
     void Backup()
     {

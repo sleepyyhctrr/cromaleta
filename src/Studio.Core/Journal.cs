@@ -51,7 +51,7 @@ public sealed class Journal
 
     internal FileStream Lock() => new(Path.Combine(Root, ".writer"), FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None);
     private string Name(Guid id) => Path.Combine(Root, $"{id:N}.json");
-    internal static string Hash(byte[] bytes) => Convert.ToHexString(SHA256.HashData(bytes));
+    internal static string Hash(ReadOnlySpan<byte> bytes) => Convert.ToHexString(SHA256.HashData(bytes));
 
     internal static void WriteNew(string path, byte[] data)
     {
@@ -89,35 +89,40 @@ public sealed class Journal
 
     internal IReadOnlyList<Entry> List(CancellationToken token)
     {
-        var records = new List<Entry>();
-        var seen = new HashSet<Guid>();
-        var files = new FileSystemEnumerable<(Guid Id, string Path, long WriteTicks, long Length, FileAttributes Attrs)>(
+        var estimate = cache.Count;
+        var records = new List<Entry>(estimate);
+        var seen = new HashSet<Guid>(estimate);
+        // A cache hit needs only directory metadata. Do not materialize a full path for it.
+        var files = new FileSystemEnumerable<(Guid Id, string? Path, long WriteTicks, long Length, Entry? Hit)>(
             Root,
-            static (ref FileSystemEntry entry) =>
+            (ref FileSystemEntry entry) =>
             {
+                token.ThrowIfCancellationRequested();
                 var stem = Path.GetFileNameWithoutExtension(entry.FileName);
-                Guid id = Guid.Empty;
-                bool valid = !entry.IsDirectory && Guid.TryParseExact(stem, "N", out id);
-                return (valid ? id : Guid.Empty, valid ? entry.ToFullPath() : "", entry.LastWriteTimeUtc.Ticks, entry.Length, entry.Attributes);
+                if (!Guid.TryParseExact(stem, "N", out var id) || id == Guid.Empty) return default;
+                var ticks = entry.LastWriteTimeUtc.Ticks;
+                long length = entry.Length;
+                if ((entry.Attributes & (FileAttributes.ReparsePoint | FileAttributes.Offline | FileAttributes.Encrypted)) == 0 &&
+                    cache.TryGetValue(id, out var cached) && cached.WriteTicks == ticks && cached.Length == length)
+                    return (id, null, ticks, length, cached.Entry);
+                return (id, entry.ToFullPath(), ticks, length, null);
             })
         {
             ShouldIncludePredicate = static (ref FileSystemEntry entry) =>
                 !entry.IsDirectory && entry.FileName.Length == 37 && entry.FileName.EndsWith(".json", StringComparison.OrdinalIgnoreCase)
         };
-        foreach (var (id, path, ticks, length, attrs) in files)
+        foreach (var (id, path, ticks, length, hit) in files)
         {
-            token.ThrowIfCancellationRequested();
             if (id == Guid.Empty) continue;
             seen.Add(id);
-            if ((attrs & (FileAttributes.ReparsePoint | FileAttributes.Offline | FileAttributes.Encrypted)) == 0 &&
-                cache.TryGetValue(id, out var cached) && cached.WriteTicks == ticks && cached.Length == length)
+            if (hit != null)
             {
-                records.Add(cached.Entry);
+                records.Add(hit);
                 continue;
             }
             try
             {
-                var loaded = LoadFile(path, id);
+                var loaded = LoadFile(path!, id);
                 cache[id] = (ticks, length, loaded);
                 records.Add(loaded);
             }

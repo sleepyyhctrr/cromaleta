@@ -1,6 +1,7 @@
 #requires -Version 7.0
 $ErrorActionPreference='Stop'
 $root = (Resolve-Path "$PSScriptRoot/../artifacts").Path
+$ver = ([xml](Get-Content "$PSScriptRoot/../Directory.Build.props" -Raw)).Project.PropertyGroup.Version.Trim()
 $base = [IO.Directory]::CreateTempSubdirectory("Cromaleta-package-check-").FullName
 $dir = Join-Path $base 'installed'
 $portable = Join-Path $base 'portable'
@@ -15,11 +16,11 @@ foreach ($line in Get-Content "$root/SHA256SUMS.txt") {
     if ($name -notmatch '^Cromaleta-[0-9.]+-win-x64-(Portable.zip|Setup.exe)$') { throw 'Unexpected name' }
     if ((Get-FileHash -LiteralPath "$root/$name").Hash -ne $expected) { throw 'SHA-256 mismatch' }
 }
-[IO.Compression.ZipFile]::ExtractToDirectory("$root/Cromaleta-1.0.0-win-x64-Portable.zip",$portable)
+[IO.Compression.ZipFile]::ExtractToDirectory("$root/Cromaleta-$ver-win-x64-Portable.zip",$portable)
 Invoke-PackageExecutable "$portable/Cromaleta.exe" '--smoke-test'
 Invoke-PackageExecutable "$portable/cromactl.exe" 'verify'
 "Portable verified"
-Invoke-PackageExecutable "$root/Cromaleta-1.0.0-win-x64-Setup.exe" "/S /ISOLATED /D=$dir"
+Invoke-PackageExecutable "$root/Cromaleta-$ver-win-x64-Setup.exe" "/S /ISOLATED /D=$dir"
 if (!(Test-Path -LiteralPath "$dir/Uninstall.exe")) { throw "Missing uninstaller" }
 Invoke-PackageExecutable "$dir/Cromaleta.exe" '--smoke-test'
 Invoke-PackageExecutable "$dir/cromactl.exe" 'verify'

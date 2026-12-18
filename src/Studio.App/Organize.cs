@@ -13,7 +13,7 @@ internal partial class MainWindow
 {
     void SuggestRules()
     {
-        string[] projectKeys = ["leaf", "tools", "term", "code", "box", "book", "git", "rocket", "coffee", "globe", "gem", "plane", "chip", "games"];
+        string[] projectKeys = ["brief", "tools", "code", "git", "book", "star", "references", "plane", "chip", "games", "physics", "camera", "recipes", "shield"];
         var categories = new Dictionary<string, string>
         {
             ["photos"] = "camera", ["docs"] = "docs", ["music"] = "music", ["finance"] = "coins",

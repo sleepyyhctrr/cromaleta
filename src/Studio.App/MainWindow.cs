@@ -11,7 +11,7 @@ using Studio.Art;
 using Studio.Core;
 using System.IO;
 using Microsoft.Win32;
-using System.Runtime.InteropServices;
+using Studio.App.Platform;
 using KeyCode = System.Windows.Input.Key;
 
 namespace Studio.App;
@@ -31,11 +31,10 @@ internal partial class MainWindow : Window
     Border rail = new(), hoverRail = new(), center = new(), inspector = new(), superDock = new(), overlay = new(), toast = new();
     readonly DispatcherTimer timer = new() { Interval = TimeSpan.FromSeconds(4) };
     readonly DispatcherTimer hoverHide = new() { Interval = TimeSpan.FromMilliseconds(120) };
-    ScrollViewer? galleryScroll;
-    WrapPanel? gallery;
+    ScrollViewer? previewScroll;
+    GalleryPanel? gallery;
     TextBox? searchBox;
     TextBlock? total;
-    Button? gridButton, listButton;
     Image? dockArt;
     TextBlock? dockTitle, dockDestLabel, dockApplyLabel;
     Button? dockApplyBtn;
@@ -48,16 +47,13 @@ internal partial class MainWindow : Window
     string[] Selected => vm.Folders.Where(vm.Checked.Contains).ToArray();
     bool HasAssignments => vm.Assigned.Count > 0 && vm.Checked.Overlaps(vm.Assigned.Keys);
     TextBlock? railCount;
-    static readonly FontFamily Face = new("Segoe UI Variable Text, Segoe UI");
-
-    [DllImport("dwmapi.dll")] static extern int DwmSetWindowAttribute(nint hwnd, int attribute, ref int value, int size);
 
     public MainWindow(Workspace model)
     {
         vm = model;
         Title = "Cromaleta";
         Icon = App.Logo;
-        FontFamily = Face; FontSize = 13;
+        FontFamily = UiFonts.Text; FontSize = 13;
         MinWidth = 980; MinHeight = 640;
         Width = Math.Min(1376, SystemParameters.WorkArea.Width * .94);
         Height = Math.Min(876, SystemParameters.WorkArea.Height * .94);
@@ -138,15 +134,7 @@ internal partial class MainWindow : Window
         if (stageAura != null) stageAura.Background = C("ChromaAura");
     }
 
-    void Frame()
-    {
-        var handle = new System.Windows.Interop.WindowInteropHelper(this).Handle;
-        int dark = App.Dark ? 1 : 0;
-        if (handle == 0) return;
-        DwmSetWindowAttribute(handle, 20, ref dark, sizeof(int));
-        int round = 2; // DWMWCP_ROUND
-        DwmSetWindowAttribute(handle, 33, ref round, sizeof(int));
-    }
+    void Frame() => WindowFrame.Apply(this, App.Dark);
 
     void ToggleStudioFloating()
     {
@@ -565,7 +553,9 @@ internal partial class MainWindow : Window
     void BuildPage()
     {
         sharedRows.Clear();
-        gallery = null; tiles.Clear(); marks.Clear(); pending.Clear(); tileEntries.Clear(); emptyState = null; emptyTitle = null; visibleTiles = 0; searchBox = null; canvasPreview = null; samples.Clear();
+        gallery = null; previewScroll = null; highlighted = null; total = null;
+        tiles.Clear(); marks.Clear(); pending.Clear(); tileEntries.Clear();
+        emptyState = null; emptyTitle = null; searchBox = null; canvasPreview = null; samples.Clear();
         if (page == 2 || page == 4) { BuildLibrary(); return; }
         var body = Stack();
         var head = Split(T(Pages[page], 25, "Text", true), Key("\uE74E", L("Guardar preset", "Save preset"), SavePreset));
@@ -579,7 +569,9 @@ internal partial class MainWindow : Window
             case 6: History(body); break;
             case 7: Settings(body); break;
         }
-        center.Child = Scroll(Gap(body, 24, 20, 24, vm.Prefs.SuperDock ? 88 : 26));
+        var scroll = Scroll(Gap(body, 24, 20, 24, vm.Prefs.SuperDock ? 88 : 26));
+        if (pending.Count > 0) WatchThumbnails(scroll);
+        center.Child = scroll;
     }
 
     public void Alert(string message, bool error = false)

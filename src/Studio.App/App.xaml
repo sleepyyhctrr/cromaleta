@@ -29,14 +29,14 @@
   </DataTemplate>
   <DataTemplate x:Key="BranchTemplate">
    <DockPanel Margin="{Binding Indent}" ToolTip="{Binding Hint}" Height="34">
-    <Button DockPanel.Dock="Left" Tag="toggle" Content="{Binding Chevron}" Visibility="{Binding Toggle}" FontFamily="Segoe Fluent Icons"
+    <Button DockPanel.Dock="Left" Tag="toggle" Content="{Binding Chevron}" Visibility="{Binding Toggle}" FontFamily="{DynamicResource IconTypeface}"
      ToolTip="{Binding ToggleLabel}" AutomationProperties.Name="{Binding ToggleLabel}" Padding="4" Width="28" FontSize="11"/>
     <CheckBox DockPanel.Dock="Left" VerticalAlignment="Center" IsChecked="{Binding Chosen,Mode=OneWay}" IsEnabled="{Binding Enabled}"
      AutomationProperties.Name="{Binding Name}" Margin="6,0,9,0"/>
-    <Button DockPanel.Dock="Right" FontFamily="Segoe Fluent Icons" Content="&#xE762;" Padding="5" Width="32" Tag="branch" Visibility="{Binding Toggle}"
+    <Button DockPanel.Dock="Right" FontFamily="{DynamicResource IconTypeface}" Content="&#xE762;" Padding="5" Width="32" Tag="branch" Visibility="{Binding Toggle}"
       AutomationProperties.Name="{Binding SelectLabel}" ToolTip="{Binding SelectLabel}"/>
     <TextBlock DockPanel.Dock="Right" Text="{Binding Status}" Foreground="{DynamicResource Accent}" FontSize="12" Margin="10,0" VerticalAlignment="Center"/>
-    <TextBlock DockPanel.Dock="Left" FontFamily="Segoe Fluent Icons" Text="&#xE8B7;" Margin="0,0,8,0" VerticalAlignment="Center" Foreground="{DynamicResource Muted}"/>
+    <TextBlock DockPanel.Dock="Left" FontFamily="{DynamicResource IconTypeface}" Text="&#xE8B7;" Margin="0,0,8,0" VerticalAlignment="Center" Foreground="{DynamicResource Muted}"/>
     <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource Text}" VerticalAlignment="Center"/>
    </DockPanel>
   </DataTemplate>
@@ -80,11 +80,11 @@
    <Setter Property="Foreground" Value="{DynamicResource Text}"/><Setter Property="Cursor" Value="Hand"/><Setter Property="VerticalContentAlignment" Value="Center"/>
    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="CheckBox">
     <StackPanel Orientation="Horizontal"><Border x:Name="box" Width="18" Height="18" Background="{DynamicResource Field}" BorderThickness="1" BorderBrush="{DynamicResource Muted}" CornerRadius="5">
-     <TextBlock x:Name="check" Text="&#xE73E;" FontFamily="Segoe Fluent Icons" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="11" Visibility="Hidden"/>
+     <TextBlock x:Name="check" Text="&#xE73E;" FontFamily="{DynamicResource IconTypeface}" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="11" Visibility="Hidden"/>
     </Border><ContentPresenter Margin="9,0,0,0" VerticalAlignment="Center"/></StackPanel>
     <ControlTemplate.Triggers>
-     <Trigger Property="IsChecked" Value="True"><Setter TargetName="box" Property="Background" Value="{DynamicResource ChromaAccent}"/><Setter TargetName="box" Property="BorderBrush" Value="{DynamicResource ChromaAccent}"/><Setter TargetName="check" Property="Visibility" Value="Visible"/></Trigger>
-     <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="box" Property="BorderBrush" Value="{DynamicResource ChromaAccent}"/></Trigger>
+     <Trigger Property="IsChecked" Value="True"><Setter TargetName="box" Property="Background" Value="{Binding LiveAccent, Source={x:Static Application.Current}, Mode=OneWay}"/><Setter TargetName="box" Property="BorderBrush" Value="{Binding LiveAccent, Source={x:Static Application.Current}, Mode=OneWay}"/><Setter TargetName="check" Property="Visibility" Value="Visible"/></Trigger>
+     <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="box" Property="BorderBrush" Value="{Binding LiveAccent, Source={x:Static Application.Current}, Mode=OneWay}"/></Trigger>
     </ControlTemplate.Triggers>
    </ControlTemplate></Setter.Value></Setter>
   </Style>
@@ -94,10 +94,10 @@
      <Border VerticalAlignment="Center" Height="4" Background="{DynamicResource Line}" CornerRadius="2" Margin="6,0"/>
      <Track x:Name="PART_Track" VerticalAlignment="Center" Height="20">
       <Track.DecreaseRepeatButton><RepeatButton Command="Slider.DecreaseLarge"><RepeatButton.Template>
-       <ControlTemplate TargetType="RepeatButton"><Grid Background="Transparent"><Border Height="4" CornerRadius="2" Background="{DynamicResource ChromaAccent}"/></Grid></ControlTemplate>
+       <ControlTemplate TargetType="RepeatButton"><Grid Background="Transparent"><Border Height="4" CornerRadius="2" Background="{Binding LiveAccent, Source={x:Static Application.Current}, Mode=OneWay}"/></Grid></ControlTemplate>
       </RepeatButton.Template></RepeatButton></Track.DecreaseRepeatButton>
       <Track.Thumb><Thumb Width="18" Height="18" Cursor="Hand"><Thumb.Template><ControlTemplate TargetType="Thumb">
-       <Ellipse Fill="{DynamicResource ChromaAccent}" Stroke="{DynamicResource Field}" StrokeThickness="3"/>
+       <Ellipse Fill="{Binding LiveAccent, Source={x:Static Application.Current}, Mode=OneWay}" Stroke="{DynamicResource Field}" StrokeThickness="3"/>
       </ControlTemplate></Thumb.Template></Thumb></Track.Thumb>
       <Track.IncreaseRepeatButton><RepeatButton Command="Slider.IncreaseLarge" Opacity="0"/></Track.IncreaseRepeatButton>
      </Track>

@@ -1,6 +1,6 @@
 # Third-party notices
 
-Cromaleta's folder compositions, application mark and 64 symbol paths are original contributions under the MIT license. No icons, screenshots or other resources from Folder Feather ship with this project. The conceptual SVG mockups include contributions from Antigravity. Segoe UI and Segoe Fluent Icons are referenced by family name on Windows. Fonts are not redistributed.
+Cromaleta's folder compositions, application mark and built-in symbol paths (except Tabler) are original contributions under the MIT license. No icons, screenshots or other resources from Folder Feather ship with this project. The conceptual SVG mockups include contributions from Antigravity. Segoe UI, Segoe UI Variable, Segoe Fluent Icons and Segoe MDL2 Assets are referenced by family name on Windows. Fonts are not redistributed.
 
 * [Microsoft .NET and Windows Desktop](https://github.com/dotnet/core/blob/main/license-information.md) provide the runtime for the self-contained Windows distribution. MIT runtime licenses and notices are included under licenses in that distribution.
 * [NSIS](https://nsis.sourceforge.io/License) compiles the installer. Its installer engine and zlib compressor use the zlib/libpng license. The compiler stays outside the application. The distribution includes its notices.

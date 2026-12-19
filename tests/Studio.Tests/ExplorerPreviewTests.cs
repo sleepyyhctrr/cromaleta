@@ -10,6 +10,7 @@ using Xunit;
 
 namespace Studio.Core.Tests;
 
+[Collection("Shell")]
 public sealed class ExplorerPreviewTests : IDisposable
 {
     private readonly string root = Directory.CreateTempSubdirectory("Cromaleta-preview-").FullName;

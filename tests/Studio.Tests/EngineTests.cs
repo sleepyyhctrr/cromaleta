@@ -8,6 +8,7 @@ using System.Windows.Media.Imaging;
 
 namespace Studio.Core.Tests;
 
+[Collection("Shell")]
 public sealed class EngineTests : IDisposable
 {
     private readonly string root = Directory.CreateTempSubdirectory("Cromaleta-test-").FullName;

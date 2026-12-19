@@ -29,6 +29,8 @@ Cromaleta is a free, open-source folder icon editor for Windows. Design icons of
 
 **The Chinese Update** · [Simplified Chinese](docs/GUIDE.zh-CN.md) and multilingual search are now available in the app. Choose **Settings → Language → 简体中文** and try searching for 音乐, Music or Música. Version 1.1.1 fixes Explorer keeping a cached folder preview in Medium and Large icons after applying a design ([#6](https://github.com/sleepyyhctrr/cromaleta/issues/6)).
 
+**Guides & press** · [How to change a folder icon in Windows 11 safely](https://sleepyyhctrr.github.io/cromaleta/guides/change-folder-icon-windows-11/) · [Press room & media kit](https://sleepyyhctrr.github.io/cromaleta/press/) · [简体中文官网](https://sleepyyhctrr.github.io/cromaleta/zh/)
+
 - **[Microsoft Store](https://apps.microsoft.com/detail/9P7XBX272WJV)** · Microsoft signs and updates this edition. Check the version and system requirements on the Store listing before installing. Use **My folders** or `Ctrl+N` to create a styled folder. The classic Explorer context menu is unavailable in this edition.
 - **[Installer](https://github.com/sleepyyhctrr/cromaleta/releases/download/v1.1.1/Cromaleta-1.1.1-win-x64-Setup.exe)** · Install for your Windows account without administrator rights.
 - **[Portable ZIP](https://github.com/sleepyyhctrr/cromaleta/releases/download/v1.1.1/Cromaleta-1.1.1-win-x64-Portable.zip)** · Extract to a new folder and run `Cromaleta.exe`. To keep settings and history alongside the app, create an empty `portable.flag` file next to the executable before first launch.

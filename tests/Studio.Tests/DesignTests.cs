@@ -29,7 +29,7 @@ public sealed class DesignTests : IDisposable
         Assert.Throws<IOException>(() => engine.Apply(new Job(dir, "A", ico, target.Revision)));
         Assert.Equal("[General]\nkeep=yes", File.ReadAllText(ini));
         Assert.Single(Directory.GetFiles(dir));
-        Assert.Empty(engine.History.List());
+        Assert.Empty(engine.History.List(TestContext.Current.CancellationToken));
     }
 
     [Theory]

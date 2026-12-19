@@ -271,7 +271,7 @@ public sealed class Studio03Tests : IDisposable
         Assert.NotNull(target.Error);
         Assert.Throws<IOException>(() => engine.Apply(new(folder, "B", ico, preview.Revision, preview.ManagedId)));
         Assert.Equal(changed, File.ReadAllBytes(file));
-        Assert.Single(engine.History.List());
+        Assert.Single(engine.History.List(TestContext.Current.CancellationToken));
         Assert.Throws<OperationCanceledException>(() => engine.PlanManaged(new CancellationToken(true)));
         using (var stream = File.Open(file, FileMode.Open, FileAccess.Write)) stream.SetLength(length);
         engine.Undo(entry.Id);

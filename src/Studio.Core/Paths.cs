@@ -162,6 +162,21 @@ internal sealed class FolderLease : IDisposable
         }
     }
 
+    // The Shell opens desktop.ini for writing. Allow that, but keep the file from
+    // being removed or exchanged behind us until the final comparison finishes.
+    internal SafeFileHandle PinIni()
+    {
+        var h = CreateFileW(@"\\?\" + Ini, 0x80000000, FileShare.ReadWrite, 0, 3, 0x00200000, 0);
+        try
+        {
+            var info = Inspect(h);
+            if (info.Links != 1 || (info.Attributes & (FileAttributes.Directory | FileAttributes.Encrypted)) != 0)
+                throw new IOException("Unexpected desktop.ini");
+            return h;
+        }
+        catch { h.Dispose(); throw; }
+    }
+
     internal static void SetFileFlags(string path, FileAttributes flags, byte[] expected)
     {
         using var h = CreateFileW(@"\\?\" + path, 0x80000100, FileShare.Read, 0, 3, 0x00200000, 0);

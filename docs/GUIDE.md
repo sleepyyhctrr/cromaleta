@@ -93,4 +93,10 @@ $demo = [IO.Directory]::CreateTempSubdirectory("Cromaleta-demo-").FullName
 
 El primer apply solo muestra la propuesta. Con --yes se modifica el destino y aparece el identificador de operación. Para deshacer, usa `./cromactl.exe undo GUID --yes` sustituyendo GUID por ese identificador. Se admite --recursive con plan o apply y más de una ruta absoluta. Si la planificación emite errores, la CLI no inicia el lote. `undo` rechaza carpetas movidas o sustituidas sin tocar otra carpeta y explica el motivo. El código de salida 0 indica éxito, 1 un error general y 2 incidencias de planificación, errores parciales o cancelación de la escritura.
 
-Para probar sin biblioteca persistente, `./cromactl.exe verify` utiliza un directorio temporal exclusivo. Guarda allí el icono y las imágenes de antes, después y restauración. Los ajustes y diarios ordinarios se guardan bajo `%LOCALAPPDATA%\Cromaleta` (o en `./data` junto al ejecutable si existe un archivo vacío `portable.flag`). No borres ese directorio mientras necesites recuperar iconos anteriores. El argumento `--new "%V"` de `Cromaleta.exe` abre el diálogo de nueva carpeta con diseño en el fondo indicado, y `--quick <carpeta>` abre Quick Paint.
+Para probar sin biblioteca persistente, `./cromactl.exe verify` utiliza un directorio temporal exclusivo. Guarda allí el icono y las imágenes de antes, después y restauración. El argumento `--new "%V"` de `Cromaleta.exe` abre el diálogo de nueva carpeta con diseño en el fondo indicado, y `--quick <carpeta>` abre Quick Paint.
+
+### Dónde está mi historial
+
+El ZIP usa `%LOCALAPPDATA%\Cromaleta` por defecto. Si prefieres llevar tus ajustes e historial en USB, crea un archivo vacío `portable.flag` junto a `Cromaleta.exe` **antes del primer uso** de la aplicación o de la CLI. Comprueba que Windows no haya añadido la extensión `.txt`. Con el marcador se usa la carpeta `data` del directorio extraído.
+
+Si el historial parece vacío tras cambiar de modo, cierra la aplicación y vuelve al modo que utilizaste para aplicar los iconos. Después abre Historial. Añadir o quitar el marcador no copia ni fusiona los datos. Conserva ambos directorios mientras necesites recuperar iconos anteriores.

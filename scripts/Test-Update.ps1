@@ -1,5 +1,6 @@
 #requires -Version 7.0
 $ErrorActionPreference = 'Stop'
+& "$PSScriptRoot/Test-Checksums.ps1"
 Push-Location (Resolve-Path "$PSScriptRoot/..")
 try {
     $base = [version]([xml](Get-Content 'Directory.Build.props' -Raw)).Project.PropertyGroup.Version

@@ -27,6 +27,8 @@ jobs:
         run: |
           ./scripts/Get-NSIS.ps1
           ./scripts/Package.ps1
+          ./scripts/Test-Package.ps1
+          ./scripts/Test-Update.ps1
       - if: github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

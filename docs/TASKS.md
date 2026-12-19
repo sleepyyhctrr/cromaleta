@@ -23,3 +23,4 @@
 |13 · Integración de 1.0.0|Equipo de Cromaleta|12 y biblioteca táctil|70 diseños, 355 símbolos buscables y 85 siluetas. Interfaz, rendimiento, historial, protección de Git, ayuda, Windows 10 y MSIX integrados. 142/142 pruebas correctas. [Resultados](QA.md) y [seguimiento](STATUS.md).|
 |14 · 1.1.0|yaoiyiXu y equipo de Cromaleta|13|Chino simplificado, búsqueda multilingüe, acceso a packs y recuperación ante conflictos de guardado. [Pruebas](QA.md) y [mantenimiento](ROADMAP.md).|
 |15 · 1.1.1|Equipo de Cromaleta|14|Corrección de la vista previa cacheada del Explorador (issue #6, informe de yaoiyiXu), 159/159 pruebas, paquetes y actualización aislada verificados. [Resultados](QA.md) y [estado](STATUS.md).|
+|16 · Mantenimiento de refresco y empaquetado|OpenCode y Codex|15|Refresco del Explorador con bloqueo y pin de `desktop.ini`, conflicto ajeno preservado, 163/163 pruebas, validación de checksums/MSIX y scripts de empaquetado en CI. [Estado](STATUS.md).|

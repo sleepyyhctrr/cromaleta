@@ -1,4 +1,11 @@
-# Estado · 2026-12-19
+# Estado · 2026-12-20
+
+## Mantenimiento posterior a 1.1.1 · 20-12-2026
+
+- `Engine.SyncExplorerIcon` mantiene el bloqueo del diario y el lease de la carpeta, y fija `desktop.ini` con un handle adicional mientras el Shell relee la carpeta. Si otro proceso edita el INI durante el refresco, la operación queda en `Pending` para revisión y conserva la edición ajena; las banderas de carpeta e INI se restauran tras la llamada del Shell.
+- Verificación: compilación Release `-warnaserror` limpia (0 avisos, 0 errores) y **163/163 pruebas** superadas, incluidas las cuatro nuevas de conflicto durante el refresco (`RefreshHoldsTransactionAndRestoresShellFlags` y `ConcurrentIniEditDuringRefreshIsPreservedForReview`, con éxito y fallo del Shell). `Test-Package.ps1` y `Test-Update.ps1` verificaron portable, instalación aislada, CLI, desinstalación, rechazo de descarga alterada y ciclo de actualización; `Test-Msix.ps1` verificó el MSIX 1.1.1.0 construido desde la etiqueta `v1.1.1`.
+- `windows.yml` ejecuta `Test-Package.ps1` y `Test-Update.ps1` en `workflow_dispatch`; `msix.yml` ejecuta `Test-Msix.ps1`; `Test-Checksums.ps1` valida los hashes antes de lanzar ejecutables.
+- Documentación aclarada: `portable.flag` debe crearse antes del primer uso, cambiar de modo no migra datos, el historial local se explica en la guía y se detallan actualización desde GitHub, `Ctrl+N` y menú contextual.
 
 ## Cromaleta 1.1.1 · corrección de la issue #6 · 19-12-2026
 

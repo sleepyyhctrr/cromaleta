@@ -11,6 +11,7 @@ public record ProgressInfo(int Done, int Count, string Folder);
 public sealed class Engine(Journal journal)
 {
     public Journal History => journal;
+    internal Func<string, string, bool> RefreshIcon { get; init; } = WindowsShell.ShowCustomIcon;
     private const FileAttributes Mark = FileAttributes.Hidden | FileAttributes.System;
     private static readonly HashSet<string> ReservedDeviceNames = new(StringComparer.OrdinalIgnoreCase)
     {
@@ -195,7 +196,7 @@ public sealed class Engine(Journal journal)
                 Replace(lease.Ini, e.Before, e.After);
                 FolderLease.SetFileFlags(lease.Ini, attr | Mark, e.After);
                 File.SetAttributes(lease.Folder, File.GetAttributes(lease.Folder) | FileAttributes.ReadOnly);
-                if (!Same(FolderLease.Read(lease.Ini), e.After)) throw Conflict();
+                SyncExplorerIcon(lease, e);
                 result = e with { State = Phase.Applied };
                 journal.Save(result);
                 GitExclude.TryAdd(lease.Folder, journal.Root);
@@ -211,42 +212,35 @@ public sealed class Engine(Journal journal)
                 throw;
             }
         }
-        SyncExplorerIcon(result);
         WindowsShell.NotifyChanged(result.Folder);
         return result;
     }
 
     // Explorer can keep drawing a folder's old content preview in Medium/Large icons after desktop.ini
-    // changes (issue #6). Its own custom-settings call makes it re-read the folder at once. That call
-    // may rewrite desktop.ini or folder attributes, so the exact applied bytes and attributes are
-    // verified and put back; the apply itself has already succeeded and never fails because of this.
-    private void SyncExplorerIcon(Entry e)
+    // changes (issue #6). Keep the journal and directory leases until the Shell is finished.
+    // A failed refresh is optional. A changed file is a conflict, even if the API reported success.
+    private void SyncExplorerIcon(FolderLease lease, Entry e)
     {
-        string ini = Path.Combine(e.Folder, "desktop.ini");
-        FileAttributes? folderAttributes = null, iniAttributes = null;
+        using var pin = lease.PinIni();
+        if (!MatchesFile(lease.Ini, e.After)) throw Conflict();
+        if (lease.Folder.Length >= WindowsShell.MaxPath) return;
+        var folderAttributes = File.GetAttributes(lease.Folder);
+        var iniAttributes = File.GetAttributes(pin);
         try
         {
-            folderAttributes = File.GetAttributes(e.Folder);
-            iniAttributes = File.GetAttributes(ini);
-            if (!WindowsShell.ShowCustomIcon(e.Folder, e.IconName)) return;
-            var current = FolderLease.Read(ini);
-            if (!Same(current, e.After))
-            {
-                File.SetAttributes(ini, FileAttributes.Normal);
-                Journal.Atomic(ini, e.After, overwrite: true);
-            }
+            RefreshIcon(lease.Folder, e.IconName);
         }
-        catch (Exception ex) when (ex is not OperationCanceledException)
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.ComponentModel.Win32Exception)
         {
             journal.Log(ex);
         }
-        finally
-        {
-            try { if (iniAttributes is { } was && File.GetAttributes(ini) != was) File.SetAttributes(ini, was); }
-            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { journal.Log(ex); }
-            try { if (folderAttributes is { } was && File.GetAttributes(e.Folder) != was) File.SetAttributes(e.Folder, was); }
-            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { journal.Log(ex); }
-        }
+        if (!MatchesFile(lease.Ini, e.After)) throw Conflict();
+        if (File.GetAttributes(pin) != iniAttributes)
+            FolderLease.SetFileFlags(lease.Ini, iniAttributes, e.After);
+        var current = File.GetAttributes(lease.Folder);
+        const FileAttributes shellFlags = FileAttributes.ReadOnly | FileAttributes.System;
+        var restored = (current & ~shellFlags) | (folderAttributes & shellFlags);
+        if (current != restored) File.SetAttributes(lease.Folder, restored);
     }
 
     public void Undo(Guid id)

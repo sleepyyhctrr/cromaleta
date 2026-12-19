@@ -41,6 +41,81 @@ public sealed class EngineTests : IDisposable
         GC.SuppressFinalize(this);
     }
 
+    // Independent of Explorer's thumbnail provider, including on headless runners.
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void RefreshHoldsTransactionAndRestoresShellFlags(bool success)
+    {
+        var ini = Path.Combine(folder, "desktop.ini");
+        var before = "[ViewState]\r\nFolderType=Videos\r\n"u8.ToArray();
+        File.WriteAllBytes(ini, before);
+        var original = File.GetAttributes(folder);
+        var originalIni = File.GetAttributes(ini);
+        var calls = 0;
+        var guarded = new Engine(engine.History)
+        {
+            RefreshIcon = (path, name) =>
+            {
+                calls++;
+                Assert.Equal(folder, path);
+                var pending = Assert.Single(engine.History.List(TestContext.Current.CancellationToken));
+                Assert.Equal(Phase.Pending, pending.State);
+                Assert.Equal(pending.IconName, name);
+                Assert.Equal(pending.After, File.ReadAllBytes(ini));
+                Assert.Throws<IOException>(() => { using var other = engine.History.Lock(); });
+                Assert.ThrowsAny<IOException>(() => File.Move(ini, ini + ".renamed"));
+                File.SetAttributes(ini, FileAttributes.Normal);
+                File.SetAttributes(folder, original);
+                return success;
+            }
+        };
+        var entry = guarded.Apply(new(folder, "Test", icon));
+        Assert.Equal(1, calls);
+        Assert.Equal(entry.After, File.ReadAllBytes(ini));
+        Assert.Equal(originalIni | FileAttributes.Hidden | FileAttributes.System, File.GetAttributes(ini));
+        Assert.Equal(original | FileAttributes.ReadOnly, File.GetAttributes(folder));
+        engine.Undo(entry.Id);
+        Assert.Equal(before, File.ReadAllBytes(ini));
+        Assert.Equal(originalIni, File.GetAttributes(ini));
+        Assert.Equal(original, File.GetAttributes(folder));
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void ConcurrentIniEditDuringRefreshIsPreservedForReview(bool success)
+    {
+        string ini = Path.Combine(folder, "desktop.ini");
+        byte[] before = "[ViewState]\nMode=1\n"u8.ToArray();
+        byte[] external = "[ViewState]\nMode=2\n"u8.ToArray();
+        File.WriteAllBytes(ini, before);
+        var guarded = new Engine(engine.History)
+        {
+            RefreshIcon = (_, _) =>
+            {
+                using var writer = new FileStream(ini, FileMode.Open, FileAccess.Write, FileShare.ReadWrite);
+                writer.Write(external);
+                writer.SetLength(external.Length);
+                return success;
+            }
+        };
+        var error = Assert.Throws<IOException>(() => guarded.Apply(new(folder, "Test", icon)));
+        var pending = Assert.Single(engine.History.List(TestContext.Current.CancellationToken));
+        Assert.Contains(pending.Id.ToString(), error.Message);
+        Assert.Equal(Phase.Pending, pending.State);
+        Assert.Equal(before, pending.Before);
+        Assert.Equal(external, File.ReadAllBytes(ini));
+        Assert.Throws<IOException>(() => engine.Undo(pending.Id));
+        Assert.Equal(external, File.ReadAllBytes(ini));
+        // Simulate resolving the conflict manually, then recover the pending operation.
+        File.SetAttributes(ini, FileAttributes.Normal);
+        File.WriteAllBytes(ini, pending.After);
+        engine.Undo(pending.Id);
+        Assert.Equal(before, File.ReadAllBytes(ini));
+        Assert.False(File.Exists(Path.Combine(folder, pending.IconName)));
+    }
+
     [Fact]
     public void ExactUndoInReverseOrder()
     {
@@ -72,7 +147,7 @@ public sealed class EngineTests : IDisposable
         var content = File.ReadAllBytes(path);
         Assert.Throws<IOException>(() => engine.Undo(e.Id));
         Assert.Equal(content, File.ReadAllBytes(path));
-        Assert.Equal(Phase.Applied, engine.History.List().Single().State);
+        Assert.Equal(Phase.Applied, engine.History.List(TestContext.Current.CancellationToken).Single().State);
         using (var stream = new FileStream(path, FileMode.Open, FileAccess.Write)) stream.SetLength(content.Length - 1);
         engine.Undo(e.Id);
     }
@@ -121,7 +196,7 @@ public sealed class EngineTests : IDisposable
         var reopened = new Engine(new Journal(engine.History.Root));
         reopened.Undo(e.Id);
         Assert.Empty(Directory.GetFiles(folder));
-        Assert.Equal(Phase.Restored, reopened.History.List().Single().State);
+        Assert.Equal(Phase.Restored, reopened.History.List(TestContext.Current.CancellationToken).Single().State);
     }
 
     [Fact]
@@ -166,7 +241,7 @@ public sealed class EngineTests : IDisposable
         try { Assert.Throws<UnauthorizedAccessException>(() => engine.Apply(new(folder, "A", icon))); }
         finally { File.SetAttributes(ini, FileAttributes.Normal); }
         Assert.Single(Directory.GetFiles(folder));
-        Assert.Empty(engine.History.List());
+        Assert.Empty(engine.History.List(TestContext.Current.CancellationToken));
         Assert.Throws<InvalidDataException>(() => engine.Apply(new(folder, "A", [1, 2])));
     }
 
@@ -285,7 +360,7 @@ public sealed class EngineTests : IDisposable
         Assert.Equal(2, results.Count(r => r.Error == null));
         Assert.NotNull(results[1].Error);
         Assert.Equal(results[0].Record!.Batch, results[2].Record!.Batch);
-        foreach (var e in engine.History.List()) engine.Undo(e.Id);
+        foreach (var e in engine.History.List(TestContext.Current.CancellationToken)) engine.Undo(e.Id);
         using var src = new CancellationTokenSource();
         var stopped = await engine.ApplyAsync(jobs, new Cancel(src), src.Token);
         Assert.Single(stopped);
@@ -333,7 +408,7 @@ public sealed class EngineTests : IDisposable
         Assert.True(CreateHardLinkW(path, outside, 0));
         Assert.Throws<InvalidDataException>(() => engine.Apply(new Job(folder, "A", icon)));
         Assert.Equal("[Other]\r\nIconFile=alone.ico", File.ReadAllText(outside));
-        Assert.Empty(engine.History.List());
+        Assert.Empty(engine.History.List(TestContext.Current.CancellationToken));
     }
 
     [Fact]
@@ -355,17 +430,17 @@ public sealed class EngineTests : IDisposable
     public void JournalCacheTracksUpdatesAndTampering()
     {
         var e = engine.Apply(new(folder, "A", icon));
-        Assert.Equal(Phase.Applied, engine.History.List().Single().State);
-        Assert.Equal(Phase.Applied, engine.History.List().Single().State);
+        Assert.Equal(Phase.Applied, engine.History.List(TestContext.Current.CancellationToken).Single().State);
+        Assert.Equal(Phase.Applied, engine.History.List(TestContext.Current.CancellationToken).Single().State);
         string record = Path.Combine(engine.History.Root, $"{e.Id:N}.json");
         File.WriteAllBytes(record, JsonSerializer.SerializeToUtf8Bytes(e with { After = [0xFF, 0xFE, 65, 0] }));
-        Assert.Empty(engine.History.List());
+        Assert.Empty(engine.History.List(TestContext.Current.CancellationToken));
         File.WriteAllBytes(record, JsonSerializer.SerializeToUtf8Bytes(e));
-        Assert.Equal(Phase.Applied, engine.History.List().Single().State);
+        Assert.Equal(Phase.Applied, engine.History.List(TestContext.Current.CancellationToken).Single().State);
         engine.Undo(e.Id);
-        Assert.Equal(Phase.Restored, engine.History.List().Single().State);
+        Assert.Equal(Phase.Restored, engine.History.List(TestContext.Current.CancellationToken).Single().State);
         File.Delete(record);
-        Assert.Empty(engine.History.List());
+        Assert.Empty(engine.History.List(TestContext.Current.CancellationToken));
     }
 
     [Fact]

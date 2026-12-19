@@ -1,5 +1,6 @@
 #requires -Version 7.0
 $ErrorActionPreference='Stop'
+& "$PSScriptRoot/Test-Checksums.ps1"
 $root = (Resolve-Path "$PSScriptRoot/../artifacts").Path
 $ver = ([xml](Get-Content "$PSScriptRoot/../Directory.Build.props" -Raw)).Project.PropertyGroup.Version.Trim()
 $base = [IO.Directory]::CreateTempSubdirectory("Cromaleta-package-check-").FullName
@@ -11,15 +12,21 @@ function Invoke-PackageExecutable {
     if (!$proc.WaitForExit(45000)) {throw "Timeout for $Path"}
     if ($proc.ExitCode -ne 0) {throw "$Path exit $($proc.ExitCode)"}
 }
-foreach ($line in Get-Content "$root/SHA256SUMS.txt") {
-    $expected,$name=$line -split '  ',2
-    if ($name -notmatch '^Cromaleta-[0-9.]+-win-x64-(Portable.zip|Setup.exe)$') { throw 'Unexpected name' }
-    if ((Get-FileHash -LiteralPath "$root/$name").Hash -ne $expected) { throw 'SHA-256 mismatch' }
-}
 [IO.Compression.ZipFile]::ExtractToDirectory("$root/Cromaleta-$ver-win-x64-Portable.zip",$portable)
+New-Item -ItemType File -Path "$portable/portable.flag" | Out-Null
 Invoke-PackageExecutable "$portable/Cromaleta.exe" '--smoke-test'
 Invoke-PackageExecutable "$portable/cromactl.exe" 'verify'
-"Portable verified"
+$target = (New-Item -ItemType Directory -Path "$base/Portable test").FullName
+Invoke-PackageExecutable "$portable/cromactl.exe" ('apply camera "' + $target + '" --yes')
+$records = @(Get-ChildItem -LiteralPath "$portable/data" -File -Filter '*.json' |
+    Where-Object BaseName -Match '^[0-9a-f]{32}$')
+if ($records.Count -ne 1 -or !(Test-Path -LiteralPath "$target/desktop.ini")) {
+    throw 'Missing portable journal or folder icon'
+}
+$id = [guid]::ParseExact($records[0].BaseName, 'N')
+Invoke-PackageExecutable "$portable/cromactl.exe" "undo $id --yes"
+if (Get-ChildItem -LiteralPath $target -Force) { throw 'Portable undo left files behind' }
+"Portable application, local journal and undo across processes verified"
 Invoke-PackageExecutable "$root/Cromaleta-$ver-win-x64-Setup.exe" "/S /ISOLATED /D=$dir"
 if (!(Test-Path -LiteralPath "$dir/Uninstall.exe")) { throw "Missing uninstaller" }
 Invoke-PackageExecutable "$dir/Cromaleta.exe" '--smoke-test'

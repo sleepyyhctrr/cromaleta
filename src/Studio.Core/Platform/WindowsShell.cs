@@ -40,7 +40,7 @@ internal static class WindowsShell
 
     private const uint ForceWrite = 0x2;
     private const uint MaskIconFile = 0x10;
-    private const int MaxPath = 260;
+    internal const int MaxPath = 260;
 
     public static void CreateDirectory(string path)
     {

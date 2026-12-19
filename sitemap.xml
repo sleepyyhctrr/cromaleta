@@ -5,6 +5,7 @@
     <lastmod>2026-12-19</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://sleepyyhctrr.github.io/cromaleta/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://sleepyyhctrr.github.io/cromaleta/es/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sleepyyhctrr.github.io/cromaleta/zh/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sleepyyhctrr.github.io/cromaleta/"/>
   </url>
   <url>
@@ -12,6 +13,7 @@
     <lastmod>2026-12-19</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://sleepyyhctrr.github.io/cromaleta/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://sleepyyhctrr.github.io/cromaleta/es/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sleepyyhctrr.github.io/cromaleta/zh/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sleepyyhctrr.github.io/cromaleta/"/>
   </url>
   <url>
@@ -27,4 +29,28 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://sleepyyhctrr.github.io/cromaleta/packs/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://sleepyyhctrr.github.io/cromaleta/packs/es/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sleepyyhctrr.github.io/cromaleta/packs/"/>
-  </url></urlset>
+  </url>  <url>
+    <loc>https://sleepyyhctrr.github.io/cromaleta/zh/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sleepyyhctrr.github.io/cromaleta/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sleepyyhctrr.github.io/cromaleta/es/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sleepyyhctrr.github.io/cromaleta/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sleepyyhctrr.github.io/cromaleta/"/>
+  </url>
+  <url>
+    <loc>https://sleepyyhctrr.github.io/cromaleta/press/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://sleepyyhctrr.github.io/cromaleta/guides/change-folder-icon-windows-11/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sleepyyhctrr.github.io/cromaleta/guides/change-folder-icon-windows-11/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sleepyyhctrr.github.io/cromaleta/es/guias/cambiar-icono-carpeta-windows-11/"/>
+  </url>
+  <url>
+    <loc>https://sleepyyhctrr.github.io/cromaleta/es/guias/cambiar-icono-carpeta-windows-11/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sleepyyhctrr.github.io/cromaleta/guides/change-folder-icon-windows-11/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sleepyyhctrr.github.io/cromaleta/es/guias/cambiar-icono-carpeta-windows-11/"/>
+  </url>
+</urlset>

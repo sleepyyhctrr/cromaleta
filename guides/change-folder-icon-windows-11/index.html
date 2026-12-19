@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to change a folder icon in Windows 11 safely (and undo it) — Cromaleta</title>
+<meta name="description" content="Step-by-step guide to changing a folder icon in Windows 11 and Windows 10: the built-in method, how desktop.ini icons work, and how to batch-apply designs with a real undo history using free open-source Cromaleta.">
+<link rel="canonical" href="https://sleepyyhctrr.github.io/cromaleta/guides/change-folder-icon-windows-11/">
+<link rel="alternate" hreflang="en" href="https://sleepyyhctrr.github.io/cromaleta/guides/change-folder-icon-windows-11/">
+<link rel="alternate" hreflang="es" href="https://sleepyyhctrr.github.io/cromaleta/es/guias/cambiar-icono-carpeta-windows-11/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Cromaleta">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://sleepyyhctrr.github.io/cromaleta/guides/change-folder-icon-windows-11/">
+<meta property="og:title" content="How to change a folder icon in Windows 11 safely (and undo it)">
+<meta property="og:description" content="The built-in method, how folder icons really work, and how to batch-apply tactile designs with undo using free open-source Cromaleta.">
+<meta property="og:image" content="https://sleepyyhctrr.github.io/cromaleta/assets/library-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#101018">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../../favicon.ico">
+<link rel="stylesheet" href="../../style.css">
+<style>
+.guide-hero{padding:clamp(44px,6vw,76px) 0 26px}
+.guide-hero h1{max-width:22ch;font-size:clamp(36px,4.6vw,58px)}
+.guide{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(24px,4vw,48px);align-items:start;padding:26px 0 52px;border-top:1px solid var(--line)}
+.article{min-width:0}
+.article h2{font-size:clamp(25px,2.6vw,33px);margin:34px 0 12px;letter-spacing:-.035em}
+.article h3{font-size:18px;margin:20px 0 8px;color:#f5f4fc}
+.article p,.article li{color:#c5c4d6;font-size:16px;line-height:1.7}
+.article p{margin:11px 0;max-width:74ch}
+.article ul,.article ol{padding-left:22px;margin:9px 0 14px;max-width:74ch}
+.article li{margin:6px 0}
+.article a{color:#d4cbff}
+.article code{background:#1d1c2b;border:1px solid #34324b;padding:1px 5px;border-radius:5px;font-size:.9em}
+.article pre{background:#171624;border:1px solid #34324b;border-radius:10px;padding:12px 14px;overflow:auto;font-size:14px;color:#dcd9ef}
+.article blockquote{margin:16px 0;padding:12px 16px;border-left:3px solid #8d7be0;background:#181726;border-radius:0 10px 10px 0;color:#ccc9e2}
+.article figure{margin:18px 0}
+.article figure img{width:100%;height:auto;border-radius:12px;border:1px solid #39394a;box-shadow:0 14px 36px #0606124d}
+.article figcaption{color:#9f9cb8;font-size:13px;margin-top:7px}
+.toc{position:sticky;top:22px;padding:18px;border:1px solid #2f2f42;border-radius:16px;background:var(--card)}
+.toc b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:#a9a5c8;margin-bottom:8px}
+.toc a{display:block;text-decoration:none;color:#c5c4d6;font-size:14px;padding:5px 0}
+.toc a:hover{color:#fff}
+.cta-box{margin:26px 0;padding:20px 22px;border:1px solid #4b4079;border-radius:18px;background:radial-gradient(120% 130% at 100% 0%,#4a3a8566,transparent 56%),linear-gradient(135deg,#251f3e,#181824 62%)}
+.cta-box h3{margin:0 0 6px;font-size:20px}
+.cta-box p{margin:0 0 12px}
+@media (max-width:860px){.guide{grid-template-columns:1fr}.toc{position:static;order:-1}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to change a folder icon in Windows 11 safely (and undo it)",
+  "description": "Use Windows' built-in folder customization or free open-source Cromaleta to batch-apply folder icons with preview and undo.",
+  "datePublished": "2026-12-19",
+  "dateModified": "2026-12-19",
+  "inLanguage": "en",
+  "author": {"@type": "Person", "name": "Héctor Lorenzo Martínez", "url": "https://github.com/sleepyyhctrr"},
+  "tool": [
+    {"@type": "HowToTool", "name": "Windows 11 or Windows 10 x64 (1809+)"},
+    {"@type": "HowToTool", "name": "Cromaleta 1.1.1 (optional, free open source)", "url": "https://sleepyyhctrr.github.io/cromaleta/"}
+  ],
+  "step": [
+    {"@type": "HowToStep", "name": "Try a test folder", "text": "Create a new empty folder so you can test safely before styling real folders."},
+    {"@type": "HowToStep", "name": "Pick a design", "text": "In Cromaleta, drag the folder in and choose one of 70 curated designs or compose your own with 85 shapes, 13 materials and 355 symbols, or import a PNG, JPG, ICO or static SVG."},
+    {"@type": "HowToStep", "name": "Preview in Explorer", "text": "Preview the result in light and dark Explorer at several icon sizes before applying anything."},
+    {"@type": "HowToStep", "name": "Apply the icon", "text": "Apply the design. Cromaleta writes a hidden ICO and updates desktop.ini inside the folder, without touching system files or the registry."},
+    {"@type": "HowToStep", "name": "Undo from History if needed", "text": "Open History and restore the original icon at any time. For moved folders, return the folder to its original path before restoring."}
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<a class="brand" href="../../" aria-label="Cromaleta home"><img width="37" height="37" src="../../assets/logo.png" alt="">Cromaleta</a>
+<nav aria-label="Primary">
+<a href="../../">Home</a>
+<a href="../../packs/">Packs</a>
+<a href="../../zh/" lang="zh-CN">中文</a>
+<a href="../../es/guias/cambiar-icono-carpeta-windows-11/" lang="es">Español</a>
+<a href="https://github.com/sleepyyhctrr/cromaleta">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</header>
+<main id="main">
+<section class="guide-hero" aria-labelledby="guide-title">
+<div class="eyebrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0l1.8 4.7L14.5 6.5 9.8 8.3 8 13l-1.8-4.7L1.5 6.5l4.7-1.8z"/></svg>Guide · Windows 11 &amp; Windows 10 · Updated December 19, 2026</div>
+<h1 id="guide-title">How to change a folder icon in Windows 11 <span>safely (and undo it).</span></h1>
+<p class="intro">You can change a folder icon with Windows' built-in Properties dialog — or use free, open-source Cromaleta to apply 70 curated designs in batches, preview them in light and dark Explorer, and undo a whole batch from History. Here is how both methods work and what to watch out for.</p>
+<div class="actions">
+<a class="cta primary" href="https://github.com/sleepyyhctrr/cromaleta/releases/tag/v1.1.1">Download Cromaleta 1.1.1</a>
+<a class="cta" href="https://sleepyyhctrr.github.io/cromaleta/">Try the browser demo</a>
+</div>
+</section>
+<div class="guide">
+<article class="article">
+<h2 id="short-answer">The short answer</h2>
+<p>For <strong>one folder and one <code>.ico</code> file</strong>, the built-in method is enough: right-click the folder → <strong>Properties</strong> → <strong>Customize</strong> → <strong>Change Icon…</strong> → browse for an <code>.ico</code> file → <strong>OK</strong>. You do not need to install anything.</p>
+<p>For <strong>a project tree, photo library or desktop full of yellow folders</strong>, the built-in dialog gets tedious: it handles one folder at a time, needs you to find or make <code>.ico</code> files elsewhere, and keeps no undo history. That is the gap Cromaleta fills — with preview, batch apply, batch undo and a library of ready designs.</p>
+
+<h2 id="built-in">Method 1 — Windows built-in: Properties → Customize</h2>
+<ol>
+<li>Right-click the folder and choose <strong>Properties</strong>.</li>
+<li>Open the <strong>Customize</strong> tab.</li>
+<li>Under <strong>Folder icons</strong>, click <strong>Change Icon…</strong> and browse for an <code>.ico</code> file. If you only have a PNG or JPG, convert it to a multi-size <code>.ico</code> first.</li>
+<li>Click <strong>OK</strong>, then <strong>Apply</strong>. If Explorer keeps showing the old picture, refresh with <code>F5</code>.</li>
+</ol>
+<p><strong>Good to know:</strong> folders that contain videos or images can show a <em>content preview</em> in Medium and Large icons. Custom icons normally take priority, but before Cromaleta 1.1.1 a cached preview could keep showing the old yellow folder in those views (see the fix below).</p>
+
+<h2 id="how-icons-work">How folder icons actually work</h2>
+<p>Windows does not need registry hacks or modified system DLLs to give a folder its own icon. Two small pieces of metadata inside the folder are enough:</p>
+<ul>
+<li>A hidden icon file inside the folder (for example <code>cm-….ico</code>), containing seven sizes from 16 to 256 px.</li>
+<li>A hidden <code>desktop.ini</code> file with an <code>IconResource</code> line pointing at that icon, plus the folder's read-only attribute so Explorer reads the file.</li>
+</ul>
+<p>Because the icon travels inside the folder, it survives reboots and keeps working after you close the app. It also means the folder now contains a hidden file and a small text file, which is why a good tool should keep a backup of the original <code>desktop.ini</code> and let you restore it exactly.</p>
+
+<h2 id="cromaleta">Method 2 — Batch-apply designs with Cromaleta (free, open source)</h2>
+<figure>
+<img src="../../assets/library-en.png" width="1024" height="690" alt="Cromaleta library with curated folder designs" loading="lazy">
+<figcaption>Cromaleta's library: 70 designs with distinct silhouettes, searchable in English, Spanish and Simplified Chinese.</figcaption>
+</figure>
+<ol>
+<li><strong>Download Cromaleta 1.1.1</strong> from <a href="https://github.com/sleepyyhctrr/cromaleta/releases/tag/v1.1.1">GitHub Releases</a> (per-user installer or portable ZIP) or install the Microsoft Store edition. The GitHub binaries are unsigned: compare the SHA-256 from PowerShell's <code>Get-FileHash</code> with <code>SHA256SUMS.txt</code>.</li>
+<li><strong>Create a new empty test folder</strong> and drag it into Cromaleta. Trying one harmless folder first is the safest way to learn the flow.</li>
+<li><strong>Pick a design.</strong> Choose from 70 curated tactile designs (vinyl, cassette, clapperboard, blueprint…) or open the studio to combine 85 shapes, 13 materials and 355 symbols. You can also import PNG, JPG, ICO or static SVG, or use a photo's palette or album cover.</li>
+<li><strong>Preview</strong> the result in light and dark Explorer at different icon sizes before applying anything.</li>
+<li><strong>Apply.</strong> Select several folders or enable subfolders to batch-apply the same style. Cromaleta writes a hidden ICO and updates <code>desktop.ini</code> per folder; in local Git repositories it also adds those filenames to <code>.git/info/exclude</code>.</li>
+<li><strong>Check Explorer</strong> — the new icon appears without restarting Explorer. If a view is slow to repaint, press <code>F5</code>.</li>
+<li><strong>Undo any time:</strong> open <strong>History</strong> and restore one folder, several, or a whole batch. The original <code>desktop.ini</code> bytes and attributes are restored exactly.</li>
+</ol>
+<div class="cta-box">
+<h3>Try Cromaleta on one folder</h3>
+<p>Free, open source (MIT), Windows 10/11 x64. 70 designs, 85 shapes, 13 materials, 355 symbols. Core design, apply and undo work offline — no account, no telemetry, no background service.</p>
+<div class="actions" style="margin:0">
+<a class="cta primary" href="https://github.com/sleepyyhctrr/cromaleta/releases/download/v1.1.1/Cromaleta-1.1.1-win-x64-Setup.exe">Installer</a>
+<a class="cta" href="https://github.com/sleepyyhctrr/cromaleta/releases/download/v1.1.1/Cromaleta-1.1.1-win-x64-Portable.zip">Portable ZIP</a>
+<a class="cta" href="https://apps.microsoft.com/detail/9P7XBX272WJV">Microsoft Store</a>
+</div>
+</div>
+
+<h2 id="old-preview-fix">“Why does Explorer still show the old folder picture?” — fixed in 1.1.1</h2>
+<p>If you applied a design and Small icons showed it while Medium and Large kept showing the old yellow folder (common on folders containing videos or images), Explorer was keeping its cached desktop.ini reading and content preview. Version <strong>1.1.1</strong> asks the Shell to re-read the folder right after writing <code>desktop.ini</code> (<code>SHGetSetFolderCustomSettings</code>). That makes Medium and Large icons switch to the applied style immediately, without the manual <em>Restore default folder picture</em> workaround.</p>
+<ul>
+<li>The immediate refresh applies to folder paths <strong>shorter than 260 characters</strong>; longer paths keep the previous notification refresh.</li>
+<li>The Microsoft Store listing was still on <strong>1.1.0.0</strong> when this guide was updated; 1.1.1 is on GitHub now and reaches the Store after its own certification cycle.</li>
+<li>The fix does not modify the <code>[ViewState]</code> section of <code>desktop.ini</code>.</li>
+</ul>
+
+<h2 id="pitfalls">Safety and things to keep in mind</h2>
+<ul>
+<li><strong>Keep the local History.</strong> Undo depends on Cromaleta's local data folder; do not delete it if you may want to restore icons.</li>
+<li><strong>Moved or renamed folders.</strong> If a styled folder has been moved or replaced, its History row turns grey and says “Folder moved · restore manually”. Put the folder back at its original path and then restore it.</li>
+<li><strong>Other tools editing desktop.ini.</strong> If another program changes the metadata, Cromaleta stops the restore instead of overwriting it.</li>
+<li><strong>Unsigned GitHub builds.</strong> The direct Setup and Portable ZIP are unsigned; SHA-256 checksums are published. The Microsoft Store edition is signed by Microsoft, cannot register the classic Explorer context menu, and may lag behind GitHub.</li>
+<li><strong>Windows 10.</strong> Cromaleta 1.1.1 targets Windows 11 and Windows 10 x64 (1809 or later). Development and automated checks run on Windows 11; real-desktop verification on a physical Windows 10 PC is still pending.</li>
+<li><strong>Sync and removable drives.</strong> Cross-device sync, removable drives, screen readers and mixed-DPI setups are still pending verification — test on a small scale first.</li>
+<li><strong>Languages.</strong> Interface and search are available in English, Spanish and Simplified Chinese. The new Chinese strings in 1.1 were AI-assisted and are awaiting native review.</li>
+</ul>
+
+<h2 id="faq">Quick FAQ</h2>
+<h3>Is Cromaleta really free?</h3>
+<p>Yes. MIT license, no paid tier, ads, accounts or telemetry. The source code is on <a href="https://github.com/sleepyyhctrr/cromaleta">GitHub</a>.</p>
+<h3>Does it work offline?</h3>
+<p>Core design, apply and undo work offline. Update checks (on launch and every 12 hours) can be turned off in Settings; downloads always require your approval.</p>
+<h3>Can I change icons back?</h3>
+<p>Yes — use <strong>History → Restore</strong>. If you moved the folder, return it to its original path first. Built-in Windows custom icons are restored exactly, including removing the icon file Cromaleta added.</p>
+<h3>Windows 10?</h3>
+<p>Windows 10 x64 (1809+) is a target platform, but physical Windows 10 testing is still pending; Windows 11 is the tested environment today.</p>
+</article>
+<aside class="toc" aria-label="On this page">
+<b>On this page</b>
+<a href="#short-answer">The short answer</a>
+<a href="#built-in">Built-in method</a>
+<a href="#how-icons-work">How folder icons work</a>
+<a href="#cromaleta">Batch apply with Cromaleta</a>
+<a href="#old-preview-fix">Old preview bug (1.1.1)</a>
+<a href="#pitfalls">Safety notes</a>
+<a href="#faq">Quick FAQ</a>
+</aside>
+</div>
+</main>
+<footer><span>Cromaleta · <a href="https://github.com/sleepyyhctrr/cromaleta/blob/main/LICENSE">MIT</a></span><div><a href="../../">Home</a><a href="../../press/">Press room</a><a href="../../packs/">Design packs</a><a href="../../zh/" lang="zh-CN">中文</a><a href="../../es/guias/cambiar-icono-carpeta-windows-11/" lang="es">Español</a><a href="https://github.com/sleepyyhctrr/cromaleta">GitHub</a></div></footer>
+</body>
+</html>

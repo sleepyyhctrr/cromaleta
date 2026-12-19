@@ -1,6 +1,12 @@
-# Verificación local · 1.1.0
+# Verificación local · 1.1.1
 
 Windows 11 x64, compilación 26300. SDK 10.0.405. Las operaciones de prueba se realizaron en carpetas temporales nuevas.
+
+- Restauración con `--locked-mode`, compilación Release `-warnaserror` (0 avisos, 0 errores) y **159/159 pruebas** superadas.
+- **Corrección issue #6 (19-12-2026):** con la vista previa del contenido ya cacheada por el Shell, el apply escribía `desktop.ini` y el icono, pero la consulta de miniatura seguía devolviendo la vista previa antigua; `SHGetSetFolderCustomSettings` fuerza la relectura y descarta la miniatura cacheada. `Engine` verifica después los bytes exactos de `desktop.ini` y repone atributos de carpeta y archivo si el Shell los tocó. La nueva `ExplorerPreviewTests` (carpeta temporal `FolderType=Videos` con dos imágenes) falla sin el arreglo y pasa con él. La interfaz no cambia en 1.1.1; no se repitió el recorrido visual WPF completo, no se probó en Windows 10 físico y las rutas de 260 caracteres o más omiten la llamada (queda el respaldo de notificaciones).
+- **Paquetes 1.1.1:** `scripts/Package.ps1` generó `Cromaleta-1.1.1-win-x64-Setup.exe` (60.626.498 bytes, SHA-256 `fcee57dd0868e9ab582e3f9c46a3640b36b55508fdf8beffbd20dc33153f0218`) y `Cromaleta-1.1.1-win-x64-Portable.zip` (63.219.552 bytes, SHA-256 `f18a96e00315a84b921e18394e76702c9553ea2c8b65821b9ca7e8cb61b0d2da`). `Test-Package.ps1` verificó hashes, portable, instalación aislada, aplicación, CLI, desinstalación y conservación de un archivo ajeno. `Test-Update.ps1` rechazó una descarga alterada y completó `1.1.1 → v1.1.2 → 1.1.1 → v1.1.2` con GUI, CLI y datos portables intactos, seguido de desinstalación aislada sin residuos.
+
+## Resultados de 1.1.0
 
 - Restauración de dependencias con `--locked-mode`, compilación Release con advertencias tratadas como errores y 158 pruebas superadas. Dos instancias con revisiones diferentes conservaron sus datos al rechazar la escritura obsoleta.
 - Interfaz WPF en los tres idiomas. Se comprobaron búsquedas multilingües, persistencia del idioma, temas claro y oscuro, movimiento, aplicación y restauración en el Explorador. El modo `--store` captura la biblioteca en ambos temas, el estudio, la rueda, los símbolos y la comparación de tamaños en cada idioma.

@@ -1,4 +1,12 @@
-# Estado · 2026-12-18
+# Estado · 2026-12-19
+
+## Cromaleta 1.1.1 · corrección de la issue #6 · 19-12-2026
+
+- [@yaoiyiXu](https://github.com/sleepyyhctrr/cromaleta/issues/6) confirmó el fallo en una carpeta nueva con dos vídeos y sin imagen personalizada: una vez que el Explorador mostraba la vista previa del contenido, el estilo aplicado solo se veía en iconos pequeños. El `desktop.ini` original solo tenía `[ViewState]` con `FolderType=Videos` y `Mode`/`Vid` vacíos.
+- Reproducido en Windows 11 x64, compilación 26300, con carpetas temporales nuevas: después de generarse la vista previa del contenido, el Shell devuelve el icono aplicado cuando se pide solo el icono, pero mantiene la vista previa amarilla anterior cuando se permite la miniatura. La causa es la caché de Explorador de `desktop.ini`/vista previa; `SHChangeNotify` no la invalida y `[ViewState] FolderType=Videos` no es la causa por sí solo (también ocurre con imágenes y `Pictures`).
+- `WindowsShell.ShowCustomIcon` llama a `SHGetSetFolderCustomSettings` (`FCSM_ICONFILE`, `FCS_FORCEWRITE`) después de escribir `desktop.ini` y antes de las notificaciones. `Engine.SyncExplorerIcon` verifica luego que `desktop.ini` y los atributos de carpeta y archivo sigan exactamente como los dejó la transacción y los repone si la llamada del Shell los modificó. Si la llamada falla o la ruta alcanza `MAX_PATH` (260), el apply continúa con las notificaciones anteriores. No se toca `[ViewState]`.
+- Verificación: compilación Release `-warnaserror` limpia (0 avisos, 0 errores) y **159/159 pruebas** correctas. La nueva `ExplorerPreviewTests.ApplyReplacesCachedContentPreviewInThumbnailRequests` reproduce la vista previa cacheada en una carpeta `FolderType=Videos`, falla sin la llamada del Shell y comprueba con el arreglo que el icono aplicado sustituye a la miniatura, que `desktop.ini` conserva sus bytes exactos y que los atributos se mantienen y restauran al deshacer. `Package.ps1` generó los paquetes 1.1.1; `Test-Package.ps1` y `Test-Update.ps1` superaron instalación aislada, CLI, desinstalación, rechazo de descarga alterada y ciclo `1.1.1 → v1.1.2 → 1.1.1 → v1.1.2` con datos portables intactos. Pendientes: recorrido visual WPF completo de este parche (la interfaz no cambia), Windows 10 físico y rutas de 260 o más caracteres (siguen dependiendo de las notificaciones).
+- Publicado como **Cromaleta 1.1.1** el 19-12-2026: `Directory.Build.props`, `CHANGELOG.md`, `README.md`, `README.es.md`, `docs/GUIDE.zh-CN.md`, `docs/RELEASE.md`, locks y este seguimiento actualizados; [nota de parche](https://github.com/sleepyyhctrr/cromaleta/releases/tag/v1.1.1) con crédito a yaoiyiXu.
 
 ## Cromaleta 1.1.0 · mantenimiento
 

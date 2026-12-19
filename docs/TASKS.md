@@ -22,3 +22,4 @@
 |12 · Preparación de 1.0.0|OpenCode|v0.4.0|Primer ensayo de paquetes y regresión del refresco de Explorer antes de la integración del catálogo.|
 |13 · Integración de 1.0.0|Equipo de Cromaleta|12 y biblioteca táctil|70 diseños, 355 símbolos buscables y 85 siluetas. Interfaz, rendimiento, historial, protección de Git, ayuda, Windows 10 y MSIX integrados. 142/142 pruebas correctas. [Resultados](QA.md) y [seguimiento](STATUS.md).|
 |14 · 1.1.0|yaoiyiXu y equipo de Cromaleta|13|Chino simplificado, búsqueda multilingüe, acceso a packs y recuperación ante conflictos de guardado. [Pruebas](QA.md) y [mantenimiento](ROADMAP.md).|
+|15 · 1.1.1|Equipo de Cromaleta|14|Corrección de la vista previa cacheada del Explorador (issue #6, informe de yaoiyiXu), 159/159 pruebas, paquetes y actualización aislada verificados. [Resultados](QA.md) y [estado](STATUS.md).|

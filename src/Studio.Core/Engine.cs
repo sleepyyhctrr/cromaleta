@@ -211,8 +211,42 @@ public sealed class Engine(Journal journal)
                 throw;
             }
         }
+        SyncExplorerIcon(result);
         WindowsShell.NotifyChanged(result.Folder);
         return result;
+    }
+
+    // Explorer can keep drawing a folder's old content preview in Medium/Large icons after desktop.ini
+    // changes (issue #6). Its own custom-settings call makes it re-read the folder at once. That call
+    // may rewrite desktop.ini or folder attributes, so the exact applied bytes and attributes are
+    // verified and put back; the apply itself has already succeeded and never fails because of this.
+    private void SyncExplorerIcon(Entry e)
+    {
+        string ini = Path.Combine(e.Folder, "desktop.ini");
+        FileAttributes? folderAttributes = null, iniAttributes = null;
+        try
+        {
+            folderAttributes = File.GetAttributes(e.Folder);
+            iniAttributes = File.GetAttributes(ini);
+            if (!WindowsShell.ShowCustomIcon(e.Folder, e.IconName)) return;
+            var current = FolderLease.Read(ini);
+            if (!Same(current, e.After))
+            {
+                File.SetAttributes(ini, FileAttributes.Normal);
+                Journal.Atomic(ini, e.After, overwrite: true);
+            }
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            journal.Log(ex);
+        }
+        finally
+        {
+            try { if (iniAttributes is { } was && File.GetAttributes(ini) != was) File.SetAttributes(ini, was); }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { journal.Log(ex); }
+            try { if (folderAttributes is { } was && File.GetAttributes(e.Folder) != was) File.SetAttributes(e.Folder, was); }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { journal.Log(ex); }
+        }
     }
 
     public void Undo(Guid id)

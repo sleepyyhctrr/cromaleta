@@ -12,7 +12,7 @@
 
 ![Biblioteca de Cromaleta en tema oscuro](docs/images/library.png)
 
-[Probar la demo](https://sleepyyhctrr.github.io/cromaleta/es/) · [Galería de packs](https://sleepyyhctrr.github.io/cromaleta/packs/es/) · [Descargas y sumas de comprobación](https://github.com/sleepyyhctrr/cromaleta/releases/tag/v1.1.0)
+[Probar la demo](https://sleepyyhctrr.github.io/cromaleta/es/) · [Galería de packs](https://sleepyyhctrr.github.io/cromaleta/packs/es/) · [Descargas y sumas de comprobación](https://github.com/sleepyyhctrr/cromaleta/releases/tag/v1.1.1)
 
 ## Novedades de la 1.1.0
 
@@ -20,15 +20,17 @@ Puedes abrir **Packs comunitarios** desde Biblioteca o Presets. [Descarga un pac
 
 Gracias a [@yaoiyiXu](https://github.com/sleepyyhctrr/cromaleta/pull/5) por la traducción al chino simplificado y la búsqueda en tres idiomas. Prueba **Ajustes → Idioma → 简体中文**. Busca «Música», «Music» o «音乐» sin cambiar de idioma.
 
+**Parche 1.1.1:** corrige que el Explorador siguiera mostrando la vista previa antigua de la carpeta en iconos medianos y grandes después de aplicar un diseño ([#6](https://github.com/sleepyyhctrr/cromaleta/issues/6)). Gracias a [@yaoiyiXu](https://github.com/sleepyyhctrr/cromaleta/issues/6) por el informe y la reproducción.
+
 ## Instalar
 
 [![Descargar en Microsoft Store](https://get.microsoft.com/images/es-es%20dark.svg)](https://apps.microsoft.com/detail/9P7XBX272WJV)
 
-**Cromaleta 1.1.0** está disponible para Windows 10 x64 (1809 o posterior) y Windows 11 x64. Los paquetes del instalador y del ZIP portable se publican en [GitHub Releases](https://github.com/sleepyyhctrr/cromaleta/releases) sin firma digital. La edición de [Microsoft Store](https://apps.microsoft.com/detail/9P7XBX272WJV) es un paquete MSIX independiente firmado por Microsoft. La ficha puede tardar en reflejar la versión de GitHub.
+**Cromaleta 1.1.1** está disponible para Windows 10 x64 (1809 o posterior) y Windows 11 x64. Los paquetes del instalador y del ZIP portable se publican en [GitHub Releases](https://github.com/sleepyyhctrr/cromaleta/releases) sin firma digital. La edición de [Microsoft Store](https://apps.microsoft.com/detail/9P7XBX272WJV) es un paquete MSIX independiente firmado por Microsoft. La ficha puede tardar en reflejar la versión de GitHub.
 
 - **Microsoft Store (recomendado)**. Instala y actualiza automáticamente desde [Microsoft Store](https://apps.microsoft.com/detail/9P7XBX272WJV) con firma oficial de Microsoft. En la edición de Store las actualizaciones las gestiona la Store y Windows no permite registrar el menú contextual clásico del Explorador, así que crea carpetas con diseño desde **Mis carpetas** o con `Ctrl+N`.
-- **Instalador**. Ejecuta `Cromaleta-1.1.0-win-x64-Setup.exe`. Instala para el usuario actual, sin elevación. Cierra la aplicación antes de desinstalar desde Aplicaciones instaladas.
-- **Portable**. Extrae `Cromaleta-1.1.0-win-x64-Portable.zip` en una carpeta nueva. Abre `Cromaleta.exe` desde el directorio extraído. Incluye la CLI y el runtime de .NET. Para modo 100 % portable en USB, crea un archivo vacío `portable.flag` junto a `Cromaleta.exe` y los datos se guardarán en `./data`.
+- **Instalador**. Ejecuta `Cromaleta-1.1.1-win-x64-Setup.exe`. Instala para el usuario actual, sin elevación. Cierra la aplicación antes de desinstalar desde Aplicaciones instaladas.
+- **Portable**. Extrae `Cromaleta-1.1.1-win-x64-Portable.zip` en una carpeta nueva. Abre `Cromaleta.exe` desde el directorio extraído. Incluye la CLI y el runtime de .NET. Para modo 100 % portable en USB, crea un archivo vacío `portable.flag` junto a `Cromaleta.exe` y los datos se guardarán en `./data`.
 - **Actualizaciones integradas**. En las ediciones instalada y portable, Cromaleta detecta nuevas versiones en GitHub Releases (desactivable en Ajustes), comprueba el SHA-256 y prueba el arranque en una ranura separada antes de activar la nueva versión, permitiendo volver a la anterior con un clic.
 - Comprueba los SHA-256 con `Get-FileHash` y `SHA256SUMS.txt`. Los paquetes directos de GitHub carecen de firma digital; la edición de Microsoft Store está firmada por Microsoft. Verifica siempre su procedencia.
 
@@ -96,7 +98,7 @@ La primera restauración requiere acceso a NuGet o una caché completa. El progr
 
 ## Estado
 
-Publicado en abierto en [sleepyyhctrr/cromaleta](https://github.com/sleepyyhctrr/cromaleta) bajo licencia MIT. La validación local en Windows 11 cubre NTFS, **142 pruebas automatizadas**, [comparativa de rendimiento](docs/PERFORMANCE.md), actualización/rollback aislado, la Shell de Windows y la generación de ZIP, instalador y MSIX. Las pruebas de política de presentación para Windows 10 1809 y 22H2 se ejecutaron en Windows 11; quedan pendientes la prueba física en Windows 10, los medios USB/exFAT, las carpetas sincronizadas, la accesibilidad, los escalados de pantalla, la aprobación de `winget` y la firma digital de los paquetes directos de GitHub. El modelado admite hasta ocho formas entre ambos paneles. El proyecto no afirma paridad completa con todas las variantes de editores comerciales.
+Publicado en abierto en [sleepyyhctrr/cromaleta](https://github.com/sleepyyhctrr/cromaleta) bajo licencia MIT. La validación local en Windows 11 cubre NTFS, **159 pruebas automatizadas**, [comparativa de rendimiento](docs/PERFORMANCE.md), actualización/rollback aislado, la Shell de Windows y la generación de ZIP, instalador y MSIX. Las pruebas de política de presentación para Windows 10 1809 y 22H2 se ejecutaron en Windows 11; quedan pendientes la prueba física en Windows 10, los medios USB/exFAT, las carpetas sincronizadas, la accesibilidad, los escalados de pantalla, la aprobación de `winget` y la firma digital de los paquetes directos de GitHub. El modelado admite hasta ocho formas entre ambos paneles. El proyecto no afirma paridad completa con todas las variantes de editores comerciales.
 
 La [comparativa de rendimiento](docs/PERFORMANCE.md) documenta tanto las mejoras como sus límites: ocho cambios de búsqueda con la cola de WPF procesada entre teclas bajaron de 53,1 a 8,7 ms; seleccionar cinco diseños pasó de 60,7 a 16,7 ms; el clic con animación se redujo de 15,03 a 6,85 ms. La ráfaga sintética de filtrado alcanzó 111,1×, pero no mide la velocidad de toda la aplicación. No se demostró ahorro de memoria en reposo ni de tamaño de distribución, y las pruebas de Windows 10 se limitaron a políticas de presentación ejecutadas en Windows 11.
 

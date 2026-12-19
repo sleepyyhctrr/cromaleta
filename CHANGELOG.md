@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1 · 2026-12-19
+
+- Fixed Explorer continuing to show a folder's cached content preview in Medium and Large icons after applying a design, for example in folders with videos or images. Cromaleta now asks the Shell to re-read the folder immediately after writing `desktop.ini`, and verifies and restores the exact INI bytes and folder/file attributes. Thanks to [@yaoiyiXu](https://github.com/sleepyyhctrr/cromaleta/issues/6) for the detailed report and reproduction.
+
 ## 1.1.0 · 2026-12-18
 
 - Added Simplified Chinese and multilingual design and symbol search, contributed by [@yaoiyiXu](https://github.com/sleepyyhctrr/cromaleta/pull/5) and adapted to the 1.0 catalog. Existing language preferences and custom names are preserved.

@@ -12,10 +12,35 @@ internal static class WindowsShell
     private const int UpdateDir = 0x00001000;
     private const int UpdateItem = 0x00002000;
 
+    [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+    private struct FolderCustomSettings
+    {
+        public uint Size, Mask;
+        public nint ViewId;
+        public nint WebViewTemplate;
+        public uint WebViewTemplateLength;
+        public nint WebViewTemplateVersion;
+        public nint InfoTip;
+        public uint InfoTipLength;
+        public nint Clsid;
+        public uint Flags;
+        public nint IconFile;
+        public uint IconFileLength;
+        public int IconIndex;
+        public nint Logo;
+        public uint LogoLength;
+    }
+
     [DllImport("shell32.dll", CharSet = CharSet.Unicode)]
     private static extern void SHChangeNotify(int what, uint flags, string path, nint other);
+    [DllImport("shell32.dll", CharSet = CharSet.Unicode)]
+    private static extern int SHGetSetFolderCustomSettings(ref FolderCustomSettings settings, string path, uint readWrite);
     [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
     private static extern bool CreateDirectoryW(string path, nint security);
+
+    private const uint ForceWrite = 0x2;
+    private const uint MaskIconFile = 0x10;
+    private const int MaxPath = 260;
 
     public static void CreateDirectory(string path)
     {
@@ -29,6 +54,30 @@ internal static class WindowsShell
 
     public static void NotifyCreated(string folder)
         => SHChangeNotify(Mkdir, PathWFlush, folder, 0);
+
+    // Writing desktop.ini does not invalidate the folder preview/thumbnail Explorer cached before the
+    // apply, so Medium and Large icons can keep drawing the old yellow folder. Asking the Shell to set
+    // the same icon through SHGetSetFolderCustomSettings makes it read the folder again and drop that
+    // preview (issue #6). The API limits pszPath to MAX_PATH characters.
+    public static bool ShowCustomIcon(string folder, string iconName)
+    {
+        if (folder.Length >= MaxPath || iconName.Length == 0 || iconName.IndexOfAny(['\\', '/']) >= 0)
+            return false;
+        nint icon = Marshal.StringToHGlobalUni(iconName);
+        try
+        {
+            var settings = new FolderCustomSettings
+            {
+                Size = (uint)Marshal.SizeOf<FolderCustomSettings>(),
+                Mask = MaskIconFile,
+                IconFile = icon,
+                IconFileLength = 0,
+                IconIndex = 0,
+            };
+            return SHGetSetFolderCustomSettings(ref settings, folder, ForceWrite) >= 0;
+        }
+        finally { Marshal.FreeHGlobal(icon); }
+    }
 
     public static void NotifyChanged(string folder)
     {

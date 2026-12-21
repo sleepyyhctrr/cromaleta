@@ -13,6 +13,11 @@ const views=document.querySelectorAll('[data-src]');
 for(const item of views)item.onclick=()=>{
   if(item.getAttribute('aria-pressed')==='true') return;
   for(const t of views)t.setAttribute('aria-pressed',t===item);
-  shot.src=item.dataset.src;shot.alt=item.dataset.alt;shot.parentElement.href=shot.src;
+  if(item.dataset.srcset)shot.srcset=item.dataset.srcset;else shot.removeAttribute('srcset');
+  shot.src=item.dataset.src;
+  if(item.dataset.width)shot.width=Number(item.dataset.width);
+  if(item.dataset.height)shot.height=Number(item.dataset.height);
+  shot.alt=item.dataset.alt;
+  shot.parentElement.href=item.dataset.src;
   text.textContent=item.dataset.description;
 };

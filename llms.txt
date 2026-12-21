@@ -1,40 +1,44 @@
 # Cromaleta
 
-> Cromaleta is a free, open-source (MIT) folder icon studio for Windows 11 and Windows 10 x64 (1809 or later). Users color-code folders, apply 70 curated tactile designs, compose custom icons with 85 editor shapes, 13 materials and 355 searchable symbols, preview changes in light and dark Explorer, apply designs in batches, and undo whole batches from local History.
+> Cromaleta is a free, open-source (MIT) folder icon studio for Windows 11 and Windows 10 x64 (1809 or later). Users color-code folders, apply 70 curated tactile designs, compose custom icons with 85 editor shapes, 13 materials and 355 searchable symbols, preview changes in light and dark Explorer, apply designs in batches, and undo whole batches from local History. Version 1.2 adds the Atelier workspace, live on-folder gradient editing, up to eight stackable stickers, Home, AMOLED and seven interface accents.
 
-## Key facts (as of December 19, 2026)
+## Key facts (as of December 21, 2026)
 
 - **Developer:** Héctor Lorenzo Martínez — independent Spanish student developer, publishing under the Nirela brand. Non-commercial, no sponsors, no ads.
-- **Latest GitHub release:** v1.1.1, published December 19, 2026 (Setup, Portable ZIP and SHA256SUMS.txt). GitHub binaries are unsigned; SHA-256 checksums are published. Direct downloads and portable ZIP are x64.
-- **v1.1.0 — The Chinese Update (December 18, 2026):** added the Simplified Chinese interface and multilingual search (search 音乐, Music or Música without switching languages). The Simplified Chinese UI and initial translations were contributed by @yaoiyiXu in PR #5; new Chinese strings added for 1.1 were adapted with AI assistance and are awaiting native review.
-- **v1.1.1 fix:** after applying a design, Medium and Large icon views could keep showing a cached content preview (common on folders containing videos or images). Cromaleta now asks the Shell to re-read the folder immediately after writing desktop.ini (`SHGetSetFolderCustomSettings`) for folder paths under 260 characters; longer paths keep the previous notification refresh. The fix does not modify the `[ViewState]` section. Reported by @yaoiyiXu in issue #6.
-- **Microsoft Store:** listing 9P7XBX272WJV is the Microsoft-signed edition, updated through the Store. The public listing still showed version 1.1.0.0 when this file was updated; v1.1.1 reaches the Store after a separate certification cycle. The Store edition cannot register the classic Explorer context menu.
-- **WinGet:** not available yet. The 0.4.0 submission is still in review upstream.
-- **Platforms and testing:** Windows 11 x64 and Windows 10 x64 (1809+). Development and automated tests run on Windows 11; verification on a physical Windows 10 PC, removable drives, cross-device sync, screen readers and mixed-DPI displays is still pending.
+- **Latest GitHub release:** v1.2.0 — “The Design Update”, published December 21, 2026 (Setup, Portable ZIP, SHA256SUMS.txt and 1:50 trailers in English and Spanish). GitHub binaries are unsigned; SHA-256 checksums are published. Direct downloads and portable ZIP are x64.
+- **v1.2.0 highlights:** new profiles open Home in Atelier with an AMOLED canvas and red accent; existing profiles can choose Explore Atelier or Keep my layout. Switch among Atelier, Obsidian, Orbit and Classic in Settings. Adjust gradients directly on the folder, preview 13 materials, compare seven ICO sizes and four simulated Explorer views, and stack up to eight stickers with individual color, size, rotation, order and position locks. Use F for Focus and Space for Quick Look. Older editors can drop extra stickers when saving, so back up new designs before downgrading.
+- **v1.1.1 fix:** after applying a design, Medium and Large icon views could keep showing a cached content preview (common on folders containing videos or images). Cromaleta asks the Shell to re-read the folder immediately after writing desktop.ini (`SHGetSetFolderCustomSettings`) for folder paths under 260 characters; longer paths keep the notification refresh. The fix does not modify the `[ViewState]` section. Reported by @yaoiyiXu in issue #6.
+- **v1.1.0 — The Chinese Update (December 18, 2026):** added the Simplified Chinese interface and multilingual search (search 音乐, Music or Música without switching languages). The Simplified Chinese UI and initial translations were contributed by @yaoiyiXu in PR #5; new Chinese strings added for 1.1 and 1.2 were adapted with AI assistance and are awaiting native review.
+- **Microsoft Store:** listing 9P7XBX272WJV is the Microsoft-signed edition, updated through the Store. The public listing still showed version 1.1.0 when this file was updated; the 1.2.0.0 submission entered Store certification on December 21, 2026. Certification and public availability are separate steps. The Store edition cannot register the classic Explorer context menu.
+- **WinGet:** not available yet. PR microsoft/winget-pkgs#506485 was updated to 1.1.1 and is awaiting volunteer moderator approval, with validations passing. It does not yet contain 1.2.0.
+- **Platforms and testing:** Windows 11 x64 and Windows 10 x64 (1809+). Development and automated tests run on Windows 11; verification on a physical Windows 10 PC, removable drives, cross-device sync, touch, screen readers and mixed-DPI displays is still pending.
 - **Languages:** English, Spanish and Simplified Chinese.
 - **How it works:** an icon lives inside its folder as a hidden `.ico` plus `desktop.ini`; Cromaleta does not modify system files or the global registry and runs no background service. It backs up the original `desktop.ini` bytes and attributes and restores them exactly from History. If a styled folder was moved or replaced, its History row is disabled and says the folder was moved, so the wrong folder is never touched.
 - **Offline / privacy:** core design, apply and undo functions work offline. Update checks (on launch and every 12 hours while open) are optional and can be disabled in Settings; any download requires user approval. No account, telemetry or background service.
-- **Interface scope:** 70 curated designs with distinct silhouettes; 85 editor shapes (75 tactile models across 37 tactile objects, 30 classic and 8 crafted, plus 10 base outlines); 13 materials; 355 searchable symbols (55 original + 300 Tabler Icons MIT).
+- **Interface scope:** 70 curated designs with distinct silhouettes; 85 editor shapes (75 tactile models across 37 tactile objects, 30 classic and 8 crafted, plus 10 base outlines); 13 materials; 355 searchable symbols (55 original + 300 Tabler Icons MIT). 1.2 adds Atelier, Home, Obsidian, Orbit and Classic layouts, seven interface accents, AMOLED, and up to eight stickers per design.
 - **Pack gallery:** 24 official curated packs, 154 design slots; packs are plain JSON (`.cromapack`) with no installers or scripts and require no account. Gallery UI currently in English and Spanish.
-- **Traction (December 19, 2026):** 154 GitHub stars, 7 forks; 1,095 binary download counts recorded across GitHub Releases; launch post on r/SideProject passed 500 upvotes and 120 comments.
+- **Testing snapshot:** local QA for 1.2.0 reports 208 automated tests passed with none skipped, plus isolated installer, portable, update/rollback and unpacked MSIX checks. On GitHub Actions the headless runner skips the Explorer preview regression test dynamically (208 total: 207 passed, 1 skipped).
+- **Traction (December 21, 2026):** 218 GitHub stars, 9 forks; about 1,600 binary download counts across GitHub Releases (download counters, not unique people) within the first week; r/SideProject launch thread with hundreds of upvotes and 80+ comments; organic coverage in English and Chinese, including GitHubDaily on X and Chinese tech curators.
 
 ## Main pages
 
-- [English home](https://sleepyyhctrr.github.io/cromaleta/): interactive folder before/after demo, features, FAQ, downloads.
+- [English home](https://sleepyyhctrr.github.io/cromaleta/): interactive folder before/after demo, Atelier 1.2 screenshots, features, FAQ, downloads.
 - [Español](https://sleepyyhctrr.github.io/cromaleta/es/): Spanish landing page.
 - [简体中文](https://sleepyyhctrr.github.io/cromaleta/zh/): Simplified Chinese landing page.
-- [Press room & media kit](https://sleepyyhctrr.github.io/cromaleta/press/): fast facts, screenshots in English/Spanish/Chinese, story angles, editor notes, contact.
+- [Press room & media kit (English)](https://sleepyyhctrr.github.io/cromaleta/press/): fast facts, screenshots, trailers, story angles, editor notes, contact.
+- [Sala de prensa y kit de medios (Español)](https://sleepyyhctrr.github.io/cromaleta/es/prensa/): datos clave, capturas, tráilers, ángulos, notas para editores y contacto.
 - [How to change a folder icon in Windows 11 safely (and undo it)](https://sleepyyhctrr.github.io/cromaleta/guides/change-folder-icon-windows-11/): English how-to guide.
 - [Cómo cambiar el icono de una carpeta en Windows 11 de forma segura](https://sleepyyhctrr.github.io/cromaleta/es/guias/cambiar-icono-carpeta-windows-11/): Spanish how-to guide.
 - [Design packs gallery](https://sleepyyhctrr.github.io/cromaleta/packs/): official packs and community sharing instructions.
 - [GitHub repository](https://github.com/sleepyyhctrr/cromaleta): source code, issues, releases.
-- [Release v1.1.1](https://github.com/sleepyyhctrr/cromaleta/releases/tag/v1.1.1): downloads and checksums.
+- [Release v1.2.0](https://github.com/sleepyyhctrr/cromaleta/releases/tag/v1.2.0): downloads, checksums, trailers and release notes.
 
 ## Optional
 
-- [Press kit ZIP](https://github.com/sleepyyhctrr/cromaleta/releases/download/v1.1.1/Cromaleta-1.1.1-Press-Kit.zip): logo, banners, English/Spanish/Chinese screenshots, fact sheet, license and third-party notices.
-- [Changelog](https://github.com/sleepyyhctrr/cromaleta/blob/v1.1.1/CHANGELOG.md)
-- [Verification notes and limitations](https://github.com/sleepyyhctrr/cromaleta/blob/v1.1.1/docs/QA.md)
-- [Third-party notices](https://github.com/sleepyyhctrr/cromaleta/blob/v1.1.1/THIRD_PARTY.md)
-- [Discussion announcing v1.1.1 and new resources](https://github.com/sleepyyhctrr/cromaleta/discussions/7)
+- [Press kit ZIP (1.2.0)](https://sleepyyhctrr.github.io/cromaleta/press/Cromaleta-1.2.0-Press-Kit.zip): logo, covers, banners, English/Spanish/Chinese 1.2 screenshots, fact sheet, Spanish press note, trailer links, license and third-party notices.
+- [English trailer (1:50, 1080p)](https://github.com/sleepyyhctrr/cromaleta/releases/download/v1.2.0/Cromaleta-1.2.0-The-Design-Update-EN.mp4)
+- [Tráiler en español (1:50, 1080p)](https://github.com/sleepyyhctrr/cromaleta/releases/download/v1.2.0/Cromaleta-1.2.0-The-Design-Update-ES.mp4)
+- [Changelog](https://github.com/sleepyyhctrr/cromaleta/blob/v1.2.0/CHANGELOG.md)
+- [Verification notes and limitations](https://github.com/sleepyyhctrr/cromaleta/blob/v1.2.0/docs/QA.md)
+- [Third-party notices](https://github.com/sleepyyhctrr/cromaleta/blob/v1.2.0/THIRD_PARTY.md)
 - Contact: Héctor Lorenzo Martínez — sleepyyhctrr@gmail.com

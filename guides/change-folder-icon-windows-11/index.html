@@ -16,9 +16,12 @@
 <meta property="og:description" content="The built-in method, how folder icons really work, and how to batch-apply tactile designs with undo using free open-source Cromaleta.">
 <meta property="og:image" content="https://sleepyyhctrr.github.io/cromaleta/assets/library-en.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#101018">
+<meta name="theme-color" content="#141210">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="../../favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400..600&amp;family=Fraunces:opsz,wght@9..144,600..700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../style.css">
 <style>
 .guide-hero{padding:clamp(44px,6vw,76px) 0 26px}
@@ -26,21 +29,21 @@
 .guide{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(24px,4vw,48px);align-items:start;padding:26px 0 52px;border-top:1px solid var(--line)}
 .article{min-width:0}
 .article h2{font-size:clamp(25px,2.6vw,33px);margin:34px 0 12px;letter-spacing:-.035em}
-.article h3{font-size:18px;margin:20px 0 8px;color:#f5f4fc}
-.article p,.article li{color:#c5c4d6;font-size:16px;line-height:1.7}
+.article h3{font-size:18px;margin:20px 0 8px;color:#F5F1E8}
+.article p,.article li{color:#DBD5C9;font-size:16px;line-height:1.7}
 .article p{margin:11px 0;max-width:74ch}
 .article ul,.article ol{padding-left:22px;margin:9px 0 14px;max-width:74ch}
 .article li{margin:6px 0}
 .article a{color:#d4cbff}
-.article code{background:#1d1c2b;border:1px solid #34324b;padding:1px 5px;border-radius:5px;font-size:.9em}
-.article pre{background:#171624;border:1px solid #34324b;border-radius:10px;padding:12px 14px;overflow:auto;font-size:14px;color:#dcd9ef}
-.article blockquote{margin:16px 0;padding:12px 16px;border-left:3px solid #8d7be0;background:#181726;border-radius:0 10px 10px 0;color:#ccc9e2}
+.article code{background:#211D19;border:1px solid #3A332C;padding:1px 5px;border-radius:5px;font-size:.9em}
+.article pre{background:#1D1A17;border:1px solid #3A332C;border-radius:10px;padding:12px 14px;overflow:auto;font-size:14px;color:#dcd9ef}
+.article blockquote{margin:16px 0;padding:12px 16px;border-left:3px solid #8d7be0;background:#1D1A17;border-radius:0 10px 10px 0;color:#DBD5C9}
 .article figure{margin:18px 0}
-.article figure img{width:100%;height:auto;border-radius:12px;border:1px solid #39394a;box-shadow:0 14px 36px #0606124d}
-.article figcaption{color:#9f9cb8;font-size:13px;margin-top:7px}
-.toc{position:sticky;top:22px;padding:18px;border:1px solid #2f2f42;border-radius:16px;background:var(--card)}
-.toc b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:#a9a5c8;margin-bottom:8px}
-.toc a{display:block;text-decoration:none;color:#c5c4d6;font-size:14px;padding:5px 0}
+.article figure img{width:100%;height:auto;border-radius:12px;border:1px solid #3A332C;box-shadow:0 14px 36px #0606124d}
+.article figcaption{color:#B8B0A4;font-size:13px;margin-top:7px}
+.toc{position:sticky;top:22px;padding:18px;border:1px solid #3A332C;border-radius:16px;background:var(--card)}
+.toc b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:#B8B0A4;margin-bottom:8px}
+.toc a{display:block;text-decoration:none;color:#DBD5C9;font-size:14px;padding:5px 0}
 .toc a:hover{color:#fff}
 .cta-box{margin:26px 0;padding:20px 22px;border:1px solid #4b4079;border-radius:18px;background:radial-gradient(120% 130% at 100% 0%,#4a3a8566,transparent 56%),linear-gradient(135deg,#251f3e,#181824 62%)}
 .cta-box h3{margin:0 0 6px;font-size:20px}
@@ -85,7 +88,7 @@
 </header>
 <main id="main">
 <section class="guide-hero" aria-labelledby="guide-title">
-<div class="eyebrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0l1.8 4.7L14.5 6.5 9.8 8.3 8 13l-1.8-4.7L1.5 6.5l4.7-1.8z"/></svg>Guide · Windows 11 &amp; Windows 10 · Updated December 21, 2026</div>
+<div class="eyebrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0l1.8 4.7L14.5 6.5 9.8 8.3 8 13l-1.8-4.7L1.5 6.5l4.7-1.8z"/></svg>Guide for Windows 11 and Windows 10, updated December 21, 2026</div>
 <h1 id="guide-title">How to change a folder icon in Windows 11 <span>safely (and undo it).</span></h1>
 <p class="intro">You can change a folder icon with Windows' built-in Properties dialog — or use free, open-source Cromaleta to apply 70 curated designs in batches, preview them in light and dark Explorer, and undo a whole batch from History. Here is how both methods work and what to watch out for.</p>
 <div class="actions">
@@ -181,6 +184,6 @@
 </aside>
 </div>
 </main>
-<footer><span>Cromaleta · <a href="https://github.com/sleepyyhctrr/cromaleta/blob/main/LICENSE">MIT</a></span><div><a href="../../">Home</a><a href="../../press/">Press room</a><a href="../../packs/">Design packs</a><a href="../../zh/" lang="zh-CN">中文</a><a href="../../es/guias/cambiar-icono-carpeta-windows-11/" lang="es">Español</a><a href="https://github.com/sleepyyhctrr/cromaleta">GitHub</a></div></footer>
+<footer><span>Cromaleta, released under the <a href="https://github.com/sleepyyhctrr/cromaleta/blob/main/LICENSE">MIT</a> license</span><div><a href="../../">Home</a><a href="../../press/">Press room</a><a href="../../packs/">Design packs</a><a href="../../zh/" lang="zh-CN">中文</a><a href="../../es/guias/cambiar-icono-carpeta-windows-11/" lang="es">Español</a><a href="https://github.com/sleepyyhctrr/cromaleta">GitHub</a></div></footer>
 </body>
 </html>

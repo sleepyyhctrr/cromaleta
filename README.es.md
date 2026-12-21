@@ -28,7 +28,7 @@ Gracias a [@yaoiyiXu](https://github.com/sleepyyhctrr/cromaleta/pull/5) por la t
 
 **Parche 1.1.1.** corrige que el Explorador siguiera mostrando la vista previa antigua de la carpeta en iconos medianos y grandes después de aplicar un diseño ([#6](https://github.com/sleepyyhctrr/cromaleta/issues/6)). Gracias a [@yaoiyiXu](https://github.com/sleepyyhctrr/cromaleta/issues/6) por el informe y la reproducción.
 
-**Guías y prensa** · [Cómo cambiar el icono de una carpeta en Windows 11](https://sleepyyhctrr.github.io/cromaleta/es/guias/cambiar-icono-carpeta-windows-11/) · [Sala de prensa](https://sleepyyhctrr.github.io/cromaleta/press/) · [简体中文官网](https://sleepyyhctrr.github.io/cromaleta/zh/)
+**Guías y prensa** · [Cómo cambiar el icono de una carpeta en Windows 11](https://sleepyyhctrr.github.io/cromaleta/es/guias/cambiar-icono-carpeta-windows-11/) · [Sala de prensa](https://sleepyyhctrr.github.io/cromaleta/es/prensa/) · [简体中文官网](https://sleepyyhctrr.github.io/cromaleta/zh/)
 
 ## Instalar
 

@@ -4,7 +4,7 @@
 
 Atelier abre Inicio en perfiles nuevos. Al actualizar, la elección de diseño conserva idioma, tema, favoritos, presets y reglas. Las dos opciones del diálogo y el aplazamiento están probados. Para volver a la interfaz anterior basta elegir Clásico en Ajustes. Guardar un diseño nuevo con un editor antiguo puede eliminar stickers adicionales.
 
-Compilación Release y 208 pruebas correctas. Comprobados el instalador, el ZIP, el MSIX desempaquetado y el salto desde la 1.1.1 con reversión. El envío 4 de Microsoft Store entró en certificación el 21 de diciembre con el paquete 1.2.0.0. La certificación y la publicación efectiva son pasos separados. [Versión en GitHub](https://github.com/sleepyyhctrr/cromaleta/releases/tag/v1.2.0) y [verificación](QA.md). Siguen pendientes Windows 10 físico, DPI mixto y validación táctil en equipo real.
+Compilación Release y 208 pruebas correctas. Comprobados localmente el instalador, el ZIP, el MSIX desempaquetado y el salto desde la 1.1.1 con reversión. El envío 4 de Microsoft Store entró en certificación el 21 de diciembre con el paquete 1.2.0.0. La certificación y la publicación efectiva son pasos separados. [Versión en GitHub](https://github.com/sleepyyhctrr/cromaleta/releases/tag/v1.2.0) y [verificación](QA.md). El CI de etiquetas `v*` ejecuta ahora empaquetado, `Test-Package`, `Test-Update` y MSIX; la etiqueta `v1.2.0` ya publicada no se reejecutó, así que la verificación de paquetes de esta release es la local registrada en QA. Siguen pendientes Windows 10 físico, DPI mixto y validación táctil en equipo real.
 
 ## Atelier e Inicio · copias locales 01 y 02
 
@@ -33,7 +33,7 @@ La copia 02 abre **Inicio** en AMOLED con acento rojo. Muestra el diseño actual
 
 - `Engine.SyncExplorerIcon` mantiene el bloqueo del diario y el lease de la carpeta, y fija `desktop.ini` con un handle adicional mientras el Shell relee la carpeta. Si otro proceso edita el INI durante el refresco, la operación queda en `Pending` para revisión y conserva la edición ajena; las banderas de carpeta e INI se restauran tras la llamada del Shell.
 - Verificación: compilación Release `-warnaserror` limpia (0 avisos, 0 errores) y **163/163 pruebas** superadas, incluidas las cuatro nuevas de conflicto durante el refresco (`RefreshHoldsTransactionAndRestoresShellFlags` y `ConcurrentIniEditDuringRefreshIsPreservedForReview`, con éxito y fallo del Shell). `Test-Package.ps1` y `Test-Update.ps1` verificaron portable, instalación aislada, CLI, desinstalación, rechazo de descarga alterada y ciclo de actualización; `Test-Msix.ps1` verificó el MSIX 1.1.1.0 construido desde la etiqueta `v1.1.1`.
-- `windows.yml` ejecuta `Test-Package.ps1` y `Test-Update.ps1` en `workflow_dispatch`; `msix.yml` ejecuta `Test-Msix.ps1`; `Test-Checksums.ps1` valida los hashes antes de lanzar ejecutables.
+- `windows.yml` ejecuta `Test-Package.ps1` y `Test-Update.ps1` en `workflow_dispatch` y en etiquetas `v*`; `msix.yml` ejecuta `Test-Msix.ps1` en `workflow_dispatch` y en etiquetas `v*`; `Test-Checksums.ps1` valida los hashes antes de lanzar ejecutables.
 - Documentación aclarada: `portable.flag` debe crearse antes del primer uso, cambiar de modo no migra datos, el historial local se explica en la guía y se detallan actualización desde GitHub, `Ctrl+N` y menú contextual.
 
 ## Cromaleta 1.1.1 · corrección de la issue #6 · 19-12-2026
@@ -73,7 +73,7 @@ El instalador aislado y el ZIP portable pasaron las pruebas de inicio, CLI y res
 - Los binarios directos de GitHub carecen de firma digital. El MSIX 1.0.0.0 generado con MakeAppx es una compilación sin firmar. La certificación y la publicación de la actualización en Microsoft Store se comprueban por separado en Partner Center.
 - El manifiesto declara la compilación 17763 como mínimo. Quedan pendientes Windows 10 físico, instalación desde la Store, USB/exFAT, sincronización entre equipos, accesibilidad y varios monitores al 150 % y 200 %.
 - El actualizador conserva el lanzador original. Un acceso directo antiguo puede conservar el icono anterior. Comprobar la versión activa en Ajustes.
-- [Solicitud de WinGet](https://github.com/microsoft/winget-pkgs/pull/506485) para 0.4.0 en revisión. La publicación de 1.0.0 en GitHub es independiente de la incorporación al catálogo de WinGet.
+- [Solicitud de WinGet](https://github.com/microsoft/winget-pkgs/pull/506485) actualizada a 1.1.1 y pendiente de aprobación de un moderador voluntario; validaciones en verde. La 1.2.0 aún no está en WinGet. La publicación en GitHub es independiente de la incorporación al catálogo.
 
 ## Experimento local de entregas
 

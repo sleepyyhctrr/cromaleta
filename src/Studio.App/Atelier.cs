@@ -16,36 +16,26 @@ internal partial class MainWindow
     {
         var items = H();
         var labels = ToolNames;
-        var captions = new List<(TextBlock Text, bool Primary)>();
         foreach (int i in new[] { 3, 0, 1, SizesTool, 2, 4, 5 })
         {
-            bool primary = i is 3 or 0 or 1 or SizesTool;
             if (i == 2 && floating)
-                items.Children.Add(new Border { Background = C("Line"), Width = 1, Height = 20, Margin = M(7, 0, 7) });
+                items.Children.Add(new Border { Background = C("Line"), Width = 1, Height = 18, Margin = M(4, 0, 4) });
             bool active = i == studioTool;
             string color = active ? "Accent" : "Muted";
-            var icon = StrokeIcon(ToolIcons[i], floating ? 17 : 15, color);
-            var text = Gap(T(labels[i], 12.5, color, true), 7);
-            captions.Add((text, primary));
+            var icon = StrokeIcon(ToolIcons[i], floating ? 15 : 14, color);
+            // Keep every label visible at 980x640 in all languages; tighten spacing instead.
+            var text = Gap(T(labels[i], floating ? 12 : 11.5, color, true), floating ? 4 : 5);
             var button = B(H(icon, text), () => SelectTool(i), labels[i], active ? "Tint" : null);
-            button.Height = floating ? 39 : 33;
-            button.Padding = M(floating ? 10 : 6, 0, floating ? 10 : 6);
+            button.Height = floating ? 37 : 33;
+            button.Padding = M(floating ? 6 : 6, 0, floating ? 6 : 6);
             AutomationProperties.SetAutomationId(button, "Tool-" + i);
             AutomationProperties.SetItemStatus(button, active ? L("Seleccionado", "Selected") : "");
             items.Children.Add(Gap(button, 1, 0, 1));
         }
-        var card = Box(items, "Panel", floating ? 5 : 2, floating, 16);
+        var card = Box(items, "Panel", floating ? 3 : 2, floating, 16);
         card.HorizontalAlignment = HorizontalAlignment.Center;
         AutomationProperties.SetAutomationId(card, floating ? "SmartDock" : "ToolStrip");
-        var host = new Grid { Children = { card } };
-        void Fit(double width)
-        {
-            foreach (var (text, primary) in captions)
-                text.Visibility = floating && width >= (primary ? 550 : 724) ? Visibility.Visible : Visibility.Collapsed;
-        }
-        Fit(0);
-        host.SizeChanged += (_, e) => Fit(e.NewSize.Width);
-        return host;
+        return new Grid { Children = { card } };
     }
 
     void AtelierModels(StackPanel panel)

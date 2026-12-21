@@ -127,7 +127,7 @@ internal partial class MainWindow
         Design Tint(string value) => selected < 0
             ? D with { SymbolInk = value }
             : D with { Stickers = StickerStack.Replace(D.Stickers, selected, D.Stickers[selected] with { Ink = value }) };
-        var button = B(H(Swatch(ink, 13), Gap(T(ink, 11.5, "Muted", true), 6)),
+        var button = B(H(Swatch(ink, 13), Gap(T(ink, 11.5, "Text", true), 6)),
             () => ColorPicker(ink, value => Edit(Tint(value)), Tint),
             L("Color del sticker", "Sticker color", "贴纸颜色"), "Field");
         button.Padding = M(7, 4, 7, 4);

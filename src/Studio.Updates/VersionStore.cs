@@ -12,12 +12,19 @@ namespace Studio.Updates;
 public sealed class VersionStore
 {
     internal sealed record Slot(Guid Id, string Version, Dictionary<string, string> Files);
-    internal sealed record State(Slot? Active, Slot? Previous);
+    // Confirmed marks a slot that has proven it starts. FirstRun is granted once per
+    // activation. Legacy state files (fields missing) default to both true and are never
+    // auto-reverted; only a fresh install writes them as false.
+    internal sealed record State(Slot? Active, Slot? Previous, bool Confirmed = true, bool FirstRun = true, DateTimeOffset? Started = null);
+    public const int UnreadableLibrary = 3;
     const string Marker = "Cromaleta.distribution";
     const string Protocol = "cromaleta-win-x64-v1";
     readonly string root, versions, statePath;
     readonly UpdateChecker checker;
     public static VersionStore Local { get; } = new(Installation.Root, new UpdateChecker());
+
+    // Tests point the entry-point checks at a temporary installation folder.
+    internal static Func<string>? ExecutingFolder;
 
     internal VersionStore(string origin, UpdateChecker checker)
     {
@@ -28,6 +35,7 @@ public sealed class VersionStore
     }
     public bool Packaged => File.Exists(Path.Combine(root, Marker));
     string DirectoryOf(Slot? slot) => slot == null ? root : Path.Combine(versions, slot.Id.ToString("N"));
+    string BaseFolder => ExecutingFolder?.Invoke() ?? AppContext.BaseDirectory;
     static void CheckPath(string path)
     {
         for (string? p = path; p != null; p = Path.GetDirectoryName(p))
@@ -49,11 +57,7 @@ public sealed class VersionStore
         if (state.Active == null && state.Previous == null) throw new InvalidDataException("Empty state");
         return state;
     }
-    void Commit(State state)
-    {
-        if (File.Exists(statePath)) CheckPath(statePath);
-        Journal.Atomic(statePath, JsonSerializer.SerializeToUtf8Bytes(state), true);
-    }
+    void Commit(State state) => Journal.Atomic(statePath, JsonSerializer.SerializeToUtf8Bytes(state), true);
     FileStream Gate()
     {
         CheckPath(root);
@@ -159,20 +163,245 @@ public sealed class VersionStore
     public int? Forward(string[] args, bool cli)
     {
         if (!Packaged || !File.Exists(statePath) ||
-            !string.Equals(Path.TrimEndingDirectorySeparator(AppContext.BaseDirectory), root, StringComparison.OrdinalIgnoreCase))
+            !string.Equals(Path.TrimEndingDirectorySeparator(Path.GetFullPath(BaseFolder)), root, StringComparison.OrdinalIgnoreCase))
             return null;
-        var slot = Read().Active;
+        State state;
+        try { state = Read(); }
+        catch (Exception ex) when (ex is InvalidDataException or JsonException)
+        {
+            QuarantineState();   // damaged active.json: set it aside and start the base
+            return null;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { return null; }   // busy: try again next time
+        var slot = state.Active;
         if (slot == null) return null;
-        string folder = Validate(slot, false);
+        // The base binaries caught up with the slot: retire the slot and start the base.
+        if (BaseCoversSlot(slot))
+        {
+            RetireCovered(slot);
+            return null;
+        }
+        if (!cli && !state.Confirmed) slot = ChooseStart(state);
+        if (slot == null) return null;
+        string folder;
+        try { folder = Validate(slot, false); }
+        catch (Exception ex) when (ex is InvalidDataException or BadImageFormatException or FileNotFoundException or DirectoryNotFoundException)
+        {
+            QuarantineSlot(slot);   // damaged slot: set it aside and start the base
+            return null;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { return null; }
         using var process = Run(folder, cli ? "cromactl.exe" : "Cromaleta.exe", args);
         if (!cli && args is not ["--smoke-test"]) return 0;
         process.WaitForExit();
         return process.ExitCode;
     }
 
-    async Task Probe(string folder, CancellationToken token)
+    bool BaseCoversSlot(Slot slot)
     {
-        using var smoke = Run(folder, "Cromaleta.exe", ["--smoke-test"]);
+        try
+        {
+            var slotVersion = Version.Parse(slot.Version);
+            return Version.Parse(ReadVersion(root)) >= slotVersion;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or BadImageFormatException or FormatException or FileNotFoundException) { return false; }
+    }
+
+    // Retire a slot the base no longer needs, on a best-effort basis.
+    void RetireCovered(Slot slot)
+    {
+        try
+        {
+            using (Gate())
+            {
+                var state = Read();
+                if (state.Active?.Id != slot.Id) return;
+                if (state.Previous != null) Commit(new(null, state.Previous));
+                else File.Delete(statePath);
+                Sweep(state);
+                Retire(slot);
+            }
+        }
+        catch (Exception ex) when (ex is IOException or InvalidDataException or UnauthorizedAccessException) { }
+    }
+
+    // Set a damaged active.json aside without deleting it.
+    void QuarantineState()
+    {
+        try
+        {
+            if (!File.Exists(statePath)) return;
+            string bad = statePath + ".bad";
+            for (int i = 2; File.Exists(bad); i++) bad = statePath + ".bad" + i;
+            File.Move(statePath, bad);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+    }
+
+    // A slot that fails validation is renamed to <id>.bad. The next update or uninstall removes it.
+    void QuarantineSlot(Slot slot)
+    {
+        try
+        {
+            using (Gate())
+            {
+                var state = Read();
+                if (state.Active?.Id != slot.Id) return;
+                if (state.Previous != null) Commit(new(null, state.Previous, Confirmed: true, FirstRun: true));
+                else File.Delete(statePath);
+                string folder = DirectoryOf(slot);
+                if (Directory.Exists(folder))
+                {
+                    string bad = folder + ".bad";
+                    for (int i = 2; Directory.Exists(bad); i++) bad = folder + ".bad" + i;
+                    Directory.Move(folder, bad);
+                }
+            }
+        }
+        catch (Exception ex) when (ex is IOException or InvalidDataException or UnauthorizedAccessException) { }
+    }
+
+    // Free the space of copies that nothing refers to any more: leftovers of an interrupted
+    // update, or damaged slots set aside earlier. A folder in use cannot be renamed and waits.
+    internal void Sweep(State state)
+    {
+        try
+        {
+            if (!Directory.Exists(versions)) return;
+            foreach (var dir in Directory.EnumerateDirectories(versions))
+            {
+                string name = Path.GetFileName(dir);
+                bool aside = name.Length > 32 && name.AsSpan(32).StartsWith(".bad", StringComparison.Ordinal);
+                if (!Guid.TryParseExact(aside ? name[..32] : name, "N", out var id) || !aside && (id == state.Active?.Id || id == state.Previous?.Id)) continue;
+                try
+                {
+                    CheckPath(dir);
+                    if (!aside && !File.Exists(Path.Combine(dir, Marker))) continue;   // only proven update slots
+                    string bad = dir;
+                    if (!aside)
+                    {
+                        bad = dir + ".bad";
+                        for (int i = 2; Directory.Exists(bad); i++) bad = dir + ".bad" + i;
+                        Directory.Move(dir, bad);
+                    }
+                    RemovePackageFiles(bad);
+                }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+            }
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+    }
+
+    // Only the places and file types a package can contain. Anything else stays, and so does its folder.
+    static void RemovePackageFiles(string folder)
+    {
+        foreach (var sub in new[] { "es", "licenses", "" })
+        {
+            string dir = Path.Combine(folder, sub);
+            if (!Directory.Exists(dir)) continue;
+            CheckPath(dir);
+            foreach (var file in new DirectoryInfo(dir).EnumerateFiles())
+            {
+                bool known = file.Extension.ToLowerInvariant() is ".dll" or ".exe" or ".json" or ".md" or ".txt" or ".distribution" || file.Name == "LICENSE";
+                if (known && !file.Attributes.HasFlag(FileAttributes.ReparsePoint)) file.Delete();
+            }
+            if (!Directory.EnumerateFileSystemEntries(dir).Any()) Directory.Delete(dir);
+        }
+    }
+
+    // The slot that just started reports itself healthy. A no-op outside the active slot.
+    // LocalOverride lets the tests aim the confirmation at an isolated installation.
+    internal static Func<VersionStore>? LocalOverride;
+
+    public static void ConfirmStartup()
+    {
+        if (Confirm()) return;
+        // An update or another launch may hold the lock for a moment. Losing the confirmation would undo a good update.
+        new Thread(() => { for (int i = 0; i < 40 && !Confirm(); i++) Thread.Sleep(500); }) { IsBackground = true }.Start();
+    }
+
+    static bool Confirm()
+    {
+        try
+        {
+            var store = LocalOverride?.Invoke() ?? Local;
+            string folder = Path.TrimEndingDirectorySeparator(Path.GetFullPath(ExecutingFolder?.Invoke() ?? AppContext.BaseDirectory));
+            if (Path.GetFileName(Path.GetDirectoryName(folder)) != Installation.Versions ||
+                !Guid.TryParseExact(Path.GetFileName(folder), "N", out var id)) return true;
+            using (store.Gate())
+            {
+                var state = store.Read();
+                if (state.Active is { } active && active.Id == id && !state.Confirmed)
+                    store.Commit(state with { Confirmed = true });
+            }
+            return true;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException or JsonException) { return false; }
+    }
+
+    // An unconfirmed activation gets exactly one start. Later starts fall back to the
+    // previous version; a missing previous means the base itself is the fallback.
+    internal Slot? ChooseStart(State state)
+    {
+        try
+        {
+            using var gate = Gate();
+            var fresh = Read();
+            if (fresh.Active == null || fresh.Confirmed) return fresh.Active;
+            if (!fresh.FirstRun)
+            {
+                Commit(fresh with { FirstRun = true, Started = DateTimeOffset.UtcNow });
+                return fresh.Active;
+            }
+            // The first window may still be opening. A second click is not a failed start.
+            if (fresh.Started is { } started && DateTimeOffset.UtcNow - started is { TotalSeconds: >= 0 and < 60 }) return fresh.Active;
+            // The activation never confirmed its first run: the previous slot already
+            // proved itself before, so it starts confirmed and no ping-pong can occur.
+            if (fresh.Previous != null)
+            {
+                Commit(new(fresh.Previous, fresh.Active, Confirmed: true, FirstRun: true));
+                Sweep(fresh);
+                return fresh.Previous;
+            }
+            if (File.Exists(statePath)) File.Delete(statePath);
+            return null;
+        }
+        catch (Exception ex) when (ex is IOException or InvalidDataException or UnauthorizedAccessException)
+        {
+            return state.Active;   // best effort: give the slot its start
+        }
+    }
+
+    // Versions before 1.3.0 do not know the library argument and would open the real one.
+    internal static bool KnowsLibraryTest(string version) => Version.TryParse(version, out var v) && v >= new Version(1, 3, 0);
+
+    async Task Probe(string folder, string version, CancellationToken token)
+    {
+        if (await Smoke(folder, null, token).ConfigureAwait(false) != 0) throw new InvalidDataException("Startup test");
+        if (!KnowsLibraryTest(version)) return;
+        // The new version must also start against a copy of the real library, the exact
+        // data the user will open after activation.
+        string? copy = CopyLibrary();
+        if (copy == null) return;
+        try
+        {
+            int result = await Smoke(folder, copy, token).ConfigureAwait(false);
+            // A library that this version cannot read either must not block the update that may fix it.
+            if (result == UnreadableLibrary && KnowsLibraryTest(ReadVersion(AppContext.BaseDirectory)))
+                result = await Smoke(AppContext.BaseDirectory, copy, token).ConfigureAwait(false) == UnreadableLibrary ? 0 : result;
+            if (result != 0) throw new InvalidDataException("Startup test");
+        }
+        finally
+        {
+            try { Directory.Delete(copy, true); }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+        }
+    }
+
+    static async Task<int> Smoke(string folder, string? journal, CancellationToken token)
+    {
+        var args = journal == null ? (string[])["--smoke-test"] : ["--smoke-test", journal];
+        using var smoke = Run(folder, "Cromaleta.exe", args);
         using var timeout = CancellationTokenSource.CreateLinkedTokenSource(token);
         timeout.CancelAfter(TimeSpan.FromSeconds(45));
         try { await smoke.WaitForExitAsync(timeout.Token).ConfigureAwait(false); }
@@ -181,7 +410,44 @@ public sealed class VersionStore
             if (!smoke.HasExited) { smoke.Kill(); await smoke.WaitForExitAsync().ConfigureAwait(false); }
             throw;
         }
-        if (smoke.ExitCode != 0) throw new InvalidDataException("Startup test");
+        return smoke.ExitCode;
+    }
+
+    // Copy the real journal (library plus history) into a temporary folder. Bounded and
+    // best effort: a locked or unreadable library keeps the empty-journal startup test.
+    static string? CopyLibrary()
+    {
+        DirectoryInfo? target = null;
+        try
+        {
+            string source = Journal.DefaultRoot;
+            if (!Directory.Exists(source)) return null;
+            target = Directory.CreateTempSubdirectory("Cromaleta-library-");
+            int count = 0;
+            long total = 0;
+            // The library decides whether the new version starts. The history only adds a sample.
+            foreach (string file in Directory.EnumerateFiles(source, "*.json").OrderBy(f => Path.GetFileName(f) != "library.json"))
+            {
+                if (count >= 256 || total >= 96L * 1024 * 1024) break;
+                try
+                {
+                    var info = new FileInfo(file);
+                    if (info.Length > 32 * 1024 * 1024 ||
+                        (info.Attributes & (FileAttributes.ReparsePoint | FileAttributes.Offline)) != 0) continue;
+                    File.Copy(file, Path.Combine(target.FullName, info.Name));
+                    count++;
+                    total += info.Length;
+                }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+            }
+            if (count == 0) { target.Delete(); return null; }
+            return target.FullName;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException)
+        {
+            try { target?.Delete(); } catch (IOException) { }
+            return null;
+        }
     }
 
     public Task InstallAsync(ReleaseInfo release, IProgress<double> progress, CancellationToken token)
@@ -197,6 +463,7 @@ public sealed class VersionStore
         var slot = new Slot(Guid.NewGuid(), UpdateChecker.VersionOf(release.Tag).ToString(3), new());
         string folder = DirectoryOf(slot);
         if (Directory.Exists(folder)) throw new IOException("Update collision");
+        Sweep(before);
         Directory.CreateDirectory(folder);
         bool activated = false;
         try
@@ -212,10 +479,10 @@ public sealed class VersionStore
             token.ThrowIfCancellationRequested();
             progress?.Report(.9);
             Validate(slot, true);
-            await Probe(folder, token).ConfigureAwait(false);
+            await Probe(folder, slot.Version, token).ConfigureAwait(false);
             token.ThrowIfCancellationRequested();
             progress?.Report(.98);
-            var after = new State(slot, before.Active);
+            var after = new State(slot, before.Active, Confirmed: false, FirstRun: false);
             Commit(after);
             try
             {
@@ -242,9 +509,10 @@ public sealed class VersionStore
         if (state.Active == null) throw new InvalidOperationException();
         string target = state.Previous != null ? Validate(state.Previous, true) : root;
         // A probe of the root must bypass its redirect while the old pointer is still live.
-        if (state.Previous != null) await Probe(target, token).ConfigureAwait(false);
+        if (state.Previous != null) await Probe(target, state.Previous.Version, token).ConfigureAwait(false);
         token.ThrowIfCancellationRequested();
-        Commit(new(state.Previous, state.Active));
+        // The probe validated the restored version, so it starts confirmed.
+        Commit(new(state.Previous, state.Active, Confirmed: true));
         try { if (restart) Run(target, "Cromaleta.exe", ["--updated"]).Dispose(); }
         catch { Commit(state); throw; }
     }
@@ -276,15 +544,23 @@ public sealed class VersionStore
 
     public void RemoveUpdates()
     {
-        if (!File.Exists(statePath)) return;
+        if (!Directory.Exists(versions)) return;
         using (Gate())
         {
-            var state = Read();
-            if (state.Active != null) Retire(state.Active);
-            if (state.Previous != null) Retire(state.Previous);
-            File.Delete(statePath);
+            try
+            {
+                var state = Read();
+                if (state.Active != null) Retire(state.Active);
+                if (state.Previous != null) Retire(state.Previous);
+            }
+            catch (Exception ex) when (ex is IOException or InvalidDataException or UnauthorizedAccessException or JsonException)
+            {
+                QuarantineState();   // damaged state: set it aside, keep removing the slots
+            }
+            Sweep(new(null, null));
+            foreach (var file in Directory.EnumerateFiles(versions, "active.json*")) File.Delete(file);
         }
-        File.Delete(Path.Combine(versions, ".lock"));
-        if (!Directory.EnumerateFileSystemEntries(versions).Any()) Directory.Delete(versions);
+        if (File.Exists(Path.Combine(versions, ".lock"))) File.Delete(Path.Combine(versions, ".lock"));
+        if (Directory.Exists(versions) && !Directory.EnumerateFileSystemEntries(versions).Any()) Directory.Delete(versions);
     }
 }

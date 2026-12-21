@@ -185,7 +185,7 @@ internal partial class MainWindow
         bottom.Children.Add(destButton);
         var assigned = Body(L("Incluye diseños asignados", "Includes assigned designs"));
         bottom.Children.Add(assigned);
-        var apply = ActionButton("", "\uE73E", () => Apply(false), true, out var applyLabel);
+        var apply = ActionButton("", "\uE73E", () => { if (vm.Checked.Count == 0) PickFolders(); else Apply(false); }, true, out var applyLabel);
         apply.Height = 42;
         refreshDestination = () =>
         {
@@ -196,7 +196,9 @@ internal partial class MainWindow
             destButton.ToolTip = label;
             AutomationProperties.SetName(destButton, label);
             assigned.Visibility = HasAssignments ? Visibility.Visible : Visibility.Collapsed;
-            string action = n == 0 ? L("Aplicar a carpeta", "Apply to folder") : L("Aplicar cambios", "Apply changes");
+            string action = n == 0
+                ? (page == 2 ? L("Elegir carpeta para aplicar", "Choose folder to apply", "选择要应用的文件夹") : L("Aplicar a carpeta", "Apply to folder"))
+                : L("Aplicar cambios", "Apply changes");
             if (AutomationProperties.GetName(apply) != action)
             {
                 applyLabel.Text = action;
@@ -255,7 +257,7 @@ internal partial class MainWindow
             AutomationProperties.SetItemStatus(bg, BgText());
         }
         ApplyStageBg();
-        var szCaption = T($"{size} px", 10.5, "Muted", true);
+        var szCaption = T($"{size} px", 11, "Muted", true);
         var szBtn = B(szCaption, () =>
         {
             stageSizeIdx = (stageSizeIdx + 1) % StageSizes.Length;
@@ -616,7 +618,7 @@ internal partial class MainWindow
             var detailsRow = new Border { Background = hoverBg, CornerRadius = new CornerRadius(4), Padding = new Thickness(8, 5, 8, 5) };
             detailsRow.Child = Split(H(Pic(bmp16, 16), Gap(Txt(folderLabel, 12), 8)), Txt(L("Carpeta de archivos", "File folder"), 11, true));
 
-            var rightCol = Stack(Gap(Txt(L("Lista (24 px)", "List (24 px)"), 10.5, true), 0, 0, 0, 4), listRow, Gap(Txt(L("Detalles (16 px)", "Details (16 px)"), 10.5, true), 0, 2, 0, 4), detailsHeader, detailsRow);
+            var rightCol = Stack(Gap(Txt(L("Lista (24 px)", "List (24 px)"), 11, true), 0, 0, 0, 4), listRow, Gap(Txt(L("Detalles (16 px)", "Details (16 px)"), 11, true), 0, 2, 0, 4), detailsHeader, detailsRow);
             rightCol.MinWidth = 240;
 
             var rowSim = new DockPanel();

@@ -18,7 +18,12 @@ try {
     New-Item $assets -ItemType Directory -Force | Out-Null
 
     foreach ($project in 'Studio.App', 'Studio.Cli') {
-        dotnet publish "src/$project" -c Release -r win-x64 --self-contained true "-p:DebugType=none" "-p:DebugSymbols=false" -o $payload
+        # Same locked pattern as Package.ps1: resolve the exact win-x64 self-contained
+        # graph (forced lock rewrite), publish with restore locked, and let the trailing
+        # restore return the plain locks.
+        dotnet restore "src/$project" -r win-x64 -p:SelfContained=true --force-evaluate
+        if ($LASTEXITCODE) { throw "restore $project" }
+        dotnet publish "src/$project" -c Release -r win-x64 --self-contained true "-p:RestoreLockedMode=true" "-p:DebugType=none" "-p:DebugSymbols=false" -o $payload
         if ($LASTEXITCODE) { throw "publish $project" }
     }
 

@@ -2,6 +2,7 @@ using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
+using Studio.App.Platform;
 using Studio.Core;
 using Studio.Updates;
 using System.IO;
@@ -49,11 +50,14 @@ public partial class App : Application
                 if (store.Forward(e.Args, false) is int status) { Shutdown(status); return; }
             }
             catch { fallback = true; }
-            bool smoke = e.Args is ["--smoke-test"];
+            // The startup probe may point the smoke test at a copied real library.
+            bool smoke = e.Args is ["--smoke-test"] or ["--smoke-test", _];
+            string? smokeJournal = e.Args is ["--smoke-test", var journal] && Path.IsPathRooted(journal) ? journal : null;
             if (smoke) RenderOptions.ProcessRenderMode = System.Windows.Interop.RenderMode.SoftwareOnly;
-            var studio = new Workspace(smoke ? new Journal(Directory.CreateTempSubdirectory("Cromaleta-package-").FullName) : new Journal());
+            var studio = new Workspace(smoke ? new Journal(smokeJournal ?? Directory.CreateTempSubdirectory("Cromaleta-package-").FullName) : new Journal());
             Motion.Mode = studio.Prefs.MotionMode;
             Theme(studio.Prefs.Theme, studio.Prefs.Accent);
+            if (!smoke) SingleInstance.MarkRunning();
             if (!smoke && e.Args is ["--new", var newParent])
             {
                 var creator = new NewFolderWindow(studio, newParent, null, (parent, design) =>
@@ -69,10 +73,11 @@ public partial class App : Application
                 DispatcherUnhandledException += (_, args) =>
                 {
                     studio.Engine.History.Log(args.Exception);
-                    MessageBox.Show(studio.Language.Text(args.Exception.Message), "Cromaleta", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    MessageBox.Show(studio.Language.Friendly(args.Exception), "Cromaleta", MessageBoxButton.OK, MessageBoxImage.Warning);
                     args.Handled = true;
                 };
                 creator.Show();
+                VersionStore.ConfirmStartup();
                 return;
             }
             if (!smoke && e.Args is ["--quick", var quickFolder])
@@ -90,10 +95,19 @@ public partial class App : Application
                 DispatcherUnhandledException += (_, args) =>
                 {
                     studio.Engine.History.Log(args.Exception);
-                    MessageBox.Show(studio.Language.Text(args.Exception.Message), "Cromaleta", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    MessageBox.Show(studio.Language.Friendly(args.Exception), "Cromaleta", MessageBoxButton.OK, MessageBoxImage.Warning);
                     args.Handled = true;
                 };
                 quick.Show();
+                VersionStore.ConfirmStartup();
+                return;
+            }
+            // After an update the previous window is still closing, so give it a moment.
+            if (!smoke && !SingleInstance.Acquire(e.Args is ["--updated"] ? 8000 : 0) &&
+                e.Args is not ["--updated"] && SingleInstance.Forward(e.Args))
+            {
+                VersionStore.ConfirmStartup();
+                Shutdown(0);
                 return;
             }
             var view = new MainWindow(studio);
@@ -101,18 +115,31 @@ public partial class App : Application
             DispatcherUnhandledException += (_, args) =>
             {
                 studio.Engine.History.Log(args.Exception);
-                view.Alert(studio.Language.Text(args.Exception.Message), true);
+                view.Alert(studio.Language.Friendly(args.Exception), true);
                 args.Handled = true;
             };
             if (smoke)
             {
                 view.Left = -3600; view.Top = 30; view.WindowStartupLocation = WindowStartupLocation.Manual;
                 view.ShowInTaskbar = false; view.ShowActivated = false;
-                view.ContentRendered += (_, _) => Shutdown(view.Content != null && view.ActualWidth > 0 ? 0 : 1);
+                view.ContentRendered += (_, _) =>
+                {
+                    bool healthy = view.Content != null && view.ActualWidth > 0;
+                    Shutdown(!healthy ? 1 : smokeJournal != null && studio.RecoveryMessage != null ? VersionStore.UnreadableLibrary : 0);
+                };
                 view.Show();
                 return;
             }
             view.Show();
+            VersionStore.ConfirmStartup();
+            // Folders from later launches arrive on the relay pipe: add them to this
+            // window and bring it to the front.
+            SingleInstance.Serve(folders => Dispatcher.BeginInvoke(() =>
+            {
+                if (folders.Length > 0) view.AddFolders(folders);
+                if (view.WindowState == WindowState.Minimized) view.WindowState = WindowState.Normal;
+                view.Activate();
+            }));
             if (fallback) view.Alert(studio.Tr("No se pudo abrir la actualización. Se inició la versión base.", "Update unavailable. Started the base version."), true);
             if (e.Args is ["--updated"]) view.Alert(studio.Tr("Versión activa · ", "Version active · ") + UpdateChecker.CurrentVersion);
             else if (e.Args.Length > 0) view.AddFolders(e.Args);
@@ -127,7 +154,7 @@ public partial class App : Application
                 }
             });
         }
-        catch (Exception ex) { if (e.Args is not ["--smoke-test"]) MessageBox.Show(ex.Message, "Cromaleta", MessageBoxButton.OK, MessageBoxImage.Error); Shutdown(1); }
+        catch (Exception ex) { if (e.Args is not (["--smoke-test"] or ["--smoke-test", _])) MessageBox.Show(Localization.DefaultFor(System.Globalization.CultureInfo.CurrentUICulture).Friendly(ex), "Cromaleta", MessageBoxButton.OK, MessageBoxImage.Error); Shutdown(1); }
     }
 
     public static bool Dark { get; private set; }

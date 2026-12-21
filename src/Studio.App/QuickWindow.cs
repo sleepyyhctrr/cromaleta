@@ -23,9 +23,14 @@ internal sealed class QuickWindow : Window
     private Design selected;
     private Target? validatedTarget;
     private Image afterPreview = null!;
+    private StackPanel iconsPanel = null!;
+    private UniformGrid grid = null!;
     private TextBlock styleLabel = null!, statusLabel = null!;
     private Button applyButton = null!, undoButton = null!;
-    private bool busy;
+    private bool busy, closed, userPicked;
+    private Design? coverStyle;
+    private BitmapSource? beforeBitmap;
+    private sealed record QuickInfo(BitmapSource? Before, Design? Cover);
 
     private UiLanguage Lang => vm.Language;
     private string L(string es, string en, string? zh = null) => Lang.Tr(es, en, zh);
@@ -65,6 +70,7 @@ internal sealed class QuickWindow : Window
         });
 
         SourceInitialized += (_, _) => WindowFrame.Apply(this, App.Dark);
+        Closed += (_, _) => closed = true;
 
         PreviewKeyDown += (_, e) =>
         {
@@ -74,34 +80,45 @@ internal sealed class QuickWindow : Window
 
         BuildPalette();
         BuildUi(positionAtCursor);
+        Loaded += async (_, _) => await LoadAsync();
     }
+
+    // A favorite is stored with MainWindow.FavKey ("id:" + English for tactile sets,
+    // raw symbol otherwise). Both the library and Quick Paint must use that same key.
+    internal static List<Design> ComposePalette(IEnumerable<Design> presets, IEnumerable<string> favorites,
+        Design? cover, IEnumerable<Design> catalog)
+    {
+        var result = new List<Design>();
+        var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        void Add(Design d)
+        {
+            if (result.Count >= 12) return;
+            string key = $"{d.Name}|{d.Symbol}|{d.Color}|{d.End}|{d.CoverArt}";
+            if (seen.Add(key)) result.Add(d);
+        }
+        if (cover != null) Add(cover);
+        foreach (var preset in presets) Add(preset);
+        var all = catalog as Design[] ?? catalog.ToArray();
+        foreach (string favorite in favorites)
+        {
+            var match = all.FirstOrDefault(d => string.Equals(MainWindow.FavKey(d), favorite, StringComparison.OrdinalIgnoreCase));
+            if (match != null) Add(match);
+        }
+        foreach (var item in all) Add(item);
+        return result;
+    }
+
+    internal IReadOnlyList<Design> Palette => palette;
 
     private void BuildPalette()
     {
         palette.Clear();
-        var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-        void Add(Design d)
-        {
-            if (palette.Count >= 12) return;
-            string key = $"{d.Name}|{d.Symbol}|{d.Color}|{d.End}|{d.CoverArt}";
-            if (seen.Add(key)) palette.Add(d);
-        }
-        var cover = CoverScanner.Detect(folder, Catalog.All[0], true);
-        if (cover != null) Add(cover.Style);
-        foreach (var preset in vm.Prefs.Presets) Add(preset);
-        foreach (var sym in vm.Prefs.Favorites)
-        {
-            var match = Catalog.All.FirstOrDefault(d => d.Symbol == sym);
-            if (match != null) Add(match);
-        }
-        foreach (var item in Catalog.All) Add(item);
-        if (palette.Count > 0) selected = palette[0];
+        palette.AddRange(ComposePalette(vm.Prefs.Presets, vm.Prefs.Favorites, coverStyle, Catalog.All));
+        if (!userPicked && palette.Count > 0) selected = palette[0];
     }
 
     private void BuildUi(bool positionAtCursor)
     {
-        var planned = vm.Engine.Plan([folder], false).FirstOrDefault();
-        validatedTarget = planned is { Error: null } ? planned : null;
         string displayName = Path.GetFileName(Path.TrimEndingDirectorySeparator(folder));
         if (string.IsNullOrWhiteSpace(displayName)) displayName = folder;
 
@@ -116,7 +133,7 @@ internal sealed class QuickWindow : Window
         var body = new StackPanel();
 
         // Header (draggable)
-        var closeBtn = IconButton("\uE8BB", L("Cerrar", "Close"), Close);
+        var closeBtn = IconButton("\uE8BB", L("Cerrar", "Close", "关闭"), Close);
         var titleStack = new StackPanel();
         titleStack.Children.Add(new TextBlock { Text = Lang.Text("Quick Paint"), FontSize = 11, FontWeight = FontWeights.SemiBold, Foreground = C("Accent") });
         titleStack.Children.Add(new TextBlock { Text = displayName, FontSize = 15, FontWeight = FontWeights.SemiBold, Foreground = C("Text"), TextTrimming = TextTrimming.CharacterEllipsis, ToolTip = folder });
@@ -127,28 +144,23 @@ internal sealed class QuickWindow : Window
         head.MouseLeftButtonDown += (_, e) => { if (e.LeftButton == MouseButtonState.Pressed) DragMove(); };
         body.Children.Add(head);
 
-        // Before -> After preview
-        BitmapSource? beforeBmp = null;
-        try { if (Directory.Exists(folder)) beforeBmp = ShellIcon.Read(folder); } catch { }
+        // Before -> After preview (the folder icon arrives asynchronously)
         afterPreview = new Image { Width = 64, Height = 64, Stretch = Stretch.Uniform, Source = Painter.Draw(selected, 160) };
+        iconsPanel = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
+        iconsPanel.Children.Add(afterPreview);
         styleLabel = new TextBlock { Text = Lang.Title(selected), FontSize = 13, FontWeight = FontWeights.SemiBold, Foreground = C("Text"), TextTrimming = TextTrimming.CharacterEllipsis };
         statusLabel = new TextBlock
         {
-            Text = Lang.Error(planned?.Error) ?? (planned?.HasIcon == true ? L("Tiene icono previo · reversible en Historial", "Existing icon · reversible in History") : L("Listo para aplicar", "Ready to apply")),
+            Text = L("Comprobando la carpeta…", "Checking folder…", "正在检查文件夹…"),
             FontSize = 11.5,
-            Foreground = C(planned?.Error != null ? "Danger" : "Muted"),
+            Foreground = C("Muted"),
             TextWrapping = TextWrapping.Wrap
         };
+        AutomationProperties.SetLiveSetting(statusLabel, AutomationLiveSetting.Polite);
+        AutomationProperties.SetName(statusLabel, statusLabel.Text);
         var previewRow = new DockPanel { Margin = new Thickness(0, 12, 0, 12) };
-        var icons = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
-        if (beforeBmp != null)
-        {
-            icons.Children.Add(new Image { Width = 44, Height = 44, Stretch = Stretch.Uniform, Source = beforeBmp, VerticalAlignment = VerticalAlignment.Center });
-            icons.Children.Add(new TextBlock { Text = "\uE72A", FontFamily = UiFonts.Icons, FontSize = 13, Foreground = C("Muted"), Margin = new Thickness(10, 0, 10, 0), VerticalAlignment = VerticalAlignment.Center });
-        }
-        icons.Children.Add(afterPreview);
-        DockPanel.SetDock(icons, Dock.Left);
-        previewRow.Children.Add(icons);
+        DockPanel.SetDock(iconsPanel, Dock.Left);
+        previewRow.Children.Add(iconsPanel);
         var infoStack = new StackPanel { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(12, 0, 0, 0) };
         infoStack.Children.Add(styleLabel);
         infoStack.Children.Add(statusLabel);
@@ -156,7 +168,58 @@ internal sealed class QuickWindow : Window
         body.Children.Add(new Border { Background = C("Canvas"), BorderBrush = C("Line"), BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(10), Padding = new Thickness(12, 8, 12, 8), Margin = new Thickness(0, 12, 0, 12), Child = previewRow });
 
         // Quick 4x3 grid
-        var grid = new UniformGrid { Columns = 4 };
+        grid = new UniformGrid { Columns = 4 };
+        PopulateGrid();
+        body.Children.Add(grid);
+
+        // Footer actions
+        var footer = new DockPanel { Margin = new Thickness(0, 14, 0, 0) };
+        undoButton = new Button
+        {
+            Content = L("Deshacer", "Undo", "撤销"),
+            Background = C("Field"),
+            BorderBrush = C("Line"),
+            Padding = new Thickness(10, 7, 10, 7),
+            Margin = new Thickness(0, 0, 6, 0)
+        };
+        undoButton.Click += (_, _) => UndoLatest();
+        RefreshUndoState();
+
+        var studioBtn = new Button
+        {
+            Content = L("Estudio", "Studio", "设计工作室"),
+            Background = C("Field"),
+            BorderBrush = C("Line"),
+            Padding = new Thickness(10, 7, 10, 7)
+        };
+        studioBtn.Click += (_, _) => { openStudio?.Invoke(folder); Close(); };
+
+        applyButton = new Button
+        {
+            Content = L("Aplicar", "Apply", "应用"),
+            Background = C("CtaBg"),
+            Foreground = C("CtaFg"),
+            FontWeight = FontWeights.SemiBold,
+            Padding = new Thickness(16, 7, 16, 7),
+            IsEnabled = false
+        };
+        applyButton.Click += (_, _) => ApplyNow();
+
+        var leftActions = new StackPanel { Orientation = Orientation.Horizontal };
+        leftActions.Children.Add(undoButton);
+        if (openStudio != null) leftActions.Children.Add(studioBtn);
+        DockPanel.SetDock(applyButton, Dock.Right);
+        footer.Children.Add(applyButton);
+        footer.Children.Add(leftActions);
+        body.Children.Add(footer);
+
+        WindowFrame.FitPopup(this, root, body, positionAtCursor, 44);
+        Select(selected);
+    }
+
+    private void PopulateGrid()
+    {
+        grid.Children.Clear();
         tileButtons.Clear();
         foreach (var d in palette)
         {
@@ -183,55 +246,88 @@ internal sealed class QuickWindow : Window
                 ToolTip = Lang.Title(d)
             };
             AutomationProperties.SetName(btn, Lang.Title(d));
-            btn.Click += (_, _) => Select(d);
+            btn.Click += (_, _) => { userPicked = true; Select(d); };
             tileButtons[d] = btn;
             grid.Children.Add(btn);
         }
-        body.Children.Add(grid);
+        UpdateTileStates();
+    }
 
-        // Footer actions
-        var footer = new DockPanel { Margin = new Thickness(0, 14, 0, 0) };
-        undoButton = new Button
+    private async Task LoadAsync()
+    {
+        if (closed) return;
+        var plan = Task.Run(() => vm.Engine.Plan([folder], false).FirstOrDefault());
+        // Shell icons and cover decoding need STA; both results are frozen or plain data.
+        var visual = RunSta<QuickInfo>(() =>
         {
-            Content = L("Deshacer", "Undo"),
-            Background = C("Field"),
-            BorderBrush = C("Line"),
-            Padding = new Thickness(10, 7, 10, 7),
-            Margin = new Thickness(0, 0, 6, 0)
-        };
-        undoButton.Click += (_, _) => UndoLatest();
-        RefreshUndoState();
-
-        var studioBtn = new Button
+            BitmapSource? before = null;
+            try { if (Directory.Exists(folder)) before = ShellIcon.Read(folder); } catch { }
+            var cover = CoverScanner.Detect(folder, Catalog.All[0], true);
+            return new QuickInfo(before, cover?.Style);
+        });
+        try
         {
-            Content = L("Estudio", "Studio"),
-            Background = C("Field"),
-            BorderBrush = C("Line"),
-            Padding = new Thickness(10, 7, 10, 7)
-        };
-        studioBtn.Click += (_, _) => { openStudio?.Invoke(folder); Close(); };
-
-        applyButton = new Button
+            var planned = await plan;
+            var info = await visual;
+            if (closed) return;
+            validatedTarget = planned is { Error: null } ? planned : null;
+            beforeBitmap = info.Before;
+            if (beforeBitmap != null) InsertBeforeIcon(beforeBitmap);
+            if (info.Cover != null)
+            {
+                coverStyle = info.Cover;
+                BuildPalette();
+                PopulateGrid();
+                if (!userPicked && palette.Count > 0) Select(palette[0]);
+            }
+            string status = Lang.Error(planned?.Error) ?? (planned?.FromInternet == true
+                ? L("Tiene ajustes descargados de Internet que Windows ignora. Al aplicar se sustituyen por un archivo limpio. Puedes deshacerlo.", "Has settings from the Internet that Windows ignores. Applying replaces them with a clean file. You can undo it.", "包含 Windows 会忽略的网络下载设置。应用时会替换为干净的文件，并可撤销。")
+                : planned?.HasIcon == true
+                ? L("Tiene icono previo · reversible en Historial", "Existing icon · reversible in History", "已有图标 · 可在历史记录中恢复")
+                : L("Listo para aplicar", "Ready to apply", "可以应用"));
+            SetStatus(status, planned?.Error != null ? "Danger" : "Muted");
+            applyButton.IsEnabled = validatedTarget != null && !busy;
+            RefreshUndoState();
+        }
+        catch (Exception ex)
         {
-            Content = L("Aplicar", "Apply"),
-            Background = C("CtaBg"),
-            Foreground = C("CtaFg"),
-            FontWeight = FontWeights.SemiBold,
-            Padding = new Thickness(16, 7, 16, 7),
-            IsEnabled = validatedTarget != null
-        };
-        applyButton.Click += (_, _) => ApplyNow();
+            if (closed) return;
+            vm.Engine.History.Log(ex);
+            validatedTarget = null;
+            SetStatus(Lang.Friendly(ex), "Danger");
+            applyButton.IsEnabled = false;
+        }
+    }
 
-        var leftActions = new StackPanel { Orientation = Orientation.Horizontal };
-        leftActions.Children.Add(undoButton);
-        if (openStudio != null) leftActions.Children.Add(studioBtn);
-        DockPanel.SetDock(applyButton, Dock.Right);
-        footer.Children.Add(applyButton);
-        footer.Children.Add(leftActions);
-        body.Children.Add(footer);
+    private void InsertBeforeIcon(BitmapSource before)
+    {
+        if (iconsPanel.Children.Count > 1) return;
+        var icon = new Image { Width = 44, Height = 44, Stretch = Stretch.Uniform, Source = before, VerticalAlignment = VerticalAlignment.Center };
+        var arrow = new TextBlock { Text = "\uE72A", FontFamily = UiFonts.Icons, FontSize = 13, Foreground = C("Muted"), Margin = new Thickness(10, 0, 10, 0), VerticalAlignment = VerticalAlignment.Center };
+        iconsPanel.Children.Insert(0, arrow);
+        iconsPanel.Children.Insert(0, icon);
+    }
 
-        WindowFrame.FitPopup(this, root, body, positionAtCursor, 44);
-        Select(selected);
+    private static Task<T> RunSta<T>(Func<T> work)
+    {
+        var completion = new TaskCompletionSource<T>(TaskCreationOptions.RunContinuationsAsynchronously);
+        var thread = new Thread(() =>
+        {
+            try { completion.SetResult(work()); }
+            catch (Exception ex) { completion.SetException(ex); }
+        });
+        thread.SetApartmentState(ApartmentState.STA);
+        thread.IsBackground = true;
+        thread.Start();
+        return completion.Task;
+    }
+
+    private void SetStatus(string text, string color)
+    {
+        statusLabel.Text = text;
+        statusLabel.Foreground = C(color);
+        AutomationProperties.SetName(statusLabel, text);
+        Appearance.Announce(statusLabel, color == "Danger");
     }
 
     private Button IconButton(string glyph, string tip, Action click)
@@ -252,20 +348,24 @@ internal sealed class QuickWindow : Window
         afterPreview.Source = Painter.Draw(d, 160);
         if (afterPreview.IsLoaded) Motion.Select(afterPreview);
         styleLabel.Text = Lang.Title(d);
+        UpdateTileStates();
+    }
+
+    private void UpdateTileStates()
+    {
         foreach (var (item, btn) in tileButtons)
         {
-            bool on = item == d;
+            bool on = item == selected;
             btn.BorderBrush = C(on ? "Accent" : "Line");
             btn.Background = C(on ? "Tint" : "Card");
         }
     }
 
-    private Entry? LatestEntry() => vm.Engine.History.List()
-        .FirstOrDefault(e => e.State != Phase.Restored && e.Folder.Equals(validatedTarget?.Folder ?? folder, StringComparison.OrdinalIgnoreCase));
+    private Entry? LatestEntry() => vm.Engine.Changes(validatedTarget?.Folder ?? folder).FirstOrDefault();
 
     private void RefreshUndoState()
     {
-        var latest = LatestEntry();
+        var latest = validatedTarget != null ? LatestEntry() : null;
         undoButton.Visibility = latest != null ? Visibility.Visible : Visibility.Collapsed;
         undoButton.IsEnabled = latest != null && !busy;
     }
@@ -275,29 +375,32 @@ internal sealed class QuickWindow : Window
         if (busy || validatedTarget == null) return;
         busy = true;
         applyButton.IsEnabled = false;
-        statusLabel.Foreground = C("Muted");
-        statusLabel.Text = L("Aplicando…", "Applying…");
+        SetStatus(L("Aplicando…", "Applying…", "正在应用…"), "Muted");
         try
         {
             var design = selected;
             var icon = Painter.Ico(design);
             var target = validatedTarget;
-            await Task.Run(() => vm.Engine.Apply(new Job(target.Folder, Lang.Title(design), icon, target.Revision, Symbol: design.Positions[0].Visible ? design.Symbol : "")));
-            validatedTarget = vm.Engine.Plan([folder], false).FirstOrDefault(t => t.Error == null);
-            statusLabel.Foreground = C("Good");
-            statusLabel.Text = L("Aplicado · guardado en Historial", "Applied · saved in History");
+            await Task.Run(() => vm.Engine.Apply(new Job(target.Folder, Lang.Title(design), icon, target.Revision, Symbol: design.Positions[0].Visible ? design.Symbol : "", ReplaceUntrusted: target.FromInternet)));
+            var next = await Task.Run(() => vm.Engine.Plan([folder], false).FirstOrDefault(t => t.Error == null));
+            if (closed) return;
+            validatedTarget = next;
+            SetStatus(L("Aplicado · guardado en Historial", "Applied · saved in History", "已应用 · 已保存到历史记录"), "Good");
         }
         catch (Exception ex)
         {
             vm.Engine.History.Log(ex);
-            statusLabel.Foreground = C("Danger");
-            statusLabel.Text = Lang.Text(ex.Message);
+            if (closed) return;
+            SetStatus(Lang.Friendly(ex), "Danger");
         }
         finally
         {
-            busy = false;
-            applyButton.IsEnabled = validatedTarget != null;
-            RefreshUndoState();
+            if (!closed)
+            {
+                busy = false;
+                applyButton.IsEnabled = validatedTarget != null;
+                RefreshUndoState();
+            }
         }
     }
 
@@ -308,26 +411,29 @@ internal sealed class QuickWindow : Window
         busy = true;
         applyButton.IsEnabled = false;
         undoButton.IsEnabled = false;
-        statusLabel.Foreground = C("Muted");
-        statusLabel.Text = L("Restaurando…", "Restoring…");
+        SetStatus(L("Restaurando…", "Restoring…", "正在恢复…"), "Muted");
         try
         {
             await Task.Run(() => vm.Engine.Undo(latest.Id));
-            validatedTarget = vm.Engine.Plan([folder], false).FirstOrDefault(t => t.Error == null);
-            statusLabel.Foreground = C("Good");
-            statusLabel.Text = L("Restaurado al estado anterior", "Restored to previous state");
+            var next = await Task.Run(() => vm.Engine.Plan([folder], false).FirstOrDefault(t => t.Error == null));
+            if (closed) return;
+            validatedTarget = next;
+            SetStatus(L("Restaurado al estado anterior", "Restored to previous state", "已恢复到之前的状态"), "Good");
         }
         catch (Exception ex)
         {
             vm.Engine.History.Log(ex);
-            statusLabel.Foreground = C("Danger");
-            statusLabel.Text = Lang.Text(ex.Message);
+            if (closed) return;
+            SetStatus(Lang.Friendly(ex), "Danger");
         }
         finally
         {
-            busy = false;
-            applyButton.IsEnabled = validatedTarget != null;
-            RefreshUndoState();
+            if (!closed)
+            {
+                busy = false;
+                applyButton.IsEnabled = validatedTarget != null;
+                RefreshUndoState();
+            }
         }
     }
 }

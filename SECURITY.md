@@ -1,14 +1,18 @@
 # Security and recovery
 
-**Cromaleta 1.1.x** is an open-source release for Windows 10 x64 (1809 or later) and Windows 11 x64. The direct GitHub packages (installer and portable ZIP) are **unsigned**. The Microsoft Store edition is a separate MSIX package signed and distributed by Microsoft; its public listing may lag behind the latest GitHub release until Store certification completes. Report a suspected vulnerability through private vulnerability reporting on the hosting repository once enabled, or contact the maintainer directly. Never include a real backup, journal, local path, access token, personal screenshot or account name in a public issue.
+**Cromaleta 1.3.x** is an open-source release for Windows 10 x64 (1809 or later) and Windows 11 x64. The direct GitHub packages (installer and portable ZIP) are **unsigned**. The Microsoft Store edition is a separate MSIX package signed and distributed by Microsoft; its public listing may lag behind the latest GitHub release until Store certification completes. Report a suspected vulnerability through private vulnerability reporting on the hosting repository once enabled, or contact the maintainer directly. Never include a real backup, journal, local path, access token, personal screenshot or account name in a public issue.
 
 ## Recovery
 
 1. Stop other writers. Keep the affected folder and all of its hidden files in place. Copy the local state folder, available from Settings, to a private location before attempting repairs.
 2. Open History. Undo the latest change to that folder first. An interrupted entry can be retried. The CLI accepts `cromactl undo <guid> --yes`. Both surfaces verify the directory identity and content before modifying files.
-3. If History flags an entry as **«Carpeta movida · restaurar a mano» / "Folder moved · restore manually"** (the original path is gone, the volume differs or another folder now occupies the path), restore the original folder to its recorded path while retaining its file identity. Automatic Undo refuses at that point and never writes into a different replacement folder. Return the original folder to its path to unlock exact restoration.
-4. If an external application changed `desktop.ini`, or an icon hash differs, leave both versions intact. Compare the backup with the current INI privately. Never replace a newer file blindly. A moved folder must return to the original path and retain its file identity for automatic recovery.
-5. Backups exported from Settings contain local state JSON and full paths. They are unencrypted. After losing a profile, close the app, extract only your own backup to a fresh directory, verify its contents and copy missing records to the local state directory. Preserve any newer records. Icons themselves remain inside target folders.
+3. History follows a folder that was renamed or moved on the same volume, using its file identity. If it shows **«Carpeta no encontrada» / "Folder not found"**, the folder was deleted or its drive is not connected. Undo never writes into a different folder that now occupies the path.
+4. If an external application changed `desktop.ini`, or an icon hash differs, leave both versions intact. Compare the backup with the current INI privately. Never replace a newer file blindly.
+5. Backups exported from Settings contain local state JSON, replaced icons and full paths. They are unencrypted. Use **Restore backup** in Settings to add the missing records. Existing records are never replaced and no folder is changed. Only restore your own backups. Icons themselves remain inside target folders.
+
+## Files from the Internet
+
+A `desktop.ini` that carries the Mark of the Web can point to remote or executable content. Cromaleta never clears that mark on the original content. After you confirm the change in the review, it writes a new file that contains only the local icon, and keeps the original bytes and mark in the history for Undo.
 
 ## Boundaries
 

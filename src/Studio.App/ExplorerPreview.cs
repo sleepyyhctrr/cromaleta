@@ -99,7 +99,7 @@ internal partial class MainWindow
         body.Children.Add(Gap(preview, 0, 14));
         body.Children.Add(Gap(T(L("Resoluciones del archivo ICO", "ICO resolutions"), 12, "Muted", true), 0, 18));
         var samples = H();
-        foreach (int px in new[] { 16, 24, 32, 48, 64, 128, 256 })
+        foreach (int px in new[] { 16, 20, 24, 32, 40, 48, 64, 96, 128 })
         {
             var label = T($"{px} px", 11.5, "Muted");
             label.TextAlignment = TextAlignment.Center;

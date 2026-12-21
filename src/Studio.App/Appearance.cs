@@ -1,4 +1,6 @@
 using System.Windows;
+using System.Windows.Automation;
+using System.Windows.Automation.Peers;
 using System.Windows.Controls;
 using System.Windows.Media;
 using Studio.App.Platform;
@@ -44,8 +46,14 @@ internal static class Appearance
     ];
     public static int NormalizeAccent(int id) => id >= 0 && id < Accents.Count ? id : 0;
 
-    public static ResourceDictionary Resources(int resolved, int accentIndex)
+    // High contrast follows the Windows theme strictly: no decorative tint from the
+    // selected theme or accent, and it never touches the saved preferences.
+    public static ResourceDictionary Resources(int resolved, int accentIndex) =>
+        Resources(resolved, accentIndex, SystemParameters.HighContrast);
+
+    public static ResourceDictionary Resources(int resolved, int accentIndex, bool highContrast)
     {
+        if (highContrast) return HighContrastResources();
         var surface = SurfaceFor(resolved);
         bool dark = resolved is 1 or 4 or 5;
         var accent = ColorsEx.Parse(Accents[NormalizeAccent(accentIndex)].Hex(dark));
@@ -71,6 +79,58 @@ internal static class Appearance
             ["Danger"] = Paint(dark ? "#FF9A9E" : "#B82944"),
             ["Good"] = Paint(dark ? "#62DFB4" : "#08694B")
         };
+    }
+
+    static ResourceDictionary HighContrastResources()
+    {
+        Brush window = Painter.Solid(SystemColors.WindowColor);
+        Brush windowText = Painter.Solid(SystemColors.WindowTextColor);
+        Brush highlight = Painter.Solid(SystemColors.HighlightColor);
+        Brush highlightText = Painter.Solid(SystemColors.HighlightTextColor);
+        Brush gray = Painter.Solid(SystemColors.GrayTextColor);
+        Brush control = Painter.Solid(SystemColors.ControlColor);
+        Brush controlText = Painter.Solid(SystemColors.ControlTextColor);
+        return new ResourceDictionary
+        {
+            ["IconTypeface"] = UiFonts.Icons,
+            ["Canvas"] = window, ["Panel"] = window, ["Rail"] = control,
+            ["Card"] = window, ["Field"] = control, ["Line"] = controlText,
+            ["Text"] = windowText, ["Muted"] = gray, ["Quiet"] = gray, ["Grid"] = gray,
+            ["Accent"] = highlight, ["CtaBg"] = highlight, ["CtaFg"] = highlightText,
+            ["Tint"] = control, ["ActivePill"] = control, ["Track"] = control,
+            ["Hover"] = control,
+            ["Danger"] = windowText, ["Good"] = windowText
+        };
+    }
+
+    internal static bool IsHighContrast => SystemParameters.HighContrast;
+    static bool highContrastApplied = SystemParameters.HighContrast;
+
+    // Re-reads the Windows contrast state at runtime. App.Theme rebuilds the merged
+    // dictionary from Appearance.Resources; returns true when the palette changed.
+    public static bool SyncHighContrast()
+    {
+        bool active = SystemParameters.HighContrast;
+        if (active == highContrastApplied) return false;
+        highContrastApplied = active;
+        App.Theme(App.CurrentTheme);
+        return true;
+    }
+
+    // Screen-reader live announcements (toasts and status labels).
+    public static void Announce(FrameworkElement element, bool assertive = false)
+    {
+        AutomationProperties.SetLiveSetting(element, assertive ? AutomationLiveSetting.Assertive : AutomationLiveSetting.Polite);
+        void Raise()
+        {
+            var peer = UIElementAutomationPeer.FromElement(element) as FrameworkElementAutomationPeer
+                ?? new FrameworkElementAutomationPeer(element);
+            peer.RaiseAutomationEvent(AutomationEvents.LiveRegionChanged);
+        }
+        if (element.IsLoaded) { Raise(); return; }
+        RoutedEventHandler? onLoaded = null;
+        onLoaded = (_, _) => { element.Loaded -= onLoaded; Raise(); };
+        element.Loaded += onLoaded;
     }
 
     public static void LightPreview(Border preview, Color color, bool enabled)

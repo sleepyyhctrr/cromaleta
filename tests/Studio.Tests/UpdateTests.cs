@@ -128,4 +128,114 @@ public sealed class UpdateTests
             root.Delete();
         }
     }
+
+    [Fact]
+    public void ShippedKeyStaysEmptyUntilTheOwnerOptsIn()
+    {
+        // The repository ships without a key: releases keep working unsigned until the
+        // owner pastes one, and then the signature becomes mandatory.
+        Assert.Equal("", ReleaseSigning.PublicKeyPem);
+        Assert.False(ReleaseSigning.Required);
+    }
+
+    static string EphemeralKey(out ECDsa signer)
+    {
+        signer = ECDsa.Create(ECCurve.NamedCurves.nistP256);
+        return "-----BEGIN PUBLIC KEY-----\n" +
+            Convert.ToBase64String(signer.ExportSubjectPublicKeyInfo(), Base64FormattingOptions.InsertLineBreaks) +
+            "\n-----END PUBLIC KEY-----";
+    }
+
+    static byte[] Sums(string digest, string name) =>
+        Encoding.ASCII.GetBytes($"{digest.ToLowerInvariant()}  {name}\n");
+
+    [Fact]
+    public void EphemeralSignatureVerifiesAndTamperingDoesNot()
+    {
+        string pem = EphemeralKey(out var signer);
+        using (signer)
+        {
+            byte[] sums = Sums(new string('a', 64), "Cromaleta-1.2.3-win-x64-Portable.zip");
+            byte[] signature = signer.SignData(sums, HashAlgorithmName.SHA256);
+            Assert.True(ReleaseSigning.Verify(sums, signature, pem));
+            Assert.True(ReleaseSigning.SumsCover(sums, "Cromaleta-1.2.3-win-x64-Portable.zip", new string('A', 64)));
+            byte[] broken = (byte[])signature.Clone();
+            broken[0] ^= 1;
+            Assert.False(ReleaseSigning.Verify(sums, broken, pem));
+            string otherPem = EphemeralKey(out var other);
+            using (other) Assert.False(ReleaseSigning.Verify(sums, signature, otherPem));
+        }
+    }
+
+    [Fact]
+    public async Task SignedDownloadAcceptsAManifestThatCoversThePackage()
+    {
+        byte[] bytes = [1, 2, 3, 4, 5];
+        string json = Release(bytes);
+        string digest = Convert.ToHexString(SHA256.HashData(bytes));
+        byte[] sums = Sums(digest, "Cromaleta-1.2.3-win-x64-Portable.zip");
+        string pem = EphemeralKey(out var signer);
+        using (signer)
+        {
+            byte[] signature = signer.SignData(sums, HashAlgorithmName.SHA256);
+            using var client = new HttpClient(new SignedFeed(json, bytes, sums, signature));
+            var checker = new UpdateChecker(client) { SigningKey = pem };
+            var token = TestContext.Current.CancellationToken;
+            var info = await checker.CheckAsync(token);
+            using var output = new MemoryStream();
+            await checker.Download(info, output, null, token);
+            Assert.Equal(bytes, output.ToArray());
+        }
+    }
+
+    [Theory]
+    [InlineData(true, false, true)]    // no signature at all
+    [InlineData(false, true, true)]    // signature over different bytes
+    [InlineData(true, true, false)]    // manifest covers another digest
+    public async Task UnsignedOrMismatchedReleasesAreRejected(bool serveSig, bool validSig, bool coverDigest)
+    {
+        byte[] bytes = [1, 2, 3, 4, 5];
+        string json = Release(bytes);
+        string digest = Convert.ToHexString(SHA256.HashData(bytes));
+        byte[] sums = Sums(coverDigest ? digest : new string('b', 64), "Cromaleta-1.2.3-win-x64-Portable.zip");
+        string pem = EphemeralKey(out var signer);
+        byte[] signature;
+        using (signer)
+            signature = signer.SignData(validSig ? sums : Sums(new string('c', 64), "other.zip"), HashAlgorithmName.SHA256);
+        using var client = new HttpClient(new SignedFeed(json, bytes, sums, serveSig ? signature : null));
+        var checker = new UpdateChecker(client) { SigningKey = pem };
+        var info = await checker.CheckAsync(TestContext.Current.CancellationToken);
+        await Assert.ThrowsAsync<InvalidDataException>(
+            () => checker.Download(info, Stream.Null, null, TestContext.Current.CancellationToken));
+    }
+
+    // Serves the release metadata, the package, and the signed manifest like the real
+    // release download, with one optional redirect per asset.
+    sealed class SignedFeed(string json, byte[] bytes, byte[] sums, byte[]? signature) : HttpMessageHandler
+    {
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken token)
+        {
+            token.ThrowIfCancellationRequested();
+            string path = request.RequestUri!.AbsolutePath;
+            HttpResponseMessage response = path switch
+            {
+                "/repos/sleepyyhctrr/cromaleta/releases/latest" =>
+                    new(HttpStatusCode.OK) { Content = new StringContent(json) },
+                not null when path.EndsWith("/SHA256SUMS.txt", StringComparison.Ordinal) =>
+                    new(HttpStatusCode.Found) { Headers = { Location = new("https://release-assets.githubusercontent.com/sums") } },
+                not null when path.EndsWith("/SHA256SUMS.txt.sig", StringComparison.Ordinal) =>
+                    new(HttpStatusCode.Found)
+                    {
+                        Headers = { Location = new(signature == null ? "https://release-assets.githubusercontent.com/missing" : "https://release-assets.githubusercontent.com/sig") }
+                    },
+                "/sleepyyhctrr/cromaleta/releases/download/v1.2.3/Cromaleta-1.2.3-win-x64-Portable.zip" =>
+                    new(HttpStatusCode.Found) { Headers = { Location = new("https://release-assets.githubusercontent.com/package") } },
+                "/sums" => new(HttpStatusCode.OK) { Content = new ByteArrayContent(sums) },
+                "/sig" => new(HttpStatusCode.OK) { Content = new ByteArrayContent(signature!) },
+                "/package" => new(HttpStatusCode.OK) { Content = new ByteArrayContent(bytes) },
+                _ => new(HttpStatusCode.NotFound)
+            };
+            return Task.FromResult(response);
+        }
+    }
 }

@@ -10,7 +10,7 @@ namespace Studio.Art;
 
 public static class Painter
 {
-    public static ReadOnlySpan<int> Sizes => [16, 24, 32, 48, 64, 128, 256];
+    public static ReadOnlySpan<int> Sizes => [16, 20, 24, 28, 32, 40, 48, 60, 64, 72, 96, 128, 256];
     private static readonly Rect FullRect = new(0, 0, 256, 256);
     private static readonly Typeface LabelTypeface = new(new FontFamily("Segoe UI, Segoe UI Emoji"), FontStyles.Normal, FontWeights.SemiBold, FontStretches.Normal);
     private static readonly Pen BadgePen = Freeze(new Pen(Brushes.White, 5));
@@ -31,7 +31,7 @@ public static class Painter
     };
     private static readonly ScaleTransform Expand = Freeze(new ScaleTransform(1.035, 1.082, 128, 128));
     private static readonly TranslateTransform GlyphCenter = Freeze(new TranslateTransform(-12, -12));
-    private static readonly Dictionary<int, ScaleTransform> SizeScales = new[] { 16, 24, 32, 48, 64, 96, 128, 160, 256, 512 }
+    private static readonly Dictionary<int, ScaleTransform> SizeScales = new[] { 16, 20, 24, 28, 32, 40, 48, 60, 64, 72, 96, 128, 160, 256, 512 }
         .ToDictionary(s => s, s => Freeze(new ScaleTransform(s / 256d, s / 256d)));
     private static readonly Geometry DefaultBack = BuildBack(0);
     private static readonly Geometry DefaultNativeBack = NativeBack(0);
@@ -209,7 +209,7 @@ public static class Painter
             appearance = d with
             {
                 Name = "", English = "", Collection = "", Image = null,
-                Order = [], Positions = [], Stamps = [], Stickers = [], PositionLocks = 0,
+                Order = [], Positions = [], Stamps = [], Stickers = [], PositionLocks = 0, Unknown = null,
                 Front = d.Front with { Corners = null }, Rear = d.Rear with { Corners = null }
             };
             image = d.Image == null ? null : Images.GetValue(d.Image, static _ => new object());
@@ -275,7 +275,7 @@ public static class Painter
         var sizes = Sizes;
         var frames = new byte[sizes.Length][];
         int total = 6 + 16 * sizes.Length;
-        // Build one shared vector DrawingGroup for sizes >= 48 (48, 64, 128, 256) to avoid 4x geometry/brush rebuilds.
+        // Build one shared vector DrawingGroup for sizes >= 48 to avoid repeating the geometry/brush rebuilds.
         var largeGroup = BuildVectorGroup(design, 256);
         for (int i = 0; i < sizes.Length; ++i)
         {
@@ -385,7 +385,7 @@ public static class Painter
             var ink = ColorsEx.Parse(layer == Layer.Symbol ? d.SymbolInk ?? d.Ink : d.Ink);
             if (layer == Layer.Symbol && d.Effect != Embellish.Cutout)
             {
-                double f = size <= 24 ? 5.55 : size == 32 ? 4.8 : 4;
+                double f = GlyphScale(size);
                 if (size <= 32 && d.GlyphStyle == GlyphStyle.Adaptive)
                 {
                     var surface = ColorsEx.Parse(d.Color);
@@ -428,6 +428,8 @@ public static class Painter
         if (d.Opacity < 1) dc.Pop();
     }
 
+    private static double GlyphScale(int size) => size <= 24 ? 5.55 : size <= 32 ? 4.8 : 4;
+
     private static void DrawStickers(DrawingContext dc, Sticker[] stickers, int size)
     {
         foreach (var sticker in stickers)
@@ -438,7 +440,7 @@ public static class Painter
             dc.PushTransform(new TranslateTransform(p.X + 128, p.Y + 151));
             dc.PushTransform(new RotateTransform(p.Angle == 0 ? -6 : p.Angle));
             dc.PushTransform(new ScaleTransform(p.Scale, p.Scale));
-            Glyph(dc, sticker.Symbol, Solid(ColorsEx.Parse(sticker.Ink)), size <= 24 ? 5.55 : size == 32 ? 4.8 : 4, size, GlyphStyle.Sticker, true);
+            Glyph(dc, sticker.Symbol, Solid(ColorsEx.Parse(sticker.Ink)), GlyphScale(size), size, GlyphStyle.Sticker, true);
             dc.Pop();
             dc.Pop();
             dc.Pop();
@@ -675,5 +677,16 @@ public static class Painter
         if (isV2) TactileV2.DrawFrontOverlay(dc, d, a, b, dark, light, size);
         else if (isTactile) TactileModels.DrawFrontOverlay(dc, d, a, b, dark, light, size);
         else if (isCraft) CraftModels.DrawFrontOverlay(dc, d, a, b, dark, light, size);
+
+        // A pale folder disappears on Explorer's white background. Give it one device pixel of outline
+        // where the shadow and the drawn edge are too thin to separate it.
+        double paleness = (Luma(a) + Luma(b)) / 2;
+        if (size <= 48 && paleness > 200)
+        {
+            var edge = Freeze(new Pen(Solid(ColorsEx.Mix(b, Color.FromRgb(38, 42, 64), .62), size <= 24 ? .95 : .8), 256d / size)
+                { LineJoin = PenLineJoin.Round });
+            dc.DrawGeometry(null, edge, Geometry.Combine(back, front, GeometryCombineMode.Union, null));
+        }
     }
+    private static double Luma(Color c) => .299 * c.R + .587 * c.G + .114 * c.B;
 }

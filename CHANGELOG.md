@@ -1,5 +1,40 @@
 # Changelog
 
+## 1.3.0 · The Trust Update · 2026-12-21
+
+### Folders and history
+
+- Fixed Cromaleta reporting success for icons that Windows then ignored. Since the [June 2026 update](https://support.microsoft.com/en-us/topic/custom-folder-icons-or-localized-folder-names-might-not-appear-after-installing-the-june-2026-windows-security-update-f105e47a-3bfb-4e64-b757-767cfcdce07a), Windows skips a `desktop.ini` that came from the Internet. The review now marks those folders and replaces the file with a clean one. Undo brings the original back.
+- Undo keeps working after you rename or move a folder, or its parent, within the same drive.
+- Folder dates are preserved. Undo restores the exact date.
+- Added **Use the standard Windows icon** for any folder, including copies and folders styled by another program.
+- Added **Back to original** to undo every change to a folder at once. Restyling no longer leaves old icons inside the folder.
+- Added **Restore backup**. It adds missing history and library items without replacing anything.
+- The Microsoft Store edition keeps its history in `%USERPROFILE%\.cromaleta`, so it survives uninstalling the app. Existing history is copied on first start.
+- **Include subfolders** skips hidden folders, tool folders that start with a dot, `node_modules`, `bower_components`, `__pycache__` and Python environments. You can still choose one by hand.
+- Folders whose `desktop.ini` uses the system's older text encoding can be styled.
+- Several windows or scripts can apply designs at the same time without failing.
+
+### Icons and interface
+
+- Icons include 13 sizes, up from 7, to match Explorer at 100, 125, 150, 175 and 200 % scaling.
+- Pale folders get a thin outline at small sizes, so they stay visible on a white background. Cutouts, Home, Personal, Rain and Day Calendar have new colors that are easier to tell apart.
+- After applying, you see what Windows shows before and after, with a button to open the folder in Explorer.
+- History and folder checks no longer block the window.
+- Library settings from newer versions are preserved, and a copy is kept before the first save by a different version.
+- Quick Paint opens at once and includes every favorite. New folder no longer checks the disk on each key.
+- Errors explain what happened and what to do in your language. Cromaleta follows the Windows high contrast colors, and notices reach screen readers.
+- Opening several folders from Explorer brings them to one window.
+
+### Installer, updates and command line
+
+- Uninstalling removes the Explorer menu completely. A menu left by an earlier uninstall or a moved portable copy can be repaired or removed in Settings.
+- The installer and uninstaller stop before changing anything if Cromaleta is open. An interrupted uninstall can be repaired by installing again.
+- Extracting a newer portable ZIP over an older one now starts the newer version. Damaged update files no longer block the app or `cromactl`.
+- An update is tested with a copy of your library before it is activated. If it does not start, the next launch returns to the previous version. Unused copies are removed.
+- `cromactl` adds `--json`, `--dry-run`, `-h` and `--replace-untrusted`, and rejects unknown options. `undo` without `--yes` shows a preview.
+- The updater can require a release signature that does not depend on GitHub. It is off until the project publishes its key.
+
 ## 1.2.0 · The Design Update · 2026-12-21
 
 - New profiles open on Home in Atelier with an AMOLED canvas and a red accent. Existing profiles can try Atelier or keep their layout. Closing the invitation postpones the choice. Switch among Atelier, Obsidian, Orbit and Classic in Settings.

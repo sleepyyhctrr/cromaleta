@@ -1,6 +1,6 @@
 # Mantenimiento de Cromaleta
 
-Con la versión 1.1.0, la prioridad pasa a ser la estabilidad. Las próximas versiones se centrarán en corregir errores y vulnerabilidades. No hay nuevas funciones programadas.
+La prioridad es la estabilidad. La 1.3.0, The Trust Update, corrige los fallos encontrados en la auditoría del 21-12-2026. No hay nuevas funciones programadas.
 
 ## Qué vamos a cuidar
 

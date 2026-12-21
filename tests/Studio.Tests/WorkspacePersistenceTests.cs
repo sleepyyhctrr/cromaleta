@@ -171,4 +171,39 @@ public sealed class WorkspacePersistenceTests : IDisposable
         Assert.Equal("music", Assert.Single(reopened.Prefs.Rules).Value);
         Assert.Empty(reopened.Prefs.Presets);
     }
+
+    [Fact]
+    public void NewerSettingsAndAnEarlierCopySurviveSaving()
+    {
+        var journal = new Journal(Path.Combine(root.FullName, "newer"));
+        var file = Path.Combine(journal.Root, "library.json");
+        var original = """{"SavedBy":"9.9.9","FutureOption":{"a":1},"Presets":[{"Name":"P","English":"P","FutureLayer":[7]}],"DesignUpdateSeen":true}""";
+        File.WriteAllText(file, original);
+        var vm = new Workspace(journal);
+        Assert.Null(vm.RecoveryMessage);
+        vm.ToggleFavorite("star");
+        using var saved = System.Text.Json.JsonDocument.Parse(File.ReadAllBytes(file));
+        Assert.Equal(1, saved.RootElement.GetProperty("FutureOption").GetProperty("a").GetInt32());
+        Assert.Equal(7, saved.RootElement.GetProperty("Presets")[0].GetProperty("FutureLayer")[0].GetInt32());
+        Assert.Equal(original, File.ReadAllText(Path.Combine(journal.Root, "library.9.9.9.bak")));
+        vm.ToggleFavorite("heart");
+        Assert.Equal(original, File.ReadAllText(Path.Combine(journal.Root, "library.9.9.9.bak")));
+    }
+
+    [Fact]
+    public void BackupLibraryIsMergedOnceWithoutReplacingAnything()
+    {
+        var first = new Workspace(new Journal(Path.Combine(root.FullName, "one")));
+        first.Change(first.Prefs.Presets, new Design { Name = "Uno", English = "Uno" });
+        first.Prefs.Presets.Add(new Design { Name = "Malo", English = "Malo", Color = "red" });
+        first.Prefs.Theme = 3;
+        var backup = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(first.Prefs);
+        var second = new Workspace(new Journal(Path.Combine(root.FullName, "two")));
+        second.Change(second.Prefs.Presets, new Design { Name = "Dos", English = "Dos" });
+        int theme = second.Prefs.Theme;
+        Assert.Equal(1, second.Merge(backup));
+        Assert.Equal(0, second.Merge(backup));
+        Assert.Equal(["Dos", "Uno"], new Workspace(new Journal(Path.Combine(root.FullName, "two"))).Prefs.Presets.Select(p => p.Name));
+        Assert.Equal(theme, second.Prefs.Theme);
+    }
 }

@@ -16,6 +16,7 @@ SetCompressor /SOLID zlib
 !define CTX "Software\Classes\Directory\shell\Cromaleta"
 !define CTXQUICK "Software\Classes\Directory\shell\CromaletaQuick"
 !define CTXNEW "Software\Classes\Directory\Background\shell\CromaletaNew"
+!define APPMUTEX "Local\Cromaleta.App"
 VIProductVersion "${APP_VERSION}.0"
 VIAddVersionKey "ProductName" "Cromaleta"
 VIAddVersionKey "FileDescription" "Cromaleta Setup"
@@ -31,11 +32,31 @@ VIAddVersionKey "LegalCopyright" "Cromaleta contributors"
 
 LangString NotEmpty ${LANG_ENGLISH} "The destination already exists. Uninstall the previous version first. Local history will be kept."
 LangString NotEmpty ${LANG_SPANISH} "El destino ya existe. Desinstala la versión anterior. Se conservará el historial."
+LangString AppRunning ${LANG_ENGLISH} "Cromaleta is running. Close it and try again. Nothing was changed."
+LangString AppRunning ${LANG_SPANISH} "Cromaleta está abierto. Ciérralo e inténtalo de nuevo. No se cambió nada."
+LangString RemoveFailed ${LANG_ENGLISH} "The installed copy could not remove its updates. Nothing was uninstalled."
+LangString RemoveFailed ${LANG_SPANISH} "La copia instalada no pudo retirar sus actualizaciones. No se desinstaló nada."
 Var isolated
+Var remnant
+
+; Neither the installer nor the uninstaller may change files under a running app: both
+; would leave a half-updated installation. Abort before touching anything (error 4).
+!macro RequireAppClosed WHAT
+  System::Call 'kernel32::OpenMutexW(i 0x100000, i 0, t "${APPMUTEX}") p .R1'
+  ${If} $R1 != 0
+    System::Call 'kernel32::CloseHandle(p R1)'
+    ${IfNot} ${Silent}
+      MessageBox MB_OK|MB_ICONSTOP "$(AppRunning)" /SD IDOK
+    ${EndIf}
+    SetErrorLevel 4
+    Abort
+  ${EndIf}
+!macroend
 
 Function .onInit
   SetShellVarContext current
   SetRegView 64
+  !insertmacro RequireAppClosed installer
   ${GetParameters} $R0
   ClearErrors
   ${GetOptions} $R0 "/ISOLATED" $R1
@@ -45,11 +66,18 @@ Function .onInit
   normal:
     StrCpy $INSTDIR "$LOCALAPPDATA\Programs\Cromaleta"
     ReadRegStr $R0 HKCU "${UNKEY}" "UninstallString"
-    StrCmp $R0 "" +2
-    Goto exists
-    IfFileExists "$SMPROGRAMS\Cromaleta.lnk" exists
+    StrCmp $R0 "" 0 exists
+    ; No registration left: these are remains of an interrupted uninstall, and
+    ; reinstalling over them is safe. The user's data folders are not in the payload.
+    ; A portable copy placed here keeps its own data and is never overwritten.
+    IfFileExists "$INSTDIR\portable.flag" exists
+    StrCpy $remnant "yes"
   check:
-  IfFileExists "$INSTDIR\*.*" exists
+  IfFileExists "$INSTDIR\*.*" 0 clean
+    StrCmp $remnant "yes" done 0
+    Goto exists
+  clean:
+  done:
   Return
   exists:
   MessageBox MB_OK|MB_ICONEXCLAMATION "$(NotEmpty)" /SD IDOK
@@ -59,7 +87,11 @@ FunctionEnd
 
 Section
   SetOutPath "$INSTDIR"
-  SetOverwrite off
+  ${If} $remnant == "yes"
+    SetOverwrite on
+  ${Else}
+    SetOverwrite off
+  ${EndIf}
   File /r "payload\*.*"
   WriteUninstaller "$INSTDIR\Uninstall.exe"
   StrCmp $isolated "yes" complete
@@ -74,30 +106,48 @@ Section
   complete:
 SectionEnd
 
+Function un.onInit
+  SetShellVarContext current
+  SetRegView 64
+  !insertmacro RequireAppClosed uninstaller
+FunctionEnd
+
 Section "Uninstall"
   SetShellVarContext current
   SetRegView 64
   IfFileExists "$INSTDIR\Cromaleta.runtimeconfig.json" +2
   Abort
-  ExecWait '"$INSTDIR\Cromaleta.exe" --remove-updates' $R1
+  ; Remove the versioned copies first. If the installed app cannot retire them,
+  ; abort before deleting anything so the installation stays complete (error 5).
+  ${If} ${FileExists} "$INSTDIR\Cromaleta.exe"
+    ClearErrors
+    ExecWait '"$INSTDIR\Cromaleta.exe" --remove-updates' $R1
+    ${If} ${Errors}
+    ${OrIf} $R1 != 0
+      ${IfNot} ${Silent}
+        MessageBox MB_OK|MB_ICONSTOP "$(RemoveFailed)" /SD IDOK
+      ${EndIf}
+      SetErrorLevel 5
+      Abort
+    ${EndIf}
+  ${EndIf}
   ReadRegStr $R0 HKCU "${UNKEY}" "DisplayIcon"
   StrCmp $R0 "$INSTDIR\Cromaleta.exe" 0 files
     DeleteRegKey HKCU "${UNKEY}"
     Delete "$SMPROGRAMS\Cromaleta.lnk"
+    ; Own the whole key: the parent holds values, so a command-only delete would
+    ; leave an orphan menu behind. Entries of another installation are respected.
     ReadRegStr $R0 HKCU "${CTX}\command" ""
     StrCmp $R0 '"$INSTDIR\Cromaleta.exe" "%1"' 0 quickcheck
-      DeleteRegKey HKCU "${CTX}\command"
-      DeleteRegKey /ifempty HKCU "${CTX}"
+      DeleteRegKey HKCU "${CTX}"
     quickcheck:
     ReadRegStr $R0 HKCU "${CTXQUICK}\command" ""
     StrCmp $R0 '"$INSTDIR\Cromaleta.exe" --quick "%1"' 0 newcheck
-      DeleteRegKey HKCU "${CTXQUICK}\command"
-      DeleteRegKey /ifempty HKCU "${CTXQUICK}"
+      DeleteRegKey HKCU "${CTXQUICK}"
     newcheck:
     ReadRegStr $R0 HKCU "${CTXNEW}\command" ""
     StrCmp $R0 '"$INSTDIR\Cromaleta.exe" --new "%V"' 0 files
-      DeleteRegKey HKCU "${CTXNEW}\command"
-      DeleteRegKey /ifempty HKCU "${CTXNEW}"
+      DeleteRegKey HKCU "${CTXNEW}"
   files:
   !include "remove-files.nsh"
   Delete "$INSTDIR\Uninstall.exe"

@@ -16,7 +16,11 @@ try {
     }
     Invoke-IsolatedSetup "$PWD/artifacts/Cromaleta-$base-win-x64-Setup.exe" "/S /ISOLATED /D=$dir"
     foreach ($project in 'Studio.App','Studio.Cli') {
-        dotnet publish "src/$project" -c Release -r win-x64 --self-contained true "-p:Version=$next" "-p:SatelliteResourceLanguages=es" --artifacts-path "$lab/build" -o $candidate
+        # Locked publish of the candidate: resolve the exact graph (including the bumped
+        # version) first, then publish with restore locked against it.
+        dotnet restore "src/$project" -r win-x64 -p:SelfContained=true "-p:Version=$next"
+        if ($LASTEXITCODE) {throw "restore $project"}
+        dotnet publish "src/$project" -c Release -r win-x64 --self-contained true "-p:Version=$next" "-p:RestoreLockedMode=true" "-p:SatelliteResourceLanguages=es" --artifacts-path "$lab/build" -o $candidate
         if ($LASTEXITCODE) {throw "publish $project"}
     }
     Copy-Item "$dir/Cromaleta.distribution","$dir/LICENSE","$dir/THIRD_PARTY.md" $candidate

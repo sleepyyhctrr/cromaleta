@@ -51,7 +51,17 @@ internal partial class MainWindow
     TextBlock? emptyTitle;
     readonly List<(Image Pic, Design Design, int Pixels)> pending = [];
 
-    static string FavKey(Design d) => d.Collection is "Tactile" or "Craft" or "Elemental" ? "id:" + d.English : d.Symbol;
+    internal static string FavKey(Design d) => d.Collection is "Tactile" or "Craft" or "Elemental" ? "id:" + d.English : d.Symbol;
+
+    void LoadPackSafe()
+    {
+        try { LoadPack(); }
+        catch (Exception ex)
+        {
+            vm.Engine.History.Log(ex);
+            Alert(Lang.Friendly(ex), true);
+        }
+    }
 
     void LoadVisible()
     {
@@ -78,7 +88,7 @@ internal partial class MainWindow
         var top = Stack();
         refreshStrip = null;
         var action = page == 2 ? ActionButton(L("Importar", "Import"), "\uE8B5", () => Import()) :
-            ActionButton(L("Importar pack", "Import pack"), "\uE8B5", LoadPack);
+            ActionButton(L("Importar pack", "Import pack"), "\uE8B5", LoadPackSafe);
         const string galleryUrl = "https://sleepyyhctrr.github.io/cromaleta/packs/";
         var packs = ActionButton(L("Packs comunitarios", "Community packs"), "\uE774",
             () => OpenLink(Lang == UiLanguage.Spanish ? galleryUrl + "es/" : galleryUrl));
@@ -107,8 +117,8 @@ internal partial class MainWindow
         if (page == 2 && !vm.Prefs.Welcomed)
         {
             var intro = Body(vm.Checked.Count == 0
-                ? L("Elige un diseño y pulsa «Aplicar a carpeta». Podrás revisar el cambio antes de confirmar y deshacerlo en Historial.",
-                    "Pick a design and select “Apply to folder”. You can review the change before confirming and undo it in History.")
+                ? L("Elige un diseño y pulsa «Elegir carpeta para aplicar». Podrás revisar el cambio antes de confirmar y deshacerlo en Historial.",
+                    "Pick a design and select “Choose folder to apply”. You can review the change before confirming and undo it in History.")
                 : L("Elige un diseño y revisa las carpetas antes de confirmar. Puedes restaurar los iconos en Historial.",
                     "Pick a design and review the folders before confirming. You can restore the icons in History."));
             top.Children.Add(Gap(Split(intro, Key("\uE711", L("Entendido", "Got it"), () => { vm.Prefs.Welcomed = true; vm.Save(); BuildLibrary(); })), 0, 5));
@@ -172,7 +182,7 @@ internal partial class MainWindow
         else top.Children.Add(ActionButton(L("Exportar todos", "Export all"), "\uE74E", () => ExportPack(vm.Prefs.Presets)));
         panel.Children.Add(Docked(Gap(top, Modern ? 30 : 22, Orbit ? 12 : Modern ? 24 : 16, Modern ? 30 : 22, 10), Dock.Top));
         if (InGallery && !vm.Prefs.SuperDock) panel.Children.Add(Docked(SelectionStrip(), Dock.Bottom));
-        gallery = new GalleryPanel(vm.Prefs.List, GalleryExtent) { Margin = M(16, 2, 12, vm.Prefs.SuperDock ? 86 : 18) };
+        gallery = new GalleryPanel(vm.Prefs.List, GalleryExtent) { Margin = M(16, 2, 12, vm.Prefs.SuperDock ? 132 : 18) };
         gallery.SizeChanged += (_, _) => QueueThumbnails();
         var galleryScroll = Scroll(gallery);
         galleryScroll.VerticalScrollBarVisibility = ScrollBarVisibility.Visible;
@@ -261,7 +271,7 @@ internal partial class MainWindow
             tile.BorderBrush = rowMode ? C("Line") : Brushes.Transparent;
             var area = new Grid { Margin = new Thickness(5) };
             area.Children.Add(tile);
-            var check = Box(I("\uE73E", 9.5, "CtaFg"), "CtaBg", 3, false, 10);
+            var check = Box(I("\uE73E", 11, "CtaFg"), "CtaBg", 3, false, 10);
             check.HorizontalAlignment = HorizontalAlignment.Left; check.VerticalAlignment = VerticalAlignment.Top;
             check.Width = check.Height = 19;
             check.Margin = new Thickness(8); check.IsHitTestVisible = false;

@@ -101,6 +101,15 @@ internal static partial class Program
             var b = Buttons().LastOrDefault(b => Label(b) == name) ?? throw new InvalidOperationException(name + " | " + string.Join(" / ", Buttons().Select(Label).Take(45)));
             b.BringIntoView(); b.RaiseEvent(new RoutedEventArgs(Button.ClickEvent)); Wait(180);
         }
+        // The result dialog appears after applying. It leads to History, where the change can be undone.
+        void OpenResultHistory(string? capture = null)
+        {
+            Button? History() => Buttons().FirstOrDefault(x => AutomationProperties.GetAutomationId(x) == "ResultHistory");
+            for (int i = 0; i < 100 && History() == null; i++) Wait(80);
+            var link = History() ?? throw new InvalidOperationException("Missing result dialog");
+            if (capture != null) Snapshot(capture);
+            link.RaiseEvent(new RoutedEventArgs(Button.ClickEvent)); Wait(400);
+        }
         void Snapshot(string file)
         {
             Wait();
@@ -342,12 +351,12 @@ internal static partial class Program
                 Snapshot("review");
                 if (Descendants<ListBox>(window).SelectMany(l => Descendants<Image>(l)).Count(x => x.Source != null) < 3)
                     throw new Exception("Missing in review");
-                Click("Aplicar a 3"); Until(() => Buttons().Any(x => Label(x) == "Revertir último lote (3)"));
+                Click("Aplicar a 3"); OpenResultHistory(); Until(() => Buttons().Any(x => Label(x) == "Revertir último lote (3)"));
                 var first = w.Engine.History.List().Where(e => e.State == Phase.Applied).ToArray();
                 if (first.Select(e => e.IconHash).Distinct().Count() != 3) throw new Exception("Palette cycle");
                 Click("Biblioteca"); Click("Jardín"); Click("Mis carpetas"); Click("Cambiar tema global"); Click("Revisar carpetas");
                 if (w.Engine.History.List().Count(e => e.State == Phase.Applied) != 3) throw new Exception("Premature global write");
-                Click("Aplicar a 3"); Until(() => Buttons().Any(x => Label(x) == "Revertir último lote (3)"));
+                Click("Aplicar a 3"); OpenResultHistory(); Until(() => Buttons().Any(x => Label(x) == "Revertir último lote (3)"));
                 var second = w.Engine.History.List().Where(e => e.State == Phase.Applied).Take(3).ToArray();
                 if (second.Any(e => e.Symbol != "" || !e.Style.Contains("Jard") || e.Batch == first[0].Batch)) throw new Exception("Global theme");
                 for (int i = 1; i >= 0; i--)
@@ -385,8 +394,8 @@ internal static partial class Program
             if (args is ["--v03"]) { Studio03(); return 0; }
             void Launch100()
             {
-                // v1.0.0 launch capture: a multi-folder batch plus one moved folder that must
-                // appear greyed out with manual-restore copy instead of a broken Undo button.
+                // v1.0.0 launch capture: a multi-folder batch plus one moved folder that keeps its
+                // Undo button, because the history follows the folder identity.
                 window.Width = 1340; window.Height = 862; Wait(160);
                 var batchRoot = Directory.CreateDirectory(Path.Combine(temp, "Lote v1.0.0")).FullName;
                 var specs = new (string Name, string Design)[]
@@ -409,24 +418,23 @@ internal static partial class Program
 
                 Click("Settings"); Click("Español"); Click("AMOLED"); Click("Historial"); Wait(240);
                 var texts = Descendants<TextBlock>(window).Where(t => t.IsVisible).Select(t => t.Text).ToArray();
-                if (!texts.Any(t => t.Contains("Carpeta movida · restaurar a mano", StringComparison.Ordinal)))
+                if (!texts.Any(t => t.Contains("carpeta movida", StringComparison.Ordinal)))
                     throw new Exception("Missing Spanish moved-folder status");
                 if (!Buttons().Any(b => Label(b) == "Revertir último lote (6)"))
                     throw new Exception("Missing batch undo action");
                 var restoreButtons = Buttons().Count(b => Label(b) == "Restaurar");
-                if (restoreButtons != 5) throw new Exception($"Expected 5 restore buttons for the moved batch, got {restoreButtons}");
+                if (restoreButtons != 6) throw new Exception($"Expected 6 restore buttons for the moved batch, got {restoreButtons}");
                 Snapshot("history-moved");
 
                 Click("Ajustes"); Click("Claro"); Click("English"); Click("History"); Wait(220);
                 var enTexts = Descendants<TextBlock>(window).Where(t => t.IsVisible).Select(t => t.Text).ToArray();
-                if (!enTexts.Any(t => t.Contains("Folder moved · restore manually", StringComparison.Ordinal)))
+                if (!enTexts.Any(t => t.Contains("folder moved", StringComparison.Ordinal)))
                     throw new Exception("Missing English moved-folder status");
-                if (Buttons().Count(b => Label(b) == "Restore") != 5)
+                if (Buttons().Count(b => Label(b) == "Restore") != 6)
                     throw new Exception("English restore count mismatch");
                 Snapshot("history-moved-en");
 
-                // Returning the original folder restores its identity; every batch entry can then be undone cleanly.
-                Directory.Move(movedPath, movedEntry.Folder);
+                // The moved folder is restored where it is now.
                 foreach (var entry in created) w.Engine.Undo(entry.Id);
                 if (Directory.EnumerateFiles(batchRoot, "*", SearchOption.AllDirectories).Any()) throw new Exception("Launch batch restore leftovers");
                 Directory.Delete(batchRoot, true);
@@ -471,7 +479,7 @@ internal static partial class Program
             {
                 LanguageChecks.Run();
                 Click("Settings"); Click("简体中文"); Click("图标库");
-                CheckWelcome("应用到文件夹", "历史记录");
+                CheckWelcome("选择要应用的文件夹", "历史记录");
                 if (new Workspace(w.Engine.History).Language != UiLanguage.SimplifiedChinese)
                     throw new InvalidOperationException("Chinese language preference was not saved.");
                 var search = Descendants<TextBox>(window).Single(t => t.IsVisible && t.ToolTip as string == "搜索设计");
@@ -498,7 +506,7 @@ internal static partial class Program
                 return 0;
             }
             Snapshot("library");
-            CheckWelcome("Aplicar a carpeta", "Historial");
+            CheckWelcome("Elegir carpeta para aplicar", "Historial");
             Console.WriteLine($"Private memory {Process.GetCurrentProcess().PrivateMemorySize64 / 1048576d:N1} MiB");
             Click("Fotos"); Snapshot("photo");
             Click("Jardín"); Snapshot("garden"); Click("Fotos");
@@ -524,7 +532,7 @@ internal static partial class Program
             Click("Fotos"); Click("Ajustes"); Click("Claro"); Click("Biblioteca"); Snapshot("light");
             Click("Ajustes"); Click("English"); Click("Library");
             window.Width = 1024; window.Height = 690; Wait(); Snapshot("small");
-            CheckWelcome("Apply to folder", "History");
+            CheckWelcome("Choose folder to apply", "History");
             CheckChinese();
             Click("Got it");
             if (!new Workspace(new Journal(w.Engine.History.Root)).Prefs.Welcomed ||
@@ -538,14 +546,14 @@ internal static partial class Program
             string target = Directory.CreateDirectory(Path.Combine(temp, "Órbita")).FullName;
             var before = Painter.Png(ShellIcon.Read(target));
             window.AddFolders([target]);
-            Wait(); Click("Aplicar cambios"); Wait(400); Click("Aplicar a 1"); Wait(900);
+            Wait(); Click("Aplicar cambios"); Wait(400); Click("Aplicar a 1"); OpenResultHistory("result"); Wait(300);
             if (w.Engine.History.List().Single().State != Phase.Applied || Painter.Png(ShellIcon.Read(target)).SequenceEqual(before)) throw new Exception("Apply did not reach Explorer");
             Click("Restaurar"); Click("Restaurar"); Wait(900);
             if (w.Engine.History.List().Single().State != Phase.Restored || Directory.EnumerateFiles(target).Any() || !Painter.Png(ShellIcon.Read(target)).SequenceEqual(before)) throw new Exception("Restore mismatch");
             Console.WriteLine("OK · UI → shell → restore");
             Click("Reglas inteligentes");
             Descendants<TextBox>(window).First(t => t.ToolTip?.ToString() == "Valor").Text = "Órbita";
-            Click("Añadir con diseño actual"); Click("Previsualizar reglas"); Wait(380); Click("Aplicar a 1"); Wait(700);
+            Click("Añadir con diseño actual"); Click("Previsualizar reglas"); Wait(380); Click("Aplicar a 1"); OpenResultHistory(); Wait(300);
             if (w.Engine.History.List().First().State != Phase.Applied) throw new Exception("Rules");
             Click("Restaurar"); Click("Restaurar"); Wait(650);
             if (Directory.GetFiles(target).Length != 0) throw new Exception("Rule undo");

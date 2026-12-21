@@ -52,7 +52,8 @@ public sealed class LocalizationTests
         const string details = "f27da913-148c-4246-85d8-70fd99176647 · Disk full";
         var message = "Manual review required / Revisar en Historial · " + details;
         Assert.Equal("请在历史记录中手动检查 · " + details, ChineseUi.Error(message));
-        Assert.Equal(message, UiLanguage.English.Error(message));
+        Assert.Equal("Manual review required · " + details, UiLanguage.English.Error(message));
+        Assert.Equal("Revisión manual necesaria · " + details, UiLanguage.Spanish.Error(message));
     }
 
     [Fact]

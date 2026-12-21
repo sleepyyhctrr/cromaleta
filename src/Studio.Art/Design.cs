@@ -70,6 +70,8 @@ public record Design
     public byte[]? Image { get; init; }
     public Layer[] Order { get; init; } = [Layer.Symbol, Layer.Text, Layer.Image, Layer.Badge];
     public Placement[] Positions { get; init; } = [new(), new(), new(), new()];
+    // Options from a newer version survive being saved by this one.
+    [System.Text.Json.Serialization.JsonExtensionData] public Dictionary<string, System.Text.Json.JsonElement>? Unknown { get; init; }
     public string Title(bool en) => en ? English : Name;
 
     public Design WithCover(byte[] png, bool autoTint = true)

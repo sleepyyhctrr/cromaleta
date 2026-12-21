@@ -121,47 +121,18 @@ internal partial class MainWindow
         panel.Children.Add(Gap(Check(L("Incluir subcarpetas", "Include subfolders"), vm.Recursive, v => vm.Recursive = v), 0, 13));
         panel.Children.Add(Gap(ActionButton(L("Previsualizar reglas", "Preview rules"), "\uE945", () => Apply(true), true), 0, 15));
     }
-    const string MenuKey = @"Software\Classes\Directory\shell\Cromaleta";
-    const string QuickMenuKey = @"Software\Classes\Directory\shell\CromaletaQuick";
-    const string NewMenuKey = @"Software\Classes\Directory\Background\shell\CromaletaNew";
     void ChangeContextMenu(bool enable)
     {
-        string exe = Path.Combine(Installation.Root, "Cromaleta.exe");
-        string command = "\"" + exe + "\" \"%1\"";
-        string quickCommand = "\"" + exe + "\" --quick \"%1\"";
-        string newCommand = "\"" + exe + "\" --new \"%V\"";
-        using (var existing = Registry.CurrentUser.OpenSubKey(MenuKey))
-            if (enable && existing != null) throw new IOException(L("La entrada ya existe.", "Entry already exists."));
-        using (var key = Registry.CurrentUser.OpenSubKey(MenuKey + @"\command"))
-            if (key != null && (string?)key.GetValue("") != command) throw new IOException(L("Otra instalación controla la entrada.", "Another install owns the entry."));
-        if (enable)
+        try
         {
-            using var k = Registry.CurrentUser.CreateSubKey(MenuKey);
-            k.SetValue("", "Cromaleta"); k.SetValue("Icon", "\"" + exe + "\",0");
-            using var sub = k.CreateSubKey("command"); sub.SetValue("", command);
-            using var qk = Registry.CurrentUser.CreateSubKey(QuickMenuKey);
-            qk.SetValue("", Lang.Text("Cromaleta · Quick Paint")); qk.SetValue("Icon", "\"" + exe + "\",0");
-            using var qsub = qk.CreateSubKey("command"); qsub.SetValue("", quickCommand);
-            using var nk = Registry.CurrentUser.CreateSubKey(NewMenuKey);
-            nk.SetValue("", L("Nueva carpeta con Cromaleta", "New folder with Cromaleta")); nk.SetValue("Icon", "\"" + exe + "\",0");
-            using var nsub = nk.CreateSubKey("command"); nsub.SetValue("", newCommand);
+            Platform.ContextMenu.Apply(Registry.CurrentUser, enable, Path.Combine(Installation.Root, "Cromaleta.exe"),
+                Lang.Text("Cromaleta · Quick Paint"), L("Nueva carpeta con Cromaleta", "New folder with Cromaleta"));
         }
-        else
+        catch (Platform.MenuConflictException ex)
         {
-            Registry.CurrentUser.DeleteSubKey(MenuKey + @"\command", false);
-            Registry.CurrentUser.DeleteSubKey(MenuKey, false);
-            using var qkey = Registry.CurrentUser.OpenSubKey(QuickMenuKey + @"\command");
-            if (qkey == null || (string?)qkey.GetValue("") == quickCommand)
-            {
-                Registry.CurrentUser.DeleteSubKey(QuickMenuKey + @"\command", false);
-                Registry.CurrentUser.DeleteSubKey(QuickMenuKey, false);
-            }
-            using var nkey = Registry.CurrentUser.OpenSubKey(NewMenuKey + @"\command");
-            if (nkey == null || (string?)nkey.GetValue("") == newCommand)
-            {
-                Registry.CurrentUser.DeleteSubKey(NewMenuKey + @"\command", false);
-                Registry.CurrentUser.DeleteSubKey(NewMenuKey, false);
-            }
+            throw new IOException(ex.Conflict == Platform.MenuConflict.Foreign
+                ? L("Otra instalación controla la entrada.", "Another install owns the entry.", "另一处安装正在使用此菜单项。")
+                : L("La entrada ya existe.", "Entry already exists.", "菜单项已存在。"));
         }
         BuildPage();
     }
@@ -347,9 +318,11 @@ internal partial class MainWindow
         panel.Children.Add(Body(Journal.IsPortable
             ? L("Modo portable activo (portable.flag detectado). Preferencias e historial se guardan en la carpeta data junto al ejecutable.",
                 "Portable mode active (portable.flag detected). Preferences and history are stored in the data folder next to the executable.")
-            : L("Los iconos viajan con la carpeta. Conserva el historial para restaurar originales. Para modo 100 % portable en USB, crea un archivo vacío «portable.flag» junto a Cromaleta.exe.",
-                "Icons travel with folders. Keep history files to restore originals. For 100% USB portable mode, place an empty «portable.flag» file next to Cromaleta.exe.")));
-        panel.Children.Add(Gap(ActionButton(L("Guardar copia", "Save backup"), "\uE74E", Backup), 0, 10));
+            : L("Los iconos viajan con la carpeta. Si la compartes en un ZIP descargado de Internet, Windows puede ocultarlos hasta que el destinatario confíe en el archivo. Conserva el historial para restaurar originales. Para modo 100 % portable en USB, crea un archivo vacío «portable.flag» junto a Cromaleta.exe.",
+                "Icons travel with folders. If you share one in a ZIP downloaded from the Internet, Windows may hide them until the recipient trusts the file. Keep history files to restore originals. For 100% USB portable mode, place an empty «portable.flag» file next to Cromaleta.exe.",
+                "图标会随文件夹一起移动。如果通过从互联网下载的 ZIP 分享，在收件人信任该文件之前，Windows 可能会隐藏图标。请保留历史记录以便恢复原始图标。如需完全便携的 USB 模式，请在 Cromaleta.exe 旁放置一个名为“portable.flag”的空文件。")));
+        panel.Children.Add(Gap(H(ActionButton(L("Guardar copia", "Save backup"), "\uE74E", Backup),
+            Gap(ActionButton(L("Restaurar copia", "Restore backup", "恢复备份"), "\uE777", RestoreBackup), 8)), 0, 10));
         panel.Children.Add(Gap(ActionButton(L("Abrir datos locales", "Open local data"), "\uE8B7", () => Process.Start(new ProcessStartInfo(vm.Engine.History.Root) { UseShellExecute = true })), 0, 7));
         FeedbackSection(panel);
     }
@@ -363,8 +336,7 @@ internal partial class MainWindow
                 "In the Microsoft Store version, Windows does not allow the classic context menu. Create styled folders from My folders or with Ctrl+N.")));
             return;
         }
-        using var entry = Registry.CurrentUser.OpenSubKey(MenuKey + @"\command");
-        var enabled = entry != null;
+        var enabled = Platform.ContextMenu.State(Registry.CurrentUser, Path.Combine(Installation.Root, "Cromaleta.exe")) == Platform.MenuEntryState.Own;
         bool modernMenu = WindowsSupport.IsWindows11OrLater(App.WindowsBuild);
         panel.Children.Add(Body(modernMenu
             ? L("Añade «Cromaleta», «Cromaleta · Quick Paint» y «Nueva carpeta con Cromaleta» (clic derecho en el espacio vacío de cualquier carpeta o del Escritorio, bajo «Mostrar más opciones» o con Shift+Clic derecho) solo para este usuario. Quítalo aquí antes de mover el ejecutable.",
@@ -399,20 +371,51 @@ internal partial class MainWindow
             Alert(L("No se pudo abrir el navegador. Enlace copiado al portapapeles.", "Could not open the browser. Link copied to clipboard."), true);
         }
     }
-    void Backup()
+    async void Backup()
     {
+        if (busy) return;
         var dialog = new SaveFileDialog { FileName = "Cromaleta-" + DateTime.Now.ToString("yyyyMMdd"), Filter = "ZIP|*.zip" };
         if (dialog.ShowDialog(this) != true) return;
-        using var ms = new MemoryStream();
-        using (var zip = new System.IO.Compression.ZipArchive(ms, System.IO.Compression.ZipArchiveMode.Create, true))
+        Begin(L("Guardando copia…", "Saving backup…", "正在保存备份…"), out _);
+        byte[] data;
+        try
         {
-            foreach (var path in Directory.EnumerateFiles(vm.Engine.History.Root, "*.json"))
+            data = await Task.Run(() =>
             {
-                if (File.GetAttributes(path).HasFlag(FileAttributes.ReparsePoint)) throw new IOException("Link");
-                using var output = zip.CreateEntry(Path.GetFileName(path)).Open();
-                using var input = File.OpenRead(path); input.CopyTo(output);
-            }
+                using var buffer = new MemoryStream();
+                vm.Engine.History.Export(buffer);
+                return buffer.ToArray();
+            });
         }
-        SaveExport(dialog.FileName, ms.ToArray());
+        finally { End(); }
+        SaveExport(dialog.FileName, data);
+    }
+
+    void RestoreBackup()
+    {
+        if (busy) return;
+        var dialog = new OpenFileDialog { Filter = "ZIP|*.zip" };
+        if (dialog.ShowDialog(this) != true) return;
+        Modal(L("Restaurar copia", "Restore backup", "恢复备份"), Body(L("Añade el historial y los presets, paletas, reglas e iconos que falten. No sustituye nada de lo que ya tienes ni modifica carpetas. Usa solo copias tuyas.",
+            "Adds missing history, presets, palettes, rules and icons. It does not replace anything you have or change any folder. Only use your own backups.",
+            "添加缺少的历史记录、预设、调色板、规则和图标。不会替换现有内容，也不会修改任何文件夹。请仅使用您自己的备份。")), async () =>
+        {
+            Dismiss();
+            Begin(L("Restaurando copia…", "Restoring backup…", "正在恢复备份…"), out _);
+            (int Added, int Skipped, byte[]? Library) result;
+            try
+            {
+                result = await Task.Run(() =>
+                {
+                    using var file = File.OpenRead(dialog.FileName);
+                    return vm.Engine.History.Import(file);
+                });
+            }
+            finally { End(); }
+            int items = result.Library == null ? 0 : vm.Merge(result.Library);
+            BuildPage();
+            Alert(L($"Copia restaurada · {result.Added} cambios del historial · {items} elementos de la biblioteca", $"Backup restored · {result.Added} history records · {items} library items",
+                $"备份已恢复 · {result.Added} 条历史记录 · {items} 个资源库项目") + (result.Skipped == 0 ? "" : L($" · {result.Skipped} no válidos", $" · {result.Skipped} invalid", $" · {result.Skipped} 个无效")), result.Skipped > 0);
+        }, L("Restaurar", "Restore"));
     }
 }

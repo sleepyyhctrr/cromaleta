@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.3.0 · The Trust Update · unreleased
+## 1.3.0 · The Trust Update · 2026-12-21
 
 ### Folders and history
 

@@ -21,20 +21,22 @@ Cromaleta es un editor gratuito y de código abierto de iconos de carpeta para W
 
 [![Descargar en Microsoft Store](https://get.microsoft.com/images/es-es%20dark.svg)](https://apps.microsoft.com/detail/9P7XBX272WJV)
 
-[**Versión 1.2.0**](https://github.com/sleepyyhctrr/cromaleta/releases/tag/v1.2.0) · Windows 11 x64 y Windows 10 x64 (1809 o posterior) · Español, inglés y chino simplificado
+[**Versión 1.3.0**](https://github.com/sleepyyhctrr/cromaleta/releases/tag/v1.3.0) · Windows 11 x64 y Windows 10 x64 (1809 o posterior) · Español, inglés y chino simplificado
 
-**The Design Update** trae Atelier a Cromaleta. Abre **Inicio**, ajusta un degradado directamente sobre la carpeta y apila hasta ocho stickers. Trabaja con el lienzo AMOLED y elige entre siete acentos de interfaz. Pulsa `F` en el estudio para Enfoque o `Espacio` sobre un diseño de la biblioteca para la Vista rápida. Compara el resultado en cuatro vistas simuladas del Explorador antes de aplicarlo.
+**The Trust Update** mantiene reversibles todos los cambios. Deshacer sigue a las carpetas que renombras o mueves en la misma unidad, se conserva el orden por fecha y puedes devolver cualquier carpeta al icono normal de Windows. También puedes restaurar una copia de tu historial.
+
+**Atelier** es donde diseñas. Abre **Inicio**, ajusta un degradado directamente sobre la carpeta y apila hasta ocho stickers. Trabaja con el lienzo AMOLED y elige entre siete acentos de interfaz. Pulsa `F` en el estudio para Enfoque o `Espacio` sobre un diseño de la biblioteca para la Vista rápida. Compara el resultado en cuatro vistas simuladas del Explorador antes de aplicarlo.
 
 ¿Actualizas desde una versión anterior? Elige **Explorar Atelier** o **Mantener mi interfaz**. Puedes volver a Clásico en Ajustes. Guarda tus diseños como presets para conservarlos entre sesiones. Haz una copia de los diseños nuevos antes de volver a una versión anterior, porque los editores antiguos pueden descartar stickers adicionales al guardar. [Ver los cambios](CHANGELOG.md).
 
 **Guías y prensa** · [Cómo cambiar el icono de una carpeta en Windows 11](https://sleepyyhctrr.github.io/cromaleta/es/guias/cambiar-icono-carpeta-windows-11/) · [Sala de prensa y kit de medios](https://sleepyyhctrr.github.io/cromaleta/es/prensa/) · [简体中文官网](https://sleepyyhctrr.github.io/cromaleta/zh/)
 
 - **[Microsoft Store](https://apps.microsoft.com/detail/9P7XBX272WJV)** · Microsoft firma y actualiza esta edición. Comprueba la versión y los requisitos en la ficha de Store antes de instalar. Usa **Mis carpetas** o `Ctrl+N` para crear una carpeta con diseño. El menú contextual clásico del Explorador no está disponible en esta edición.
-- **[Instalador](https://github.com/sleepyyhctrr/cromaleta/releases/download/v1.2.0/Cromaleta-1.2.0-win-x64-Setup.exe)** · Instala para tu cuenta de Windows sin permisos de administrador. ¿Ya usas la edición del instalador de GitHub? Actualiza desde la aplicación. Para volver a ejecutar el instalador, cierra Cromaleta y desinstala antes la versión anterior. El historial local se conserva.
-- **[ZIP portable](https://github.com/sleepyyhctrr/cromaleta/releases/download/v1.2.0/Cromaleta-1.2.0-win-x64-Portable.zip)** · Extrae en una carpeta nueva. Para guardar los ajustes y el historial en la carpeta `data` contigua, crea un archivo vacío `portable.flag` junto a `Cromaleta.exe` **antes del primer inicio**. Si no, Cromaleta usa `%LOCALAPPDATA%\Cromaleta`. Cambiar de modo no traslada los datos existentes.
+- **[Instalador](https://github.com/sleepyyhctrr/cromaleta/releases/download/v1.3.0/Cromaleta-1.3.0-win-x64-Setup.exe)** · Instala para tu cuenta de Windows sin permisos de administrador. ¿Ya usas la edición del instalador de GitHub? Actualiza desde la aplicación. Para volver a ejecutar el instalador, cierra Cromaleta y desinstala antes la versión anterior. El historial local se conserva.
+- **[ZIP portable](https://github.com/sleepyyhctrr/cromaleta/releases/download/v1.3.0/Cromaleta-1.3.0-win-x64-Portable.zip)** · Extrae en una carpeta nueva. Para guardar los ajustes y el historial en la carpeta `data` contigua, crea un archivo vacío `portable.flag` junto a `Cromaleta.exe` **antes del primer inicio**. Si no, Cromaleta usa `%LOCALAPPDATA%\Cromaleta`. Cambiar de modo no traslada los datos existentes.
 
 > [!IMPORTANT]
-> **Las dos descargas de GitHub no están firmadas.** Antes de ejecutar cualquiera, compara su hash SHA-256 obtenido con `Get-FileHash` de PowerShell con [SHA256SUMS.txt](https://github.com/sleepyyhctrr/cromaleta/releases/download/v1.2.0/SHA256SUMS.txt).
+> **Las dos descargas de GitHub no están firmadas.** Antes de ejecutar cualquiera, compara su hash SHA-256 obtenido con `Get-FileHash` de PowerShell con [SHA256SUMS.txt](https://github.com/sleepyyhctrr/cromaleta/releases/download/v1.3.0/SHA256SUMS.txt).
 
 <details>
 <summary>Actualizaciones y compatibilidad con Windows</summary>

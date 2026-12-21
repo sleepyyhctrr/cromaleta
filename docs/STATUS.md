@@ -1,13 +1,13 @@
 # Estado · 2026-12-21
 
-## 1.3.0 · The Trust Update · en revisión, sin publicar
+## 1.3.0 · The Trust Update
 
-Corrige los fallos de la auditoría del 21-12-2026. Detalle en el [registro de cambios](../CHANGELOG.md), motivos en [decisiones](DECISIONS.md) y comprobaciones en [QA](QA.md). La web tiene sus cambios en la rama local `fix/site-1.2.1`.
+Corrige los fallos de la auditoría del 21-12-2026. Detalle en el [registro de cambios](../CHANGELOG.md), motivos en [decisiones](DECISIONS.md) y comprobaciones en [QA](QA.md).
 
 Pendiente del propietario:
 
 - **Firma de actualizaciones.** El código la exige en cuanto se incluya la clave pública en `ReleaseSigning.cs`. Hasta entonces, la autenticidad sigue dependiendo de GitHub. Pasos en [distribución](RELEASE.md).
-- **Al publicar.** Cambiar a 1.3.0 los enlaces de descarga de los README y de la web.
+- **Microsoft Store.** Enviar el MSIX 1.3.0.0 desde Partner Center.
 
 Sin comprobar en equipos reales: Windows 10, lector de pantalla, contraste alto activado en Windows, unidades FAT y exFAT, varias pantallas con escalas distintas e instalación y desinstalación desde Microsoft Store.
 

@@ -9,6 +9,7 @@ Windows 11 x64 26300, SDK 10.0.405, carpetas temporales nuevas. Compilación Rel
 - **Iconos.** 13 resoluciones. A 16 px, los 70 diseños se distinguen del fondo blanco y entre sí según la prueba `LibraryStaysVisibleAndDistinctInExplorer`.
 - **Interfaz.** Recorrido general, `--atelier`, `--verify-accent`, `--verify-ui`, `--design-update`, `--upgrade-ui`, `--upgrade-keep`, `--zh`, `--store`, `--motion` y las políticas de Windows 10 17763 y 19045 sobre Windows 11.
 - **Paquetes.** `Test-Package.ps1`, `Test-Update.ps1` (1.3.0 → 1.3.1 → 1.3.0 → 1.3.1) y `Test-Msix.ps1` con NSIS 3.13 y MakeAppx. El instalador y el desinstalador se detuvieron con código 4 mientras la app figuraba abierta y funcionaron al cerrarla.
+- **Desde la 1.2.0 publicada.** Con el código y el instalador de la etiqueta `v1.2.0`, el ZIP de la 1.3.0 superó 1.2.0 → 1.3.0 → 1.2.0 → 1.3.0 con datos portables intactos.
 - **Límites.** La firma de actualizaciones se probó con claves efímeras. No se han probado cortes de corriente, unidades FAT o exFAT, un lector de pantalla, el contraste alto activado en Windows, Windows 10 físico ni el paquete instalado desde Microsoft Store.
 
 ## 1.2.0 · 21-12-2026

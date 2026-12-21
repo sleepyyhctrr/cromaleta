@@ -145,7 +145,7 @@ internal sealed class NewFolderWindow : Window
         body.Children.Add(head);
 
         // Hero Preview + Folder Name Input Card
-        heroAura = new Border { Background = C("ChromaAura"), CornerRadius = new CornerRadius(10), IsHitTestVisible = false };
+        heroAura = new Border { BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(10), IsHitTestVisible = false };
         heroArt = new Image { Width = 68, Height = 68, Stretch = Stretch.Uniform, Source = Painter.Draw(selected, 160) };
         var stage = new Grid { Width = 84, Height = 80, Background = C("Card"), ClipToBounds = true };
         stage.Children.Add(heroAura);
@@ -164,7 +164,7 @@ internal sealed class NewFolderWindow : Window
         AutomationProperties.SetName(nameBox, L("Nombre de la nueva carpeta", "New folder name"));
         nameBox.TextChanged += (_, _) => ValidateInput();
 
-        styleLabel = new TextBlock { Text = Lang.Title(selected), FontSize = 12, FontWeight = FontWeights.SemiBold, Foreground = C("ChromaAccent"), Margin = new Thickness(0, 6, 0, 0) };
+        styleLabel = new TextBlock { Text = Lang.Title(selected), FontSize = 12, FontWeight = FontWeights.SemiBold, Foreground = C("Accent"), Margin = new Thickness(0, 6, 0, 0) };
         statusLabel = new TextBlock { Text = "", FontSize = 11.5, Foreground = C("Muted"), TextTrimming = TextTrimming.CharacterEllipsis, Margin = new Thickness(0, 2, 0, 0) };
 
         var inputCol = new StackPanel { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(12, 0, 0, 0) };
@@ -266,7 +266,7 @@ internal sealed class NewFolderWindow : Window
             bool on = activeTab == idx;
             var b = new Button
             {
-                Content = new TextBlock { Text = labels[idx], FontSize = 11.5, Foreground = C(on ? "Text" : "Muted"), FontWeight = on ? FontWeights.SemiBold : FontWeights.Normal },
+                Content = new TextBlock { Text = labels[idx], FontSize = 11.5, Foreground = C(on ? "Accent" : "Muted"), FontWeight = on ? FontWeights.SemiBold : FontWeights.Normal },
                 Background = on ? C("ActivePill") : Brushes.Transparent,
                 BorderBrush = on ? C("Line") : Brushes.Transparent,
                 Padding = new Thickness(3, 5, 3, 5)
@@ -340,12 +340,10 @@ internal sealed class NewFolderWindow : Window
     private void Select(Design d, bool updateTiles = true)
     {
         selected = d;
-        App.UpdateChroma(ColorsEx.Parse(d.Color), vm.Prefs.LiveChroma);
-        heroAura.Background = C("ChromaAura");
+        Appearance.LightPreview(heroAura, ColorsEx.Parse(d.Color), vm.Prefs.LiveChroma);
         heroArt.Source = Painter.Draw(d, 160);
         if (heroArt.IsLoaded) Motion.Select(heroArt);
         styleLabel.Text = Lang.Title(d) + " · " + d.Color;
-        styleLabel.Foreground = C("ChromaAccent");
         if (updateTiles) HighlightTiles();
     }
 
@@ -354,8 +352,8 @@ internal sealed class NewFolderWindow : Window
         foreach (var (item, btn) in tileButtons)
         {
             bool on = item == selected;
-            btn.BorderBrush = on ? C("ChromaRing") : Brushes.Transparent;
-            btn.Background = on ? C("ChromaTint") : Brushes.Transparent;
+            btn.BorderBrush = on ? C("Accent") : Brushes.Transparent;
+            btn.Background = on ? C("Tint") : Brushes.Transparent;
         }
     }
 

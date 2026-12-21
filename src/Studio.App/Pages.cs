@@ -8,24 +8,14 @@ using Studio.Core;
 using Studio.Core.Platform;
 using Studio.Updates;
 using Microsoft.Win32;
+using System.Windows.Media;
+using System.Windows.Automation;
+using System.Windows.Controls.Primitives;
 
 namespace Studio.App;
 
 internal partial class MainWindow
 {
-    void Home(StackPanel panel)
-    {
-        panel.Children.Add(Heading(L("Tu escritorio, a tu manera", "A workspace of your own")));
-        panel.Children.Add(Body(L("Arrastra carpetas a la ventana. Selecciona un diseño y revisa los cambios antes de aplicarlos. Cada operación queda en el historial.",
-            "Drop folders onto the window. Choose a design, then review the changes before applying them. Find each operation in History.")));
-        panel.Children.Add(Gap(ActionButton(L("Elegir carpetas", "Choose folders"), "\uE8B7", PickFolders, true), 0, 15));
-        panel.Children.Add(Heading(L("Accesos rápidos", "Quick actions")));
-        foreach (int i in new[] { 2, 3, 4, 5, 6 }) panel.Children.Add(Gap(ActionButton(Pages[i], glyphs[i], () => Navigate(i)), 0, 3, 0, 4));
-        panel.Children.Add(Heading(L("Tu biblioteca", "Your library")));
-        panel.Children.Add(Body(L($"{Catalog.All.Count} diseños · {vm.Prefs.Favorites.Count} favoritos · {vm.Prefs.Presets.Count} presets",
-            $"{Catalog.All.Count} designs · {vm.Prefs.Favorites.Count} favorites · {vm.Prefs.Presets.Count} presets", $"{Catalog.All.Count} 款设计 · {vm.Prefs.Favorites.Count} 个收藏 · {vm.Prefs.Presets.Count} 个预设")));
-    }
-
     void SavePreset() => SaveCopy(D);
     void SaveCopy(Design design)
     {
@@ -175,21 +165,162 @@ internal partial class MainWindow
         }
         BuildPage();
     }
+    void SetAppearance(int theme, int accent)
+    {
+        var prefs = vm.Prefs;
+        var previous = (prefs.Theme, prefs.Accent);
+        if (previous == (theme, accent)) return;
+        (prefs.Theme, prefs.Accent) = (theme, accent);
+        try { vm.Save(); }
+        catch { (prefs.Theme, prefs.Accent) = previous; throw; }
+        App.Theme(theme, accent);
+        RefreshAppearance();
+    }
+
+    UniformGrid AccentPicker(Action? dismiss = null)
+    {
+        var row = new UniformGrid { Rows = 1 };
+        bool compact = dismiss != null;
+        foreach (var (index, option) in Appearance.Accents.Index())
+        {
+            var name = L(option.Spanish, option.English);
+            bool selected = vm.Prefs.Accent == index;
+            string hex = option.Hex(App.Dark);
+            double size = compact ? 22 : 27;
+            var dot = Box(selected ? I("\uE73E", compact ? 11 : 13, "CtaFg") : null, hex, 0, false, 20);
+            dot.Width = dot.Height = size;
+            var ring = new Border { Child = dot, Padding = new Thickness(2), CornerRadius = new CornerRadius(24) };
+            ring.HorizontalAlignment = HorizontalAlignment.Center;
+            ring.BorderThickness = new Thickness(2);
+            ring.BorderBrush = selected ? C("Accent") : Brushes.Transparent;
+            var column = Stack(ring);
+            if (!compact)
+            {
+                var caption = T(name, 12, selected ? "Accent" : "Muted", selected);
+                caption.TextAlignment = TextAlignment.Center;
+                column.Children.Add(Gap(caption, 0, 5));
+            }
+            var button = B(column, () =>
+            {
+                dismiss?.Invoke();
+                SetAppearance(vm.Prefs.Theme, index);
+            }, name);
+            button.Padding = compact ? new Thickness(1) : new Thickness(2, 6, 2, 6);
+            AutomationProperties.SetAutomationId(button, "Accent-" + index);
+            AutomationProperties.SetItemStatus(button, selected ? L("Seleccionado", "Selected") : "");
+            row.Children.Add(button);
+        }
+        return row;
+    }
+
+    FrameworkElement ThemePicker(Action? dismiss = null)
+    {
+        var names = Lang.Labels(["Sistema", "AMOLED", "Claro", "Arena Nirela", "Noche Índigo", "Bosque"],
+            ["System", "AMOLED", "Light", "Nirela Sand", "Midnight Indigo", "Forest"]);
+        var row = new UniformGrid { Rows = 1 };
+        bool compact = dismiss != null;
+        foreach (var (index, name) in names.Index())
+        {
+            bool selected = vm.Prefs.Theme == index;
+            var surface = Appearance.SurfaceFor(index == 0 ? 1 : index);
+            var tile = Box(null, surface.Rail, 0, true, compact ? 14 : 8);
+            tile.BorderBrush = C("Line");
+            tile.Height = compact ? 24 : 56;
+            tile.Width = compact ? 24 : double.NaN;
+            if (index == 0)
+            {
+                var day = ColorsEx.Parse(Appearance.SurfaceFor(2).Rail);
+                var night = ColorsEx.Parse(Appearance.SurfaceFor(1).Rail);
+                tile.Background = new LinearGradientBrush(new GradientStopCollection {
+                    new(day, 0), new(day, .495), new(night, .505), new(night, 1)
+                }, 45);
+            }
+            else if (!compact)
+            {
+                var accent = Appearance.Accents[App.CurrentAccent].Hex(index is 1 or 4 or 5);
+                var sidebar = Stack();
+                foreach (var paint in new[] { accent, surface.Muted, surface.Muted })
+                    sidebar.Children.Add(new Border { Background = C(paint), CornerRadius = new CornerRadius(2),
+                        Height = 4, Width = 16, Margin = M(0, 3, 0, 3), Opacity = paint == accent ? 1 : .45 });
+                sidebar.VerticalAlignment = VerticalAlignment.Center;
+                var paper = Box(null, surface.Panel, 0, false, 5);
+                var pane = Box(null, surface.Field, 0, false, 5);
+                pane.Width = 18;
+                tile.Child = Gap(Split(Gap(sidebar, 0, 0, 6), Split(paper, Gap(pane, 3)), Dock.Left), 6, 6, 5, 5);
+            }
+            var frame = new Border
+            {
+                Child = tile, Padding = new Thickness(2), BorderThickness = new Thickness(2),
+                CornerRadius = new CornerRadius(compact ? 18 : 11), MaxWidth = compact ? 32 : 104,
+                BorderBrush = selected ? C("Accent") : Brushes.Transparent
+            };
+            var column = Stack(frame);
+            if (!compact)
+            {
+                var caption = T(name, 12, selected ? "Accent" : "Muted", selected);
+                caption.TextAlignment = TextAlignment.Center;
+                column.Children.Add(Gap(caption, 0, 4));
+            }
+            var item = B(column, () =>
+            {
+                dismiss?.Invoke();
+                SetAppearance(index, vm.Prefs.Accent);
+            }, name);
+            item.HorizontalContentAlignment = HorizontalAlignment.Stretch;
+            item.Padding = compact ? new Thickness(1) : M(2, 4, 2, 7);
+            AutomationProperties.SetAutomationId(item, "Theme-" + index);
+            AutomationProperties.SetItemStatus(item, selected ? L("Seleccionado", "Selected") : "");
+            row.Children.Add(item);
+        }
+        return row;
+    }
+
+    StackPanel WorkspaceSwitches(Action? dismiss = null)
+    {
+        var list = Stack();
+        void Add(string id, string name, bool enabled, Action toggle)
+        {
+            var control = new CheckBox { Content = name, IsChecked = enabled, Style = (Style)FindResource("PreferenceSwitch") };
+            // UI Automation can change IsChecked without raising Click.
+            void Changed(object sender, RoutedEventArgs args)
+            {
+                if (control.IsChecked == enabled) return;
+                dismiss?.Invoke();
+                try { toggle(); }
+                catch { control.IsChecked = enabled; throw; }
+            }
+            control.Checked += Changed;
+            control.Unchecked += Changed;
+            AutomationProperties.SetAutomationId(control, id);
+            AutomationProperties.SetName(control, name);
+            list.Children.Add(control);
+        }
+        Add("StudioFloating", L("Modo compacto", "Compact mode"), vm.Prefs.StudioFloating, ToggleStudioFloating);
+        Add("HoverSidebar", L("Expandir barra al pasar el cursor", "Auto-expand sidebar on hover"), vm.Prefs.HoverSidebar, ToggleHoverSidebar);
+        Add("SuperDock", L("Super Dock flotante", "Floating Super Dock"), vm.Prefs.SuperDock, ToggleSuperDock);
+        if (Modern) Add("SmartDock", L("Dock inteligente", "Smart Dock", "智能工具栏"), vm.Prefs.SmartDock, ToggleSmartDock);
+        Add("LiveChroma", L("Croma vivo en las vistas previas", "Living chroma in previews"), vm.Prefs.LiveChroma, ToggleLiveChroma);
+        return list;
+    }
+
     void Settings(StackPanel panel)
     {
-        UpdateSection(panel);
         panel.Children.Add(Heading(L("Apariencia y temas", "Appearance & themes")));
-        void SetTheme(int id) { vm.Prefs.Theme = id; vm.Save(); App.Theme(id); RefreshAll(); }
-        panel.Children.Add(Box(Tabs(Lang.Labels(["Sistema", "Oscuro", "Claro"], ["System", "Dark", "Light"]),
-            vm.Prefs.Theme <= 2 ? vm.Prefs.Theme : -1, SetTheme), "Field", 3));
-        panel.Children.Add(Gap(Box(Tabs(Lang.Labels(["Arena Nirela", "Noche Índigo", "Bosque"], ["Nirela Sand", "Midnight Indigo", "Forest"]),
-            vm.Prefs.Theme >= 3 ? vm.Prefs.Theme - 3 : -1, i => SetTheme(i + 3)), "Field", 3), 0, 7));
+        panel.Children.Add(ThemePicker());
+        panel.Children.Add(Heading(L("Color temático", "Accent color")));
+        panel.Children.Add(Box(AccentPicker(), "Card", 8, false, 14));
 
         panel.Children.Add(Heading(L("Interfaz y espacio de trabajo", "Interface & workspace")));
-        panel.Children.Add(Gap(Check(L("Modo compacto (Studio Floating)", "Compact mode (Studio Floating)"), vm.Prefs.StudioFloating, _ => ToggleStudioFloating()), 0, 4, 0, 8));
-        panel.Children.Add(Gap(Check(L("Auto-expandir barra lateral al acercar el ratón", "Auto-expand sidebar on mouse hover"), vm.Prefs.HoverSidebar, _ => ToggleHoverSidebar()), 0, 2, 0, 8));
-        panel.Children.Add(Gap(Check(L("Super Dock flotante (oculta el inspector lateral)", "Floating Super Dock (hides right inspector)"), vm.Prefs.SuperDock, _ => ToggleSuperDock()), 0, 2, 0, 8));
-        panel.Children.Add(Gap(Check(L("Croma vivo (halo y aro adaptados a la carpeta)", "Living chroma (halo & ring tinted to active folder)"), vm.Prefs.LiveChroma, _ => ToggleLiveChroma()), 0, 2, 0, 4));
+        panel.Children.Add(Gap(LayoutPicker(), 0, 0, 0, 8));
+        string[] descriptions =
+        [
+            L("Vista original con controles junto a la biblioteca.", "Original view with controls next to the library.", "原始布局，控件位于资源库旁。"),
+            L("Lienzo amplio con herramientas debajo y ajustes a la derecha.", "Wide canvas with tools below and settings on the right.", "宽大画布，底部工具栏和右侧设置。"),
+            L("Galería ampliada y herramientas verticales en el estudio.", "Large gallery and vertical studio tools.", "大图标资源库和竖排工作室工具。"),
+            L("Más diseños a la vista y controles flotantes compactos.", "More designs in view with compact floating controls.", "紧凑的浮动控件，可同时浏览更多设计。")
+        ];
+        panel.Children.Add(Gap(Body(descriptions[vm.Prefs.WorkspaceLayout]), 4, 0, 4, 12));
+        panel.Children.Add(Box(WorkspaceSwitches(), "Card", 6, false, 12));
         panel.Children.Add(Heading(L("Animaciones", "Animations")));
         panel.Children.Add(Box(Tabs(Lang.Labels(["Sistema", "Fluidas", "Reducidas"], ["System", "Fluid", "Reduced"]), vm.Prefs.MotionMode,
             i =>
@@ -209,6 +340,8 @@ internal partial class MainWindow
         panel.Children.Add(Heading(L("Idioma", "Language")));
         panel.Children.Add(Box(Tabs(["Español", "English", "简体中文"], (int)Lang,
             i => { vm.SelectLanguage((UiLanguage)i); RefreshAll(); }), "Field", 3));
+        panel.Children.Add(Heading(L("Actualizaciones", "Updates")));
+        UpdateSection(panel);
         ExplorerSection(panel);
         panel.Children.Add(Heading(L("Datos y copias locales", "Local data and backups")));
         panel.Children.Add(Body(Journal.IsPortable

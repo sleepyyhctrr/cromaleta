@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2.0 · The Design Update · 2026-12-21
+
+- New profiles open on Home in Atelier with an AMOLED canvas and a red accent. Existing profiles can try Atelier or keep their layout. Closing the invitation postpones the choice. Switch among Atelier, Obsidian, Orbit and Classic in Settings.
+- Home brings together the current design, session work, presets, favorites and folder creation. Save a preset to keep a design across sessions.
+- Adjust gradients directly on the folder, preview materials, compare seven icon sizes and simulate four Explorer views. Use `F` in the studio for Focus and `Space` on a library design for Quick Look in the new layouts.
+- Place up to eight stickers in the symbol group. Edit their color, size, rotation, order and position locks. Older releases can discard extra stickers when saving, so back up new designs before downgrading.
+- Choose from seven interface accents independently of the artwork. Includes the Explorer refresh and distribution checks from [#8](https://github.com/sleepyyhctrr/cromaleta/pull/8).
+
 ## 1.1.1 · 2026-12-19
 
 - Fixed Explorer continuing to show a folder's cached content preview in Medium and Large icons after applying a design, for example in folders with videos or images. Cromaleta now asks the Shell to re-read the folder immediately after writing `desktop.ini`, and verifies and restores the exact INI bytes and folder/file attributes. Thanks to [@yaoiyiXu](https://github.com/sleepyyhctrr/cromaleta/issues/6) for the detailed report and reproduction.

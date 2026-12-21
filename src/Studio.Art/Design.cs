@@ -25,7 +25,7 @@ public enum Shape
     PiggyBank, Ledger, CashRegister, CoinJar, SafeBox, Certificate,
     AppleCrate, InvoiceFolder, SnowGlobe, Umbrella, Pumpkin, GiftBox, LoveLetter, CakeStand, Passport, AlarmClock, PartyPopper
 }
-public enum GlyphStyle { Adaptive, Outline, Bold }
+public enum GlyphStyle { Adaptive, Outline, Bold, Sticker }
 public enum Layer { Symbol, Text, Image, Badge }
 public enum Embellish { Ink, Cutout, Raised, Engraved }
 
@@ -41,6 +41,7 @@ public record Design
     public string End { get; init; } = "#6540DE";
     public string? Middle { get; init; }
     public double Stop { get; init; } = .5;
+    public string? SymbolInk { get; init; }
     public string Ink { get; init; } = "#FFFFFF";
     public Fill Fill { get; init; } = Fill.Linear;
     public double Angle { get; init; } = 75;
@@ -56,6 +57,9 @@ public record Design
     public double Tab { get; init; } = 0;
     public Face Front { get; init; } = new();
     public Face Rear { get; init; } = new();
+    public Sticker[] Stickers { get; init; } = [];
+    public int PositionLocks { get; init; }
+    public bool IsPinned(Layer layer) => (PositionLocks & (1 << (int)layer)) != 0;
     public Stamp[] Stamps { get; init; } = [];
     public double Edge { get; init; } = 5;
     public bool Paper { get; init; } = true;
@@ -88,6 +92,9 @@ public record Design
         };
     }
 
+    static bool InvalidPlacement(Placement? p) => p == null || !(Math.Abs(p.X) <= 128 && Math.Abs(p.Y) <= 128
+        && p.Scale is >= .1 and <= 3 && Math.Abs(p.Angle) <= 360 && p.Opacity is >= 0 and <= 1);
+
     public Design Validate()
     {
         if (Name is not { Length: > 0 and <= 80 } || English is not { Length: > 0 and <= 80 } || Collection is not { Length: <= 48 }
@@ -95,10 +102,19 @@ public record Design
             || Label is not { Length: <= 10 } || Image?.Length > 4_000_000 ||
             !Enum.IsDefined(GlyphStyle) || !Enum.IsDefined(Shape) || !Enum.IsDefined(Fill) || !Enum.IsDefined(Texture) || !Enum.IsDefined(Finish) || !Enum.IsDefined(Effect)
             || Order is not { Length: 4 } || Order.Distinct().Count() != 4 || !Order.All(Enum.IsDefined)
-            || Positions is not { Length: 4 } || Positions.Any(p => p == null || Math.Abs(p.X) > 128 || Math.Abs(p.Y) > 128 || p.Scale is < .1 or > 3 || Math.Abs(p.Angle) > 360 || p.Opacity is < 0 or > 1)
+            || Positions is not { Length: 4 } || Positions.Any(InvalidPlacement)
             || Stop is < 0 or > 1 || Shadow is < 0 or > 1 || Light is < 0 or > 1 || Opacity is < 0 or > 1 || Math.Abs(Angle) > 360 ||
             Math.Abs(Flap) > 30 || Math.Abs(Tab) > 50)
             throw new InvalidDataException("Design limits");
+        if (PositionLocks is < 0 or > 15 || Stickers is not { Length: <= StickerStack.Limit })
+            throw new InvalidDataException("Sticker limits");
+        if (SymbolInk != null) ColorsEx.Parse(SymbolInk);
+        foreach (var sticker in Stickers)
+        {
+            if (sticker?.Symbol == null || !Catalog.Glyphs.ContainsKey(sticker.Symbol) || InvalidPlacement(sticker.Position))
+                throw new InvalidDataException("Sticker placement");
+            ColorsEx.Parse(sticker.Ink);
+        }
         foreach (var color in new[] { Color, End, Middle ?? Color, Ink }) ColorsEx.Parse(color);
         if (Stamps is not { Length: <= 8 } || Front == null || Rear == null || Edge is < 0 or > 12 ||
             Stamps.Any(s => s == null || !Enum.IsDefined(s.Mode) || !Enum.IsDefined(s.Shape) || s.Size is < 8 or > 200 ||

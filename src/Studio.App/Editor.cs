@@ -14,19 +14,54 @@ internal partial class MainWindow
     int editorTab;
     Layer layer = Layer.Symbol;
     Image? canvasPreview;
+    Border? editorAura;
     readonly List<Image> samples = [];
+    FrameworkElement SizeStrip()
+    {
+        // The inspector already displays the large preview. Use the canvas here
+        // to compare small icon rasters without changing the selected preview size.
+        var board = new Grid { Height = 166, Background = Pattern(), ClipToBounds = true };
+        editorAura = PreviewLight(12);
+        board.Children.Add(editorAura);
+        var sizes = new Grid { Margin = M(8, 0, 34) };
+        foreach (int n in new[] { 16, 32, 48, 64, 128 })
+        {
+            sizes.ColumnDefinitions.Add(new ColumnDefinition
+            {
+                Width = new GridLength(n == 128 ? 1.4 : 1, GridUnitType.Star),
+                MinWidth = n
+            });
+            var art = Pic(Painter.Draw(D, n), n);
+            samples.Add(art);
+            var label = T($"{n} px", 11.5, "Muted", true);
+            label.TextAlignment = TextAlignment.Center;
+            var frame = new Grid { Height = 128, Children = { art } };
+            var cell = Stack(frame, label);
+            cell.VerticalAlignment = VerticalAlignment.Center;
+            Grid.SetColumn(cell, sizes.Children.Count);
+            sizes.Children.Add(cell);
+        }
+        board.Children.Add(sizes);
+        var expand = Key("\uE740", L("Comparar tamaños", "Compare sizes"), Compare);
+        expand.HorizontalAlignment = HorizontalAlignment.Right;
+        expand.VerticalAlignment = VerticalAlignment.Top;
+        board.Children.Add(Gap(expand, 0, 6, 6));
+        return Gap(Box(board, "Canvas", 0, true, 12), 0, 13);
+    }
+
     FrameworkElement Stage(bool interactive)
     {
         var size = interactive ? 218 : 154;
         var art = canvasPreview = Pic(Painter.Draw(D, 256), size);
-        var board = new Grid { Height = size + 24, Background = C("Card"), ClipToBounds = true };
-        board.Children.Add(new Border { Background = C("ChromaAura"), IsHitTestVisible = false });
+        var board = new Grid { Height = size + 24, Background = Pattern(), ClipToBounds = true };
+        editorAura = PreviewLight(12);
+        board.Children.Add(editorAura);
         board.Children.Add(art);
         var expand = Key("\uE740", L("Comparar tamaños", "Compare sizes"), Compare);
         expand.HorizontalAlignment = HorizontalAlignment.Right; expand.VerticalAlignment = VerticalAlignment.Top;
         board.Children.Add(Gap(expand, 0, 8, 7));
         if (editorTab == 1) DirectShape(art, board);
-        if (interactive)
+        if (interactive && !D.IsPinned(layer))
         {
             var hint = Box(T(L("Arrastra la capa activa", "Drag the active layer"), 12, "Muted"), "Field", 6, false, 6);
             hint.HorizontalAlignment = HorizontalAlignment.Left; hint.VerticalAlignment = VerticalAlignment.Bottom; hint.IsHitTestVisible = false;
@@ -71,27 +106,32 @@ internal partial class MainWindow
         }
         return Gap(Box(board, "Card", 0, true, 12), 0, 13, 0, 0);
     }
-    void Editor(StackPanel body)
+    void Editor(StackPanel body, bool toolsOnly = false)
     {
-        body.Children.Add(Box(Tabs(Lang.Labels(["Superficie", "Silueta", "Capas", "Exportar"], ["Surface", "Shape", "Layers", "Export"]),
+        if (!toolsOnly) body.Children.Add(Box(Tabs(Lang.Labels(["Superficie", "Silueta", "Capas", "Exportar"], ["Surface", "Shape", "Layers", "Export"]),
             editorTab, i => { editorTab = i; BuildPage(); }), "Field", 4));
         void Add(UIElement el) => body.Children.Add(el);
         void Pair(FrameworkElement first, FrameworkElement second) => Add(Gap(new System.Windows.Controls.Primitives.UniformGrid { Rows = 1, Children = { Gap(first, 0, 0, 4), Gap(second, 4) } }, 0, 10));
         void Slider(string es, string en, double min, double max, double value, Action<double> change) => Add(Range(L(es, en), min, max, value, 1, change));
         void Live(Design design) => Edit(design, false);
-        if (editorTab != 3) Add(Stage(editorTab == 2));
+        if (!toolsOnly && editorTab == 0 && !vm.Prefs.SuperDock) Add(SizeStrip());
+        else if (!toolsOnly && editorTab != 3) Add(Stage(editorTab == 2));
         switch (editorTab)
         {
             case 0:
-                Add(Heading(L("Color de la carpeta", "Folder color")));
-                Add(Split(ColorBoxes(), Gap(FillChoice(), 10)));
+                if (toolsOnly && !InAtelier) Add(Gap(FillChoice(), 0, 10));
+                else if (!toolsOnly)
+                {
+                    Add(Heading(L("Color de la carpeta", "Folder color")));
+                    Add(Split(ColorBoxes(out refreshEditorColors), Gap(FillChoice(), 10)));
+                }
                 if (D.Fill != Fill.Solid)
                 {
-                    Add(Gap(Check(L("Punto de color intermedio", "Middle color stop"), D.Middle != null,
+                    if (!InAtelier) Add(Gap(Check(L("Punto de color intermedio", "Middle color stop"), D.Middle != null,
                         value => Edit(D with { Middle = value ? ColorsEx.Hex(ColorsEx.Mix(ColorsEx.Parse(D.Color), ColorsEx.Parse(D.End), .5)) : null })), 0, 14));
                     if (D.Middle != null)
                     {
-                        Add(Gap(ActionButton(D.Middle, "\uE790", () => ColorPicker(D.Middle!, v => Edit(D with { Middle = v }), v => D with { Middle = v })), 0, 9));
+                        if (!InAtelier) Add(Gap(ActionButton(D.Middle, "\uE790", () => ColorPicker(D.Middle!, v => Edit(D with { Middle = v }), v => D with { Middle = v })), 0, 9));
                         Slider("Posición (%)", "Position (%)", 1, 99, D.Stop * 100, v => Live(D with { Stop = v / 100 }));
                     }
                     if (D.Fill == Fill.Linear) Slider("Ángulo (°)", "Angle (°)", 0, 360, D.Angle, v => Live(D with { Angle = v }));
@@ -100,12 +140,13 @@ internal partial class MainWindow
                 string[] textures = Lang.Labels(
                     ["Lisa", "Grano", "Rayas", "Puntos", "Malla", "Magma volcánico", "Hielo ártico", "Nebulosa estelar", "Madera", "Cuero", "Metal cepillado", "Fibra de carbono", "Aurora boreal"],
                     Localization.Textures);
+                if (InAtelier) Add(Gap(TexturePreviews(textures), 0, 0, 0, 6));
                 Add(Choice(textures[(int)D.Texture], textures, i => Edit(D with { Texture = (Texture)i }), (int)D.Texture));
                 Slider("Opacidad (%)", "Opacity (%)", 0, 100, D.Opacity * 100, v => Live(D with { Opacity = v / 100 }));
                 Slider("Sombra (%)", "Shadow (%)", 0, 100, D.Shadow * 100, v => Live(D with { Shadow = v / 100 }));
                 Slider("Iluminación (%)", "Lighting (%)", 0, 100, D.Light * 100, v => Live(D with { Light = v / 100 }));
-                Add(Heading(L("Paleta desde imagen", "Palette from image")));
-                Add(ActionButton(L("Extraer colores", "Extract colors"), "\uE91B", () => Import(null, true)));
+                Add(Gap(Split(T(L("Paleta desde imagen", "Palette from image"), toolsOnly ? 12 : 14, "Text", true),
+                    ActionButton(L("Extraer colores", "Extract colors"), "\uE91B", () => Import(null, true))), 0, 14));
                 break;
             case 1:
                 string[] allShapes = Lang.Labels(
@@ -125,7 +166,7 @@ internal partial class MainWindow
                 void AddModelGroup(string title, int from, int count)
                 {
                     Add(Heading(title));
-                    var grid = new System.Windows.Controls.Primitives.UniformGrid { Columns = 6 };
+                    var grid = new System.Windows.Controls.Primitives.UniformGrid { Columns = toolsOnly ? 3 : 6 };
                     for (int index = from; index < from + count; index++)
                     {
                         var model = (Shape)index;
@@ -142,9 +183,10 @@ internal partial class MainWindow
                         pending.Add((icon, preview, 96));
                         var name = T(label, 11, on ? "Text" : "Muted", on);
                         name.TextAlignment = TextAlignment.Center;
-                        var button = B(Stack(icon, name), () => Edit(Silhouette(model)), label, on ? "ChromaTint" : null);
+                        var button = B(Stack(icon, name), () => Edit(Silhouette(model)), label, on ? "Tint" : null);
+                        System.Windows.Automation.AutomationProperties.SetAutomationId(button, "Shape-" + model);
                         button.Padding = new Thickness(2, 6, 2, 6);
-                        button.BorderBrush = on ? C("ChromaRing") : Brushes.Transparent;
+                        button.BorderBrush = on ? C("Accent") : Brushes.Transparent;
                         grid.Children.Add(Gap(button, 2, 2, 2, 2));
                     }
                     Add(grid);
@@ -196,17 +238,20 @@ internal partial class MainWindow
                     var up = Key("\uE70E", L("Subir", "Move up"), () => Move(1)); up.IsEnabled = index < 3;
                     var down = Key("\uE70D", L("Bajar", "Move down"), () => Move(-1)); down.IsEnabled = index > 0;
                     var pos = D.Positions[(int)k];
+                    up.IsEnabled = up.IsEnabled && !D.IsPinned(k) && !D.IsPinned(D.Order[index + 1]);
+                    down.IsEnabled = down.IsEnabled && !D.IsPinned(k) && !D.IsPinned(D.Order[index - 1]);
                     var show = Key(pos.Visible ? "\uE890" : "\uE7B3", L("Visibilidad", "Visibility"), () => Place(k, pos with { Visible = !pos.Visible }, true));
+                    show.IsEnabled = !D.IsPinned(k);
                     var pick = B(T(names[(int)k], 13, k == layer ? "Accent" : "Text", true), () => { layer = k; RebuildEditor(); }, names[(int)k]);
                     pick.HorizontalContentAlignment = HorizontalAlignment.Left;
-                    Add(Gap(Box(Split(pick, H(up, down, show)), k == layer ? "Tint" : "Card", 2, false, 8), 0, 0, 0, 4));
+                    Add(Gap(Box(Split(pick, H(up, down, PositionLock(k), show)), k == layer ? "Tint" : "Card", 2, false, 8), 0, 0, 0, 4));
                 }
                 Add(Heading(names[(int)layer]));
                 switch (layer)
                 {
                     case Layer.Symbol:
                         Add(GlyphStyles());
-                        Pair(ActionButton(L("Símbolo", "Symbol"), "\uE8F1", () => Symbols(false)), ActionButton(D.Ink, "\uE790", () => ColorPicker(D.Ink, v => Edit(D with { Ink = v }), v => D with { Ink = v }))); break;
+                        Pair(ActionButton(L("Símbolo", "Symbol"), "\uE8F1", () => Symbols(false)), ActionButton(D.SymbolInk ?? D.Ink, "\uE790", () => ColorPicker(D.SymbolInk ?? D.Ink, v => Edit(WithSymbolInk(v)), WithSymbolInk))); break;
                     case Layer.Badge:
                         Pair(ActionButton(L("Insignia", "Badge"), "\uE734", () => Symbols(true)), B(L("Quitar", "Clear"), () => Edit(D with { Badge = "" }), null, "Field")); break;
                     case Layer.Text:
@@ -225,6 +270,11 @@ internal partial class MainWindow
                         if (D.FullImage) return;
                         break;
                 }
+                if (D.IsPinned(layer))
+                {
+                    Add(Body(L("Posición bloqueada", "Position locked", "位置已锁定")));
+                    break;
+                }
                 Placement P() => D.Positions[(int)layer];
                 Slider("Posición X", "X position", -128, 128, P().X, v => Place(layer, P() with { X = v }));
                 Slider("Posición Y", "Y position", -128, 128, P().Y, v => Place(layer, P() with { Y = v }));
@@ -238,15 +288,18 @@ internal partial class MainWindow
                 Pair(ActionButton("PNG", "\uE74E", () => Export(false)), ActionButton("ICO", "\uE74E", () => Export(true)));
                 Add(Gap(ActionButton(L("Comparar tamaños", "Compare sizes"), "\uE740", Compare), 0, 12));
                 Add(Heading(L("Diseño editable", "Editable design")));
-                Pair(ActionButton(L("Guardar preset", "Save preset"), "\uE74E", SavePreset), ActionButton(L("Exportar preset", "Export preset"), "\uE898", () => ExportPack([D])));
+                if (toolsOnly) Add(Gap(ActionButton(L("Exportar preset", "Export preset"), "\uE898", () => ExportPack([D])), 0, 10));
+                else Pair(ActionButton(L("Guardar preset", "Save preset"), "\uE74E", SavePreset), ActionButton(L("Exportar preset", "Export preset"), "\uE898", () => ExportPack([D])));
                 break;
         }
     }
 
+    Design WithSymbolInk(string value) => D.GlyphStyle == GlyphStyle.Sticker || D.SymbolInk != null
+        ? D with { SymbolInk = value } : D with { Ink = value };
+
     void Place(Layer k, Placement p, bool refresh = false)
     {
-        var positions = D.Positions.ToArray(); positions[(int)k] = p;
-        Edit(D with { Positions = positions }, refresh);
+        Edit(WithPlacement(D, k, p), refresh);
     }
     internal void Import(string? file = null, bool palette = false)
     {
@@ -270,7 +323,7 @@ internal partial class MainWindow
     {
         var pos = D.Positions.ToArray(); pos[0] = pos[0] with { Visible = false }; pos[2] = new();
         vm.Edit(D with { Image = png, FullImage = false, CoverArt = false, Positions = pos });
-        editorTab = 2; layer = Layer.Image; Navigate(3);
+        editorTab = 2; layer = Layer.Image; if (Modern) studioTool = 4; Navigate(3);
     }
     void Export(bool ico)
     {

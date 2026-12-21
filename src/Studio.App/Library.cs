@@ -10,15 +10,15 @@ internal partial class MainWindow
 {
     // WrapPanel reserves fixed-size slots even for collapsed children. Keep the visual tree
     // attached and assign slots only to matches, preserving tab order and the original margins.
-    sealed class GalleryPanel(bool list) : Panel
+    sealed class GalleryPanel(bool list, int extent) : Panel
     {
-        readonly double rowHeight = list ? 76 : 154;
-        int Columns(double width) => list || !double.IsFinite(width) ? 1 : Math.Max(2, (int)(width / 146));
+        readonly double rowHeight = list ? 76 : extent + 54;
+        int Columns(double width) => list || !double.IsFinite(width) ? 1 : Math.Max(2, (int)(width / (extent + 46)));
 
         protected override Size MeasureOverride(Size available)
         {
             int columns = Columns(available.Width);
-            double width = double.IsFinite(available.Width) ? Math.Floor(available.Width / columns) : 146;
+            double width = double.IsFinite(available.Width) ? Math.Floor(available.Width / columns) : extent + 46;
             var slot = new Size(width, rowHeight);
             int count = 0;
             foreach (UIElement child in InternalChildren)
@@ -70,10 +70,13 @@ internal partial class MainWindow
 
     static BitmapSource Thumb(Design d) => Painter.Draw(d, 128);
 
+    int GalleryExtent => !Modern ? 100 : Obsidian ? 186 : Orbit ? 112 : 148;
+
     void BuildLibrary()
     {
         var panel = new DockPanel();
         var top = Stack();
+        refreshStrip = null;
         var action = page == 2 ? ActionButton(L("Importar", "Import"), "\uE8B5", () => Import()) :
             ActionButton(L("Importar pack", "Import pack"), "\uE8B5", LoadPack);
         const string galleryUrl = "https://sleepyyhctrr.github.io/cromaleta/packs/";
@@ -84,9 +87,23 @@ internal partial class MainWindow
         packs.ToolTip = hintText;
         System.Windows.Automation.AutomationProperties.SetHelpText(packs, hintText);
         total = Count(0);
-        var head = Split(H(T(Pages[page], 25, "Text", true), Gap(Box(total, "Field", 4, true, 7), 10, 4)),
+        var head = Split(H(T(Pages[page], Modern && !Orbit ? 30 : 26, "Text", true), Gap(total, 10, 7)),
             H(packs, Gap(action, 8)));
-        top.Children.Add(head);
+        if (InGallery)
+        {
+            var quick = Key("\uE890", L("Vista rápida", "Quick Look", "快速查看") + "  ␣", () => OpenViewer(D));
+            System.Windows.Automation.AutomationProperties.SetAutomationId(quick, "QuickLook");
+            if (Obsidian || Atelier)
+            {
+                quick.Content = H(I("\uE890", 15), Gap(T(L("Vista rápida", "Quick Look", "快速查看"), 12.5), 7));
+                quick.Width = double.NaN;
+            }
+            var edit = ActionButton(Pages[3], "\uE70F", () => Navigate(3), true);
+            packs.Content = I("\uE774", 15, "Muted");
+            packs.Background = packs.BorderBrush = Brushes.Transparent;
+            top.Children.Add(Split(head, H(Gap(quick, 6), Gap(edit, 8))));
+        }
+        else top.Children.Add(head);
         if (page == 2 && !vm.Prefs.Welcomed)
         {
             var intro = Body(vm.Checked.Count == 0
@@ -98,20 +115,29 @@ internal partial class MainWindow
         }
         searchBox = Field(search, L("Buscar diseños", "Search designs"));
         searchBox.BorderThickness = new Thickness(0); searchBox.Background = Brushes.Transparent; searchBox.BorderBrush = Brushes.Transparent;
-        searchBox.Padding = new Thickness(0, 6, 0, 6);
+        searchBox.Padding = new Thickness(0);
         var holder = new Grid();
-        var hint = T(L("Buscar por nombre, modelo táctil, material o color…", "Search by name, tactile model, material or color…"), 13, "Quiet");
+        var hint = T(L("Buscar diseños, materiales o colores…", "Search designs, materials or colors…"), 13, "Quiet");
         hint.IsHitTestVisible = false;
         hint.Visibility = search.Length == 0 ? Visibility.Visible : Visibility.Collapsed;
         holder.Children.Add(hint); holder.Children.Add(searchBox);
         searchBox.TextChanged += (_, _) => { search = searchBox.Text; hint.Visibility = search.Length == 0 ? Visibility.Visible : Visibility.Collapsed; FilterGallery(); };
+        var clear = Key("\uE711", L("Limpiar búsqueda", "Clear search"), () => searchBox.Clear());
+        void UpdateClear() => clear.Visibility = search.Length == 0 ? Visibility.Hidden : Visibility.Visible;
+        UpdateClear();
+        searchBox.TextChanged += (_, _) => UpdateClear();
         var searchPanel = Box(Split(Split(Gap(I("\uE721", 14, "Muted"), 10, 0, 8), holder, Dock.Left),
-            Key("\uE711", L("Limpiar búsqueda", "Clear search"), () => searchBox.Clear())), "Field", 2, true, 10);
-        var gridButton = Key("\uE80A", L("Cuadrícula", "Grid"), () => { vm.Prefs.List = false; vm.Save(); BuildLibrary(); }, vm.Prefs.List ? "Muted" : "ChromaAccent");
-        var listButton = Key("\uEA37", L("Lista", "List"), () => { vm.Prefs.List = true; vm.Save(); BuildLibrary(); }, vm.Prefs.List ? "ChromaAccent" : "Muted");
+            clear), "Field", 2, false, 10);
+        searchPanel.BorderThickness = new Thickness(1);
+        searchPanel.BorderBrush = Brushes.Transparent;
+        searchBox.IsKeyboardFocusedChanged += (_, _) => searchPanel.BorderBrush = searchBox.IsKeyboardFocused ? C("Accent") : Brushes.Transparent;
+        var gridButton = Key("\uE80A", L("Cuadrícula", "Grid"), () => { vm.Prefs.List = false; vm.Save(); BuildLibrary(); }, vm.Prefs.List ? "Muted" : "Accent");
+        var listButton = Key("\uEA37", L("Lista", "List"), () => { vm.Prefs.List = true; vm.Save(); BuildLibrary(); }, vm.Prefs.List ? "Accent" : "Muted");
         (vm.Prefs.List ? listButton : gridButton).Background = C("ActivePill");
         var mode = Box(H(gridButton, listButton), "Field", 2, true, 10);
-        top.Children.Add(Gap(Split(searchPanel, Gap(mode, 10)), 0, 12, 0, 10));
+        var toolbar = Gap(Split(searchPanel, Gap(mode, 10)), 0, 12, 0, 10);
+        bool condensed = InGallery && page == 2;
+        if (!condensed) top.Children.Add(toolbar);
         if (page == 2)
         {
             var opts = new[] { L("Colecciones", "Collections") }.Concat(Collections.Select(c => Lang.Category(c))).ToArray();
@@ -120,11 +146,10 @@ internal partial class MainWindow
             Button Chip(string label, bool on, Action act, string? iconCode = null)
             {
                 object content = iconCode == null
-                    ? T(label, 12.5, on ? "Text" : "Muted", on)
-                    : H(I(iconCode, 13.5, on ? "ChromaAccent" : "Muted"), Gap(T(label, 12.5, on ? "Text" : "Muted", on), 5));
-                var b = B(content, act, label, on ? "Field" : null);
+                    ? T(label, 13, on ? "Accent" : "Muted", on)
+                    : H(I(iconCode, 13.5, on ? "Accent" : "Muted"), Gap(T(label, 13, on ? "Accent" : "Muted", on), 5));
+                var b = B(content, act, label, on ? "Tint" : null);
                 b.Padding = M(10, 5, 10, 5);
-                if (on) b.BorderBrush = C("Line");
                 return b;
             }
             int idxTactile = Array.IndexOf(Collections, "Tactile");
@@ -132,18 +157,29 @@ internal partial class MainWindow
             var tactile = Chip(L("Táctiles", "Tactile"), !stars && collection == idxTactile, () => { stars = false; collection = idxTactile; BuildLibrary(); });
             var fav = Chip(L("Favoritos", "Favorites"), stars, () => { stars = !stars; collection = -1; BuildLibrary(); }, stars ? "\uEB52" : "\uEB51");
             var own = Chip(L("Mis iconos", "My icons"), collection == -2, OpenPersonal);
-            top.Children.Add(Split(H(all, Gap(tactile, 3), Gap(fav, 3), Gap(own, 3)), choose));
+            var facets = H(all, Gap(tactile, 3), Gap(fav, 3), Gap(own, 3));
+            if (condensed)
+            {
+                var filters = H(facets, Gap(choose, 8));
+                toolbar.Margin = M(14, 0, 0, 0);
+                if (Orbit)
+                    top.Children.Add(Gap(Split(toolbar, Gap(filters, 18)), 0, 12, 0, 6));
+                else
+                    top.Children.Add(Gap(Split(filters, toolbar, Dock.Left), 0, 16, 0, 6));
+            }
+            else top.Children.Add(Split(facets, choose));
         }
         else top.Children.Add(ActionButton(L("Exportar todos", "Export all"), "\uE74E", () => ExportPack(vm.Prefs.Presets)));
-        panel.Children.Add(Docked(Gap(top, 22, 16, 22, 10), Dock.Top));
-        gallery = new GalleryPanel(vm.Prefs.List) { Margin = M(16, 2, 12, vm.Prefs.SuperDock ? 86 : 18) };
+        panel.Children.Add(Docked(Gap(top, Modern ? 30 : 22, Orbit ? 12 : Modern ? 24 : 16, Modern ? 30 : 22, 10), Dock.Top));
+        if (InGallery && !vm.Prefs.SuperDock) panel.Children.Add(Docked(SelectionStrip(), Dock.Bottom));
+        gallery = new GalleryPanel(vm.Prefs.List, GalleryExtent) { Margin = M(16, 2, 12, vm.Prefs.SuperDock ? 86 : 18) };
         gallery.SizeChanged += (_, _) => QueueThumbnails();
         var galleryScroll = Scroll(gallery);
         galleryScroll.VerticalScrollBarVisibility = ScrollBarVisibility.Visible;
         WatchThumbnails(galleryScroll);
 
         emptyTitle = T(L("Sin resultados", "No results"), 17, "Text", true);
-        var empty = Stack(Gap(I(page == 4 ? "\uE74E" : "\uE721", 27, "ChromaAccent"), 0, 20, 0, 15),
+        var empty = Stack(Gap(I(page == 4 ? "\uE74E" : "\uE721", 27, "Accent"), 0, 20, 0, 15),
             emptyTitle,
             Gap(Body(page == 2 && collection == -2 ? L("Importa una imagen y pulsa «Guardar en mi biblioteca» en Capas.", "Import an image and click Save to my library in Layers.") : page == 4 ? L("Guarda el diseño actual para volver a usarlo.", "Save the current design to reuse it.") : L("Cambia la búsqueda o el filtro.", "Try another search or filter.")), 0, 8, 0, 12));
         if (page == 4) empty.Children.Add(ActionButton(L("Guardar preset", "Save preset"), "\uE74E", SavePreset));
@@ -191,8 +227,12 @@ internal partial class MainWindow
         bool rowMode = vm.Prefs.List;
         foreach (var d in source)
         {
-            var pic = Pic(null, rowMode ? 50 : 94);
-            var label = T(Lang.Title(d), 12.5, "Text", false); label.TextAlignment = TextAlignment.Center;
+            var pic = Pic(null, rowMode ? 50 : GalleryExtent);
+            var title = Lang.Title(d);
+            if (Atelier && !rowMode && !own && page == 2 && d.Collection == "Tactile" && Lang == UiLanguage.Spanish)
+                title = d.Shape == Shape.Polaroid ? "Instantánea" : d.Name.Split(" · ")[0];
+            var label = T(title, Modern ? 13 : 12.5, Modern && !rowMode ? "Muted" : "Text");
+            label.TextAlignment = TextAlignment.Center;
             UIElement content;
             if (rowMode)
             {
@@ -202,12 +242,18 @@ internal partial class MainWindow
             }
             else
             {
-                content = Stack(Gap(pic, 0, 14), Gap(label, 8, 4, 8));
+                content = Stack(Gap(pic, 0, 6), Gap(label, 8, 4, 8));
             }
             // Borderless floating studio tiles (zero box-in-box fatigue!)
             var tile = B(content, () => vm.Edit(d), Lang.Title(d));
+            if (Modern)
+            {
+                tile.Tag = d;
+                tile.MouseDoubleClick += (_, e) => { if (e.ChangedButton != System.Windows.Input.MouseButton.Left) return; e.Handled = true; vm.Edit(d); Navigate(3); };
+                tile.ToolTip = Lang.Title(d) + "    " + L("Vista rápida", "Quick Look", "快速查看") + "  ␣";
+            }
             tile.Background = rowMode ? C("Card") : Brushes.Transparent;
-            tile.Height = rowMode ? 64 : 142;
+            tile.Height = rowMode ? 64 : GalleryExtent + 42;
             tile.Padding = new Thickness(0);
             tile.HorizontalContentAlignment = HorizontalAlignment.Stretch;
             tile.VerticalContentAlignment = VerticalAlignment.Stretch;
@@ -217,7 +263,8 @@ internal partial class MainWindow
             area.Children.Add(tile);
             var check = Box(I("\uE73E", 9.5, "CtaFg"), "CtaBg", 3, false, 10);
             check.HorizontalAlignment = HorizontalAlignment.Left; check.VerticalAlignment = VerticalAlignment.Top;
-            check.Margin = new Thickness(10); check.IsHitTestVisible = false;
+            check.Width = check.Height = 19;
+            check.Margin = new Thickness(8); check.IsHitTestVisible = false;
             check.Visibility = Visibility.Hidden;
             area.Children.Add(check);
             string fkey = FavKey(d);
@@ -227,9 +274,9 @@ internal partial class MainWindow
             {
                 bool nowFav = vm.ToggleFavorite(fkey);
                 if (stars) { var offset = previewScroll!.VerticalOffset; FillGallery(); previewScroll.ScrollToVerticalOffset(offset); return; }
-                icon.Content = I(nowFav ? "\uEB52" : "\uEB51", 14, nowFav ? "ChromaAccent" : "Muted");
+                icon.Content = I(nowFav ? "\uEB52" : "\uEB51", 14, nowFav ? "Accent" : "Muted");
                 icon.Opacity = nowFav || area.IsMouseOver ? 1 : 0;
-            }, fav ? "ChromaAccent" : "Muted") : Key("\uE712", L("Opciones", "Options"), () => ManagePreset(d));
+            }, fav ? "Accent" : "Muted") : Key("\uE712", L("Opciones", "Options"), () => ManagePreset(d));
             icon.HorizontalAlignment = HorizontalAlignment.Right; icon.VerticalAlignment = rowMode ? VerticalAlignment.Center : VerticalAlignment.Top;
             icon.Margin = new Thickness(4);
             if (!rowMode)
@@ -237,12 +284,12 @@ internal partial class MainWindow
                 area.MouseEnter += (_, _) =>
                 {
                     Motion.Lift(pic, true);
-                    if (page == 2 && !own && icon.Opacity < 1) Motion.Fade(icon, 1, 85);
+                    if (page == 2 && !own && icon.Opacity < 1) Motion.Fade(icon, 1, 125);
                 };
                 area.MouseLeave += (_, _) =>
                 {
                     Motion.Lift(pic, false);
-                    if (page == 2 && !own && !vm.Prefs.Favorites.Contains(fkey)) Motion.Fade(icon, area.IsMouseOver || area.IsKeyboardFocusWithin ? 1 : 0, 105);
+                    if (page == 2 && !own && !vm.Prefs.Favorites.Contains(fkey)) Motion.Fade(icon, area.IsMouseOver || area.IsKeyboardFocusWithin ? 1 : 0, 135);
                 };
             }
             if (page == 2 && !own)
@@ -250,13 +297,21 @@ internal partial class MainWindow
                 icon.Opacity = fav ? 1 : 0;
                 if (rowMode)
                 {
-                    area.MouseEnter += (_, _) => { if (icon.Opacity < 1) Motion.Fade(icon, 1, 85); };
-                    area.MouseLeave += (_, _) => { if (!vm.Prefs.Favorites.Contains(fkey)) Motion.Fade(icon, area.IsMouseOver || area.IsKeyboardFocusWithin ? 1 : 0, 105); };
+                    area.MouseEnter += (_, _) => { if (icon.Opacity < 1) Motion.Fade(icon, 1, 125); };
+                    area.MouseLeave += (_, _) => { if (!vm.Prefs.Favorites.Contains(fkey)) Motion.Fade(icon, area.IsMouseOver || area.IsKeyboardFocusWithin ? 1 : 0, 135); };
                 }
-                area.IsKeyboardFocusWithinChanged += (_, _) => { if (!vm.Prefs.Favorites.Contains(fkey)) Motion.Fade(icon, area.IsMouseOver || area.IsKeyboardFocusWithin ? 1 : 0, 105); };
+                area.IsKeyboardFocusWithinChanged += (_, _) => { if (!vm.Prefs.Favorites.Contains(fkey)) Motion.Fade(icon, area.IsMouseOver || area.IsKeyboardFocusWithin ? 1 : 0, 135); };
             }
             area.Children.Add(icon);
-            pending.Add((pic, d, 128));
+            if (Modern && (own || page == 4))
+            {
+                icon.Opacity = 0;
+                void ShowOptions() => Motion.Fade(icon, area.IsMouseOver || area.IsKeyboardFocusWithin ? 1 : 0, 135);
+                area.MouseEnter += (_, _) => ShowOptions();
+                area.MouseLeave += (_, _) => ShowOptions();
+                area.IsKeyboardFocusWithinChanged += (_, _) => ShowOptions();
+            }
+            pending.Add((pic, d, Modern && !rowMode ? 256 : 128));
             tiles[d] = tile; marks[d] = check;
             tileEntries.Add(new(area, $"{Chinese.SearchTerms(d)} {d.Name} {d.English} {d.Collection} {d.Color} {d.End} {d.Symbol} {d.Shape} {d.Texture}"));
             gallery.Children.Add(area);
@@ -305,8 +360,9 @@ internal partial class MainWindow
         highlighted = null;
         if (!tiles.TryGetValue(D, out var tile)) return;
         highlighted = D;
-        tile.BorderBrush = C("ChromaRing");
-        tile.Background = C("ChromaTint");
+        tile.BorderBrush = Modern && !rowMode ? Brushes.Transparent : C("Accent");
+        if (Modern && !force) Motion.Select(tile);
+        tile.Background = C("Tint");
         var mark = marks[D];
         mark.Visibility = Visibility.Visible;
         if (mark.IsLoaded && !force) Motion.Select(mark);

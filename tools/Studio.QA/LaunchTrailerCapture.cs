@@ -247,6 +247,7 @@ internal static class LaunchTrailerCapture
         public Session(string stateDir, string captureRoot, string? stillDir)
         {
             Vm = new Workspace(new Journal(Path.Combine(stateDir, "state")));
+            Vm.Prefs.WorkspaceLayout = 0; Vm.Prefs.StartAtHome = Vm.Prefs.StudioFloating = false; Vm.Prefs.Accent = 0;
             Vm.Prefs.Language = En ? UiLanguage.English : UiLanguage.Spanish; Vm.Prefs.Theme = 1; Vm.Prefs.Welcomed = true; Vm.Prefs.AutoUpdates = false;
             App.Theme(1);
             bool onScreen = Environment.GetEnvironmentVariable("LT_ONSCREEN") == "1";
@@ -398,7 +399,7 @@ internal static class LaunchTrailerCapture
         s.Mark("studio");
         s.ClickButton(L("Rueda y paletas", "Wheel & palettes"), 300, 560);
         s.Mark("wheelOpen");
-        var hue = Descendants<Slider>(s.Root).First(sl => sl.IsVisible && AutomationProperties.GetName(sl) == L("Tono", "Hue"));
+        var hue = Descendants<Slider>(s.Root).First(sl => sl.IsVisible && AutomationProperties.GetAutomationId(sl) != "InspectorHue" && AutomationProperties.GetName(sl) == L("Tono", "Hue"));
         s.DragSlider(hue, hue.Value, 36, 1500);
         s.Mark("hueChanged"); s.Pump(260);
         s.ClickButton(L("Usar color", "Use color"), 280, 650);
@@ -494,7 +495,7 @@ internal static class LaunchTrailerCapture
             SetThreadDpiAwarenessContext(new IntPtr(-1));
         if (Environment.GetEnvironmentVariable("LT_GPU") != "1")
             RenderOptions.ProcessRenderMode = System.Windows.Interop.RenderMode.SoftwareOnly;
-        var app = new App(); app.InitializeComponent();
+        var app = new App { Hosted = true }; app.InitializeComponent();
         SynchronizationContext.SetSynchronizationContext(new DispatcherSynchronizationContext(Dispatcher.CurrentDispatcher));
         var captureRoot = Path.GetFullPath(outDir);
         Directory.CreateDirectory(captureRoot);

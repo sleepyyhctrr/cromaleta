@@ -10,17 +10,23 @@
 
 [Guía de uso](docs/GUIDE.md) · [Hoja de ruta](docs/ROADMAP.md) · [Arquitectura](docs/ARCHITECTURE.md) · [Pruebas y límites](docs/QA.md) · [Rendimiento](docs/PERFORMANCE.md) · [Recuperación](SECURITY.md) · [MIT](LICENSE) · [Apoyar en Ko-fi](https://ko-fi.com/sleepyyhctrr)
 
-![Biblioteca de Cromaleta en tema oscuro](docs/images/library.png)
+![Edición de stickers sobre una carpeta en Atelier](docs/images/1.2-atelier-stickers.png)
 
-[Probar la demo](https://sleepyyhctrr.github.io/cromaleta/es/) · [Galería de packs](https://sleepyyhctrr.github.io/cromaleta/packs/es/) · [Descargas y sumas de comprobación](https://github.com/sleepyyhctrr/cromaleta/releases/tag/v1.1.1)
+[Probar la demo](https://sleepyyhctrr.github.io/cromaleta/es/) · [Galería de packs](https://sleepyyhctrr.github.io/cromaleta/packs/es/) · [Descargas y sumas de comprobación](https://github.com/sleepyyhctrr/cromaleta/releases/tag/v1.2.0)
 
-## Novedades de la 1.1.0
+## 1.2.0 · The Design Update
+
+Abre el estudio desde Inicio, ajusta el degradado sobre la carpeta y combina hasta ocho stickers. Pulsa `F` en el estudio para concentrarte en el diseño o `Espacio` sobre una ficha de la biblioteca para ampliarla. Antes de aplicar, comprueba el resultado en cuatro vistas simuladas del Explorador.
+
+Al actualizar puedes **Explorar Atelier** o **Mantener mi interfaz**. Puedes volver a Clásico desde Ajustes. Guarda tus diseños como presets para conservarlos entre sesiones. Haz una copia de seguridad antes de volver a una versión anterior, porque al guardar con el editor antiguo puedes perder stickers adicionales.
+
+## Comunidad e idiomas
 
 Puedes abrir **Packs comunitarios** desde Biblioteca o Presets. [Descarga un pack o comparte el tuyo](https://sleepyyhctrr.github.io/cromaleta/packs/es/) mediante una propuesta en GitHub. Para importar uno, elige **Presets → Importar pack** y revisa los diseños.
 
 Gracias a [@yaoiyiXu](https://github.com/sleepyyhctrr/cromaleta/pull/5) por la traducción al chino simplificado y la búsqueda en tres idiomas. Prueba **Ajustes → Idioma → 简体中文**. Busca «Música», «Music» o «音乐» sin cambiar de idioma.
 
-**Parche 1.1.1:** corrige que el Explorador siguiera mostrando la vista previa antigua de la carpeta en iconos medianos y grandes después de aplicar un diseño ([#6](https://github.com/sleepyyhctrr/cromaleta/issues/6)). Gracias a [@yaoiyiXu](https://github.com/sleepyyhctrr/cromaleta/issues/6) por el informe y la reproducción.
+**Parche 1.1.1.** corrige que el Explorador siguiera mostrando la vista previa antigua de la carpeta en iconos medianos y grandes después de aplicar un diseño ([#6](https://github.com/sleepyyhctrr/cromaleta/issues/6)). Gracias a [@yaoiyiXu](https://github.com/sleepyyhctrr/cromaleta/issues/6) por el informe y la reproducción.
 
 **Guías y prensa** · [Cómo cambiar el icono de una carpeta en Windows 11](https://sleepyyhctrr.github.io/cromaleta/es/guias/cambiar-icono-carpeta-windows-11/) · [Sala de prensa](https://sleepyyhctrr.github.io/cromaleta/press/) · [简体中文官网](https://sleepyyhctrr.github.io/cromaleta/zh/)
 
@@ -28,11 +34,11 @@ Gracias a [@yaoiyiXu](https://github.com/sleepyyhctrr/cromaleta/pull/5) por la t
 
 [![Descargar en Microsoft Store](https://get.microsoft.com/images/es-es%20dark.svg)](https://apps.microsoft.com/detail/9P7XBX272WJV)
 
-**Cromaleta 1.1.1** está disponible para Windows 10 x64 (1809 o posterior) y Windows 11 x64. Los paquetes del instalador y del ZIP portable se publican en [GitHub Releases](https://github.com/sleepyyhctrr/cromaleta/releases) sin firma digital. La edición de [Microsoft Store](https://apps.microsoft.com/detail/9P7XBX272WJV) es un paquete MSIX independiente firmado por Microsoft. La ficha puede tardar en reflejar la versión de GitHub.
+**Cromaleta 1.2.0** está disponible para Windows 10 x64 (1809 o posterior) y Windows 11 x64. Los paquetes del instalador y del ZIP portable se publican en [GitHub Releases](https://github.com/sleepyyhctrr/cromaleta/releases) sin firma digital. La edición de [Microsoft Store](https://apps.microsoft.com/detail/9P7XBX272WJV) es un paquete MSIX independiente firmado por Microsoft. La ficha puede tardar en reflejar la versión de GitHub.
 
 - **Microsoft Store (recomendado)**. Instala y actualiza automáticamente desde [Microsoft Store](https://apps.microsoft.com/detail/9P7XBX272WJV) con firma oficial de Microsoft. En la edición de Store las actualizaciones las gestiona la Store y Windows no permite registrar el menú contextual clásico del Explorador, así que crea carpetas con diseño desde **Mis carpetas** o con `Ctrl+N`.
-- **Instalador**. Ejecuta `Cromaleta-1.1.1-win-x64-Setup.exe` sin permisos de administrador. Si ya tienes la edición instalada desde GitHub, actualiza desde la aplicación. Para volver a usar el instalador, cierra Cromaleta y desinstala primero la versión anterior desde Aplicaciones instaladas. Se conserva el historial local.
-- **Portable**. Extrae `Cromaleta-1.1.1-win-x64-Portable.zip` en una carpeta nueva. Para guardar el historial y los ajustes en `data` junto a la aplicación, crea un archivo vacío llamado `portable.flag` junto a `Cromaleta.exe` **antes de abrirlo por primera vez**. Sin el marcador, se usa `%LOCALAPPDATA%\Cromaleta`. Cambiar de modo no traslada los datos existentes.
+- **Instalador**. Ejecuta `Cromaleta-1.2.0-win-x64-Setup.exe` sin permisos de administrador. Si ya tienes la edición instalada desde GitHub, actualiza desde la aplicación. Para volver a usar el instalador, cierra Cromaleta y desinstala primero la versión anterior desde Aplicaciones instaladas. Se conserva el historial local.
+- **Portable**. Extrae `Cromaleta-1.2.0-win-x64-Portable.zip` en una carpeta nueva. Para guardar el historial y los ajustes en `data` junto a la aplicación, crea un archivo vacío llamado `portable.flag` junto a `Cromaleta.exe` **antes de abrirlo por primera vez**. Sin el marcador, se usa `%LOCALAPPDATA%\Cromaleta`. Cambiar de modo no traslada los datos existentes.
 - **Actualizaciones integradas**. En las ediciones instalada y portable, Cromaleta detecta nuevas versiones en GitHub Releases (desactivable en Ajustes), comprueba el SHA-256 y prueba el arranque en una ranura separada antes de activar la nueva versión, permitiendo volver a la anterior con un clic.
 - Comprueba los SHA-256 con `Get-FileHash` y `SHA256SUMS.txt`. Los paquetes directos de GitHub carecen de firma digital; la edición de Microsoft Store está firmada por Microsoft. Verifica siempre su procedencia.
 

@@ -111,13 +111,7 @@ internal static partial class Program
         click("Cuadrícula");
         click("Fotos");
         click("Estudio de diseño");
-        var slider = Descendants<Slider>(window).First();
-        var thumb = Descendants<System.Windows.Shapes.Ellipse>(slider).Single();
-        var startingBrush = thumb.Fill;
-        vm.Edit(vm.Current with { Color = "#D23998" });
-        wait(100);
-        if (thumb.Fill is not SolidColorBrush live || startingBrush is not SolidColorBrush old || live.Color == old.Color)
-            throw new InvalidOperationException("Stale accent in the live slider");
+        CheckStudioAccent(window, vm, wait);
         click("Silueta");
         var previews = Descendants<Image>(window).Where(i => i.Width == 46 && i.IsVisible).ToArray();
         if (previews.Length != Enum.GetValues<Shape>().Length) throw new InvalidOperationException("Shape count");

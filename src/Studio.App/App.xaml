@@ -14,6 +14,17 @@
     </ControlTemplate></Setter.Value>
    </Setter>
   </Style>
+  <ControlTemplate x:Key="LayerHandle" TargetType="Thumb">
+   <Border x:Name="Hit" Background="{TemplateBinding Background}" CornerRadius="16"
+           BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1.6">
+    <ContentPresenter Content="{TemplateBinding Tag}" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False"/>
+   </Border>
+   <ControlTemplate.Triggers>
+    <Trigger Property="IsKeyboardFocused" Value="True">
+     <Setter TargetName="Hit" Property="BorderThickness" Value="3"/>
+    </Trigger>
+   </ControlTemplate.Triggers>
+  </ControlTemplate>
   <DataTemplate x:Key="PlanTemplate">
    <DockPanel Height="51" ToolTip="{Binding Details}">
     <Image DockPanel.Dock="Left" Source="{Binding Preview}" Width="38" Height="38" Visibility="{Binding Show}" Margin="6,0,10,0"/>
@@ -67,10 +78,11 @@
   </Style>
   <Style TargetType="TextBox">
    <Setter Property="Foreground" Value="{DynamicResource Text}"/><Setter Property="Background" Value="{DynamicResource Field}"/>
+   <Setter Property="SelectionBrush" Value="{DynamicResource Accent}"/><Setter Property="SelectionOpacity" Value=".30"/>
    <Setter Property="CaretBrush" Value="{DynamicResource Accent}"/><Setter Property="BorderBrush" Value="{DynamicResource Line}"/>
-   <Setter Property="Padding" Value="10,7"/><Setter Property="VerticalContentAlignment" Value="Center"/>
+   <Setter Property="BorderThickness" Value="1"/><Setter Property="Padding" Value="10,7"/><Setter Property="VerticalContentAlignment" Value="Center"/>
    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="TextBox">
-    <Border BorderThickness="1" CornerRadius="7" BorderBrush="{TemplateBinding BorderBrush}" Background="{TemplateBinding Background}" x:Name="chrome">
+    <Border BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="7" BorderBrush="{TemplateBinding BorderBrush}" Background="{TemplateBinding Background}" x:Name="chrome">
      <ScrollViewer x:Name="PART_ContentHost" Focusable="False" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Margin="{TemplateBinding Padding}"/>
     </Border>
     <ControlTemplate.Triggers><Trigger Property="IsKeyboardFocusWithin" Value="True"><Setter TargetName="chrome" Property="BorderBrush" Value="{DynamicResource Accent}"/></Trigger></ControlTemplate.Triggers>
@@ -80,28 +92,78 @@
    <Setter Property="Foreground" Value="{DynamicResource Text}"/><Setter Property="Cursor" Value="Hand"/><Setter Property="VerticalContentAlignment" Value="Center"/>
    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="CheckBox">
     <StackPanel Orientation="Horizontal"><Border x:Name="box" Width="18" Height="18" Background="{DynamicResource Field}" BorderThickness="1" BorderBrush="{DynamicResource Muted}" CornerRadius="5">
-     <TextBlock x:Name="check" Text="&#xE73E;" FontFamily="{DynamicResource IconTypeface}" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="11" Visibility="Hidden"/>
+     <TextBlock x:Name="check" Text="&#xE73E;" FontFamily="{DynamicResource IconTypeface}" Foreground="{DynamicResource CtaFg}" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="11" Visibility="Hidden"/>
     </Border><ContentPresenter Margin="9,0,0,0" VerticalAlignment="Center"/></StackPanel>
     <ControlTemplate.Triggers>
-     <Trigger Property="IsChecked" Value="True"><Setter TargetName="box" Property="Background" Value="{Binding LiveAccent, Source={x:Static Application.Current}, Mode=OneWay}"/><Setter TargetName="box" Property="BorderBrush" Value="{Binding LiveAccent, Source={x:Static Application.Current}, Mode=OneWay}"/><Setter TargetName="check" Property="Visibility" Value="Visible"/></Trigger>
-     <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="box" Property="BorderBrush" Value="{Binding LiveAccent, Source={x:Static Application.Current}, Mode=OneWay}"/></Trigger>
+     <Trigger Property="IsChecked" Value="True"><Setter TargetName="box" Property="Background" Value="{DynamicResource Accent}"/><Setter TargetName="box" Property="BorderBrush" Value="{DynamicResource Accent}"/><Setter TargetName="check" Property="Visibility" Value="Visible"/></Trigger>
+     <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="box" Property="BorderBrush" Value="{DynamicResource Accent}"/></Trigger>
+    </ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style x:Key="PreferenceSwitch" TargetType="CheckBox" BasedOn="{StaticResource {x:Type CheckBox}}">
+   <Setter Property="HorizontalAlignment" Value="Stretch"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="CheckBox">
+    <Border x:Name="row" Background="Transparent" BorderBrush="Transparent" BorderThickness="1" CornerRadius="7" Padding="8,7">
+     <DockPanel>
+      <Border x:Name="box" DockPanel.Dock="Right" VerticalAlignment="Center" CornerRadius="10" Width="34" Height="20"
+              Background="{DynamicResource Quiet}" Padding="2" Margin="8,0,0,0">
+       <Ellipse x:Name="dot" Fill="{DynamicResource Canvas}" Width="16" Height="16" HorizontalAlignment="Left"/>
+      </Border>
+      <TextBlock Text="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=Content}" Foreground="{TemplateBinding Foreground}" VerticalAlignment="Center" TextWrapping="Wrap"/>
+     </DockPanel>
+    </Border>
+    <ControlTemplate.Triggers>
+     <Trigger Property="IsChecked" Value="True">
+      <Setter TargetName="box" Property="Background" Value="{DynamicResource Accent}"/>
+      <Setter TargetName="dot" Property="Fill" Value="{DynamicResource CtaFg}"/>
+      <Setter TargetName="dot" Property="HorizontalAlignment" Value="Right"/>
+     </Trigger>
+     <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="row" Property="Background" Value="{DynamicResource Hover}"/></Trigger>
+     <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="row" Property="BorderBrush" Value="{DynamicResource Accent}"/></Trigger>
     </ControlTemplate.Triggers>
    </ControlTemplate></Setter.Value></Setter>
   </Style>
   <Style TargetType="Slider">
+   <Setter Property="Foreground" Value="{DynamicResource Accent}"/>
+   <Setter Property="Cursor" Value="Hand"/>
    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Slider">
     <Grid Background="Transparent">
-     <Border VerticalAlignment="Center" Height="4" Background="{DynamicResource Line}" CornerRadius="2" Margin="6,0"/>
+     <Border VerticalAlignment="Center" Height="4" Background="{DynamicResource Track}" CornerRadius="2" Margin="6,0"/>
      <Track x:Name="PART_Track" VerticalAlignment="Center" Height="20">
-      <Track.DecreaseRepeatButton><RepeatButton Command="Slider.DecreaseLarge"><RepeatButton.Template>
-       <ControlTemplate TargetType="RepeatButton"><Grid Background="Transparent"><Border Height="4" CornerRadius="2" Background="{Binding LiveAccent, Source={x:Static Application.Current}, Mode=OneWay}"/></Grid></ControlTemplate>
+      <Track.DecreaseRepeatButton><RepeatButton Command="Slider.DecreaseLarge" Focusable="False"><RepeatButton.Template>
+       <ControlTemplate TargetType="RepeatButton"><Grid Background="Transparent"><Border Height="4" CornerRadius="2" Background="{DynamicResource Accent}"/></Grid></ControlTemplate>
       </RepeatButton.Template></RepeatButton></Track.DecreaseRepeatButton>
       <Track.Thumb><Thumb Width="18" Height="18" Cursor="Hand"><Thumb.Template><ControlTemplate TargetType="Thumb">
-       <Ellipse Fill="{Binding LiveAccent, Source={x:Static Application.Current}, Mode=OneWay}" Stroke="{DynamicResource Field}" StrokeThickness="3"/>
+       <Ellipse Fill="{DynamicResource Accent}" Stroke="{DynamicResource Panel}" StrokeThickness="2"/>
       </ControlTemplate></Thumb.Template></Thumb></Track.Thumb>
-      <Track.IncreaseRepeatButton><RepeatButton Command="Slider.IncreaseLarge" Opacity="0"/></Track.IncreaseRepeatButton>
+      <Track.IncreaseRepeatButton><RepeatButton Command="Slider.IncreaseLarge" Opacity="0" Focusable="False"/></Track.IncreaseRepeatButton>
      </Track>
+     <Border x:Name="focus" BorderBrush="{DynamicResource Accent}" CornerRadius="7" IsHitTestVisible="False"/>
     </Grid>
+    <ControlTemplate.Triggers>
+     <Trigger Property="IsKeyboardFocusWithin" Value="True"><Setter TargetName="focus" Property="BorderThickness" Value="1"/></Trigger>
+    </ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <!-- A color channel shows the design's actual gamut. Keep native Slider keyboard,
+       automation and capture behavior, with a white handle over the gradient. -->
+  <Style x:Key="Spectrum" TargetType="Slider">
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Slider">
+    <Grid Background="Transparent">
+     <Border VerticalAlignment="Center" Height="9" CornerRadius="4.5" Margin="5,0" Background="{TemplateBinding Background}"/>
+     <Track x:Name="PART_Track" VerticalAlignment="Center" Height="20">
+      <Track.DecreaseRepeatButton><RepeatButton Command="Slider.DecreaseLarge" Opacity="0" Focusable="False"/></Track.DecreaseRepeatButton>
+      <Track.Thumb><Thumb Width="16" Height="16"><Thumb.Template><ControlTemplate TargetType="Thumb">
+       <Ellipse Fill="White" Stroke="#66000000" StrokeThickness="1"/>
+      </ControlTemplate></Thumb.Template></Thumb></Track.Thumb>
+      <Track.IncreaseRepeatButton><RepeatButton Command="Slider.IncreaseLarge" Opacity="0" Focusable="False"/></Track.IncreaseRepeatButton>
+     </Track>
+     <Border x:Name="focus" BorderBrush="{DynamicResource Accent}" CornerRadius="7" IsHitTestVisible="False"/>
+    </Grid>
+    <ControlTemplate.Triggers>
+     <Trigger Property="IsKeyboardFocusWithin" Value="True"><Setter TargetName="focus" Property="BorderThickness" Value="1"/></Trigger>
+    </ControlTemplate.Triggers>
    </ControlTemplate></Setter.Value></Setter>
   </Style>
   <Style TargetType="ScrollBar">

@@ -18,26 +18,28 @@ internal partial class MainWindow
     Border? stageAura;
     int stageBackdrop; // 0 auto, 1 Explorer dark, 2 Explorer light
     int stageSizeIdx;
+    int inspectorTab; // 0 = Color & Finish, 1 = Sticker & Layers
     static readonly int[] StageSizes = [256, 48, 32, 16];
     Button? inspectorUndo, inspectorRedo;
-    (int, UiLanguage, bool, Fill)? inspectorKey;
+    (int, int, UiLanguage, int, Fill, int)? inspectorKey;
     Design? displayed;
     TextBlock? designTitle, designCollection;
-    Border? colorFields, quickSymbols, finishOptions;
-    TextBlock? editGlyph;
+    Border? quickSymbols, finishOptions, stickerHost;
     static (int Theme, DrawingBrush Brush)? patternCache;
     static DrawingBrush Pattern()
     {
         if (patternCache is { } cached && cached.Theme == App.CurrentTheme) return cached.Brush;
-        var g = new GeometryDrawing(C("Grid"), null, new EllipseGeometry(new Point(2, 2), 0.9, 0.9));
-        var brush = new DrawingBrush(g) { TileMode = TileMode.Tile, ViewportUnits = BrushMappingMode.Absolute, Viewport = new Rect(0, 0, 16, 16), ViewboxUnits = BrushMappingMode.Absolute, Viewbox = new Rect(0, 0, 16, 16) };
+        var g = new GeometryDrawing(C("Grid"), null, new EllipseGeometry(new Point(2, 2), 1, 1));
+        var brush = new DrawingBrush(g) { TileMode = TileMode.Tile, ViewportUnits = BrushMappingMode.Absolute, Viewport = new Rect(0, 0, 14, 14), ViewboxUnits = BrushMappingMode.Absolute, Viewbox = new Rect(0, 0, 14, 14) };
         brush.Freeze();
         patternCache = (App.CurrentTheme, brush);
         return brush;
     }
+    Action? refreshColors, syncHsl, refreshEditorColors;
+    int InspectorDensity => ActualHeight switch { > 0 and < 716 => 0, >= 716 and < 812 => 1, _ => 2 };
     Action? refreshDestination;
-    (int, UiLanguage, bool, Fill) InspectorSignature()
-        => (App.CurrentTheme, Lang, ActualHeight is > 0 and < 760, D.Fill);
+    (int, int, UiLanguage, int, Fill, int) InspectorSignature()
+        => (App.CurrentTheme, App.CurrentAccent, Lang, InspectorDensity, D.Fill, InStudio ? studioTool + 2 : inspectorTab);
 
     void RefreshDestination()
     {
@@ -48,20 +50,26 @@ internal partial class MainWindow
 
     void UpdateInspector(System.Windows.Media.Imaging.BitmapSource preview)
     {
-        if (inspectorArt != null && displayed != null && inspectorKey == InspectorSignature())
+        if (InGallery || page == 0) return;
+        if ((InStudio || inspectorArt != null) && displayed != null && inspectorKey == InspectorSignature())
         {
             // Reuse the controls and keep the scroll position while browsing the gallery.
-            if (Lang.Title(displayed) != Lang.Title(D)) designTitle!.Text = Lang.Title(D);
-            if (displayed.Collection != D.Collection) designCollection!.Text = Lang.Category(D.Collection);
-            if (displayed.Color != D.Color || displayed.End != D.End) colorFields!.Child = ColorBoxes();
-            if (displayed.Symbol != D.Symbol) quickSymbols!.Child = QuickSymbols();
+            if (!InStudio && Lang.Title(displayed) != Lang.Title(D)) designTitle!.ToolTip = designTitle.Text = Lang.Title(D);
+            if (!InStudio && displayed.Collection != D.Collection) designCollection!.Text = Lang.Category(D.Collection);
+            if (displayed.Color != D.Color || displayed.End != D.End || displayed.Middle != D.Middle || displayed.Stop != D.Stop)
+            {
+                refreshColors?.Invoke();
+                if (InStudio || displayed.Color != D.Color) syncHsl?.Invoke();
+            }
+            if ((displayed.Symbol != D.Symbol || displayed.Positions[0].Visible != D.Positions[0].Visible) && quickSymbols != null) quickSymbols.Child = QuickSymbols();
+            if ((displayed.GlyphStyle != D.GlyphStyle || PositionOf(displayed, Layer.Symbol) != StickerPosition) && stickerHost != null)
+                stickerHost.Child = StickerPositionBar();
             if (displayed.Finish != D.Finish)
             {
-                finishOptions!.Child = FinishTabs();
-                editGlyph!.Foreground = C("ChromaAccent");
+                if (finishOptions != null) finishOptions.Child = FinishTabs();
             }
             displayed = D;
-            inspectorArt.Source = preview;
+            if (inspectorArt != null) inspectorArt.Source = stageSizeIdx == 0 ? preview : Painter.Draw(D, StageSizes[stageSizeIdx]);
             inspectorUndo!.IsEnabled = vm.CanUndo;
             inspectorRedo!.IsEnabled = vm.CanRedo;
             return;
@@ -70,79 +78,104 @@ internal partial class MainWindow
     }
     void BuildInspector(System.Windows.Media.Imaging.BitmapSource? preview = null)
     {
+        if (InGallery || page == 0)
+        {
+            inspector.Child = null;
+            inspectorKey = null; displayed = null;
+            inspectorArt = ghostArt = null; stageAura = null;
+            refreshColors = syncHsl = refreshDestination = null;
+            quickSymbols = finishOptions = stickerHost = null;
+            return;
+        }
         var panel = new DockPanel();
         var undo = inspectorUndo = Key("\uE7A7", L("Deshacer", "Undo") + " · Ctrl Z", () => Step(false)); undo.IsEnabled = vm.CanUndo;
         var redo = inspectorRedo = Key("\uE7A6", L("Rehacer", "Redo") + " · Ctrl Y", () => Step(true)); redo.IsEnabled = vm.CanRedo;
-        var title = Split(T(L("Inspector", "Inspector"), 17, "Text", true), H(undo, redo));
-        panel.Children.Add(Docked(Gap(title, 20, 17, 17, 11), Dock.Top));
-        var section = Stack();
-        double stageHeight = ActualHeight is > 0 and < 760 ? 142 : 186;
-        var field = new Grid { Height = stageHeight, ClipToBounds = true };
-        void ApplyStageBg()
+        int density = InspectorDensity;
+        double gap = density switch { 0 => 5, 1 => 8, _ => 12 };
+        var edit = Key("\uE70F", Pages[3], () => Navigate(3), "Accent");
+        designTitle = T(Lang.Title(D), 16, "Text", true);
+        designTitle.ToolTip = designTitle.Text;
+        designCollection = T(Lang.Category(D.Collection), 11.5, "Muted");
+        var name = Stack(designTitle, Gap(designCollection, 0, 1));
+        var title = InStudio ? Split(T(ToolNames[studioTool], 21, "Text", true), H(undo, redo)) : Split(name, H(edit, undo, redo));
+        if (InStudio)
         {
-            field.Background = stageBackdrop switch
-            {
-                1 => C("#19191B"),
-                2 => C("#F5F6F8"),
-                _ => C("Card")
-            };
+            inspectorArt = ghostArt = null; stageAura = null;
+            if (density > 0) gap += 3;
         }
-        ApplyStageBg();
-        stageAura = new Border { Background = C("ChromaAura"), IsHitTestVisible = false };
-        field.Children.Add(stageAura);
-        double artBase = stageHeight - 24;
-        double VisualSize(int px) => px == 256 ? artBase : px == 48 ? 64 : px == 32 ? 44 : 26;
-        var art = inspectorArt = Pic(preview ?? Painter.Draw(D, StageSizes[stageSizeIdx]), VisualSize(StageSizes[stageSizeIdx]));
-        field.Children.Add(art);
-        ghostArt = Pic(null, art.Width);
-        ghostArt.Opacity = 0; ghostArt.IsHitTestVisible = false; ghostArt.Visibility = Visibility.Collapsed;
-        field.Children.Add(ghostArt);
-        var zoom = Key("\uE740", L("Comparar y ver tamaños", "Compare and view sizes"), Compare);
-        zoom.VerticalAlignment = VerticalAlignment.Top; zoom.HorizontalAlignment = HorizontalAlignment.Right;
-        field.Children.Add(Gap(zoom, 0, 6, 6));
-        string BgText() => stageBackdrop == 0 ? L("Fondo: Auto", "BG: Auto") : stageBackdrop == 1 ? L("Exp. Oscuro", "Dark Exp.") : L("Exp. Claro", "Light Exp.");
-        var bgCaption = T(BgText(), 10.5, "Muted");
-        var bgBtn = B(bgCaption, () =>
+        panel.Children.Add(Docked(Gap(title, 18, gap + 4, 12, gap + 3), Dock.Top));
+        var section = Stack();
+        if (InStudio)
         {
-            stageBackdrop = (stageBackdrop + 1) % 3;
-            bgCaption.Text = BgText();
-            ApplyStageBg();
-        }, L("Probar sobre Explorador oscuro o claro", "Preview on dark or light Explorer"), "Field");
-        bgBtn.Padding = M(7, 3, 7, 3); bgBtn.BorderBrush = C("Line");
-        bgBtn.HorizontalAlignment = HorizontalAlignment.Left; bgBtn.VerticalAlignment = VerticalAlignment.Top;
-        field.Children.Add(Gap(bgBtn, 8, 8));
-        var szCaption = T($"{StageSizes[stageSizeIdx]} px", 10.5, "Muted");
-        var szBtn = B(szCaption, () =>
+            if (!vm.Prefs.SmartDock) section.Children.Add(ToolStrip(false));
+        }
+        else
         {
-            stageSizeIdx = (stageSizeIdx + 1) % StageSizes.Length;
-            int px = StageSizes[stageSizeIdx];
-            szCaption.Text = $"{px} px";
-            double vis = VisualSize(px);
-            art.Width = vis; art.Height = vis;
-            art.Source = Painter.Draw(D, px);
-        }, L("Cambiar tamaño de vista previa", "Cycle preview scale"), "Field");
-        szBtn.Padding = M(7, 3, 7, 3); szBtn.BorderBrush = C("Line");
-        szBtn.HorizontalAlignment = HorizontalAlignment.Left; szBtn.VerticalAlignment = VerticalAlignment.Bottom;
-        field.Children.Add(Gap(szBtn, 8, 0, 0, 8));
-        section.Children.Add(Box(field, "Canvas", 0, true, 14));
-        var edit = Key("\uE70F", Pages[3], () => Navigate(3), "ChromaAccent");
-        editGlyph = (TextBlock)edit.Content;
-        var name = Stack(designTitle = T(Lang.Title(D), 17, "Text", true), Gap(designCollection = T(Lang.Category(D.Collection), 12, "Muted"), 0, 2));
-        section.Children.Add(Gap(Split(name, edit), 0, 13));
-        section.Children.Add(RuleLine());
-        section.Children.Add(Split(T(L("Relleno", "Fill"), 13.5, "Text", true), FillChoice()));
-        section.Children.Add(Gap(colorFields = new Border { Child = ColorBoxes() }, 0, 10));
-        section.Children.Add(Gap(PaletteRow(Swatches), 0, 10));
-        var paletteLink = B(Split(T(L("Rueda y paletas", "Wheel & palettes"), 12.5, "Text", true), I("\uE76C", 11, "Muted")), () => Palettes(), L("Rueda y paletas", "Wheel & palettes"), "Field");
-        paletteLink.HorizontalContentAlignment = HorizontalAlignment.Stretch;
-        paletteLink.BorderBrush = C("Line");
-        section.Children.Add(Gap(paletteLink, 0, 8));
-        section.Children.Add(Heading(L("Acabado", "Finish")));
-        section.Children.Add(finishOptions = Box(FinishTabs(), "Field", 3, true, 9));
-        section.Children.Add(Heading(L("Símbolo", "Symbol")));
-        section.Children.Add(quickSymbols = new Border { Child = QuickSymbols() });
-        var open = ActionButton(L("Editar capas y efectos", "Edit layers and effects"), "\uE8FD", () => { editorTab = 2; Navigate(3); });
-        section.Children.Add(Gap(open, 0, 15, 0, 16));
+            section.Children.Add(InspectorStage(density, preview));
+            var tabs = Tabs(Lang.Labels(["Color", "Sticker"], ["Color", "Sticker"]),
+                inspectorTab, i => { if (i != inspectorTab) { inspectorTab = i; BuildInspector(); } });
+            section.Children.Add(Gap(Box(tabs, "Field", 3, false, 10), 0, gap + 2));
+        }
+        refreshColors = syncHsl = null;
+        finishOptions = quickSymbols = stickerHost = null;
+        if (InAtelier) samples.Clear();
+        if (InAtelier && studioTool == SizesTool)
+        {
+            AtelierSizes(section);
+        }
+        else if (InAtelier && studioTool == 3 && !advancedModels)
+        {
+            AtelierModels(section);
+        }
+        else if (InStudio && studioTool >= 2)
+        {
+            if (InAtelier && studioTool == 3)
+            {
+                var back = ActionButton(L("Modelos destacados", "Featured models", "精选模型"), "\uE76B", () => ShowShapes(false));
+                AutomationProperties.SetAutomationId(back, "FeaturedModels");
+                section.Children.Add(back);
+            }
+            pending.Clear();
+            refreshEditorColors = null;
+            editorTab = studioTool - 2;
+            Editor(section, toolsOnly: true);
+        }
+        else if ((InStudio ? studioTool : inspectorTab) == 0)
+        {
+            var label = L("Rueda y paletas", "Wheel & palettes");
+            var paletteLink = B(H(I("\uE790", 14, "Accent"), Gap(T(label, 12, "Accent", true), 5)), () => Palettes(), label);
+            paletteLink.HorizontalAlignment = HorizontalAlignment.Left;
+            paletteLink.Padding = M(2, 5, 2, 5);
+            section.Children.Add(Gap(Split(paletteLink, FillChoice()), 0, gap));
+            section.Children.Add(Gap(InStudio ? StudioStops(out refreshColors) : ColorBoxes(out refreshColors), 0, gap));
+            if (InAtelier && D.Fill != Fill.Solid) section.Children.Add(Gap(GradientControls(), 0, density == 0 ? 1 : 5));
+            section.Children.Add(Gap(PaletteRow(Swatches, editPoint: InAtelier), 0, gap));
+            section.Children.Add(Gap(HslSliders(), 0, gap));
+            if (density == 2) section.Children.Add(Gap(T(L("Acabado", "Finish"), 12, "Muted", true), 0, gap));
+            section.Children.Add(Gap(finishOptions = Box(FinishTabs(), "Field", 3, false, 9), 0, density == 2 ? 6 : gap, 0, 4));
+        }
+        else
+        {
+            if (InAtelier) section.Children.Add(StickerLayers());
+            int stickerStart = section.Children.Count;
+            var symbolHeading = T(L("Símbolo rápido", "Quick symbol"), 12, "Muted", true);
+            FrameworkElement symbolRow = InAtelier ? Split(symbolHeading, StickerColor()) : symbolHeading;
+            section.Children.Add(Gap(symbolRow, 0, gap + 5, 0, 6));
+            section.Children.Add(quickSymbols = new Border { Child = QuickSymbols() });
+            section.Children.Add(Gap(T(L("Posición", "Position"), 12, "Muted", true), 0, gap + 6, 0, 6));
+            section.Children.Add(stickerHost = new Border { Child = StickerPositionBar() });
+            if (InStudio) AddStickerTools(section);
+            if (Pinned(D, Layer.Symbol))
+                for (int i = stickerStart; i < section.Children.Count; i++) section.Children[i].IsEnabled = false;
+            var open = ActionButton(L("Editar capas y efectos", "Edit layers and effects"), "\uE8FD", () =>
+            {
+                editorTab = 2;
+                if (InStudio) { SelectTool(4); return; }
+                if (Modern) studioTool = 4;
+                Navigate(3);
+            });
+            section.Children.Add(Gap(open, 0, InStudio && density == 0 ? 5 : gap + 10, 0, 6));
+        }
 
         var bottom = Stack();
         var destination = T("", 13, "Text", true);
@@ -175,26 +208,202 @@ internal partial class MainWindow
         var save = Key("\uE74E", L("Guardar preset", "Save preset") + " · Ctrl S", SavePreset); save.Background = C("Field");
         save.Width = 42; save.Height = 42; save.BorderBrush = C("Line");
         bottom.Children.Add(Gap(Split(apply, Gap(save, 8)), 0, 6));
-        var foot = Box(Gap(bottom, 19, 6, 19, 16), "Panel", 0, false, 0); foot.BorderThickness = M(0, 1);
+        var foot = new Border { Child = Gap(bottom, 18, 5, 18, gap + 3), BorderBrush = C("Line"), BorderThickness = M(0, 1) };
         panel.Children.Add(Docked(foot, Dock.Bottom));
-        panel.Children.Add(Scroll(Gap(section, 19, 0, 19)));
+        var scroll = Scroll(Gap(section, 18, 0, 18));
+        AutomationProperties.SetAutomationId(scroll, "InspectorScroll");
+        if (InStudio && studioTool == 3 && pending.Count > 0) WatchThumbnails(scroll);
+        panel.Children.Add(scroll);
+        toolsScroll = InStudio ? scroll : null;
         displayed = D;
         inspectorKey = InspectorSignature();
         inspector.Child = panel;
     }
 
+    Border InspectorStage(int density, System.Windows.Media.Imaging.BitmapSource? preview)
+    {
+        double stageHeight = density switch { 0 => 112, 1 => 152, _ => 200 };
+        var field = new Grid { Height = stageHeight, ClipToBounds = true };
+        var stage = Box(field, "Canvas", 0, true, 12);
+        stageAura = PreviewLight(12);
+        field.Children.Add(stageAura);
+        double VisualSize(int px) => px == 256 ? stageHeight - 14 : px;
+        int size = StageSizes[stageSizeIdx];
+        var art = inspectorArt = Pic(size == 256 && preview != null ? preview : Painter.Draw(D, size), VisualSize(size));
+        field.Children.Add(art);
+        ghostArt = Pic(null, art.Width);
+        ghostArt.Opacity = 0; ghostArt.IsHitTestVisible = false; ghostArt.Visibility = Visibility.Collapsed;
+        field.Children.Add(ghostArt);
+        var zoom = Key("\uE740", L("Comparar y ver tamaños", "Compare and view sizes"), Compare);
+        zoom.VerticalAlignment = VerticalAlignment.Top; zoom.HorizontalAlignment = HorizontalAlignment.Right;
+        zoom.Background = C("Field");
+        field.Children.Add(Gap(zoom, 0, 6, 6));
+
+        string BgText() => stageBackdrop == 0 ? L("Fondo: Auto", "BG: Auto") : stageBackdrop == 1 ? L("Exp. Oscuro", "Dark Exp.") : L("Exp. Claro", "Light Exp.");
+        var bg = new Button { Content = I("\uE793", 15), Background = C("Field"), Width = 32, Height = 31, Padding = new Thickness(6) };
+        AutomationProperties.SetName(bg, L("Probar sobre Explorador oscuro o claro", "Preview on dark or light Explorer"));
+        bg.Click += (_, _) => { stageBackdrop = (stageBackdrop + 1) % 3; ApplyStageBg(); };
+        bg.HorizontalAlignment = HorizontalAlignment.Left; bg.VerticalAlignment = VerticalAlignment.Top;
+        field.Children.Add(Gap(bg, 6, 6));
+        void ApplyStageBg()
+        {
+            field.Background = stageBackdrop == 0 ? Pattern() : Brushes.Transparent;
+            stage.Background = C(stageBackdrop switch { 1 => "#19191B", 2 => "#F5F6F8", _ => "Canvas" });
+            stageAura.Visibility = stageBackdrop == 0 ? Visibility.Visible : Visibility.Collapsed;
+            ((TextBlock)bg.Content).Foreground = C(stageBackdrop == 0 ? "Muted" : "Accent");
+            bg.ToolTip = BgText();
+            AutomationProperties.SetItemStatus(bg, BgText());
+        }
+        ApplyStageBg();
+        var szCaption = T($"{size} px", 10.5, "Muted", true);
+        var szBtn = B(szCaption, () =>
+        {
+            stageSizeIdx = (stageSizeIdx + 1) % StageSizes.Length;
+            int px = StageSizes[stageSizeIdx];
+            szCaption.Text = $"{px} px";
+            art.Width = art.Height = ghostArt.Width = ghostArt.Height = VisualSize(px);
+            art.Source = Painter.Draw(D, px);
+        }, L("Cambiar tamaño de vista previa", "Cycle preview scale"), "Field");
+        szBtn.Padding = M(7, 4, 7, 4);
+        szBtn.HorizontalAlignment = HorizontalAlignment.Left; szBtn.VerticalAlignment = VerticalAlignment.Bottom;
+        field.Children.Add(Gap(szBtn, 6, 0, 0, 6));
+        return stage;
+    }
+
     UniformGrid FinishTabs() => Tabs(Lang.Labels(["Satén", "Mate", "Cristal", "Metal"], ["Satin", "Matte", "Glass", "Metal"]),
         (int)D.Finish, i => Edit(D with { Finish = (Finish)i }));
 
+    FrameworkElement StickerPositionBar()
+    {
+        var p = StickerPosition;
+        int active = !p.Visible ? 0
+            : p.X > 25 && p.Y > 15 ? 1
+            : p.X < -25 && p.Y > 15 ? 2
+            : p.X > 25 && p.Y < -10 ? 3
+            : p.X < -25 && p.Y < -10 ? 4
+            : 5;
+        void Position(int slot)
+        {
+            if (slot == 0) { Place(Layer.Symbol, StickerPosition with { Visible = false }, true); return; }
+            var current = StickerPosition;
+            ApplySticker(ActiveSymbol, slot switch
+            {
+                1 => Corner(current, true, true),
+                2 => Corner(current, false, true),
+                3 => Corner(current, true, false),
+                4 => Corner(current, false, false),
+                _ => current with { X = 0, Y = 0, Scale = .82, Angle = 0 }
+            });
+        }
+        var labels = Lang.Labels(
+            ["Sin sticker", "Abajo a la derecha", "Abajo a la izquierda", "Arriba a la derecha", "Arriba a la izquierda", "Centro"],
+            ["No sticker", "Bottom right", "Bottom left", "Top right", "Top left", "Center"]);
+        var row = new UniformGrid { Rows = 1 };
+        foreach (var (slot, label) in labels.Index())
+        {
+            var ink = slot == active ? "Accent" : "Muted";
+            FrameworkElement symbol = I("\uE894", 16, ink);
+            if (slot != 0)
+            {
+                var dot = new Border
+                {
+                    Width = 6, Height = 6, Background = C(ink), CornerRadius = new CornerRadius(3),
+                    HorizontalAlignment = slot switch { 1 or 3 => HorizontalAlignment.Right, 2 or 4 => HorizontalAlignment.Left, _ => HorizontalAlignment.Center },
+                    VerticalAlignment = slot switch { 1 or 2 => VerticalAlignment.Bottom, 3 or 4 => VerticalAlignment.Top, _ => VerticalAlignment.Center }
+                };
+                symbol = new Border { Child = dot, BorderBrush = C(ink), BorderThickness = new Thickness(1.3),
+                    Width = 22, Height = 17, CornerRadius = new CornerRadius(4), Padding = new Thickness(2) };
+            }
+            var b = B(symbol, () => Position(slot), label, slot == active ? "ActivePill" : null);
+            b.Padding = new Thickness(2, 8, 2, 8);
+            AutomationProperties.SetAutomationId(b, "StickerPosition-" + slot);
+            row.Children.Add(b);
+        }
+        return Box(row, "Field", 3, false, 9);
+    }
+
+    FrameworkElement HslSliders()
+    {
+        var host = Stack();
+        var tracks = new Slider[3];
+        var values = new TextBlock[3];
+        string[] labels = Lang.Labels(["Tono", "Saturación", "Luminosidad"], ["Hue", "Saturation", "Lightness"]);
+        string[] ids = ["InspectorHue", "InspectorSaturation", "InspectorLightness"];
+        bool syncing = false, writing = false;
+        for (int i = 0; i < tracks.Length; i++)
+        {
+            bool fullLabel = InStudio && InspectorDensity > 0;
+            var caption = T(fullLabel ? labels[i] : "HSL"[i].ToString(), fullLabel ? 12 : 11, "Muted", true);
+            caption.Width = fullLabel ? 86 : 17;
+            caption.ToolTip = labels[i];
+            var value = values[i] = T("", 11.5, "Muted", true);
+            value.TextAlignment = TextAlignment.Right;
+            value.Width = 37;
+            var slider = tracks[i] = new Slider
+            {
+                Style = (Style)FindResource("Spectrum"), IsMoveToPointEnabled = true,
+                Maximum = i == 0 ? 360 : 100, SmallChange = 1, LargeChange = 10,
+                Height = InStudio ? InspectorDensity switch { 0 => 24, 1 => 32, _ => 39 } : InspectorDensity switch { 0 => 23, 1 => 26, _ => 29 }
+            };
+            AutomationProperties.SetName(slider, labels[i]);
+            AutomationProperties.SetAutomationId(slider, ids[i]);
+            host.Children.Add(Split(caption, Split(slider, value), Dock.Left));
+            bool dragging = false, recorded = false;
+            slider.AddHandler(System.Windows.Controls.Primitives.Thumb.DragStartedEvent, new DragStartedEventHandler((_, _) => { dragging = true; recorded = false; }), true);
+            slider.AddHandler(System.Windows.Controls.Primitives.Thumb.DragCompletedEvent, new DragCompletedEventHandler((_, _) => dragging = false), true);
+            slider.ValueChanged += (_, _) =>
+            {
+                if (syncing) return;
+                RefreshTracks();
+                var hex = ColorsEx.Hex(ColorsEx.FromHsl(tracks[0].Value, tracks[1].Value / 100, tracks[2].Value / 100));
+                if (hex == StopColor(ActiveStop)) return;
+                // Keep the hue even across greys and preserve all other gradient stops.
+                writing = true;
+                try { vm.Edit(SetStop(ActiveStop, hex), !dragging || !recorded); recorded = true; }
+                finally { writing = false; }
+            };
+        }
+
+        var spectrum = new LinearGradientBrush { EndPoint = new Point(1, 0) };
+        for (int i = 0; i <= 6; i++)
+            spectrum.GradientStops.Add(new GradientStop(ColorsEx.FromHsl(i * 60, .88, .55), i / 6d));
+        spectrum.Freeze();
+        tracks[0].Background = spectrum;
+        void RefreshTracks()
+        {
+            double h = tracks[0].Value, s = tracks[1].Value / 100, l = tracks[2].Value / 100;
+            for (int i = 0; i < values.Length; i++) values[i].Text = $"{tracks[i].Value:0}" + (i == 0 ? "°" : "%");
+            tracks[1].Background = new LinearGradientBrush(ColorsEx.FromHsl(h, 0, l), ColorsEx.FromHsl(h, 1, l), 0);
+            tracks[2].Background = new LinearGradientBrush(new GradientStopCollection {
+                new(Colors.Black, 0), new(ColorsEx.FromHsl(h, s, .5), .5), new(Colors.White, 1)
+            }, 0);
+        }
+        syncHsl = () =>
+        {
+            if (writing) return;
+            syncing = true;
+            try
+            {
+                var (h, s, l) = ColorsEx.Hsl(ColorsEx.Parse(StopColor(ActiveStop)));
+                tracks[0].Value = h; tracks[1].Value = s * 100; tracks[2].Value = l * 100;
+                RefreshTracks();
+            }
+            finally { syncing = false; }
+        };
+        syncHsl();
+        return host;
+    }
+
     UniformGrid QuickSymbols()
     {
-        var symbols = new UniformGrid { Rows = 1 };
-        foreach (var symbol in new[] { D.Symbol, "spark", "heart", "code", "leaf", "music", "star", "docs" }.Distinct().Take(5))
+        var symbols = new UniformGrid { Rows = 2, Columns = 6 };
+        foreach (var symbol in new[] { ActiveSymbol, "spark", "heart", "code", "leaf", "music", "star", "docs", "camera", "brief", "home", "book" }.Distinct().Take(11))
         {
+            bool selected = ActiveSymbol == symbol && StickerPosition.Visible;
             var path = new System.Windows.Shapes.Path
             {
                 Data = Painter.GlyphGeometry(symbol),
-                Stroke = C(D.Symbol == symbol ? "Accent" : "Muted"),
+                Stroke = C(selected ? "Accent" : "Muted"),
                 StrokeThickness = 1.7,
                 Stretch = Stretch.Uniform,
                 StrokeStartLineCap = PenLineCap.Round,
@@ -203,7 +412,10 @@ internal partial class MainWindow
                 Height = 17,
                 Width = 17
             };
-            var b = B(path, () => SetSymbol(symbol), L("Símbolo · ", "Symbol · ") + Lang.Symbol(symbol), D.Symbol == symbol ? "Tint" : "Field");
+            var b = B(path, () => SetSymbol(symbol), L("Símbolo · ", "Symbol · ") + Lang.Symbol(symbol), selected ? "Tint" : "Field");
+            AutomationProperties.SetAutomationId(b, "Sticker-" + symbol);
+            if (InStudio) EnableStickerDrop(b, symbol);
+            b.Padding = new Thickness(3); b.Height = 36;
             b.Margin = new Thickness(2); symbols.Children.Add(b);
         }
         symbols.Children.Add(Gap(Key("\uE712", L("Más símbolos", "More symbols"), () => Symbols(false)), 3));
@@ -212,52 +424,110 @@ internal partial class MainWindow
 
     void Edit(Design design, bool rebuild = true)
     {
-        vm.Edit(design);
+        vm.Edit(design, !continueSliderEdit);
         if (rebuild && page == 3) RebuildEditor();
     }
     void RebuildEditor()
     {
+        if (InStudio)
+        {
+            double top = toolsScroll?.VerticalOffset ?? 0;
+            BuildInspector();
+            toolsScroll?.ScrollToVerticalOffset(top);
+            refreshCanvas?.Invoke();
+            return;
+        }
         var offset = (center.Child as ScrollViewer)?.VerticalOffset ?? 0;
         BuildPage(); (center.Child as ScrollViewer)?.ScrollToVerticalOffset(offset);
     }
     Button FillChoice()
     {
         string[] opts = Lang.Labels(["Sólido", "Lineal", "Radial"], ["Solid", "Linear", "Radial"]);
-        var b = Choice(opts[(int)D.Fill], opts, i => Edit(D with { Fill = (Fill)i }), (int)D.Fill); b.Width = 115; return b;
+        var b = Choice(opts[(int)D.Fill], opts, i => Edit(D with { Fill = (Fill)i }), (int)D.Fill); b.Width = 104; return b;
     }
-    UniformGrid ColorBoxes()
+    UniformGrid ColorBoxes(out Action refresh)
     {
         var grid = new UniformGrid { Rows = 1 };
-        foreach (var hex in D.Fill == Fill.Solid ? new[] { D.Color } : new[] { D.Color, D.End })
+        var updates = new List<Action>(2);
+        foreach (bool start in D.Fill == Fill.Solid ? new[] { true } : new[] { true, false })
         {
-            int n = grid.Children.Count;
-            var b = B(H(Swatch(hex, 18), Gap(T(hex.ToUpperInvariant(), 12, "Text", true), 6)), () => ColorPicker(hex, s => Edit(n == 0 ? D with { Color = s } : D with { End = s }), s => n == 0 ? D with { Color = s } : D with { End = s }), hex, "Field");
-            b.Padding = new Thickness(3, 8, 3, 8); b.BorderBrush = C("Line");
-            grid.Children.Add(Gap(b, n == 1 ? 4 : 0, 0, n == 0 && D.Fill != Fill.Solid ? 4 : 0));
+            string Hex() => start ? D.Color : D.End;
+            Design Change(string value) => start ? D with { Color = value } : D with { End = value };
+            var dot = Swatch(Hex(), 17);
+            var label = T("", 12, "Text", true);
+            var b = B(H(dot, Gap(label, 6)), () => ColorPicker(Hex(), value => Edit(Change(value)), Change), bg: "Field");
+            b.Padding = new Thickness(3, 7, 3, 7); b.BorderBrush = C("Line");
+            grid.Children.Add(Gap(b, start ? 0 : 4, 0, start && D.Fill != Fill.Solid ? 4 : 0));
+            updates.Add(() =>
+            {
+                var hex = Hex();
+                if (label.Text == hex) return;
+                dot.Fill = C(hex);
+                b.ToolTip = label.Text = hex.ToUpperInvariant();
+                AutomationProperties.SetName(b, label.Text);
+            });
         }
+        refresh = () => { foreach (var update in updates) update(); };
+        refresh();
         return grid;
     }
-    UniformGrid PaletteRow(IEnumerable<string> colors)
+    UniformGrid PaletteRow(IEnumerable<string> colors, bool editPoint = false)
     {
         var panel = new UniformGrid { Rows = 1 };
         foreach (string hex in colors)
         {
-            var b = B(Swatch(hex, 22), () => Edit(D with
+            int size = InStudio && InspectorDensity > 0 ? 27 : 22;
+            string hint = editPoint && D.Fill != Fill.Solid
+                ? hex + "    " + L("Mayús + clic para teñir todo", "Shift + click to tint all", "Shift + 单击为整体着色")
+                : hex;
+            var b = B(Swatch(hex, size), () =>
             {
-                Color = ColorsEx.Hex(ColorsEx.Mix(ColorsEx.Parse(hex), Colors.White, .30)),
-                End = ColorsEx.Hex(ColorsEx.Mix(ColorsEx.Parse(hex), Colors.Black, .17)),
-                Middle = null
-            }), hex);
-            if (D.Fill == Fill.Solid) b = B(Swatch(hex, 22), () => Edit(D with { Color = hex }), hex);
+                if (D.Fill == Fill.Solid) Edit(D with { Color = hex });
+                else if (editPoint && !System.Windows.Input.Keyboard.Modifiers.HasFlag(System.Windows.Input.ModifierKeys.Shift))
+                    Edit(SetStop(ActiveStop, hex));
+                else Edit(D with
+                {
+                    Color = ColorsEx.Hex(ColorsEx.Mix(ColorsEx.Parse(hex), Colors.White, .30)),
+                    End = ColorsEx.Hex(ColorsEx.Mix(ColorsEx.Parse(hex), Colors.Black, .17)),
+                    Middle = null
+                });
+            }, hint);
+            if (editPoint) AutomationProperties.SetAutomationId(b, "ColorChip-" + hex[1..]);
             b.Padding = new Thickness(2); panel.Children.Add(b);
         }
         return panel;
     }
+    static Placement Corner(Placement current, bool right, bool bottom) => current with
+    {
+        Visible = true, X = right ? 76 : -76, Y = bottom ? 51 : -45,
+        Scale = .44, Angle = right == bottom ? -6 : 6
+    };
+
+    void ApplySticker(string key, Placement placement) => Edit(StickerDesign(key, placement));
+
+    Design StickerDesign(string key, Placement placement)
+    {
+        if (Pinned(D, Layer.Symbol)) return D;
+        placement = placement with { Visible = true, Opacity = placement.Opacity == 0 ? 1 : placement.Opacity };
+        int i = ExtraIndex(D);
+        if (i >= 0) return D with { Stickers = StickerStack.Replace(D.Stickers, i, D.Stickers[i] with { Symbol = key, Position = placement }) };
+        var positions = D.Positions.ToArray();
+        positions[0] = placement;
+        // Cutout bypasses symbol painting. Restore it with the same undo step as the sticker.
+        return D with
+        {
+            Symbol = key, GlyphStyle = GlyphStyle.Sticker, Positions = positions,
+            Effect = D.Effect == Embellish.Cutout ? Embellish.Ink : D.Effect
+        };
+    }
+
     void SetSymbol(string key)
     {
-        var pos = D.Positions.ToArray(); pos[0] = pos[0] with { Visible = true };
-        Edit(D with { Symbol = key, Positions = pos });
+        var p = StickerPosition;
+        bool first = !p.Visible || (p.X == 0 && p.Y == 0 && p.Scale >= .95);
+        ApplySticker(key, first ? Corner(p, true, true) : p);
     }
+    bool continueSliderEdit;
     UIElement Range(string label, double min, double max, double value, double tick, Action<double> change)
     {
         var text = T(value.ToString("0.##"), 12, "Accent", true);
@@ -271,16 +541,32 @@ internal partial class MainWindow
             SmallChange = tick,
             LargeChange = tick * 5,
             Value = value,
-            Foreground = C("Primary"),
+            Foreground = C("Accent"),
             Height = 25
         };
         AutomationProperties.SetName(slider, label);
-        slider.ValueChanged += (_, _) => { text.Text = slider.Value.ToString("0.##"); change(slider.Value); };
+        bool dragging = false, recorded = false;
+        slider.AddHandler(System.Windows.Controls.Primitives.Thumb.DragStartedEvent, new DragStartedEventHandler((_, _) =>
+        {
+            dragging = true;
+            recorded = false;
+        }), true);
+        slider.AddHandler(System.Windows.Controls.Primitives.Thumb.DragCompletedEvent, new DragCompletedEventHandler((_, _) => dragging = false), true);
+        slider.ValueChanged += (_, _) =>
+        {
+            text.Text = slider.Value.ToString("0.##");
+            var before = D;
+            continueSliderEdit = dragging && recorded;
+            try { change(slider.Value); }
+            finally { continueSliderEdit = false; }
+            recorded |= before != D;
+        };
         return Gap(Stack(Split(T(label, 13, "Muted"), text), Gap(slider, 0, 4)), 0, 10);
     }
 
     void Compare()
     {
+        if (InAtelier) { AtelierExplorer(); return; }
         var panel = Stack();
         var active = Selected.Length > 0 ? vm.Assigned.GetValueOrDefault(Selected[0], D) : D;
         var folderLabel = Selected.Length > 0 ? Path.GetFileName(Selected[0]) : Lang.Title(active);

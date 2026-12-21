@@ -340,7 +340,7 @@ internal sealed class MediaSession
     public static int Run(string outDir, string lang, string demoRoot)
     {
         RenderOptions.ProcessRenderMode = System.Windows.Interop.RenderMode.SoftwareOnly;
-        var app = new App(); app.InitializeComponent();
+        var app = new App { Hosted = true }; app.InitializeComponent();
         SynchronizationContext.SetSynchronizationContext(new DispatcherSynchronizationContext(Dispatcher.CurrentDispatcher));
         var captureRoot = Path.GetFullPath(outDir);
         var stateRoot = Directory.CreateTempSubdirectory("Cromaleta-Media-").FullName;
@@ -349,6 +349,7 @@ internal sealed class MediaSession
         string Ls(string es, string enText) => en ? enText : es;
 
         var vm = new Workspace(new Journal(Path.Combine(stateRoot, "state")));
+        vm.Prefs.WorkspaceLayout = 0; vm.Prefs.StartAtHome = vm.Prefs.StudioFloating = false; vm.Prefs.Accent = 0;
         vm.Prefs.Language = en ? UiLanguage.English : UiLanguage.Spanish; vm.Prefs.Theme = 1; vm.Prefs.Welcomed = true;
         App.Theme(1);
         var window = new MainWindow(vm)
@@ -686,7 +687,7 @@ internal sealed class MediaSession
 
             // Dark floating + Super Dock
             s.ClickButton(s.Page(7), 280, 520);
-            s.ClickButton(Ls("Oscuro", "Dark"), 280, 520);
+            s.ClickButton("AMOLED", 280, 520);
             s.ClickButton(Ls("Modo compacto (Studio Floating) · Ctrl B", "Compact mode (Studio Floating) · Ctrl B"), 280, 460);
             s.ClickButton(Ls("Super Dock flotante", "Floating Super Dock"), 280, 560);
             s.ClickButton(s.Page(2), 280, 640);

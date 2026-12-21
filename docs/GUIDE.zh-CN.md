@@ -1,12 +1,14 @@
 # Cromaleta 快速入门
 
-[GitHub v1.1.1](https://github.com/sleepyyhctrr/cromaleta/releases/tag/v1.1.1) 提供安装包和便携版，均支持简体中文，且均未进行数字签名。请在运行前核对 SHA-256 校验值。打开 **Settings → Language**（设置 → 语言），选择**简体中文**即可切换界面。
+[GitHub v1.2.0](https://github.com/sleepyyhctrr/cromaleta/releases/tag/v1.2.0) 提供安装包和便携版，均支持简体中文，且均未进行数字签名。请在运行前核对 SHA-256 校验值。打开 **Settings → Language**（设置 → 语言），选择**简体中文**即可切换界面。
 
 如果已安装 GitHub 版，请在应用内更新。如需重新运行安装程序，请先关闭并卸载旧版。本地历史记录会保留。
 
 解压便携版后，如果希望将设置和历史记录保存在程序旁的 `data` 文件夹中，请在**首次运行前**在 `Cromaleta.exe` 旁创建一个名为 `portable.flag` 的空文件。默认位置为 `%LOCALAPPDATA%\Cromaleta`。切换模式不会迁移已有数据。若看不到原来的历史记录，请关闭应用，切回原先的模式后再打开。
 
-![Cromaleta 简体中文界面中的图标库](images/library-zh.png)
+**1.2.0 · 全新 Atelier 工作区**。从主页继续设计，在画布上直接调整渐变和材质，还可以放置、上色并锁定最多八张贴纸。按 `F` 进入专注模式，在图标库中选中设计后按空格键快速查看。升级时可以选择「探索 Atelier」或「保留我的布局」，之后也可以在设置中切换回经典布局。若要降级，请先备份新设计，旧版编辑器保存时可能会丢失额外的贴纸。
+
+![在 Atelier 中编辑贴纸和颜色](images/1.2-atelier-light-zh.png)
 
 ## 更换和恢复文件夹图标
 

@@ -24,8 +24,8 @@ internal partial class MainWindow
     }
 
     UIElement GlyphStyles() => Stack(Heading(L("Trazo del símbolo", "Symbol style")),
-        Box(Tabs(Lang.Labels(["Adaptativo", "Línea", "Intenso"], ["Adaptive", "Outline", "Bold"]),
-            (int)D.GlyphStyle, i => Edit(D with { GlyphStyle = (GlyphStyle)i })), "Field", 3));
+        Box(Tabs(Lang.Labels(["Adaptativo", "Línea", "Intenso", "Sticker"], ["Adaptive", "Outline", "Bold", "Sticker"]),
+            (int)D.GlyphStyle, i => { if (i == (int)GlyphStyle.Sticker) SetSymbol(D.Symbol); else Edit(D with { GlyphStyle = (GlyphStyle)i }); }), "Field", 3));
 
     void Symbols(bool badge)
     {
@@ -52,7 +52,7 @@ internal partial class MainWindow
                     StrokeLineJoin = PenLineJoin.Round, StrokeStartLineCap = PenLineCap.Round,
                     StrokeEndLineCap = PenLineCap.Round, Height = 22, Width = 22, Stretch = Stretch.Uniform
                 };
-                var selected = (badge ? D.Badge : D.Symbol) == symbol;
+                var selected = (badge ? D.Badge : ActiveSymbol) == symbol;
                 var b = B(path, () => { Dismiss(); if (badge) Edit(D with { Badge = symbol }); else SetSymbol(symbol); },
                     Lang.Symbol(symbol), selected ? "Tint" : "Field");
                 b.Height = 48;
@@ -70,7 +70,7 @@ internal partial class MainWindow
         if (!badge)
             body.Children.Add(ActionButton(L("Sin símbolo", "No symbol"), "\uE711", () =>
             {
-                Dismiss(); Place(Layer.Symbol, D.Positions[0] with { Visible = false }, true);
+                Dismiss(); Place(Layer.Symbol, StickerPosition with { Visible = false }, true);
             }));
         Modal(badge ? L("Insignia", "Badge") : L("Símbolos", "Symbols"), body, width: 596);
         field.Focus();

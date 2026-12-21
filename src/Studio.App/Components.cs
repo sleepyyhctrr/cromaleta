@@ -88,6 +88,7 @@ internal partial class MainWindow
         var fg = primary ? "CtaFg" : "Text";
         caption = T(label, 13, fg, true);
         var button = B(H(I(code, 15, fg), Gap(caption, 7)), click, label, primary ? "CtaBg" : "Field");
+        button.Foreground = C(fg);
         button.Height = 37;
         if (!primary) button.BorderBrush = C("Line");
         return button;
@@ -161,14 +162,14 @@ internal partial class MainWindow
         foreach (var (index, label) in labels.Index())
         {
             bool on = active == index;
-            var b = B(T(label, 12, on ? "Text" : "Muted", on), () => select(index), label, on ? "ActivePill" : null);
+            var b = B(T(label, 12.5, on ? "Accent" : "Muted", on), () => select(index), label, on ? "ActivePill" : null);
             b.Padding = new Thickness(3, 6, 3, 6);
-            if (on) b.BorderBrush = C("Line");
+            if (on) b.BorderBrush = C("ActivePill");
             grid.Children.Add(b);
         }
         return grid;
     }
-    static UIElement Swatch(string hex, double diameter = 24)
+    static Ellipse Swatch(string hex, double diameter = 24)
         => new Ellipse { Width = diameter, Height = diameter, Fill = C(hex), Stroke = SwatchStroke, StrokeThickness = 1 };
     static TextBlock Count(int number) => T(number.ToString(), 12, "Muted", true);
 }

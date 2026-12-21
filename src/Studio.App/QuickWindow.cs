@@ -29,7 +29,7 @@ internal sealed class QuickWindow : Window
 
     private UiLanguage Lang => vm.Language;
     private string L(string es, string en, string? zh = null) => Lang.Tr(es, en, zh);
-    private static Brush C(string key) => key.StartsWith('#') ? new SolidColorBrush(ColorsEx.Parse(key)) : (Brush)Application.Current.Resources[key];
+    private static Brush C(string key) => App.BrushFor(key);
 
     public QuickWindow(Workspace workspace, string targetFolder, Action<string>? onOpenStudio = null, bool positionAtCursor = true)
     {
@@ -214,8 +214,8 @@ internal sealed class QuickWindow : Window
         applyButton = new Button
         {
             Content = L("Aplicar", "Apply"),
-            Background = C("Primary"),
-            Foreground = Brushes.White,
+            Background = C("CtaBg"),
+            Foreground = C("CtaFg"),
             FontWeight = FontWeights.SemiBold,
             Padding = new Thickness(16, 7, 16, 7),
             IsEnabled = validatedTarget != null

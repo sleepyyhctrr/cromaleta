@@ -1,4 +1,56 @@
-# Verificación local · 1.1.1
+# Verificación local
+
+## 1.2.0 · 21-12-2026
+
+Windows 11 x64 26300, SDK 10.0.405, copias temporales. Restauración con bloqueo de dependencias, compilación Release con avisos como errores y 208 pruebas correctas, ninguna omitida.
+
+- Con `dotnet run -c Release --no-build --project tools/Studio.QA --` se ejecutaron por separado `--design-update` (también con `en` y `zh`), `--upgrade-ui` y `--upgrade-keep`. Comprobadas las pantallas de Inicio, Estudio y Biblioteca, el aplazamiento del aviso y ambas elecciones. Las pruebas de persistencia incluyen guardado concurrente y conservación del perfil.
+- Pasaron el recorrido general, `--atelier`, `--verify-ui`, `--verify-accent`, `--motion`, `--store`, `--zh` y las políticas de Windows 10 de las compilaciones 17763 y 19045 sobre Windows 11. Se revisaron capturas WPF en los tres idiomas en fondos claros y oscuros. Faltan equipos Windows 10 reales, varios DPI, tacto y la matriz USB y sincronización.
+- Se alternaron siete pares de procesos después de un calentamiento por modo, con WPF por software fuera de pantalla. Medianas desde la entrada en QA hasta el primer `ContentRendered` y memoria residente tras 300 ms de espera. `--startup-classic` abrió Biblioteca con perfil previo vacío en 936,84 ms y 139,5 MiB. `--startup-atelier` abrió Inicio con perfil nuevo en 613,11 ms y 118,5 MiB. Son dos rutas de la misma versión con contenidos distintos. No representan arranque en frío del ejecutable instalado ni una comparación entre versiones.
+- Pasaron `Test-Package.ps1`, `Test-Update.ps1` y `Test-WindowsDesktop.ps1` con el ZIP candidato. Se confirmó el cambio y la restauración en el Shell. Con el instalador publicado y el cliente de prueba de la etiqueta 1.1.1, un canal simulado sirvió el ZIP exacto de 1.2.0. El cliente rechazó una copia alterada, activó la nueva versión, volvió a la anterior y reinstaló la nueva. La desinstalación aislada conservó el archivo de control. El ensayo usa la CLI y el arranque de prueba de la GUI, sin relanzamiento interactivo automático.
+- MakeAppx empaquetó y extrajo el MSIX x64. Verificados Nirela.Cromaleta 1.2.0.0, alias de la CLI, binarios, recursos y versión mínima. Prueba estructural local. El flujo de instalación firmado depende de Microsoft Store.
+
+## Inicio y Atelier 02 · 21-12-2026
+
+Windows 11 x64, compilación 26300, SDK 10.0.405. Las pruebas se ejecutaron desde árboles temporales, con objetivos de personalización de prueba. La copia portable 01 se conserva como referencia. Las pruebas siguientes corresponden al estado de 02.
+
+- `dotnet build -c Release -warnaserror -m:2` sin errores ni avisos. `dotnet test -c Release --no-build` con 204 pruebas superadas, sin omisiones. Hay casos sobre geometría, diseños anteriores, serialización, límites, caché de renderizado y operaciones de stickers bloqueados.
+- `dotnet run -c Release --project tools/Studio.QA --no-build -- --atelier` recorre Inicio, controles de arranque, navegación, las cuatro distribuciones, modelos destacados y todas las siluetas. Verifica que la imagen central conserva su instancia y posición al cambiar de herramienta. Incluye cancelación de gestos, cambios HSL por punto, teclado en Enfoque, tintas independientes, orden, bloqueo, desplazamiento y deshacer, las siete resoluciones del inspector y las cuatro vistas del simulador. Se revisaron capturas WPF a 1340 × 862 y 980 × 640. Color, Modelo y Sticker caben sin desplazamiento vertical en los casos compactos ensayados con dock flotante.
+- Con el mismo ejecutable de QA se probaron `--verify-ui`, `--verify-accent`, `--motion`, `--verify-win10 17763` y `--verify-win10 19045`. Se verificaron 70 diseños, 85 siluetas y 42 pares de tema y acento. El muestreo de movimiento fuera de pantalla registró 120 eventos de renderizado con mediana de 7,06 ms y percentil 95 de 26,13 ms. No mide la frecuencia de presentación del monitor ni demuestra una mejora porcentual.
+- Se empaquetó para win-x64 con .NET 10.0.16. Se verificaron el inicio de la interfaz con `--smoke-test` y la secuencia de `cromactl verify` con cambio y restauración en el Shell y cero archivos residuales en la carpeta temporal. Un recorrido adicional en un árbol temporal leyó el JSON de arranque de la copia 02, comprobó Inicio, el paso al estudio, la selección de una sugerencia y deshacer.
+- Durante la primera revisión se detectó que el constructor WPF también lanzaba el arranque normal al procesar el primer mensaje de QA. Esto permitía leer el perfil habitual y activar su comprobación de actualizaciones. El modo alojado de pruebas y capturas omite ese arranque. Se añadió una aserción de ventana única y acento correcto y se repitió la verificación con un perfil señuelo separado. El interruptor de inicio activo coincide con el acento rojo `#FF6961`.
+
+Los gestos se prueban mediante eventos WPF y las capturas se renderizan fuera de pantalla. Quedan la prueba manual con ratón, tacto y escalas DPI mixtas, la revisión con lector de pantalla y un equipo Windows 10 real. No se instaló ni distribuyó esta compilación.
+
+## Estudio reversible · 20-12-2026
+
+Pruebas de esta iteración en Windows 11 x64, compilación 26300, SDK 10.0.405. Las capturas proceden de una ventana WPF real renderizada por software fuera de pantalla. El perfil de pruebas y los destinos del motor son temporales.
+
+- `dotnet build -c Release -warnaserror` sin avisos. `dotnet test -c Release --no-build` con 184 pruebas correctas. Se incluye la compatibilidad con bibliotecas anteriores, la persistencia de los cuatro modos y la recuperación segura de un identificador de distribución desconocido.
+- `dotnet run -c Release --project tools/Studio.QA --no-build -- --atelier` recorre las cuatro distribuciones y las seis herramientas. Comprueba el filtro y la vista rápida, el atajo F, la edición HSL del extremo de un degradado, la cancelación, el desplazamiento, la rotación, la escala y la reversión de los gestos mediante eventos WPF. Comprueba que Color y Sticker caben a 980 × 640 sin desplazar el inspector en el caso probado. Incluye castellano, inglés, chino simplificado, tema claro y AMOLED.
+- `--verify-ui`, `--verify-accent` y `--motion` cubren la interfaz anterior, 70 diseños, 85 siluetas, 42 pares de tema y acento, movimiento reducido y transiciones. No equivalen a probar las 42 combinaciones en cada espacio.
+- Copia portable x64 con .NET 10.0.16 y licencias del runtime. El arranque `--smoke-test` crea un perfil temporal vacío. La CLI `verify` generó el ICO y observó el cambio y la restauración del icono del Shell con cero archivos restantes.
+- Falta validar con ratón físico el arrastre desde el selector y los tiradores a distintas escalas de pantalla, lectores de pantalla y Windows 10 real. La simulación de políticas de interfaz en Windows 11 no sustituye esas pruebas.
+
+## Acento de la interfaz y editor · 20-12-2026
+
+Pruebas locales de la rama de diseño en Windows 11 x64 (26300), con el SDK 10.0.405. El ejecutable de QA crea un diario temporal independiente. Las capturas son de ventanas WPF renderizadas fuera de pantalla en modo software.
+
+```powershell
+dotnet restore --locked-mode
+dotnet build -c Release --no-restore -warnaserror
+dotnet test -c Release --no-build
+dotnet run --project tools/Studio.QA -c Release --no-build -- --verify-accent
+dotnet run --project tools/Studio.QA -c Release --no-build -- --verify-ui
+dotnet run --project tools/Studio.QA -c Release --no-build -- --motion
+```
+
+- Las 177 pruebas pasaron sin omisiones. `AppearanceTests` exige 4,5 a 1 para el texto de acento y la acción principal, y 3 a 1 para el control sobre su pista. Comprueba los siete acentos sobre las cinco superficies explícitas. El tema Sistema reutiliza la superficie clara u oscura. `WorkspacePersistenceTests` verifica que se mantienen los identificadores anteriores y que un acento desconocido conserva el resto de la biblioteca.
+- `--verify-accent` selecciona las 42 combinaciones en la interfaz, vuelve a leer los ajustes y comprueba los interruptores, el botón de aplicar y las barras y tiradores del Estudio. Prueba también el menú rápido, Pintura rápida, Nueva carpeta, Super Dock y el interruptor de Croma vivo con automatización de Windows. Comprueba que se puede deshacer y rehacer un ajuste HSL conservando el resto del degradado y que al añadir un sticker sobre un recorte se puede recuperar el estado anterior.
+- El inspector se prueba a 980 × 640 y en los cambios de densidad a 716 y 812 de alto. Las capturas `accent-*.png` se guardan en `artifacts/qa`. Para reproducir el fallo anterior, elige Coral o Rojo, abre Aurora en el Estudio y cambia la carpeta. Comprueba el color del ángulo, la opacidad, la sombra y la iluminación. Las muestras HEX y los canales HSL representan los colores de la carpeta.
+- `--verify-ui` cubre 70 diseños y 85 siluetas. `--verify-win10 17763` y `--verify-win10 19045` comprueban las decisiones de presentación de esas compilaciones en el equipo Windows 11. Quedan pendientes Windows 10 físico y varios monitores con escalas distintas. `--store` captura las vistas en los tres idiomas sin enviar nada a la tienda.
+
+## Resultados de 1.1.1
 
 Windows 11 x64, compilación 26300. SDK 10.0.405. Las operaciones de prueba se realizaron en carpetas temporales nuevas.
 

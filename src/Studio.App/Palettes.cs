@@ -99,8 +99,8 @@ internal partial class MainWindow
             swatches.Columns = colors.Length <= 6 ? colors.Length : (colors.Length + 1) / 2;
             foreach (var (i, hex) in colors.Index())
             {
-                var check = I("\uE73E", 15, "#FFFFFF");
-                var tick = Box(check, "#242331", 2, false, 11);
+                var check = I("\uE73E", 15, "CtaFg");
+                var tick = Box(check, "CtaBg", 2, false, 11);
                 tick.Width = tick.Height = 22;
                 var b = B(i == index ? tick : "", () => { index = i; ShowSwatches(); Pick(colors[i]); }, hex, hex);
                 b.Padding = new Thickness(0);

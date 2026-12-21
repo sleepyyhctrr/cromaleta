@@ -198,6 +198,7 @@ public static class Painter
         private readonly Layer[] order;
         private readonly Placement[] positions;
         private readonly Stamp[] stamps;
+        private readonly Sticker[] stickers;
         private readonly double[]? front, rear;
         private readonly int hash;
 
@@ -208,13 +209,14 @@ public static class Painter
             appearance = d with
             {
                 Name = "", English = "", Collection = "", Image = null,
-                Order = [], Positions = [], Stamps = [],
+                Order = [], Positions = [], Stamps = [], Stickers = [], PositionLocks = 0,
                 Front = d.Front with { Corners = null }, Rear = d.Rear with { Corners = null }
             };
             image = d.Image == null ? null : Images.GetValue(d.Image, static _ => new object());
             order = d.Order.ToArray();
             positions = d.Positions.ToArray();
             stamps = d.Stamps.ToArray();
+            stickers = d.Stickers.ToArray();
             front = d.Front.Corners?.ToArray();
             rear = d.Rear.Corners?.ToArray();
             var code = new HashCode();
@@ -222,6 +224,7 @@ public static class Painter
             code.Add(image);
             foreach (var p in positions) code.Add(p);
             foreach (var s in stamps) code.Add(s);
+            foreach (var s in stickers) code.Add(s);
             hash = code.ToHashCode();
         }
 
@@ -229,10 +232,10 @@ public static class Painter
             order.AsSpan().SequenceEqual(layers) && positions.AsSpan().SequenceEqual(places) &&
             stamps.AsSpan().SequenceEqual(shapes) && front.AsSpan().SequenceEqual(a) && rear.AsSpan().SequenceEqual(b);
 
-        internal bool Matches(Design d) => SameArrays(d.Order, d.Positions, d.Stamps, d.Front.Corners, d.Rear.Corners);
+        internal bool Matches(Design d) => stickers.AsSpan().SequenceEqual(d.Stickers) && SameArrays(d.Order, d.Positions, d.Stamps, d.Front.Corners, d.Rear.Corners);
         public bool Equals(RenderKey? other) => ReferenceEquals(this, other) ||
             other != null && image == other.image && appearance == other.appearance &&
-            SameArrays(other.order, other.positions, other.stamps, other.front, other.rear);
+            stickers.AsSpan().SequenceEqual(other.stickers) && SameArrays(other.order, other.positions, other.stamps, other.front, other.rear);
         public override bool Equals(object? obj) => obj is RenderKey other && Equals(other);
         public override int GetHashCode() => hash;
     }
@@ -368,15 +371,18 @@ public static class Painter
         {
             if (layer == Layer.Image && (d.Image == null || d.FullImage || d.CoverArt) ||
                 layer == Layer.Text && string.IsNullOrWhiteSpace(d.Label) ||
-                layer == Layer.Badge && d.Badge == "" ||
-                layer == Layer.Symbol && d.Effect == Embellish.Cutout) continue;
+                layer == Layer.Badge && d.Badge == "") continue;
             var p = d.Positions[(int)layer];
-            if (!p.Visible || p.Opacity <= 0) continue;
+            if (!p.Visible || p.Opacity <= 0 || layer == Layer.Symbol && d.Effect == Embellish.Cutout)
+            {
+                if (layer == Layer.Symbol) DrawStickers(dc, d.Stickers, size);
+                continue;
+            }
             if (p.Opacity < 1) dc.PushOpacity(p.Opacity);
             dc.PushTransform(new TranslateTransform(p.X + (layer == Layer.Badge ? 201 : 128), p.Y + (layer == Layer.Badge ? 193 : 151)));
             if (p.Angle != 0) dc.PushTransform(new RotateTransform(p.Angle));
             if (p.Scale != 1) dc.PushTransform(new ScaleTransform(p.Scale, p.Scale));
-            var ink = ColorsEx.Parse(d.Ink);
+            var ink = ColorsEx.Parse(layer == Layer.Symbol ? d.SymbolInk ?? d.Ink : d.Ink);
             if (layer == Layer.Symbol && d.Effect != Embellish.Cutout)
             {
                 double f = size <= 24 ? 5.55 : size == 32 ? 4.8 : 4;
@@ -388,13 +394,16 @@ public static class Painter
                     if (Math.Abs(Brightness(surface) - Brightness(ink)) < 102)
                         ink = Brightness(surface) > 140 ? Color.FromRgb(28, 27, 45) : Colors.White;
                 }
-                if (size > 32 && d.Effect is (Embellish.Raised or Embellish.Engraved))
+                bool stickerTilt = d.GlyphStyle == GlyphStyle.Sticker && p.Angle == 0;
+                if (stickerTilt) dc.PushTransform(new RotateTransform(-6));
+                if (size > 32 && d.Effect is (Embellish.Raised or Embellish.Engraved) && d.GlyphStyle != GlyphStyle.Sticker)
                 {
                     dc.PushTransform(new TranslateTransform(0, d.Effect == Embellish.Raised ? 3 : -3));
                     Glyph(dc, d.Symbol, Solid(Colors.Black, .23), f, size, d.GlyphStyle);
                     dc.Pop();
                 }
-                Glyph(dc, d.Symbol, Solid(ink, size > 32 && d.Effect == Embellish.Engraved ? .5 : 1), f, size, d.GlyphStyle);
+                Glyph(dc, d.Symbol, Solid(ink, size > 32 && d.Effect == Embellish.Engraved && d.GlyphStyle != GlyphStyle.Sticker ? .5 : 1), f, size, d.GlyphStyle, d.SymbolInk != null);
+                if (stickerTilt) dc.Pop();
             }
             if (layer == Layer.Badge && d.Badge != "")
             {
@@ -414,14 +423,61 @@ public static class Painter
             if (p.Angle != 0) dc.Pop();
             dc.Pop();
             if (p.Opacity < 1) dc.Pop();
+            if (layer == Layer.Symbol) DrawStickers(dc, d.Stickers, size);
         }
         if (d.Opacity < 1) dc.Pop();
     }
 
-    private static void Glyph(DrawingContext dc, string key, Brush brush, double factor, int size, GlyphStyle style = GlyphStyle.Adaptive)
+    private static void DrawStickers(DrawingContext dc, Sticker[] stickers, int size)
+    {
+        foreach (var sticker in stickers)
+        {
+            var p = sticker.Position;
+            if (!p.Visible || p.Opacity <= 0) continue;
+            if (p.Opacity < 1) dc.PushOpacity(p.Opacity);
+            dc.PushTransform(new TranslateTransform(p.X + 128, p.Y + 151));
+            dc.PushTransform(new RotateTransform(p.Angle == 0 ? -6 : p.Angle));
+            dc.PushTransform(new ScaleTransform(p.Scale, p.Scale));
+            Glyph(dc, sticker.Symbol, Solid(ColorsEx.Parse(sticker.Ink)), size <= 24 ? 5.55 : size == 32 ? 4.8 : 4, size, GlyphStyle.Sticker, true);
+            dc.Pop();
+            dc.Pop();
+            dc.Pop();
+            if (p.Opacity < 1) dc.Pop();
+        }
+    }
+
+    private static void Glyph(DrawingContext dc, string key, Brush brush, double factor, int size, GlyphStyle style = GlyphStyle.Adaptive, bool customInk = false)
     {
         dc.PushTransform(new ScaleTransform(factor, factor));
         dc.PushTransform(GlyphCenter);
+        if (style == GlyphStyle.Sticker)
+        {
+            var geometry = GlyphGeometry(key);
+            var fillGeo = SolidGeometries.TryGetValue(key, out var solidGeo) ? solidGeo.Value : geometry;
+            // Soft die-cut lift shadow
+            if (size >= 32)
+            {
+                dc.PushTransform(new TranslateTransform(0, 1.35));
+                dc.DrawGeometry(Solid(Colors.Black, .22),
+                    Freeze(new Pen(Solid(Colors.Black, .22), 7.4) { LineJoin = PenLineJoin.Round, StartLineCap = PenLineCap.Round, EndLineCap = PenLineCap.Round }), fillGeo);
+                dc.Pop();
+            }
+            // Crisp white vinyl die-cut border
+            var border = customInk && brush is SolidColorBrush ink && (.299 * ink.Color.R + .587 * ink.Color.G + .114 * ink.Color.B) > 185
+                ? Solid(Color.FromRgb(32, 32, 38)) : Brushes.White;
+            dc.DrawGeometry(border,
+                Freeze(new Pen(border, 6.4) { LineJoin = PenLineJoin.Round, StartLineCap = PenLineCap.Round, EndLineCap = PenLineCap.Round }), fillGeo);
+            // High-contrast ink artwork on top of the white sticker
+            var stickerInk = !customInk && brush is SolidColorBrush scb && (.299 * scb.Color.R + .587 * scb.Color.G + .114 * scb.Color.B) > 185
+                ? Solid(Color.FromRgb(24, 24, 30))
+                : brush;
+            bool fill = key is ("spark" or "play" or "heart" or "bolt" or "star");
+            dc.DrawGeometry(fill ? stickerInk : null,
+                Freeze(new Pen(stickerInk, size <= 32 ? 2.6 : 2.15)
+                { LineJoin = PenLineJoin.Round, StartLineCap = PenLineCap.Round, EndLineCap = PenLineCap.Round }), geometry);
+            dc.Pop(); dc.Pop();
+            return;
+        }
         bool small = size <= 32 && style == GlyphStyle.Adaptive;
         if ((style == GlyphStyle.Bold || small) && SolidGeometries.TryGetValue(key, out var solid))
             dc.DrawGeometry(brush, null, solid.Value);

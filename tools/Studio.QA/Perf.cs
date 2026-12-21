@@ -79,7 +79,7 @@ internal static class Perf
         });
         Sample("accent5", () =>
         {
-            foreach (var d in chosen) { App.UpdateChroma(ColorsEx.Parse(d.Color), true); window.UpdateLayout(); }
+            foreach (var d in chosen) { window.RefreshPreviewLight(ColorsEx.Parse(d.Color)); window.UpdateLayout(); }
         });
         Memory("browsing");
         var design = vm.Current;

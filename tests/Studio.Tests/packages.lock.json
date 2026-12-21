@@ -132,14 +132,14 @@
       "Cromaleta": {
         "type": "Project",
         "dependencies": {
-          "Studio.Art": "[1.1.1, )",
-          "Studio.Updates": "[1.1.1, )"
+          "Studio.Art": "[1.2.0, )",
+          "Studio.Updates": "[1.2.0, )"
         }
       },
       "studio.art": {
         "type": "Project",
         "dependencies": {
-          "Studio.Core": "[1.1.1, )"
+          "Studio.Core": "[1.2.0, )"
         }
       },
       "studio.core": {
@@ -148,7 +148,7 @@
       "studio.updates": {
         "type": "Project",
         "dependencies": {
-          "Studio.Core": "[1.1.1, )"
+          "Studio.Core": "[1.2.0, )"
         }
       }
     }

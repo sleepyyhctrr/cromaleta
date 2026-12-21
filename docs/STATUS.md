@@ -1,4 +1,33 @@
-# Estado · 2026-12-20
+# Estado · 2026-12-21
+
+## 1.2.0 · The Design Update
+
+Atelier abre Inicio en perfiles nuevos. Al actualizar, la elección de diseño conserva idioma, tema, favoritos, presets y reglas. Las dos opciones del diálogo y el aplazamiento están probados. Para volver a la interfaz anterior basta elegir Clásico en Ajustes. Guardar un diseño nuevo con un editor antiguo puede eliminar stickers adicionales.
+
+Compilación Release y 208 pruebas correctas. Comprobados el instalador, el ZIP, el MSIX desempaquetado y el salto desde la 1.1.1 con reversión. El envío 4 de Microsoft Store entró en certificación el 21 de diciembre con el paquete 1.2.0.0. La certificación y la publicación efectiva son pasos separados. [Versión en GitHub](https://github.com/sleepyyhctrr/cromaleta/releases/tag/v1.2.0) y [verificación](QA.md). Siguen pendientes Windows 10 físico, DPI mixto y validación táctil en equipo real.
+
+## Atelier e Inicio · copias locales 01 y 02
+
+La copia 02 abre **Inicio** en AMOLED con acento rojo. Muestra el diseño actual, permite crear o escoger carpetas y da acceso a la biblioteca mediante una selección de modelos. Las pestañas para diseños de esta sesión, presets y favoritos solo aparecen cuando hay contenido. El interruptor de inicio se guarda por perfil. Los perfiles anteriores siguen abriendo Biblioteca. Las muestras recientes viven en memoria y se descartan al cerrar. Para conservar un diseño hay que guardarlo como preset.
+
+- **01** mantiene el lienzo y la cuadrícula al alternar las siete herramientas. Incorpora seis modelos destacados, acceso a las 85 siluetas, conservación opcional de colores, eje del degradado lineal, materiales y tamaños. La galería y el modo Enfoque siguen disponibles.
+- **02** añade Inicio, selección en el lienzo, hasta ocho stickers en el grupo del símbolo, color por sticker, orden, bloqueo de posición y simulación del Explorador en cuatro vistas. Los diseños viejos se leen sin migración. Un editor anterior puede descartar las capas adicionales si vuelve a guardar un diseño nuevo. Mantener los perfiles separados.
+- Cada copia x64 lleva su runtime, licencias y directorio `data`. Conservarlo junto al ejecutable para poder deshacer. No se ha actualizado la aplicación instalada ni publicado una versión. El arranque del banco de pruebas se ha aislado tras detectar un segundo arranque de WPF. Consultar [verificación y límites](QA.md).
+
+
+## Estudio reversible · 20-12-2026
+
+- Prototipo funcional WPF en la rama local de diseño. Se conservan el motor de Windows, la cuadrícula de 14 unidades, las bibliotecas anteriores y sus preferencias. No se ha publicado ni instalado una actualización.
+- En **Ajustes → Interfaz y espacio de trabajo**, Clásico recupera la distribución original. Atelier usa el lienzo central con herramientas debajo, Obsidian amplía la galería y coloca las herramientas a la izquierda, Orbit compacta la galería y los paneles. Los tres comparten el mismo diseño activo y los mismos pasos de deshacer.
+- Doble clic abre el estudio. Espacio amplía una ficha, las flechas recorren el filtro y Esc cierra sin seleccionar. F activa el enfoque en el estudio. En Sticker se puede elegir un símbolo, moverlo, girarlo y escalarlo. El dock se puede ocultar sin perder herramientas. Ctrl+B pliega la barra lateral.
+- Vista previa local portable x64 con perfil propio. Se entrega con Atelier, AMOLED y rojo. Conserva su directorio `data` si haces cambios en carpetas, pues guarda el historial necesario para deshacer. [Pruebas y límites](QA.md).
+
+## Acento e inspector · trabajo local del 20-12-2026
+
+- En la rama de diseño, `Appearance` separa los colores de interfaz del arte. Los siete acentos se aplican en Ajustes y en el menú rápido. Rojo conserva su propio identificador y Coral sigue disponible. Croma vivo ilumina la vista previa. Los temas mantienen la paleta del icono y las muestras HSL.
+- El Estudio muestra cinco tamaños a la vez. El inspector reúne color y acabado, con una pestaña independiente para stickers. HSL se sincroniza al cambiar de diseño y preserva los otros puntos del degradado. Los interruptores responden también al cambio de estado mediante automatización de Windows.
+- Codex integró dos revisiones de solo lectura de DeepSeek V4.1 Flash sobre colores de ventanas secundarias y vocabulario chino. Se comprobaron 42 combinaciones, 177 pruebas, la compilación Release sin avisos y el recorrido de aplicación y restauración en temporales. Véase [QA](QA.md).
+- Copia de prueba portable local con datos independientes, sin publicación ni actualización de instalaciones. Probada en Windows 11. Quedan Windows 10 físico, escalas mixtas entre pantallas y validación del paquete de distribución final.
 
 ## Mantenimiento posterior a 1.1.1 · 20-12-2026
 

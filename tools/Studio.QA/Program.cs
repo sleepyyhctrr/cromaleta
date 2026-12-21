@@ -50,7 +50,7 @@ internal static partial class Program
         bool legacyUi = args is ["--verify-win10", "17763" or "19045"];
         if (args.FirstOrDefault() == "--verify-win10" && !legacyUi)
             throw new ArgumentException("--verify-win10 17763|19045");
-        var app = legacyUi ? new App { PlatformBuild = int.Parse(args[1]) } : new App();
+        var app = new App { Hosted = true, PlatformBuild = legacyUi ? int.Parse(args[1]) : Environment.OSVersion.Version.Build };
         app.InitializeComponent();
         SynchronizationContext.SetSynchronizationContext(new DispatcherSynchronizationContext(Dispatcher.CurrentDispatcher));
         // Keep all user data separate from a real installation.
@@ -58,8 +58,19 @@ internal static partial class Program
         var output = Path.GetFullPath("artifacts/qa");
         if (legacyUi) output = Path.Combine(output, $"policy-{app.PlatformBuild}");
         Directory.CreateDirectory(output);
-        var w = new Workspace(new Journal(Path.Combine(temp, "state")));
-        w.Prefs.Language = UiLanguage.Spanish; w.Prefs.Theme = 1; App.Theme(1);
+        var state = Directory.CreateDirectory(Path.Combine(temp, "state")).FullName;
+        bool fresh = args is ["--design-update"] or ["--design-update", "en" or "zh"] or ["--startup-atelier"];
+        // Keep the existing Classic scenarios exercising the pre-1.2 library format.
+        if (!fresh) File.WriteAllText(Path.Combine(state, "library.json"), "{}");
+        var w = new Workspace(new Journal(state));
+        w.Prefs.Language = args switch
+        {
+            ["--design-update", "en"] => UiLanguage.English,
+            ["--design-update", "zh"] => UiLanguage.SimplifiedChinese,
+            _ => UiLanguage.Spanish
+        };
+        if (!fresh) w.Prefs.Theme = 1;
+        App.Theme(w.Prefs.Theme, w.Prefs.Accent);
         var sw = Stopwatch.StartNew();
         var window = new MainWindow(w)
         {
@@ -72,8 +83,8 @@ internal static partial class Program
             ShowActivated = false
         };
         double ready = 0;
-        if (args is ["--perf"])
-            window.ContentRendered += (_, _) => ready = Stopwatch.GetElapsedTime(startTime).TotalMilliseconds;
+        if (args is ["--perf"] or ["--startup-classic"] or ["--startup-atelier"])
+            window.ContentRendered += (_, _) => { if (ready == 0) ready = Stopwatch.GetElapsedTime(startTime).TotalMilliseconds; };
         window.Show();
         void Wait(int delay = 130)
         {
@@ -108,6 +119,65 @@ internal static partial class Program
         try
         {
             Wait(300);
+            if (app.Windows.Count != 1 || app.Windows[0] != window || App.CurrentAccent != w.Prefs.Accent)
+                throw new InvalidOperationException("The UI harness must use only its isolated window and theme.");
+            if (args is ["--startup-classic"] or ["--startup-atelier"])
+            {
+                if (ready <= 0) throw new Exception("No first frame");
+                Console.WriteLine(FormattableString.Invariant($"{args[0]} {ready:F2} {Process.GetCurrentProcess().WorkingSet64}"));
+                return 0;
+            }
+            if (fresh)
+            {
+                if (w.OfferDesignUpdate || w.Prefs.WorkspaceLayout != 1 || !w.Prefs.StartAtHome ||
+                    !w.Prefs.StudioFloating || w.Prefs.Accent != 6 || w.Prefs.Theme != 1) throw new Exception("First run");
+                var suffix = args.Length == 2 ? "-" + args[1] : "";
+                window.ShowDesignUpdate();
+                Snapshot("design-home" + suffix);
+                Click(w.Language == UiLanguage.SimplifiedChinese ? "打开工作室" : w.Tr("Abrir estudio", "Open studio"));
+                Wait(260); Snapshot("design-studio" + suffix);
+                Click(w.Tr("Biblioteca", "Library")); Wait(300); Snapshot("design-library" + suffix);
+                return 0;
+            }
+            if (args is ["--upgrade-keep"])
+            {
+                window.ShowDesignUpdate(); Wait(250);
+                Click("Mantener mi interfaz");
+                var saved = new Workspace(w.Engine.History);
+                if (saved.OfferDesignUpdate || saved.Prefs.WorkspaceLayout != 0 || saved.Prefs.StartAtHome)
+                    throw new Exception("Keep current layout");
+                window.ShowDesignUpdate();
+                if (Buttons().Any(b => Label(b) == "Explorar Atelier")) throw new Exception("Repeated upgrade offer");
+                return 0;
+            }
+            if (args is ["--upgrade-ui"])
+            {
+                foreach (var (language, close) in new[] {
+                    (UiLanguage.English, "Close"), (UiLanguage.SimplifiedChinese, "关闭"), (UiLanguage.Spanish, "") })
+                {
+                    w.Prefs.Language = language;
+                    window.RefreshAll(); Wait(320);
+                    window.ShowDesignUpdate(); Wait(250);
+                    Snapshot("upgrade-" + language);
+                    if (close != "") Click(close);
+                }
+                Click("Explorar Atelier");
+                var saved = new Workspace(w.Engine.History);
+                if (saved.OfferDesignUpdate || saved.Prefs.WorkspaceLayout != 1 || !saved.Prefs.StartAtHome)
+                    throw new Exception("Upgrade choice");
+                Wait(300); Snapshot("upgrade-home");
+                return 0;
+            }
+            if (args is ["--atelier"])
+            {
+                VerifyAtelier(window, w, Click, Wait, Snapshot);
+                return 0;
+            }
+            if (args is ["--verify-accent"])
+            {
+                VerifyAccent(window, w, temp, Click, Wait, Label, Snapshot);
+                return 0;
+            }
             if (legacyUi || args is ["--verify-ui"])
             {
                 VerifyUi(window, w, Click, Wait, Label, Snapshot);
@@ -215,8 +285,8 @@ internal static partial class Program
                 Input("Nombre de la paleta").Text = "Costa";
                 Click("Guardar paleta"); Click("Usar color");
                 if (w.Current.Color != "#4D65CF" || w.Prefs.Palettes.Single().Colors.Length != 5) throw new Exception("Wheel");
-                Click("Más símbolos"); Snapshot("symbols");
-                Input("Buscar símbolo").Text = "arbol"; Wait(); Click("Árbol");
+                Click("Sticker"); Click("Más símbolos"); Snapshot("symbols");
+                Input("Buscar símbolo").Text = "arbol"; Wait(); Click("Árbol"); Click("Color");
                 if (w.Current.Symbol != "tabler-tree") throw new Exception("Bilingual symbol selection");
                 Click("Estudio de diseño"); Click("Silueta"); Click("Windows 11"); Wait(1800);
                 Snapshot("models");
@@ -308,7 +378,7 @@ internal static partial class Program
                 if (w.Prefs.Rules.Count < 22) throw new Exception("Suggested rules");
                 Click("Ajustes"); Click("Claro"); Click("English"); Click("Library"); Click("Wheel & palettes");
                 window.Width = 1024; window.Height = 690; Wait(); Snapshot("wheel-en"); Click("Use color");
-                Click("More symbols"); Input("Search symbols").Text = "avion"; Wait(); Click("Plane");
+                Click("Sticker"); Click("More symbols"); Input("Search symbols").Text = "avion"; Wait(); Click("Plane"); Click("Color");
                 Click("Design studio"); Click("Shape"); Click("Notebook"); Snapshot("models-en");
                 Console.WriteLine("OK · wheel, assets, tree, palette, global batch, two undos, suggested rules, EN / ES");
             }
@@ -337,7 +407,7 @@ internal static partial class Program
                 Directory.Move(movedEntry.Folder, movedPath);
                 if (w.Engine.CanRestoreAtOriginalLocation(movedEntry)) throw new Exception("Moved folder not detected");
 
-                Click("Settings"); Click("Español"); Click("Oscuro"); Click("Historial"); Wait(240);
+                Click("Settings"); Click("Español"); Click("AMOLED"); Click("Historial"); Wait(240);
                 var texts = Descendants<TextBlock>(window).Where(t => t.IsVisible).Select(t => t.Text).ToArray();
                 if (!texts.Any(t => t.Contains("Carpeta movida · restaurar a mano", StringComparison.Ordinal)))
                     throw new Exception("Missing Spanish moved-folder status");
@@ -379,20 +449,22 @@ internal static partial class Program
                 {
                     Click(photo); Wait(450); Snapshot(lang + "-library");
                     Click(wheel); Snapshot(lang + "-wheel"); Click(use);
+                    Click(lang == "zh" ? "贴纸" : "Sticker");
                     Click(symbols); Wait(480); Snapshot(lang + "-symbols"); Click(close);
+                    Click(lang == "zh" ? "颜色" : "Color");
                     Click(settings); Click(dark); Click(studio); Click(shape); Wait(900); Snapshot(lang + "-studio");
                     Click(compare); Snapshot(lang + "-sizes"); Click(close);
                     Click(library); Wait(450); Snapshot(lang + "-dark");
                 }
                 Click("Ajustes"); Click("Claro"); Click("Biblioteca");
                 CaptureListing("es", "Fotos", "Rueda y paletas", "Usar color", "Más símbolos", "Cerrar",
-                    "Estudio de diseño", "Silueta", "Ajustes", "Oscuro", "Biblioteca", "Comparar y ver tamaños");
+                    "Estudio de diseño", "Silueta", "Ajustes", "AMOLED", "Biblioteca", "Comparar y ver tamaños");
                 Click("Ajustes"); Click("Claro"); Click("English"); Click("Library");
                 CaptureListing("en", "Photos", "Wheel & palettes", "Use color", "More symbols", "Close",
-                    "Design studio", "Shape", "Settings", "Dark", "Library", "Compare and view sizes");
+                    "Design studio", "Shape", "Settings", "AMOLED", "Library", "Compare and view sizes");
                 Click("Settings"); Click("Light"); Click("简体中文"); Click("图标库");
                 CaptureListing("zh", "照片", "色轮与调色板", "使用此颜色", "更多符号", "关闭",
-                    "设计工作室", "造型", "设置", "深色", "图标库", "查看并对比尺寸");
+                    "设计工作室", "造型", "设置", "AMOLED", "图标库", "查看并对比尺寸");
                 return 0;
             }
             void CheckChinese()
@@ -409,12 +481,12 @@ internal static partial class Program
                 search.Clear(); Wait();
                 if (!Buttons().Any(b => Label(b) == "社区设计包")) throw new InvalidOperationException("Chinese community packs");
                 Snapshot("library-zh");
-                Click("更多符号");
+                Click("贴纸"); Click("更多符号");
                 var symbols = Descendants<TextBox>(window).Single(t => t.IsVisible && t.ToolTip as string == "搜索符号");
                 symbols.Text = "相机"; Wait();
                 if (!Buttons().Any(b => Label(b) == "相机")) throw new InvalidOperationException("Chinese symbol search");
-                Click("关闭");
-                Click("设置"); Click("深色"); Click("图标库"); Snapshot("dark-zh");
+                Click("关闭"); Click("颜色");
+                Click("设置"); Click("AMOLED"); Click("图标库"); Snapshot("dark-zh");
                 Click("设置"); Click("浅色"); Click("English"); Click("Library");
                 if (new Workspace(w.Engine.History).Language != UiLanguage.English)
                     throw new InvalidOperationException("Switching back to English failed.");
@@ -459,7 +531,7 @@ internal static partial class Program
                 Buttons().Any(b => Label(b) == "Got it"))
                 throw new InvalidOperationException("Welcome dismissal was not saved.");
             window.Width = 1340; window.Height = 862;
-            Click("Settings"); Click("Español"); Click("Oscuro"); Click("Biblioteca"); Click("Aurora");
+            Click("Settings"); Click("Español"); Click("AMOLED"); Click("Biblioteca"); Click("Aurora");
             Click("Guardar preset · Ctrl S"); Click("Guardar");
             if (w.Prefs.Presets.Count != 1) throw new Exception("Save preset");
             Wait(3100);
@@ -537,7 +609,7 @@ internal static partial class Program
             Click("Ajustes"); Click("Arena Nirela"); Click("Biblioteca");
             if (w.Prefs.Theme != 3) throw new Exception("Arena theme");
             Snapshot("arena");
-            Click("Ajustes"); Click("Oscuro"); Click("Biblioteca");
+            Click("Ajustes"); Click("AMOLED"); Click("Biblioteca");
             Studio03();
             Launch100();
             return 0;

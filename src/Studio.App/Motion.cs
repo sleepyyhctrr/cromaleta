@@ -33,7 +33,7 @@ internal static class Motion
     static void Hover(object sender, MouseEventArgs e)
     {
         if (sender is Button { IsLoaded: true } b && b.Template?.FindName("hover", b) is Border layer)
-            Fade(layer, b.IsMouseOver ? 1 : 0, b.IsMouseOver ? 85 : 105);
+            Fade(layer, b.IsMouseOver ? 1 : 0, b.IsMouseOver ? 125 : 140);
     }
     internal static void Fade(UIElement element, double target, int milliseconds)
     {
@@ -56,7 +56,11 @@ internal static class Motion
         var transform = new ScaleTransform();
         visual.RenderTransformOrigin = new Point(.5, .5);
         visual.RenderTransform = transform;
-        var scale = Tween(.86, 1, 130);
+        var scale = new DoubleAnimation(.91, 1, TimeSpan.FromMilliseconds(195))
+        {
+            EasingFunction = new BackEase { Amplitude = 1.5, EasingMode = EasingMode.EaseOut },
+            FillBehavior = FillBehavior.Stop
+        };
         transform.BeginAnimation(ScaleTransform.ScaleXProperty, scale);
         transform.BeginAnimation(ScaleTransform.ScaleYProperty, scale);
     }
@@ -80,7 +84,7 @@ internal static class Motion
     internal static void Leave(UIElement visual, Action done)
     {
         if (!Enabled) { done(); return; }
-        var fade = Tween(visual.Opacity, .1, 85);
+        var fade = Tween(visual.Opacity, .1, 120);
         fade.Completed += (_, _) => done();
         visual.BeginAnimation(UIElement.OpacityProperty, fade);
     }

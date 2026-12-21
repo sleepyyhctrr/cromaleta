@@ -63,11 +63,11 @@ internal partial class MainWindow
         Add(Range(L("Tamaño", "Size"), 8, 200, S().Size, 1, v => Change(S() with { Size = v })));
         Add(Range(L("Giro (°)", "Rotation (°)"), -180, 180, S().Rotation, 1, v => Change(S() with { Rotation = v })));
     }
-    void DirectShape(Image art, Grid board)
+    void DirectShape(Image art, Grid board, Func<bool>? enabled = null)
     {
-        if (D.Shape > Shape.Native) return;
+        if (enabled == null && D.Shape > Shape.Native) return;
         art.Cursor = D.Shape >= Shape.Custom ? Cursors.SizeWE : Cursors.SizeAll;
-        art.ToolTip = D.Shape >= Shape.Custom ? L("Arrastra la pestaña en horizontal.", "Drag the tab sideways.") : L("Arrastra la pestaña en horizontal o el frente en vertical.", "Drag the tab sideways or the front up and down.");
+        if (enabled == null) art.ToolTip = D.Shape >= Shape.Custom ? L("Arrastra la pestaña en horizontal.", "Drag the tab sideways.") : L("Arrastra la pestaña en horizontal o el frente en vertical.", "Drag the tab sideways or the front up and down.");
         Point origin = default;
         bool tab = false;
         var seed = D;
@@ -76,6 +76,7 @@ internal partial class MainWindow
             seed with { Flap = Math.Clamp(seed.Flap + (pt.Y - origin.Y) * 256 / art.Height, -20, 25) };
         art.MouseLeftButtonDown += (_, e) =>
         {
+            if (D.Shape > Shape.Native || enabled?.Invoke() == false) return;
             tab = e.GetPosition(art).Y * 256 / art.Height < 70;
             if (!tab && D.Shape >= Shape.Custom) return;
             origin = e.GetPosition(board); seed = D; art.CaptureMouse(); e.Handled = true;

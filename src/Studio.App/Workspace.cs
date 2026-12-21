@@ -9,6 +9,7 @@ namespace Studio.App;
 internal class Preferences
 {
     public int Theme { get; set; }
+    public int Accent { get; set; }
     public int MotionMode { get; set; }
     public bool English { get; set; } = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName != "es";
     // Older libraries only have English. Keep that flag as the fallback for older app versions.
@@ -20,12 +21,19 @@ internal class Preferences
     }
     internal static Preferences CreateDefault() => new()
     {
-        Language = Localization.DefaultFor(System.Globalization.CultureInfo.CurrentUICulture)
+        Language = Localization.DefaultFor(System.Globalization.CultureInfo.CurrentUICulture),
+        WorkspaceLayout = 1, StartAtHome = true, StudioFloating = true, HoverSidebar = false,
+        Theme = 1, Accent = 6, DesignUpdateSeen = true
     };
+    public bool DesignUpdateSeen { get; set; }
     public bool List { get; set; }
+    public bool StartAtHome { get; set; }
     public bool Welcomed { get; set; }
     public bool StudioFloating { get; set; }
     public bool HoverSidebar { get; set; } = true;
+    // A missing layout keeps older libraries on their original interface.
+    public int WorkspaceLayout { get; set; }
+    public bool SmartDock { get; set; } = true;
     public bool SuperDock { get; set; }
     public bool LiveChroma { get; set; } = true;
     public List<string> Favorites { get; set; } = [];
@@ -80,6 +88,8 @@ internal sealed class Workspace : INotifyPropertyChanged
         {
             revision = LastRevision();
             Prefs = revision != null ? Read<Preferences>(file) : Preferences.CreateDefault();
+            if (Prefs.WorkspaceLayout is < 0 or > 3) Prefs.WorkspaceLayout = 0;
+            Prefs.Accent = Appearance.NormalizeAccent(Prefs.Accent);
             if (Prefs.Rules == null || Prefs.Presets == null || Prefs.Favorites == null || Prefs.Theme is < 0 or > 5 ||
                 Prefs.MotionMode is < 0 or > 2 || Prefs.Rules.Count > 100 || Prefs.Presets.Count > 256) throw new InvalidDataException("Preferences");
             if (Prefs.Palettes is not { Count: <= 128 } || Prefs.Personal is not { Count: <= 128 })
@@ -88,6 +98,7 @@ internal sealed class Workspace : INotifyPropertyChanged
             foreach (var d in Prefs.Personal) if (d.Validate().Image == null) throw new InvalidDataException("Personal image");
             foreach (var d in Prefs.Presets) d.Validate();
             foreach (var r in Prefs.Rules) r.Validate();
+            if (Prefs.WorkspaceLayout != 0) Current = Catalog.All.FirstOrDefault(d => d.Collection == "Tactile") ?? Current;
         }
         catch (Exception ex)
         {
@@ -95,6 +106,28 @@ internal sealed class Workspace : INotifyPropertyChanged
             Prefs = Preferences.CreateDefault();
             RecoveryMessage = Tr("Biblioteca dañada o bloqueada. Solo lectura. El historial sigue disponible.",
                 "Library damaged or locked. Read only. History is still available.");
+        }
+    }
+
+    internal bool OfferDesignUpdate => RecoveryMessage == null && !Prefs.DesignUpdateSeen;
+
+    internal void CompleteDesignUpdate(bool useAtelier)
+    {
+        if (!OfferDesignUpdate) return;
+        var old = (Prefs.WorkspaceLayout, Prefs.StartAtHome, Prefs.StudioFloating, Prefs.HoverSidebar);
+        if (useAtelier)
+        {
+            Prefs.WorkspaceLayout = 1;
+            Prefs.StartAtHome = Prefs.StudioFloating = true;
+            Prefs.HoverSidebar = false;
+        }
+        Prefs.DesignUpdateSeen = true;
+        try { Save(); }
+        catch
+        {
+            (Prefs.WorkspaceLayout, Prefs.StartAtHome, Prefs.StudioFloating, Prefs.HoverSidebar) = old;
+            Prefs.DesignUpdateSeen = false;
+            throw;
         }
     }
 

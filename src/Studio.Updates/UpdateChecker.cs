@@ -25,6 +25,9 @@ public sealed partial class UpdateChecker
     readonly HttpClient http;
     public UpdateChecker() : this(Shared) { }
     internal UpdateChecker(HttpClient client) => http = client;
+    // Release authenticity key. Empty keeps the unsigned behavior of current releases;
+    // tests inject an ephemeral key to exercise the signed path.
+    internal string SigningKey { get; init; } = ReleaseSigning.PublicKeyPem;
 
     [GeneratedRegex(@"^v?(0|[1-9][0-9]{0,4})\.(0|[1-9][0-9]{0,4})\.(0|[1-9][0-9]{0,4})\z", RegexOptions.CultureInvariant)]
     private static partial Regex Stable();
@@ -94,15 +97,7 @@ public sealed partial class UpdateChecker
         using var timeout = CancellationTokenSource.CreateLinkedTokenSource(token);
         timeout.CancelAfter(TimeSpan.FromMinutes(8));
         token = timeout.Token;
-        using var first = await Get(new(asset.Url), true, token).ConfigureAwait(false);
-        Uri? redirect = null;
-        if (first.StatusCode is HttpStatusCode.Found or HttpStatusCode.MovedPermanently or HttpStatusCode.TemporaryRedirect)
-        {
-            redirect = first.Headers.Location;
-            if (redirect == null || !TrustedRedirect(redirect)) throw new InvalidDataException("Release redirect");
-        }
-        using var next = redirect == null ? null : await Get(redirect, true, token).ConfigureAwait(false);
-        var response = next ?? first;
+        using var response = await Asset(new(asset.Url), token).ConfigureAwait(false);
         if (response.StatusCode != HttpStatusCode.OK || response.Content.Headers.ContentLength is long length && length != asset.Size)
             throw new InvalidDataException("Release length");
         await using var input = await response.Content.ReadAsStreamAsync(token).ConfigureAwait(false);
@@ -122,7 +117,53 @@ public sealed partial class UpdateChecker
                 progress?.Report(percent * .008);
             }
         }
-        if (total != asset.Size || !CryptographicOperations.FixedTimeEquals(Convert.FromHexString(asset.Digest), hash.GetHashAndReset()))
+        byte[] digest = hash.GetHashAndReset();
+        if (total != asset.Size || !CryptographicOperations.FixedTimeEquals(Convert.FromHexString(asset.Digest), digest))
             throw new InvalidDataException("SHA-256");
+        // A filled key makes the signed checksums manifest mandatory, independently of
+        // the transport: the signature must verify and cover this exact package.
+        if (SigningKey.Length > 0) await VerifyManifest(release, asset, Convert.ToHexString(digest), token).ConfigureAwait(false);
+    }
+
+    // One optional redirect to the trusted release-asset hosts, like the real downloads.
+    // The returned response belongs to the caller; the first hop is only kept on redirects.
+    async Task<HttpResponseMessage> Asset(Uri url, CancellationToken token)
+    {
+        var first = await Get(url, true, token).ConfigureAwait(false);
+        if (first.StatusCode is not (HttpStatusCode.Found or HttpStatusCode.MovedPermanently or HttpStatusCode.TemporaryRedirect)) return first;
+        using (first)
+        {
+            var redirect = first.Headers.Location;
+            if (redirect == null || !TrustedRedirect(redirect)) throw new InvalidDataException("Release redirect");
+            return await Get(redirect, true, token).ConfigureAwait(false);
+        }
+    }
+
+    async Task VerifyManifest(ReleaseInfo release, ReleaseAsset asset, string digestHex, CancellationToken token)
+    {
+        string folder = $"{Web}/download/{release.Tag}/";
+        byte[] sums = await ReleaseFile(new Uri(folder + "SHA256SUMS.txt"), 256 * 1024, token).ConfigureAwait(false);
+        byte[] signature;
+        try { signature = await ReleaseFile(new Uri(folder + "SHA256SUMS.txt.sig"), 1024, token).ConfigureAwait(false); }
+        catch (HttpRequestException) { throw new InvalidDataException("Unsigned release"); }
+        if (!ReleaseSigning.Verify(sums, signature, SigningKey) ||
+            !ReleaseSigning.SumsCover(sums, Name(release.Tag), digestHex))
+            throw new InvalidDataException("Release signature");
+    }
+
+    async Task<byte[]> ReleaseFile(Uri url, int max, CancellationToken token)
+    {
+        using var response = await Asset(url, token).ConfigureAwait(false);
+        if (response.StatusCode != HttpStatusCode.OK) throw new InvalidDataException("Release signature");
+        await using var input = await response.Content.ReadAsStreamAsync(token).ConfigureAwait(false);
+        using var bounded = new MemoryStream();
+        var buffer = new byte[81920];
+        int n;
+        while ((n = await input.ReadAsync(buffer, token).ConfigureAwait(false)) > 0)
+        {
+            if (bounded.Length + n > max) throw new InvalidDataException("Release signature");
+            await bounded.WriteAsync(buffer.AsMemory(0, n), token).ConfigureAwait(false);
+        }
+        return bounded.ToArray();
     }
 }

@@ -303,21 +303,29 @@ internal partial class MainWindow
     }
     internal void Import(string? file = null, bool palette = false)
     {
-        if (file == null)
+        try
         {
-            var dialog = new OpenFileDialog { Filter = "PNG, SVG, ICO, JPEG|*.png;*.svg;*.ico;*.jpg;*.jpeg" };
-            if (dialog.ShowDialog(this) != true) return;
-            file = dialog.FileName;
+            if (file == null)
+            {
+                var dialog = new OpenFileDialog { Filter = "PNG, SVG, ICO, JPEG|*.png;*.svg;*.ico;*.jpg;*.jpeg" };
+                if (dialog.ShowDialog(this) != true) return;
+                file = dialog.FileName;
+            }
+            var png = SafeImage.Import(file);
+            if (palette)
+            {
+                var colors = SafeImage.Palette(png);
+                if (colors.Length == 0) throw new InvalidDataException(L("Imagen transparente", "Transparent image", "图片完全透明"));
+                Modal(L("Elegir tono", "Choose a tone"), PaletteRow(colors));
+                return;
+            }
+            UseImage(png);
         }
-        var png = SafeImage.Import(file);
-        if (palette)
+        catch (Exception ex)
         {
-            var colors = SafeImage.Palette(png);
-            if (colors.Length == 0) throw new InvalidDataException(L("Imagen transparente", "Transparent image"));
-            Modal(L("Elegir tono", "Choose a tone"), PaletteRow(colors));
-            return;
+            vm.Engine.History.Log(ex);
+            Alert(Lang.Friendly(ex), true);
         }
-        UseImage(png);
     }
     void UseImage(byte[] png)
     {
@@ -333,12 +341,20 @@ internal partial class MainWindow
     }
     void SaveExport(string path, byte[] data)
     {
-        string name = Path.GetFileName(path);
-        if (Path.GetExtension(path).ToLowerInvariant() is not (".png" or ".ico" or ".cromapack" or ".zip")) throw new InvalidDataException("PNG / ICO / CROMAPACK / ZIP");
-        if (name.StartsWith("cm-", StringComparison.OrdinalIgnoreCase) || name.Equals("desktop.ini", StringComparison.OrdinalIgnoreCase)
-            || File.Exists(path) && (File.GetAttributes(path) & (FileAttributes.Hidden | FileAttributes.System | FileAttributes.ReparsePoint | FileAttributes.ReadOnly)) != 0
-            || path.StartsWith(vm.Engine.History.Root + "\\", StringComparison.OrdinalIgnoreCase)) throw new UnauthorizedAccessException(name);
-        Journal.Atomic(path, data, true);
-        Alert(L("Exportado", "Exported") + " · " + name);
+        try
+        {
+            string name = Path.GetFileName(path);
+            if (Path.GetExtension(path).ToLowerInvariant() is not (".png" or ".ico" or ".cromapack" or ".zip")) throw new InvalidDataException("PNG / ICO / CROMAPACK / ZIP");
+            if (name.StartsWith("cm-", StringComparison.OrdinalIgnoreCase) || name.Equals("desktop.ini", StringComparison.OrdinalIgnoreCase)
+                || File.Exists(path) && (File.GetAttributes(path) & (FileAttributes.Hidden | FileAttributes.System | FileAttributes.ReparsePoint | FileAttributes.ReadOnly)) != 0
+                || path.StartsWith(vm.Engine.History.Root + "\\", StringComparison.OrdinalIgnoreCase)) throw new UnauthorizedAccessException(name);
+            Journal.Atomic(path, data, true);
+            Alert(L("Exportado", "Exported") + " · " + name);
+        }
+        catch (Exception ex)
+        {
+            vm.Engine.History.Log(ex);
+            Alert(Lang.Friendly(ex), true);
+        }
     }
 }

@@ -15,9 +15,22 @@ internal partial class MainWindow
         var dialog = new OpenFolderDialog { Multiselect = true, Title = L("Elige carpetas", "Choose folders") };
         if (dialog.ShowDialog(this) == true) AddFolders(dialog.FolderNames);
     }
-    public void AddFolders(IEnumerable<string> paths)
+    public async void AddFolders(IEnumerable<string> paths)
     {
-        var list = vm.Engine.Plan(paths, false);
+        var chosen = paths.ToArray();
+        // Several launches from Explorer can arrive together. None of them is dropped.
+        while (busy) await Task.Delay(150);
+        IReadOnlyList<Target> list;
+        // A sleeping or slow drive must not freeze the window.
+        var checking = Task.Run(() => vm.Engine.Plan(chosen, false));
+        if (await Task.WhenAny(checking, Task.Delay(250)) != checking)
+        {
+            var token = Begin(L("Revisando carpetas…", "Checking folders…"), out _);
+            try { list = await checking.WaitAsync(token); }
+            catch (OperationCanceledException) { return; }
+            finally { End(); }
+        }
+        else list = await checking;
         var known = vm.Folders.ToHashSet(StringComparer.OrdinalIgnoreCase);
         foreach (var item in list.Where(t => t.Error == null))
         {
@@ -81,8 +94,41 @@ internal partial class MainWindow
                 ActionButton(L("Auto-carátulas", "Auto-covers"), "\uE91B", AutoCovers),
                 Gap(ActionButton(L("Comparar antes y después", "Compare before and after"), "\uE740", Compare), 8)), 0, 4));
         }
-        var entries = vm.Engine.History.List().Where(e => e.State != Phase.Restored).DistinctBy(e => e.Folder, StringComparer.OrdinalIgnoreCase).Where(e => e.State == Phase.Applied).ToList();
-        if (entries.Count > 0)
+        if (vm.Folders.Count > 0)
+            panel.Children.Add(Gap(ActionButton(L("Volver al icono de Windows", "Use the standard Windows icon", "恢复 Windows 默认图标"), "\uE7A7", ResetIcons), 0, 8));
+        var host = Stack();
+        panel.Children.Add(host);
+        Load(() => vm.Engine.Current().Where(e => e.State == Phase.Applied && !e.Cleared).Take(101)
+            .Select(e => e with { Folder = vm.Engine.Locate(e) ?? e.Folder }).ToArray(), entries =>
+        {
+            if (entries.Length == 0) return;
+            StyledFolders(host, entries);
+        });
+    }
+
+    // Reads the history away from the window. The result is dropped if the page has changed meanwhile.
+    void Load<T>(Func<T> read, Action<T> show)
+    {
+        int visit = ++pageLoad;
+        _ = Run();
+        async Task Run()
+        {
+            try
+            {
+                var value = await Task.Run(read);
+                if (visit == pageLoad && IsLoaded) show(value);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                vm.Engine.History.Log(ex);
+                if (visit == pageLoad) Alert(Lang.Friendly(ex), true);
+            }
+        }
+    }
+    int pageLoad;
+
+    void StyledFolders(StackPanel panel, Entry[] entries)
+    {
         {
             panel.Children.Add(Heading(L("Personalizadas en este equipo", "Styled on this PC")));
             panel.Children.Add(Gap(ActionButton(L("Cambiar tema global", "Change global theme"), "\uE790", GlobalTheme), 0, 3, 0, 8));
@@ -127,6 +173,46 @@ internal partial class MainWindow
         catch (OperationCanceledException) { }
         finally { if (busy) End(); }
     }
+    async void ResetIcons()
+    {
+        if (busy) return;
+        var folders = Selected;
+        if (folders.Length == 0) { Alert(L("Marca al menos una carpeta.", "Select at least one folder.", "请至少选择一个文件夹。"), true); return; }
+        var recursive = vm.Recursive;
+        var token = Begin(L("Revisando carpetas…", "Checking folders…"), out _);
+        Target[] targets;
+        try { targets = await Task.Run(() => vm.Engine.Plan(folders, recursive, token).Where(t => t.Error == null && t.HasIcon).ToArray(), token); }
+        catch (OperationCanceledException) { return; }
+        finally { End(); }
+        if (targets.Length == 0) { Alert(L("Estas carpetas ya tienen el icono de Windows.", "These folders already have the Windows icon.", "这些文件夹已使用 Windows 默认图标。")); return; }
+        Modal(L("Volver al icono de Windows", "Use the standard Windows icon", "恢复 Windows 默认图标"), Stack(
+            Body(L("Quita el icono personalizado, aunque lo haya puesto otro programa. Los demás ajustes de la carpeta se conservan y podrás deshacerlo en Historial.",
+                "Removes the custom icon, even if another program set it. Other folder settings are kept, and you can undo this in History.",
+                "移除自定义图标（包括其他程序设置的图标）。文件夹的其他设置会保留，并可在历史记录中撤销。")),
+            Gap(Body(string.Join("\n", targets.Take(200).Select(t => t.Folder)) + (targets.Length > 200 ? "\n…" : "")), 0, 12)), async () =>
+        {
+            Dismiss();
+            var stop = Begin(L("Restaurando…", "Restoring…"), out var bar);
+            var errors = new List<string>();
+            int ok = 0;
+            var batch = Guid.NewGuid();
+            try
+            {
+                bar.IsIndeterminate = false; bar.Maximum = targets.Length;
+                foreach (var t in targets)
+                {
+                    if (stop.IsCancellationRequested) break;
+                    try { await Task.Run(() => vm.Engine.Reset(t.Folder, t.Revision, batch)); ok++; }
+                    catch (Exception ex) { vm.Engine.History.Log(ex); errors.Add(t.Folder + "\n" + Lang.Friendly(ex)); }
+                    bar.Value++;
+                }
+            }
+            finally { End(); BuildPage(); }
+            if (errors.Count > 0) Modal(L("Revisar conflictos", "Review conflicts"), Body(string.Join("\n", errors)));
+            else Alert(L($"{ok} restauradas", $"{ok} restored", $"已恢复 {ok} 个文件夹"));
+        }, L("Restaurar", "Restore"), 560);
+    }
+
     record Proposed(Target Target, Design? Style);
     async void Apply(bool rules, string[]? palette = null)
     {
@@ -162,7 +248,7 @@ internal partial class MainWindow
                             style = Palette.Tint(style, palette[colorIndex++ % palette.Length]);
                         candidates.Add(new(t, style));
                     }
-                    catch (Exception ex) { candidates.Add(new(t with { Error = Lang.Text(ex.Message) }, null)); }
+                    catch (Exception ex) { candidates.Add(new(t with { Error = ex.Message }, null)); }
                 }
                 return candidates;
             }, token);
@@ -187,6 +273,10 @@ internal partial class MainWindow
         list.ItemsSource = plan.Select(p => new PlanRow(p.Target, p.Style, Lang, samples)).ToArray();
         panel.Children.Add(list);
         if (accepted.Any(p => p.Target.HasIni)) panel.Children.Add(Body(L("[INI] Ya existe desktop.ini. [INI + ICO] Hay un icono personalizado. Se conservarán las demás opciones.", "[INI] A desktop.ini exists. [INI + ICO] A custom icon is present. Other settings will be preserved.")));
+        if (accepted.Any(p => p.Target.FromInternet))
+            panel.Children.Add(Body(L("[WEB] Esa carpeta trae ajustes descargados de Internet y Windows los ignora por seguridad. Al aplicar, Cromaleta los sustituye por un archivo nuevo solo con el icono. Los originales vuelven si deshaces.",
+                "[WEB] That folder has settings downloaded from the Internet, and Windows ignores them for safety. Applying replaces them with a new file that contains only the icon. Undo brings the originals back.",
+                "[WEB] 该文件夹带有从互联网下载的设置，Windows 出于安全考虑会忽略它们。应用时会替换为仅包含图标的新文件，撤销后可恢复原设置。")));
         if (accepted.Any(p => p.Target.InGitRepository))
             panel.Children.Add(Body(L("Git ignorará desktop.ini y cm-*.ico mediante .git/info/exclude. Estas reglas locales se conservan al deshacer.",
                 "Git will ignore desktop.ini and cm-*.ico via .git/info/exclude. These local rules remain after undo.")));
@@ -200,7 +290,7 @@ internal partial class MainWindow
         public string Folder => target.Folder;
         public string Label => style == null ? language.Error(target.Error) ?? language.Tr("Sin regla", "Unmatched")
             : language.Title(style) + " · " + style.Color;
-        public string Marker => target.HasIcon ? "[INI + ICO]" : target.HasIni ? "[INI]" : "";
+        public string Marker => (target.HasIcon ? "[INI + ICO]" : target.HasIni ? "[INI]" : "") + (target.FromInternet ? " [WEB]" : "");
         public string Details => Folder + "\n" + Label;
         public System.Windows.Media.Imaging.BitmapSource? Preview
         {
@@ -229,6 +319,7 @@ internal partial class MainWindow
         var token = Begin(L("Aplicando diseños…", "Applying designs…"), out var bar);
         try
         {
+            var shown = plan.Take(4).Select(p => (p.Target.Folder, Before: ReadShellIcon(p.Target.Folder))).ToArray();
             var jobs = new List<Job>();
             var rendered = new Dictionary<Design, byte[]>();
             foreach (var p in plan)
@@ -240,70 +331,142 @@ internal partial class MainWindow
                     rendered.Add(d, ico = Painter.Ico(d));
                     await Dispatcher.Yield(DispatcherPriority.Background);
                 }
-                jobs.Add(new Job(p.Target.Folder, Lang.Title(d), ico, p.Target.Revision, p.Target.ManagedId, d.Positions[0].Visible ? d.Symbol : ""));
+                jobs.Add(new Job(p.Target.Folder, Lang.Title(d), ico, p.Target.Revision, p.Target.ManagedId, d.Positions[0].Visible ? d.Symbol : "", p.Target.FromInternet));
             }
             bar.IsIndeterminate = false; bar.Maximum = jobs.Count;
             var results = await vm.Engine.ApplyAsync(jobs, new Progress<ProgressInfo>(p => bar.Value = p.Done), token);
             var errors = results.Where(r => r.Error != null).ToArray();
             int ok = results.Count - errors.Length;
-            End(); Navigate(6);
+            End(); BuildPage(); RefreshDestination();
             var msg = L($"{ok} aplicadas · {errors.Length} errores · {jobs.Count - results.Count} sin procesar", $"{ok} applied · {errors.Length} errors · {jobs.Count - results.Count} unprocessed", $"已应用 {ok} 项 · 失败 {errors.Length} 项 · 未处理 {jobs.Count - results.Count} 项");
-            if (errors.Length == 0) Alert(msg);
+            if (errors.Length == 0 && ok == jobs.Count) msg = ok == 1 ? L("Carpeta personalizada", "Folder styled", "文件夹已个性化") : L($"{ok} carpetas personalizadas", $"{ok} folders styled", $"已个性化 {ok} 个文件夹");
+            if (errors.Length == 0) ShowResult(msg, results.Where(r => r.Record != null).Select(r => r.Folder).ToArray(), shown);
             else Modal(msg, Body(string.Join("\n\n", errors.Select(r => r.Folder + "\n" + Lang.Error(r.Error)))), null, null, 610);
         }
         finally { if (busy) End(); }
     }
+    System.Windows.Media.Imaging.BitmapSource? ReadShellIcon(string folder)
+    {
+        try { return ShellIcon.Read(folder); }
+        catch (Exception ex) when (ex is System.ComponentModel.Win32Exception or IOException or System.Runtime.InteropServices.COMException)
+        { vm.Engine.History.Log(ex); return null; }
+    }
+
+    // Show what Windows draws now, not what Cromaleta expects it to draw.
+    void ShowResult(string message, string[] folders, (string Folder, System.Windows.Media.Imaging.BitmapSource? Before)[] shown)
+    {
+        if (folders.Length == 0) { Alert(message); return; }
+        var body = Stack();
+        foreach (var (folder, before) in shown.Where(s => folders.Contains(s.Folder)))
+        {
+            var icons = H();
+            if (before != null) { icons.Children.Add(Pic(before, 38)); icons.Children.Add(Gap(I("\uE72A", 14, "Muted"), 12, 0, 12)); }
+            if (ReadShellIcon(folder) is { } after) icons.Children.Add(Pic(after, 48));
+            var name = T(Path.GetFileName(folder), 14, "Text", true);
+            name.ToolTip = folder;
+            body.Children.Add(Gap(Box(Split(name, icons)), 0, 0, 0, 8));
+        }
+        if (folders.Length > shown.Length)
+            body.Children.Add(Body(L($"Y {folders.Length - shown.Length} más.", $"And {folders.Length - shown.Length} more.", $"还有 {folders.Length - shown.Length} 个。")));
+        var history = ActionButton(Pages[6], "\uE81C", () => { Dismiss(); Navigate(6); });
+        System.Windows.Automation.AutomationProperties.SetAutomationId(history, "ResultHistory");
+        var open = ActionButton(L("Ver en el Explorador", "Show in Explorer", "在资源管理器中查看"), "\uE8B7", () => { Dismiss(); ShowInExplorer(folders[0]); }, true);
+        var buttons = H(history, Gap(open, 9));
+        buttons.HorizontalAlignment = HorizontalAlignment.Right;
+        body.Children.Add(Gap(buttons, 0, 10));
+        Modal(message, body, null, null, 520);
+        open.Focus();
+    }
+
+    void ShowInExplorer(string folder)
+    {
+        try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("explorer.exe", $"/select,\"{folder}\"") { UseShellExecute = false })?.Dispose(); }
+        catch (System.ComponentModel.Win32Exception ex) { vm.Engine.History.Log(ex); Alert(Lang.Friendly(ex), true); }
+    }
     int historyLimit = 50, folderLimit = 50;
     void History(StackPanel panel)
     {
-        panel.Children.Add(Body(L("Deshaz primero el último cambio de cada carpeta. Si el contenido ha cambiado, la restauración se detendrá; si la carpeta se movió, la fila aparece en gris para restaurarla a mano.",
-            "Undo the latest change per folder first. Restoration stops if the contents have changed; if the folder was moved, its row appears greyed out for manual restoration.")));
-        var entries = vm.Engine.History.List();
+        panel.Children.Add(Body(L("Deshaz primero el último cambio de cada carpeta. Si has movido o renombrado una carpeta, Cromaleta la busca en sus unidades locales. Si su contenido de icono ha cambiado por fuera, la restauración se detiene.",
+            "Undo the latest change per folder first. If you moved or renamed a folder, Cromaleta looks for it on its local drives. Restoration stops if something else changed its icon settings.",
+            "请先撤销每个文件夹的最近一次更改。文件夹移动或重命名后，Cromaleta 会在本地驱动器中查找。如果图标设置已被外部修改，恢复会停止。")));
+        var host = Stack();
+        panel.Children.Add(host);
+        int limit = historyLimit;
+        Load(() =>
+        {
+            var entries = vm.Engine.History.List();
+            var latest = vm.Engine.Current();
+            var places = new Dictionary<string, string?>();
+            foreach (var e in entries.Take(limit).Concat(latest).Where(e => e.State != Phase.Restored))
+                if (places.Count < limit * 2 && !places.ContainsKey(e.Identity)) places[e.Identity] = vm.Engine.Locate(e);
+            return (entries, latest, places);
+        }, data => ShowHistory(host, data.entries, data.latest, data.places));
+    }
+
+    void ShowHistory(StackPanel panel, IReadOnlyList<Entry> entries, IReadOnlyList<Entry> current, Dictionary<string, string?> places)
+    {
         if (entries.Count == 0)
         {
             panel.Children.Add(Heading(L("Sin operaciones", "No changes yet")));
             panel.Children.Add(Body(L("Aquí podrás revertir tus cambios.", "You can undo your changes here."))); return;
         }
-        var latest = entries.Where(x => x.State != Phase.Restored).DistinctBy(x => x.Folder, StringComparer.OrdinalIgnoreCase).ToArray();
-        var locationCache = new Dictionary<string, bool>(StringComparer.OrdinalIgnoreCase);
-        bool Moved(Entry entry)
+        var latest = current.ToHashSet();
+        var steps = entries.Where(e => e.State != Phase.Restored).GroupBy(e => e.Identity).ToDictionary(g => g.Key, g => g.Count());
+        if (current.FirstOrDefault() is { } last)
         {
-            if (entry.State == Phase.Restored) return false;
-            var key = entry.Folder + "\u0000" + entry.Identity;
-            if (!locationCache.TryGetValue(key, out var moved))
-                locationCache[key] = moved = !vm.Engine.CanRestoreAtOriginalLocation(entry);
-            return moved;
-        }
-        if (latest.FirstOrDefault() is { } last)
-        {
-            var batch = latest.Where(x => x.Batch == last.Batch).ToArray();
+            var batch = current.Where(x => x.Batch == last.Batch).ToArray();
             if (batch.Length > 1) panel.Children.Add(Gap(ActionButton(L($"Revertir último lote ({batch.Length})", $"Undo last batch ({batch.Length})", $"撤销上一批修改（{batch.Length} 项）"), "\uE7A7", () => Restore(batch)), 0, 14));
         }
         foreach (var entry in entries.Take(historyLimit))
         {
-            var moved = Moved(entry);
+            string? place = places.GetValueOrDefault(entry.Identity, entry.Folder);
+            bool missing = entry.State != Phase.Restored && place == null;
+            var folder = entry.State == Phase.Restored ? entry.Folder : place ?? entry.Folder;
+            bool moved = !missing && !folder.Equals(entry.Folder, StringComparison.OrdinalIgnoreCase);
             var text = entry.State switch
             {
                 Phase.Applied => L("Aplicado", "Applied"),
                 Phase.Restored => L("Restaurado", "Restored"),
                 _ => L("Interrumpido", "Interrupted")
             };
-            var status = moved ? L("Carpeta movida · restaurar a mano", "Folder moved · restore manually") : text;
-            var row = Stack(T(Path.GetFileName(entry.Folder) + "   ·   " + entry.Style, 14, moved ? "Quiet" : "Text", !moved),
-                Gap(T(entry.Folder, 12, moved ? "Quiet" : "Muted"), 0, 3),
-                Gap(T($"{entry.Time.LocalDateTime:g}   ·   {status}", 12, moved ? "Quiet" : entry.State == Phase.Applied ? "Good" : "Muted"), 0, 5));
-            row.ToolTip = moved
-                ? entry.Folder + "\n" + L("La carpeta original ya no está en esa ruta o el volumen no coincide. Cromaleta no tocará otra carpeta en su lugar.",
-                    "The original folder is no longer at that path or the volume does not match. Cromaleta will not touch a different folder in its place.")
-                : entry.Folder;
+            var status = missing ? L("Carpeta no encontrada", "Folder not found", "未找到文件夹") : moved ? text + " · " + L("carpeta movida", "folder moved", "文件夹已移动") : text;
+            var style = entry.Cleared ? L("Icono de Windows", "Windows icon", "Windows 图标") : entry.Style;
+            var row = Stack(T(Path.GetFileName(folder) + "   ·   " + style, 14, missing ? "Muted" : "Text", !missing),
+                Gap(T(folder, 12, "Muted"), 0, 3),
+                Gap(T($"{entry.Time.LocalDateTime:g}   ·   {status}", 12, missing ? "Danger" : entry.State == Phase.Applied ? "Good" : "Muted"), 0, 5));
+            row.ToolTip = missing
+                ? folder + "\n" + L("La carpeta se eliminó o su unidad no está conectada. Cromaleta no tocará otra carpeta en su lugar.",
+                    "The folder was deleted or its drive is not connected. Cromaleta will not touch a different folder in its place.",
+                    "该文件夹已被删除，或其驱动器未连接。Cromaleta 不会修改其他文件夹。")
+                : moved ? folder + "\n" + L("Antes: ", "Before: ", "之前：") + entry.Folder : folder;
             FrameworkElement el = row;
-            if (moved)
-                el.Opacity = 0.78;
-            else if (latest.Contains(entry))
-                el = Split(row, Key("\uE7A7", L("Restaurar", "Restore"), () => Restore([entry]), "Accent"));
+            if (!missing && latest.Contains(entry))
+            {
+                var actions = H();
+                if (steps.GetValueOrDefault(entry.Identity) > 1)
+                    actions.Children.Add(B(L("Volver al original", "Back to original", "恢复到最初状态"), () => RestoreOriginal(entry, folder),
+                        L("Deshace todos los cambios de esta carpeta", "Undoes every change to this folder", "撤销此文件夹的所有更改"), "Field"));
+                actions.Children.Add(Gap(Key("\uE7A7", L("Restaurar", "Restore"), () => Restore([entry with { Folder = folder }]), "Accent"), 6));
+                el = Split(row, actions);
+            }
             panel.Children.Add(Gap(Box(el), 0, 10));
         }
         if (entries.Count > historyLimit) panel.Children.Add(B(L("Mostrar más", "Show more"), () => { historyLimit += 50; BuildPage(); }));
+    }
+
+    void RestoreOriginal(Entry entry, string folder)
+    {
+        Modal(L("Volver al original", "Back to original", "恢复到最初状态"), Body(folder), async () =>
+        {
+            Dismiss();
+            Begin(L("Restaurando…", "Restoring…"), out _);
+            string? error = null;
+            try { await Task.Run(() => vm.Engine.UndoAll(entry.Id)); }
+            catch (Exception ex) { vm.Engine.History.Log(ex); error = Lang.Friendly(ex); }
+            finally { End(); BuildPage(); }
+            if (error != null) Modal(L("Revisar conflictos", "Review conflicts"), Body(folder + "\n" + error));
+            else Alert(L("Carpeta restaurada", "Folder restored", "文件夹已恢复"));
+        }, L("Restaurar", "Restore"));
     }
     void Restore(Entry[] entries)
     {
@@ -320,7 +483,7 @@ internal partial class MainWindow
                 {
                     if (token.IsCancellationRequested) break;
                     try { await Task.Run(() => vm.Engine.Undo(e.Id)); ok++; }
-                    catch (Exception ex) { vm.Engine.History.Log(ex); errors.Add(e.Folder + "\n" + Lang.Text(ex.Message)); }
+                    catch (Exception ex) { vm.Engine.History.Log(ex); errors.Add(e.Folder + "\n" + Lang.Friendly(ex)); }
                     bar.Value++;
                 }
             }

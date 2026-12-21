@@ -6,6 +6,7 @@ using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Shell;
+using System.Windows.Threading;
 using Studio.App.Platform;
 using Studio.Art;
 using Studio.Core;
@@ -32,7 +33,9 @@ internal sealed class NewFolderWindow : Window
     private UniformGrid grid = null!;
     private Border tabHost = null!;
     private Button createButton = null!;
-    private bool busy;
+    private bool busy, closed;
+    private readonly DispatcherTimer validateTimer = new() { Interval = TimeSpan.FromMilliseconds(150) };
+    private int validationGeneration;
 
     public string? CreatedFolder { get; private set; }
 
@@ -77,6 +80,8 @@ internal sealed class NewFolderWindow : Window
         });
 
         SourceInitialized += (_, _) => WindowFrame.Apply(this, App.Dark);
+        validateTimer.Tick += async (_, _) => { validateTimer.Stop(); await ValidateInputAsync(); };
+        Closed += (_, _) => { closed = true; validateTimer.Stop(); };
 
         PreviewKeyDown += (_, e) =>
         {
@@ -162,10 +167,11 @@ internal sealed class NewFolderWindow : Window
             ToolTip = L("Nombre de la nueva carpeta", "New folder name")
         };
         AutomationProperties.SetName(nameBox, L("Nombre de la nueva carpeta", "New folder name"));
-        nameBox.TextChanged += (_, _) => ValidateInput();
+        nameBox.TextChanged += (_, _) => ScheduleValidation();
 
-        styleLabel = new TextBlock { Text = Lang.Title(selected), FontSize = 12, FontWeight = FontWeights.SemiBold, Foreground = C("Accent"), Margin = new Thickness(0, 6, 0, 0) };
+        styleLabel = new TextBlock { Text = Lang.Title(selected), FontSize = 12, FontWeight = FontWeights.SemiBold, Foreground = C("Text"), Margin = new Thickness(0, 6, 0, 0) };
         statusLabel = new TextBlock { Text = "", FontSize = 11.5, Foreground = C("Muted"), TextTrimming = TextTrimming.CharacterEllipsis, Margin = new Thickness(0, 2, 0, 0) };
+        AutomationProperties.SetLiveSetting(statusLabel, AutomationLiveSetting.Polite);
 
         var inputCol = new StackPanel { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(12, 0, 0, 0) };
         inputCol.Children.Add(nameBox);
@@ -249,7 +255,7 @@ internal sealed class NewFolderWindow : Window
         RebuildTabs();
         RebuildGrid();
         Select(selected);
-        ValidateInput();
+        ScheduleValidation(immediate: true);
     }
 
     private string[] TabLabels() => hasPresets
@@ -312,10 +318,13 @@ internal sealed class NewFolderWindow : Window
             stack.Children.Add(new TextBlock
             {
                 Text = Lang.Title(d),
-                FontSize = 10.5,
+                FontSize = 11,
                 Foreground = C("Text"),
                 TextAlignment = TextAlignment.Center,
+                TextWrapping = TextWrapping.Wrap,
                 TextTrimming = TextTrimming.CharacterEllipsis,
+                LineHeight = 13,
+                MaxHeight = 27,
                 Margin = new Thickness(2, 3, 2, 0),
                 MaxWidth = 84
             });
@@ -357,53 +366,97 @@ internal sealed class NewFolderWindow : Window
         }
     }
 
-    private void ValidateInput()
+    private sealed record ValidationResult(bool Valid, string? Kind, Exception? Error);
+
+    private static ValidationResult CheckInput(string parentDir, string rawName)
     {
-        if (busy) return;
         try
         {
-            var clean = Engine.ValidateNewFolderName(nameBox.Text);
-            if (!Directory.Exists(parentDir))
-            {
-                statusLabel.Foreground = C("Danger");
-                statusLabel.Text = L("Carpeta padre no disponible.", "Parent folder unavailable.");
-                createButton.IsEnabled = false;
-                return;
-            }
-            if (Path.Exists(Path.Combine(parentDir, clean)))
-            {
-                statusLabel.Foreground = C("Danger");
-                statusLabel.Text = L("Ya existe una carpeta o archivo con ese nombre.", "A folder or file with that name already exists.");
-                createButton.IsEnabled = false;
-                return;
-            }
-            statusLabel.Foreground = C("Muted");
-            statusLabel.Text = L("Se creará y quedará registrada en Historial.", "Will be created and tracked in History.");
-            createButton.IsEnabled = true;
+            var clean = Engine.ValidateNewFolderName(rawName);
+            if (!Directory.Exists(parentDir)) return new(false, "parent", null);
+            if (Path.Exists(Path.Combine(parentDir, clean))) return new(false, "exists", null);
+            return new(true, null, null);
         }
         catch (Exception ex)
         {
-            statusLabel.Foreground = C("Danger");
-            statusLabel.Text = Lang.Text(ex.Message);
-            createButton.IsEnabled = false;
+            return new(false, "error", ex);
         }
+    }
+
+    private void SetStatus(string text, string color, bool assertive = false)
+    {
+        statusLabel.Text = text;
+        statusLabel.Foreground = C(color);
+        AutomationProperties.SetName(statusLabel, text);
+        Appearance.Announce(statusLabel, assertive);
+    }
+
+    private void ShowValidation(ValidationResult result)
+    {
+        if (result.Valid)
+        {
+            SetStatus(L("Se creará y quedará registrada en Historial.", "Will be created and tracked in History.", "创建后会保存到历史记录。"), "Muted");
+            createButton.IsEnabled = true;
+            return;
+        }
+        string message = result.Kind switch
+        {
+            "parent" => L("Carpeta padre no disponible.", "Parent folder unavailable.", "上级文件夹不可用。"),
+            "exists" => L("Ya existe una carpeta o archivo con ese nombre.", "A folder or file with that name already exists.", "同名文件或文件夹已存在。"),
+            _ => result.Error != null ? Lang.Friendly(result.Error) : L("El nombre no es válido.", "The name is not valid.", "名称无效。")
+        };
+        SetStatus(message, "Danger", true);
+        createButton.IsEnabled = false;
+    }
+
+    private void ScheduleValidation(bool immediate = false)
+    {
+        if (busy || closed) return;
+        int generation = ++validationGeneration;
+        validateTimer.Stop();
+        if (immediate) _ = ValidateInputAsync(generation);
+        else validateTimer.Start();
+    }
+
+    private async Task ValidateInputAsync(int? expectedGeneration = null)
+    {
+        if (busy || closed) return;
+        int generation = expectedGeneration ?? validationGeneration;
+        string raw = nameBox.Text;
+        var result = await Task.Run(() => CheckInput(parentDir, raw));
+        if (closed || busy || generation != validationGeneration) return;
+        ShowValidation(result);
     }
 
     private async void CreateNow()
     {
-        if (busy || !createButton.IsEnabled) return;
+        if (busy) return;
         busy = true;
+        validationGeneration++;
+        validateTimer.Stop();
         createButton.IsEnabled = false;
         nameBox.IsEnabled = false;
-        statusLabel.Foreground = C("Muted");
-        statusLabel.Text = L("Creando carpeta…", "Creating folder…");
+        SetStatus(L("Creando carpeta…", "Creating folder…", "正在创建文件夹…"), "Muted");
+        bool succeeded = false, invalid = false;
         try
         {
             var design = selected;
             var folderName = nameBox.Text;
+            // Always revalidate against the disk before creating, even after a
+            // debounced validation reported the name as available.
+            var validation = await Task.Run(() => CheckInput(parentDir, folderName));
+            if (closed) return;
+            if (!validation.Valid)
+            {
+                invalid = true;
+                ShowValidation(validation);
+                return;
+            }
             var icon = Painter.Ico(design);
-            var entry = await Task.Run(() => vm.Engine.CreateStyledFolder(
-                parentDir, folderName, Lang.Title(design), icon, design.Positions[0].Visible ? design.Symbol : ""));
+            var title = Lang.Title(design);
+            var symbol = design.Positions[0].Visible ? design.Symbol : "";
+            var entry = await Task.Run(() => vm.Engine.CreateStyledFolder(parentDir, folderName, title, icon, symbol));
+            succeeded = true;
             CreatedFolder = entry.Folder;
             onCreated?.Invoke(entry.Folder);
             Close();
@@ -411,11 +464,16 @@ internal sealed class NewFolderWindow : Window
         catch (Exception ex)
         {
             vm.Engine.History.Log(ex);
-            statusLabel.Foreground = C("Danger");
-            statusLabel.Text = Lang.Text(ex.Message);
+            SetStatus(Lang.Friendly(ex), "Danger", true);
+        }
+        finally
+        {
             busy = false;
-            nameBox.IsEnabled = true;
-            ValidateInput();
+            if (!succeeded && !closed)
+            {
+                nameBox.IsEnabled = true;
+                if (!invalid) createButton.IsEnabled = true;
+            }
         }
     }
 }

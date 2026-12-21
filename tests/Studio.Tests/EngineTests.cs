@@ -165,26 +165,33 @@ public sealed class EngineTests : IDisposable
     });
 
     [Fact]
-    public void MovedFolderIsFlaggedAndReplacementLeftUntouched()
+    public void RenamedFolderKeepsUndoAndReplacementIsLeftUntouched()
     {
         var e = engine.Apply(new(folder, "A", icon));
-        Assert.True(engine.CanRestoreAtOriginalLocation(e));
-        var moved = folder + " movida";
+        Assert.Equal(folder, engine.Locate(e));
+        var moved = Path.Combine(Directory.CreateDirectory(Path.Combine(root, "otra")).FullName, "Movida 雪");
         Directory.Move(folder, moved);
-        Assert.False(engine.CanRestoreAtOriginalLocation(e));
-        Assert.Throws<IOException>(() => engine.Undo(e.Id));
         // A different folder created at the old path has another identity and must never receive the old undo.
         var replacement = Directory.CreateDirectory(folder).FullName;
         Assert.False(engine.CanRestoreAtOriginalLocation(e));
-        Assert.Throws<IOException>(() => engine.Undo(e.Id));
-        Assert.Empty(Directory.EnumerateFileSystemEntries(replacement));
-        Assert.True(File.Exists(Path.Combine(moved, "desktop.ini")));
-        Assert.Single(Directory.GetFiles(moved, e.IconName));
-        // Bringing the original folder back restores its identity and unlocks exact Undo.
-        Directory.Delete(replacement);
-        Directory.Move(moved, folder);
-        Assert.True(engine.CanRestoreAtOriginalLocation(e));
+        Assert.Equal(moved, engine.Locate(e));
+        Assert.Equal(e.Id, Assert.Single(engine.Changes(moved)).Id);
+        Assert.Empty(engine.Changes(replacement));
+        Assert.Equal(moved, Assert.Single(engine.PlanManaged(TestContext.Current.CancellationToken)).Folder);
         engine.Undo(e.Id);
+        Assert.Empty(Directory.EnumerateFileSystemEntries(replacement));
+        Assert.Empty(Directory.EnumerateFileSystemEntries(moved));
+    }
+
+    [Fact]
+    public void DeletedFolderCannotBeLocated()
+    {
+        var e = engine.Apply(new(folder, "A", icon));
+        File.SetAttributes(folder, FileAttributes.Directory);
+        Directory.Delete(folder, true);
+        Directory.CreateDirectory(folder);
+        Assert.Null(engine.Locate(e));
+        Assert.Throws<IOException>(() => engine.Undo(e.Id));
         Assert.Empty(Directory.EnumerateFileSystemEntries(folder));
     }
 

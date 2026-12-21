@@ -36,7 +36,15 @@ La vista previa indica INI cuando existe configuración y señala ICO si ya hay 
 
 El icono tiene ruta relativa. El historial de recuperación utiliza también ubicación e identidad del directorio. Al aplicar y al deshacer, Cromaleta libera el diario y los handles de la carpeta antes de enviar notificaciones síncronas al Explorador (`SHCNE_UPDATEDIR` y `SHCNE_UPDATEITEM` sobre la carpeta, y `SHCNE_UPDATEDIR` sobre el padre), por lo que el icono se refleja sin reaplicar ni reiniciar Explorer; si una ventana concreta sigue mostrando el icono anterior, actualízala con F5.
 
-Si la carpeta original se ha movido, su volumen no está disponible o otra carpeta distinta ocupa ahora su ruta, la entrada aparece en gris en Historial con el estado **«Carpeta movida · restaurar a mano»** / **«Folder moved · restore manually»** y sin botón de restaurar. Devuelve la carpeta original a su ruta primitiva conservando su identidad para desbloquear el deshacer exacto; deshacer rechaza la operación sin tocar una carpeta distinta en su lugar. Evita mover carpetas durante una operación.
+Si renombras o mueves una carpeta dentro de la misma unidad, Historial la encuentra y puedes deshacer allí donde esté. Si se eliminó o su unidad no está conectada, verás **«Carpeta no encontrada»** y Cromaleta no tocará ninguna otra. **Volver al original** deshace de una vez todos los cambios de una carpeta. La fecha de la carpeta se conserva.
+
+Para quitar un icono sin historial, por ejemplo en una carpeta copiada o personalizada por otro programa, márcala en **Mis carpetas** y pulsa **Volver al icono de Windows**. También se puede deshacer.
+
+**[WEB]** en la revisión indica que los ajustes de la carpeta se descargaron de Internet. Windows los ignora desde junio de 2026. Al confirmar, Cromaleta los sustituye por un archivo limpio con el icono; al deshacer, vuelven los originales.
+
+**Incluir subcarpetas** omite las carpetas ocultas, las que empiezan por punto y las generadas por herramientas, como `node_modules`. Puedes añadir cualquiera de ellas a mano.
+
+En **Ajustes → Datos y copias locales**, **Restaurar copia** añade el historial y los elementos de la biblioteca que falten. No sustituye los que ya tienes.
 
 En repositorios Git locales, Cromaleta intenta añadir `desktop.ini` y `cm-*.ico` a `.git/info/exclude` de forma idempotente y conservando el contenido existente (también en worktrees enlazados). No modifica `.gitignore` ni ejecuta Git, para que los archivos del icono no ensucien `git status`.
 
@@ -91,7 +99,9 @@ $demo = [IO.Directory]::CreateTempSubdirectory("Cromaleta-demo-").FullName
 ./cromactl.exe history
 ```
 
-El primer apply solo muestra la propuesta. Con --yes se modifica el destino y aparece el identificador de operación. Para deshacer, usa `./cromactl.exe undo GUID --yes` sustituyendo GUID por ese identificador. Se admite --recursive con plan o apply y más de una ruta absoluta. Si la planificación emite errores, la CLI no inicia el lote. `undo` rechaza carpetas movidas o sustituidas sin tocar otra carpeta y explica el motivo. El código de salida 0 indica éxito, 1 un error general y 2 incidencias de planificación, errores parciales o cancelación de la escritura.
+`--json` devuelve un único documento en `list`, `symbols`, `history`, `plan`, `apply` y `cover`. `--dry-run` muestra la propuesta sin escribir. Las carpetas marcadas `WEB` tienen ajustes de Internet que Windows ignora: añade `--replace-untrusted` para sustituirlos. Una opción desconocida termina con código 1.
+
+El primer apply solo muestra la propuesta. Con --yes se modifica el destino y aparece el identificador de operación. Para deshacer, usa `./cromactl.exe undo GUID --yes` sustituyendo GUID por ese identificador. Se admite --recursive con plan o apply y más de una ruta absoluta. Si la planificación emite errores, la CLI no inicia el lote. `undo` sigue a las carpetas renombradas o movidas en la misma unidad y rechaza las sustituidas sin tocar otra carpeta y explica el motivo. El código de salida 0 indica éxito, 1 un error general y 2 incidencias de planificación, errores parciales o cancelación de la escritura.
 
 Para probar sin biblioteca persistente, `./cromactl.exe verify` utiliza un directorio temporal exclusivo. Guarda allí el icono y las imágenes de antes, después y restauración. El argumento `--new "%V"` de `Cromaleta.exe` abre el diálogo de nueva carpeta con diseño en el fondo indicado, y `--quick <carpeta>` abre Quick Paint.
 

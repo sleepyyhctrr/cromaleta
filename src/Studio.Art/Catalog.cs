@@ -137,7 +137,7 @@ public static class Catalog
             Craft("Dibujo · Boceto", "Sketchpad", "Tactile", Shape.Sketch, Texture.Wood, Finish.Matte, "#F3D7B6", "#C89D6C", 115, "#2C2014"),
             Craft("Viajes · Billete", "Boarding Pass", "Tactile", Shape.Pass, Texture.Smooth, Finish.Satin, "#39D2C0", "#0E8E8B", 120),
             Craft("Compras · Cesta", "Market Basket", "Tactile", Shape.Basket, Texture.Smooth, Finish.Satin, "#FF8A7A", "#E3534B", 118),
-            Craft("Agenda · Calendario", "Day Calendar", "Tactile", Shape.Calendar, Texture.Smooth, Finish.Satin, "#FF7A94", "#D33B62", 120),
+            Craft("Agenda · Calendario", "Day Calendar", "Tactile", Shape.Calendar, Texture.Smooth, Finish.Satin, "#FF7CA6", "#C2285F", 120),
             Craft("Planos · Blueprint", "Blueprint Grid", "Tactile", Shape.Blueprint, Texture.Mesh, Finish.Matte, "#2B78E4", "#12429A", 120),
             Craft("Ciencia · Matraz", "Lab Graduated", "Tactile", Shape.LabFlask, Texture.Smooth, Finish.Glass, "#48D9A8", "#168B78", 120),
             Craft("Personal · Botánica", "Botanical Press", "Tactile", Shape.Botanical, Texture.Grain, Finish.Matte, "#69BD8C", "#2B6E4F", 118)
@@ -204,7 +204,7 @@ music|Música|Music|Media|F9A2EA|CB40B1|M9 17 V6 L20 3 V14 M9 10 L20 7 M9 17 A3.
 code|Código|Code|Code|80DDFB|197AC9|M7 6 L1.5 12 7 18 M17 6 L22.5 12 17 18 M14 3 L10 21
 star|Favoritos|Favorites|Personal|FFD775|EF9123|M12 2 L15 8.5 22 9.5 17 14.5 18 21 12 17.5 6 21 7 14.5 2 9.5 9 8.5 Z
 docs|Documentos|Documents|Work|A2ADFF|525DCC|M6 2 H14 L20 8 V20 Q20 22 18 22 H6 Q4 22 4 20 V4 Q4 2 6 2 Z M14 2 V8 H20 M8 12 H16 M8 16 H14
-heart|Personal|Personal|Pastel|FFA3B0|ED567D|M12 21 L3 12 C-2 4 7 0 12 7 C17 0 26 4 21 12 Z
+heart|Personal|Personal|Pastel|FFA8D2|DB3F92|M12 21 L3 12 C-2 4 7 0 12 7 C17 0 26 4 21 12 Z
 games|Juegos|Gaming|Retro|AE83FF|8640D4|M7 6 H17 Q20 6 21 11 L22 17 Q22 22 17 18 L15 16 H9 L7 18 Q2 22 2 17 L3 11 Q4 6 7 6 Z M6 11 H10 M8 9 V13 M15.5 12 H15.6 M18 10 H18.1
 coins|Finanzas|Finance|Finance|5AD8B1|038D82|M2 7 A7 3 0 1 1 16 7 A7 3 0 1 1 2 7 M2 7 V16 Q2 19 9 19 M2 11 Q3 14 9 14 M16 7 V10 M22 16 A5 5 0 1 1 12 16 A5 5 0 1 1 22 16
 film|Vídeo|Video|Media|FFB056|F15A2D|M2 6 Q2 5 4 5 H13 Q15 5 15 7 V17 Q15 19 13 19 H4 Q2 19 2 17 Z M15 10 L22 6 V18 L15 14
@@ -215,7 +215,7 @@ pen|Diseño|Design|Studio|E9A5FF|9958D6|M3 21 L6 11 15 6 19 10 13 19 Z M3 21 L10
 git|Ramas|Branches|Code|FF996D|DC4641|M8 5 A2.5 2.5 0 1 1 3 5 A2.5 2.5 0 1 1 8 5 M8 19 A2.5 2.5 0 1 1 3 19 A2.5 2.5 0 1 1 8 19 M5.5 8 V16 M21 6 A3 3 0 1 1 15 6 A3 3 0 1 1 21 6 M18 9 Q18 15 6 16
 download|Descargas|Downloads|Glass|65DBF3|2374D9|M12 2 V15 M6 9 L12 15 18 9 M3 16 V20 Q3 21 5 21 H19 Q21 21 21 19 V16
 archive|Archivo|Archive|Mono|9DA5B3|50596C|M2 4 H22 V9 H2 Z M4 9 V20 H20 V9 M9 13 H15
-home|Casa|Home|Personal|FFA492|D7795D|M2 11 L12 2 22 11 M5 9 V21 H10 V14 H14 V21 H19 V9
+home|Casa|Home|Personal|C7A58C|79523E|M2 11 L12 2 22 11 M5 9 V21 H10 V14 H14 V21 H19 V9
 todo|Tareas|Tasks|Work|8BD7F8|456FE8|M9 4 H5 Q3 4 3 6 V20 H21 V6 Q21 4 19 4 H15 M9 2 H15 V6 H9 Z M7 13 L11 16 17 10
 receipt|Facturas|Invoices|Finance|B2CF74|679732|M5 2 L8 4 12 2 16 4 19 2 V22 L16 20 12 22 8 20 5 22 Z M9 9 H15 M9 14 H13
 db|Bases de datos|Databases|Code|77C3DB|3969B7|M3 6 A9 4 0 1 1 21 6 A9 4 0 1 1 3 6 M3 6 V18 C4 23 20 23 21 18 V6 M3 12 C4 17 20 17 21 12
@@ -229,7 +229,7 @@ cake|Cumpleaños|Birthdays|Pastel|FCADC1|DA6396|M3 21 V11 H21 V21 Z M3 15 Q6 18 
 snow|Invierno|Winter|Terra|A7DFFD|5297D3|M12 2 V22 M3 7 L21 17 M3 17 L21 7 M9 4 L12 7 15 4 M9 20 L12 17 15 20 M4 10 L7 9 6 6 M18 18 L17 15 20 14
 shield|Seguridad|Security|Mono|708CB5|29466D|M12 2 L21 6 Q21 18 12 22 Q3 18 3 6 Z M8 12 L11 15 16 9
 tools|Herramientas|Tools|Mono|929BA0|414452|M14 3 A6 6 0 0 0 9 11 L2 18 6 22 13 15 A6 6 0 0 0 21 8 L17 11 13 7 16 3 Z
-scissors|Recortes|Cutouts|Studio|80BFFF|486AC9|M9 6 A3 3 0 1 1 3 6 A3 3 0 1 1 9 6 M9 18 A3 3 0 1 1 3 18 A3 3 0 1 1 9 18 M8 8 L21 21 M8 16 L21 3
+scissors|Recortes|Cutouts|Studio|E6EE78|9DB01F|M9 6 A3 3 0 1 1 3 6 A3 3 0 1 1 9 6 M9 18 A3 3 0 1 1 3 18 A3 3 0 1 1 9 18 M8 8 L21 21 M8 16 L21 3
 calc|Calculadora|Calculator|Study|8FB5FF|3D63E0|M6 3 H18 Q20 3 20 5 V19 Q20 21 18 21 H6 Q4 21 4 19 V5 Q4 3 6 3 Z M8 6 H16 V9 H8 Z M8 12 H9.2 M11.4 12 H12.6 M14.8 12 H16 M8 15 H9.2 M11.4 15 H12.6 M14.8 15 H16 M8 18 H9.2 M11.4 18 H12.6 M14.8 18 H16
 physics|Física|Physics|Study|73D7FF|1E77C8|M12 12 m-1.8 0 a1.8 1.8 0 1 0 3.6 0 a1.8 1.8 0 1 0 -3.6 0 M12 3 Q20 8 12 12 Q4 16 12 21 M12 3 Q4 8 12 12 Q20 16 12 21 M3 12 Q8 4 12 12 Q16 20 21 12
 notebook|Cuaderno|Notebook|Study|FFB884|D96A3F|M6 3 H18 Q20 3 20 5 V19 Q20 21 18 21 H6 Q4 21 4 19 V5 Q4 3 6 3 Z M8 3 V21 M11 8 H16 M11 12 H15
@@ -248,7 +248,7 @@ taxes|Impuestos|Taxes|Finance|FFA9A3|C94444|M17 8 A1.5 1.5 0 1 1 14 8 A1.5 1.5 0
 billing|Facturación|Billing|Finance|FFD19C|C67B21|M5 3 H19 V21 L16 19 L13 21 L10 19 L7 21 L5 19 Z M9 8 H15 M9 12 H15 M9 16 H12
 bank|Banco|Bank|Finance|A6D9FF|2A6AB0|M3 9 L12 3 L21 9 Z M5 9 V18 M9 9 V18 M15 9 V18 M19 9 V18 M3 21 H21
 wallet|Monedero|Wallet|Finance|9CE5C4|1A8D6C|M4 7 Q4 5 6 5 H18 V9 H6 Q4 9 4 7 Z M6 9 H21 V20 H6 Q4 20 4 18 V7 M16 13 H19 V17 H16 Z
-rain|Lluvia|Rain|Seasonal|9AD5FF|2D70B5|M7 16 C1 16 1 9 6 9 C6 3 16 3 17 9 C22 9 22 16 17 16 Z M8 18 L7 21 M12 18 L11 21 M16 18 L15 21
+rain|Lluvia|Rain|Seasonal|86B4DE|1F5490|M7 16 C1 16 1 9 6 9 C6 3 16 3 17 9 C22 9 22 16 17 16 Z M8 18 L7 21 M12 18 L11 21 M16 18 L15 21
 halloween|Halloween|Halloween|Seasonal|FFB25C|C96A1A|M12 3 Q9 5 9 8 Q5 9 4 14 Q4 21 12 21 Q20 21 20 14 Q19 9 15 8 Q15 5 12 3 Z M8 12 L10 13 M16 12 L14 13 M9 16 Q12 18 15 16 M12 3 V6
 holiday|Vacaciones|Holiday|Seasonal|8ED9FF|247CC4|M8 7 V4 H16 V7 M4 8 H20 V19 H4 Z M4 13 H20 M10 13 V16 H14 V13 M8 21 H16
 """;

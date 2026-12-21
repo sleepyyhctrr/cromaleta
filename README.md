@@ -14,7 +14,6 @@
 </p>
 
 <picture>
-  <source media="(max-width: 640px)" srcset="docs/images/1.2-atelier-light-en.png">
   <source media="(prefers-color-scheme: light)" srcset="docs/images/1.2-atelier-light-en.png">
   <img src="docs/images/1.2-design-library-en.png" alt="The Atelier library in Cromaleta 1.2 with tactile folder designs">
 </picture>

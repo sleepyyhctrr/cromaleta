@@ -29,3 +29,4 @@
 |19 · Atelier 01|Codex con DeepSeek V4.1 Flash para geometría y pruebas|18|Lienzo estable, modelos, muestras, tamaños, degradado y deshacer validados. Copia portable separada y parche reversible.|
 |20 · Inicio y Atelier 02|Codex con DeepSeek V4.1 Flash para operaciones de stickers y pruebas|19|Inicio configurable, stickers múltiples, bloqueo de posición, simulación y aislamiento de QA. Ver [QA](QA.md) para el estado y las limitaciones.|
 |21 · The Design Update 1.2.0|Codex con DeepSeek V4.1 Flash en traducción y revisión de QA|20 y PR 8|Bienvenida, perfil previo, distribución y reversión comprobados. Ver [QA](QA.md) y [estado](STATUS.md).|
+|22 · The Trust Update 1.3.0|Atlas, con Vulcano y Forge en implementación y Sentinel en revisión|21|Icono visible, deshacer tras renombrar, fecha, copias, desinstalación, actualizador, accesibilidad y web. Ver [QA](QA.md) y [estado](STATUS.md).|

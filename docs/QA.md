@@ -1,5 +1,16 @@
 # Verificación local
 
+## 1.3.0 · 21-12-2026
+
+Windows 11 x64 26300, SDK 10.0.405, carpetas temporales nuevas. Compilación Release con avisos como errores y 279 pruebas correctas, ninguna omitida.
+
+- **Shell real.** Con un `desktop.ini` marcado de Internet, el icono que devuelve Windows cambia al aplicar y se restauran los bytes y la marca al deshacer. `ExplorerPreviewTests` detectó que conservar la fecha exacta recuperaba la miniatura anterior. Con el ajuste de 10 ms pasó ocho veces seguidas.
+- **Historial.** Deshacer tras renombrar la carpeta o la carpeta madre, volver al original, copias, importación de ZIP no válidos, 16 escrituras simultáneas y copia única del historial de Store.
+- **Iconos.** 13 resoluciones. A 16 px, los 70 diseños se distinguen del fondo blanco y entre sí según la prueba `LibraryStaysVisibleAndDistinctInExplorer`.
+- **Interfaz.** Recorrido general, `--atelier`, `--verify-accent`, `--verify-ui`, `--design-update`, `--upgrade-ui`, `--upgrade-keep`, `--zh`, `--store`, `--motion` y las políticas de Windows 10 17763 y 19045 sobre Windows 11.
+- **Paquetes.** `Test-Package.ps1`, `Test-Update.ps1` (1.3.0 → 1.3.1 → 1.3.0 → 1.3.1) y `Test-Msix.ps1` con NSIS 3.13 y MakeAppx. El instalador y el desinstalador se detuvieron con código 4 mientras la app figuraba abierta y funcionaron al cerrarla.
+- **Límites.** La firma de actualizaciones se probó con claves efímeras. No se han probado cortes de corriente, unidades FAT o exFAT, un lector de pantalla, el contraste alto activado en Windows, Windows 10 físico ni el paquete instalado desde Microsoft Store.
+
 ## 1.2.0 · 21-12-2026
 
 Windows 11 x64 26300, SDK 10.0.405, copias temporales. Restauración con bloqueo de dependencias, compilación Release con avisos como errores y 208 pruebas correctas, ninguna omitida.

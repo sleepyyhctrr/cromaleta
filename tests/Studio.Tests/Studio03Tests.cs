@@ -182,7 +182,7 @@ public sealed class Studio03Tests : IDisposable
                 sample.CopyPixels(pixels, 96, 0);
                 Assert.True(pixels.Count(p => ((uint)p >> 24) > 127) >= 300, shape.ToString());
                 using var s = new MemoryStream(Painter.Ico(design));
-                Assert.Equal(7, new IconBitmapDecoder(s, BitmapCreateOptions.None, BitmapCacheOption.OnLoad).Frames.Count);
+                Assert.Equal(Painter.Sizes.Length, new IconBitmapDecoder(s, BitmapCreateOptions.None, BitmapCacheOption.OnLoad).Frames.Count);
             }
             return 0;
         });

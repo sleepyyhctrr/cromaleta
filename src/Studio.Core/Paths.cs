@@ -27,6 +27,105 @@ internal sealed class FolderLease : IDisposable
     [DllImport("kernel32.dll", CharSet = CharSet.Unicode)]
     private static extern uint GetDriveTypeW(string root);
 
+    [StructLayout(LayoutKind.Explicit, Size = 24)]
+    private struct FileIdDescriptor
+    {
+        [FieldOffset(0)] public uint Size;
+        [FieldOffset(4)] public int Type;
+        [FieldOffset(8)] public long FileId;
+    }
+    [DllImport("kernel32.dll", SetLastError = true)]
+    private static extern SafeFileHandle OpenFileById(SafeFileHandle volume, ref FileIdDescriptor id, uint access, FileShare share, nint security, uint flags);
+    [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+    private static extern bool DeleteFileW(string path);
+
+    /// <summary>Opens the folder a record belongs to, following a rename or a move inside the same volume.
+    /// Only the recorded volume, file and creation identity can match. Every path check still applies.</summary>
+    internal static FolderLease OpenByIdentity(string recorded, string identity, string history)
+    {
+        Exception? failure = null;
+        try
+        {
+            var lease = Open(recorded, history);
+            if (lease.Identity == identity) return lease;
+            lease.Dispose();
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or Win32Exception) { failure = ex; }
+        if (FindById(recorded, identity) is { } current)
+        {
+            var lease = Open(current, history);
+            if (lease.Identity == identity) return lease;
+            lease.Dispose();
+        }
+        throw new IOException("The folder was moved or is unavailable. Restore it manually. / La carpeta se movió o no está disponible. Restáurala a mano.", failure);
+    }
+
+    private static string? FindById(string recorded, string identity)
+    {
+        var parts = identity.Split('-');
+        if (parts.Length != 3 || !uint.TryParse(parts[0], System.Globalization.NumberStyles.HexNumber, null, out var serial) ||
+            !ulong.TryParse(parts[1], System.Globalization.NumberStyles.HexNumber, null, out var file)) return null;
+        // A removable drive can come back with another letter.
+        var roots = new[] { Path.GetPathRoot(recorded) ?? "" }.Concat(Environment.GetLogicalDrives())
+            .Where(r => r.Length == 3 && r[1] == ':').Distinct(StringComparer.OrdinalIgnoreCase);
+        foreach (var root in roots)
+        {
+            if (GetDriveTypeW(root) is not (2 or 3)) continue;
+            using var volume = CreateFileW(root, 128, FileShare.ReadWrite | FileShare.Delete, 0, 3, 0x02000000, 0);
+            if (volume.IsInvalid || !GetFileInformationByHandle(volume, out var info) || info.Volume != serial) continue;
+            var id = new FileIdDescriptor { Size = 24, FileId = unchecked((long)file) };
+            using var folder = OpenFileById(volume, ref id, 128, FileShare.ReadWrite | FileShare.Delete, 0, 0x02200000);
+            if (folder.IsInvalid) continue;
+            var buffer = new char[32768];
+            uint size = GetFinalPathNameByHandleW(folder, buffer, (uint)buffer.Length, 0);
+            if (size is > 4 && size < buffer.Length && buffer.AsSpan(0, 4).SequenceEqual(@"\\?\"))
+                return new string(buffer, 4, (int)size - 4);
+        }
+        return null;
+    }
+
+    // Since June 2026 Windows ignores a desktop.ini that carries this stream. The record keeps its bytes for Undo.
+    private string ZoneStream => @"\\?\" + Ini + ":Zone.Identifier";
+    internal byte[]? ReadInternetMark()
+    {
+        using var h = CreateFileW(ZoneStream, 0x80000000, FileShare.Read, 0, 3, 0x00200000, 0);
+        if (h.IsInvalid)
+        {
+            int error = Marshal.GetLastWin32Error();
+            // Missing file, missing stream, or a file system without streams.
+            if (error is 2 or 3 or 87 or 123) return null;
+            throw new Win32Exception(error);
+        }
+        long length = RandomAccess.GetLength(h);
+        if (length > 65536) throw new InvalidDataException("Linked, encrypted or oversized file");
+        var bytes = new byte[length];
+        ReadAll(h, bytes);
+        foreach (var line in System.Text.Encoding.Latin1.GetString(bytes).AsSpan().EnumerateLines())
+        {
+            var clean = line.Trim();
+            if (clean.StartsWith("ZoneId=", StringComparison.OrdinalIgnoreCase) && int.TryParse(clean[7..], out var zone))
+                return zone >= 3 ? bytes : null;
+        }
+        return bytes;
+    }
+    internal void RemoveInternetMark()
+    {
+        if (!DeleteFileW(ZoneStream) && Marshal.GetLastWin32Error() is var error && error != 2) throw new Win32Exception(error);
+    }
+    internal static void WriteInternetMark(string file, byte[] mark)
+    {
+        using var h = CreateFileW(@"\\?\" + file + ":Zone.Identifier", 0x40000000, FileShare.None, 0, 2, 0x00200000, 0);
+        if (h.IsInvalid) throw new Win32Exception();
+        RandomAccess.Write(h, mark, 0);
+    }
+
+    // Changing the icon is not a change to the user's files, so sorting by date must stay as it was.
+    internal DateTime Modified
+    {
+        get => Directory.GetLastWriteTimeUtc(@"\\?\" + Folder);
+        set => Directory.SetLastWriteTimeUtc(@"\\?\" + Folder, value);
+    }
+
     internal static Info Inspect(SafeFileHandle h)
     {
         if (h.IsInvalid || !GetFileInformationByHandle(h, out var i)) throw new Win32Exception();

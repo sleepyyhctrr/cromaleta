@@ -3,8 +3,8 @@ using Studio.Core.Platform;
 
 namespace Studio.Core;
 
-public record Target(string Folder, bool HasIni, string? Error = null, string? Revision = null, bool HasIcon = false, Guid? ManagedId = null, string? Symbol = null, bool InGitRepository = false);
-public record Job(string Folder, string Style, byte[] Icon, string? Revision = null, Guid? ManagedId = null, string? Symbol = null);
+public record Target(string Folder, bool HasIni, string? Error = null, string? Revision = null, bool HasIcon = false, Guid? ManagedId = null, string? Symbol = null, bool InGitRepository = false, bool FromInternet = false);
+public record Job(string Folder, string Style, byte[] Icon, string? Revision = null, Guid? ManagedId = null, string? Symbol = null, bool ReplaceUntrusted = false);
 public record Outcome(string Folder, Entry? Record, string? Error);
 public record ProgressInfo(int Done, int Count, string Folder);
 
@@ -67,6 +67,17 @@ public sealed class Engine(Journal journal)
     private static string Revision(FolderLease lease, byte[]? ini)
         => lease.Identity + "/" + (ini == null ? "-" : Journal.Hash(ini));
 
+    // Tool output is rebuilt all the time and nobody browses it. A folder chosen by hand is never skipped.
+    private static readonly HashSet<string> GeneratedNames = new(StringComparer.OrdinalIgnoreCase) { "node_modules", "bower_components", "__pycache__" };
+    private static bool SkipInside(string sub)
+    {
+        var name = Path.GetFileName(sub);
+        if (name.StartsWith('.') || GeneratedNames.Contains(name)) return true;
+        try { if ((File.GetAttributes(sub) & (FileAttributes.Hidden | FileAttributes.System)) != 0) return true; }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { return false; }
+        return File.Exists(Path.Combine(sub, "pyvenv.cfg"));
+    }
+
     public IReadOnlyList<Target> Plan(IEnumerable<string> roots, bool recursive, CancellationToken token = default)
     {
         var queued = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -98,11 +109,12 @@ public sealed class Engine(Journal journal)
                     foreach (var sub in Directory.EnumerateDirectories(lease.Folder))
                     {
                         token.ThrowIfCancellationRequested();
-                        if (Path.GetFileName(sub).Equals(".git", StringComparison.OrdinalIgnoreCase)) continue;
+                        if (SkipInside(sub)) continue;
                         Enqueue(sub);
                     }
                 }
-                result.Add(new(lease.Folder, data != null, Revision: Revision(lease, data), HasIcon: DesktopIni.HasIcon(data), InGitRepository: GitExclude.InRepository(lease.Folder)));
+                result.Add(new(lease.Folder, data != null, Revision: Revision(lease, data), HasIcon: DesktopIni.HasIcon(data), InGitRepository: GitExclude.InRepository(lease.Folder),
+                    FromInternet: data != null && lease.ReadInternetMark() != null));
             }
             catch (Exception ex) when (ex is not OperationCanceledException and not InvalidOperationException)
             {
@@ -116,29 +128,57 @@ public sealed class Engine(Journal journal)
     private Entry CheckManaged(FolderLease lease, byte[]? current, Guid id)
     {
         var entry = journal.Load(id);
-        if (entry.State != Phase.Applied || entry.Identity != lease.Identity ||
-            !entry.Folder.Equals(lease.Folder, StringComparison.OrdinalIgnoreCase) || !Same(current, entry.After))
+        if (entry.State != Phase.Applied || entry.Cleared || entry.Identity != lease.Identity || !Same(current, entry.Expected))
             throw Conflict();
         var hash = FolderLease.ReadPooled(Path.Combine(lease.Folder, entry.IconName), 2_000_000, Journal.Hash);
         if (hash == null || hash != entry.IconHash) throw Conflict();
         return entry;
     }
 
+    /// <summary>The latest change still in place for each folder. A renamed folder keeps its identity, so
+    /// changes made before and after the rename belong together.</summary>
+    public IReadOnlyList<Entry> Current(CancellationToken token = default) =>
+        [.. journal.List(token).Where(e => e.State != Phase.Restored).DistinctBy(e => (e.Identity, e.Identity.Length < 20 ? e.Folder : ""))];
+
+    /// <summary>The changes still in place for one folder, latest first.</summary>
+    public IReadOnlyList<Entry> Changes(string folder)
+    {
+        try
+        {
+            string identity;
+            using (var lease = FolderLease.Open(folder, journal.Root)) identity = lease.Identity;
+            return [.. journal.List().Where(e => e.State != Phase.Restored && e.Identity == identity)];
+        }
+        catch (Exception ex) when (IsPathProblem(ex)) { return []; }
+    }
+
+    /// <summary>Where the folder of a record is now, or null if it cannot be found on a connected local drive.</summary>
+    public string? Locate(Entry entry)
+    {
+        try
+        {
+            using var lease = FolderLease.OpenByIdentity(entry.Folder, entry.Identity, journal.Root);
+            return lease.Folder;
+        }
+        catch (Exception ex) when (IsPathProblem(ex)) { return null; }
+    }
+    private static bool IsPathProblem(Exception ex) =>
+        ex is IOException or UnauthorizedAccessException or ArgumentException or System.ComponentModel.Win32Exception;
+
     public IReadOnlyList<Target> PlanManaged(CancellationToken token = default)
     {
         token.ThrowIfCancellationRequested();
         var targets = new List<Target>();
-        foreach (var e in journal.List(token).Where(e => e.State != Phase.Restored)
-                     .DistinctBy(e => e.Folder, StringComparer.OrdinalIgnoreCase))
+        foreach (var e in Current(token).Where(e => !e.Cleared))
         {
             token.ThrowIfCancellationRequested();
             try
             {
-                using var lease = FolderLease.Open(e.Folder, journal.Root);
+                using var lease = FolderLease.OpenByIdentity(e.Folder, e.Identity, journal.Root);
                 var ini = FolderLease.Read(lease.Ini);
                 var entry = CheckManaged(lease, ini, e.Id);
                 if (File.GetAttributes(lease.Ini).HasFlag(FileAttributes.ReadOnly)) throw Conflict();
-                targets.Add(new Target(lease.Folder, true, null, Revision(lease, ini), true, e.Id, entry.Symbol, GitExclude.InRepository(lease.Folder)));
+                targets.Add(new Target(lease.Folder, true, null, Revision(lease, ini), true, e.Id, entry.Symbol, GitExclude.InRepository(lease.Folder), lease.ReadInternetMark() != null));
             }
             catch (Exception ex) when (ex is not OperationCanceledException)
             {
@@ -174,18 +214,28 @@ public sealed class Engine(Journal journal)
     {
         CheckIcon(job.Icon);
         Entry result;
-        using (var gate = journal.Lock())
+        using (var gate = journal.Lock(Journal.LockWait))
         {
             using var lease = FolderLease.Open(job.Folder, journal.Root);
+            using var date = new FolderDate(lease, journal);
             var before = FolderLease.Read(lease.Ini);
             if (job.Revision != null && Revision(lease, before) != job.Revision) throw Conflict();
             if (job.ManagedId is Guid expected) CheckManaged(lease, before, expected);
             var attr = before == null ? 0 : File.GetAttributes(lease.Ini);
             if (attr.HasFlag(FileAttributes.ReadOnly)) throw new UnauthorizedAccessException("Read-only desktop.ini");
+            var zone = before == null ? null : lease.ReadInternetMark();
+            if (zone != null && !job.ReplaceUntrusted)
+                throw new IOException("This desktop.ini came from the Internet, so Windows ignores it. Review the change and confirm it first.");
             Guid id = Guid.NewGuid();
+            var page = DesktopIni.LegacyCodePage(before);
+            var (priorIcon, priorHash) = ArchivePrior(lease, before);
+            // 1.2.0 can undo a first design after a downgrade, so keep the form it accepts. It does not know about
+            // archived icons, though, and would leave a missing one behind: the other form makes it refuse.
+            var after = DesktopIni.WithIcon(before, $"cm-{id:N}.ico", page, extraLine: priorIcon == null);
             var e = new Entry(id, batch ?? Guid.NewGuid(), DateTimeOffset.UtcNow, lease.Folder,
                 lease.Identity, File.GetAttributes(lease.Folder), attr, before,
-                DesktopIni.WithIcon(before, $"cm-{id:N}.ico"), Journal.Hash(job.Icon), job.Style, Symbol: job.Symbol);
+                zone == null ? after : DesktopIni.WithIcon(null, $"cm-{id:N}.ico"), Journal.Hash(job.Icon), job.Style, Symbol: job.Symbol,
+                Zone: zone, CodePage: page, PriorIcon: priorIcon, PriorHash: priorHash, ModifiedBefore: date.Original.Ticks);
             var icon = Path.Combine(e.Folder, e.IconName);
             if (File.Exists(icon) || Directory.Exists(icon)) throw new IOException("Icon collision");
             journal.Save(e);
@@ -194,26 +244,125 @@ public sealed class Engine(Journal journal)
                 Journal.WriteNew(icon, job.Icon);
                 FolderLease.SetFileFlags(icon, Mark, job.Icon);
                 Replace(lease.Ini, e.Before, e.After);
+                if (zone != null) lease.RemoveInternetMark();
                 FolderLease.SetFileFlags(lease.Ini, attr | Mark, e.After);
                 File.SetAttributes(lease.Folder, File.GetAttributes(lease.Folder) | FileAttributes.ReadOnly);
+                date.Advance();
                 SyncExplorerIcon(lease, e);
-                result = e with { State = Phase.Applied };
+                result = e with { State = Phase.Applied, ModifiedAfter = date.Target.Ticks };
                 journal.Save(result);
+                RemovePrior(lease, result);
                 GitExclude.TryAdd(lease.Folder, journal.Root);
             }
             catch
             {
-                try { RestoreLocked(lease, e with { State = Phase.Pending }); }
-                catch (Exception failure)
-                {
-                    journal.Log(failure);
-                    throw new IOException($"Manual review required / Revisar en Historial · {e.Id} · {failure.Message}", failure);
-                }
+                date.Target = date.Original;
+                Recover(lease, e);
                 throw;
             }
         }
         WindowsShell.NotifyChanged(result.Folder);
         return result;
+    }
+
+    private void Recover(FolderLease lease, Entry e)
+    {
+        try { RestoreLocked(lease, e with { State = Phase.Pending }); }
+        catch (Exception failure)
+        {
+            journal.Log(failure);
+            throw new IOException($"Manual review required / Revisar en Historial · {e.Id} · {failure.Message}", failure);
+        }
+    }
+
+    /// <summary>Gives a folder the standard Windows icon, whoever changed it. Other desktop.ini settings stay,
+    /// and the change can be undone like any other.</summary>
+    public Entry Reset(string folder, string? revision = null, Guid? batch = null)
+    {
+        Entry result;
+        using (var gate = journal.Lock(Journal.LockWait))
+        {
+            using var lease = FolderLease.Open(folder, journal.Root);
+            using var date = new FolderDate(lease, journal);
+            var before = FolderLease.Read(lease.Ini);
+            if (revision != null && Revision(lease, before) != revision) throw Conflict();
+            if (before == null || !DesktopIni.HasIcon(before)) throw new InvalidOperationException("This folder already has the standard icon.");
+            var attr = File.GetAttributes(lease.Ini);
+            if (attr.HasFlag(FileAttributes.ReadOnly)) throw new UnauthorizedAccessException("Read-only desktop.ini");
+            var zone = lease.ReadInternetMark();
+            var page = DesktopIni.LegacyCodePage(before);
+            var (priorIcon, priorHash) = ArchivePrior(lease, before);
+            var e = new Entry(Guid.NewGuid(), batch ?? Guid.NewGuid(), DateTimeOffset.UtcNow, lease.Folder,
+                lease.Identity, File.GetAttributes(lease.Folder), attr, before, DesktopIni.WithoutIcon(before, page), "", "Windows",
+                Zone: zone, CodePage: page, PriorIcon: priorIcon, PriorHash: priorHash, Cleared: true, ModifiedBefore: date.Original.Ticks);
+            journal.Save(e);
+            try
+            {
+                Replace(lease.Ini, e.Before, e.Expected);
+                if (e.Expected != null) FolderLease.SetFileFlags(lease.Ini, attr, e.Expected);
+                else File.SetAttributes(lease.Folder, File.GetAttributes(lease.Folder) & ~FileAttributes.ReadOnly);
+                date.Advance();
+                result = e with { State = Phase.Applied, ModifiedAfter = date.Target.Ticks };
+                journal.Save(result);
+                RemovePrior(lease, result);
+            }
+            catch
+            {
+                date.Target = date.Original;
+                Recover(lease, e);
+                throw;
+            }
+        }
+        WindowsShell.NotifyChanged(result.Folder);
+        return result;
+    }
+
+    // The replaced icon moves to the history. The folder keeps one icon, however often it is restyled.
+    private (string? Name, string? Hash) ArchivePrior(FolderLease lease, byte[]? before)
+    {
+        if (DesktopIni.ManagedIcon(before) is not { } name) return default;
+        var bytes = FolderLease.Read(Path.Combine(lease.Folder, name), 2_000_000);
+        return bytes == null ? default : (name, journal.Archive(bytes));
+    }
+
+    // The new design is already in place. A leftover hidden icon is harmless and must not undo it.
+    private void RemovePrior(FolderLease lease, Entry e)
+    {
+        if (e.PriorIcon == null) return;
+        try
+        {
+            var path = Path.Combine(lease.Folder, e.PriorIcon);
+            var bytes = FolderLease.Read(path, 2_000_000);
+            if (bytes != null && Journal.Hash(bytes) == e.PriorHash && journal.ReadArchived(e.PriorHash) != null) Replace(path, bytes, null);
+        }
+        catch (Exception ex) when (ex is InvalidDataException || IsPathProblem(ex)) { journal.Log(ex); }
+    }
+
+    // An icon is not a change to the user's files, so sorting by date must stay as it was. Explorer finds its
+    // cached thumbnails by path and date, though: with the very same date it brings the old picture back.
+    // Moving the date by a few milliseconds is invisible in Explorer and enough to discard that thumbnail.
+    private sealed class FolderDate(FolderLease lease, Journal journal) : IDisposable
+    {
+        public DateTime Original { get; } = lease.Modified;
+        public DateTime Target { get; set; } = lease.Modified;
+        public void Advance()
+        {
+            // exFAT and FAT store coarser times than NTFS.
+            foreach (var step in new[] { 10, 2000 })
+            {
+                Target = Original.AddMilliseconds(step);
+                Set();
+                try { Target = lease.Modified; }
+                catch (Exception ex) when (IsPathProblem(ex)) { journal.Log(ex); }
+                if (Target != Original) return;
+            }
+        }
+        private void Set()
+        {
+            try { if (lease.Modified != Target) lease.Modified = Target; }
+            catch (Exception ex) when (IsPathProblem(ex)) { journal.Log(ex); }
+        }
+        public void Dispose() => Set();
     }
 
     // Explorer can keep drawing a folder's old content preview in Medium/Large icons after desktop.ini
@@ -246,19 +395,33 @@ public sealed class Engine(Journal journal)
     public void Undo(Guid id)
     {
         Entry e;
-        using (var gate = journal.Lock())
+        using (var gate = journal.Lock(Journal.LockWait))
         {
             e = journal.Load(id);
             if (e.State == Phase.Restored) throw new InvalidOperationException("Already restored");
-            FolderLease lease;
-            try { lease = FolderLease.Open(e.Folder, journal.Root); }
-            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or System.ComponentModel.Win32Exception)
-            {
-                throw new IOException("The folder was moved or is unavailable. Restore it manually. / La carpeta se movió o no está disponible. Restáurala a mano.", ex);
-            }
-            using (lease) RestoreLocked(lease, e);
+            using var lease = FolderLease.OpenByIdentity(e.Folder, e.Identity, journal.Root);
+            using var date = new FolderDate(lease, journal);
+            e = e with { Folder = lease.Folder };
+            RestoreLocked(lease, e);
+            // Give the exact date back, unless the contents have changed since then.
+            if (e.ModifiedBefore != 0 && (e.State != Phase.Applied || date.Original.Ticks == e.ModifiedAfter)) date.Target = new DateTime(e.ModifiedBefore, DateTimeKind.Utc);
+            else date.Advance();
+            if (e.PriorHash != null) journal.Prune(e.PriorHash);
         }
         WindowsShell.NotifyChanged(e.Folder);
+    }
+
+    /// <summary>Undoes every change still in place on the folder of this record, latest first.</summary>
+    public int UndoAll(Guid id)
+    {
+        var identity = journal.Load(id).Identity;
+        int done = 0;
+        foreach (var e in journal.List().Where(e => e.State != Phase.Restored && e.Identity == identity))
+        {
+            Undo(e.Id);
+            done++;
+        }
+        return done;
     }
 
     /// <summary>True when the original folder still exists at its recorded path with the same
@@ -282,12 +445,23 @@ public sealed class Engine(Journal journal)
         if (lease.Identity != e.Identity) throw Conflict();
         var icon = Path.Combine(lease.Folder, e.IconName);
         var current = FolderLease.Read(lease.Ini);
-        var bytes = FolderLease.Read(icon, 2_000_000);
+        var bytes = e.Cleared ? null : FolderLease.Read(icon, 2_000_000);
         if (bytes != null && Journal.Hash(bytes) != e.IconHash) throw Conflict();
-        bool written = Same(current, e.After);
+        bool written = Same(current, e.Expected);
         if (!written && (e.State == Phase.Applied || !Same(current, e.Before))) throw Conflict();
+        var priorPath = e.PriorIcon == null ? null : Path.Combine(lease.Folder, e.PriorIcon);
+        var prior = priorPath == null || File.Exists(priorPath) ? null
+            : journal.ReadArchived(e.PriorHash!) ?? throw new IOException("The previous icon is missing from the history. Nothing was changed.");
         journal.Save(e with { State = Phase.Restoring });
-        if (written) Replace(lease.Ini, e.After, e.Before);
+        // desktop.ini must never point to an icon that is not there yet.
+        if (prior != null)
+        {
+            Journal.WriteNew(priorPath!, prior);
+            FolderLease.SetFileFlags(priorPath!, Mark, prior);
+        }
+        // The original settings never appear on disk without their Internet mark.
+        if (written) Replace(lease.Ini, e.Expected, e.Before, e.Zone);
+        if (e.Zone != null && lease.ReadInternetMark() == null) FolderLease.WriteInternetMark(lease.Ini, e.Zone);
         if (e.Before != null) FolderLease.SetFileFlags(lease.Ini, e.IniAttributes, e.Before);
         var attr = File.GetAttributes(lease.Folder);
         File.SetAttributes(lease.Folder, (attr & ~FileAttributes.ReadOnly) | (e.Attributes & FileAttributes.ReadOnly));
@@ -304,7 +478,7 @@ public sealed class Engine(Journal journal)
 
     // Keep the displaced file until its contents have been compared again.
     // If a concurrent writer won, give its bytes back or retain the sidecar.
-    private static void Replace(string path, byte[]? expected, byte[]? next)
+    private static void Replace(string path, byte[]? expected, byte[]? next, byte[]? mark = null)
     {
         if (!MatchesFile(path, expected)) throw Conflict();
         var temp = Path.Combine(Path.GetDirectoryName(path)!, $".cm-{Guid.NewGuid():N}.tmp");
@@ -312,6 +486,7 @@ public sealed class Engine(Journal journal)
         if (next != null) Journal.WriteNew(temp, next);
         try
         {
+            if (next != null && mark != null) FolderLease.WriteInternetMark(temp, mark);
             if (expected == null) { File.Move(temp, path); return; }
             if (next == null) File.Move(path, backup);
             else File.Replace(temp, path, backup);
@@ -331,8 +506,9 @@ public sealed class Engine(Journal journal)
         if (data.Length is < 22 or > 2_000_000 || BinaryPrimitives.ReadUInt32LittleEndian(data) != 65536)
             throw new InvalidDataException("ICO");
         int count = BinaryPrimitives.ReadUInt16LittleEndian(data.AsSpan(4));
-        if (count != 7 || data.Length < 6 + count * 16) throw new InvalidDataException("ICO table");
-        ReadOnlySpan<int> sizes = [16, 24, 32, 48, 64, 128, 256];
+        // Explorer asks for 16, 48 and 96 px multiplied by the display scale. Every common result has its own drawing.
+        ReadOnlySpan<int> sizes = [16, 20, 24, 28, 32, 40, 48, 60, 64, 72, 96, 128, 256];
+        if (count != sizes.Length || data.Length < 6 + count * 16) throw new InvalidDataException("ICO table");
         ReadOnlySpan<byte> png = [137, 80, 78, 71, 13, 10, 26, 10];
         int offset = 6 + count * 16;
         for (int index = 0; index < sizes.Length; index++)

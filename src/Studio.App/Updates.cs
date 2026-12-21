@@ -167,7 +167,10 @@ internal partial class MainWindow
         Modal(release == null ? L("Volver a la versión anterior", "Return to previous version") :
             L($"Instalar {release.Tag}", $"Install {release.Tag}", $"安装 {release.Tag}"),
             Stack(Body(text), Gap(Body(L("Se conservarán tu biblioteca y el historial. Guarda los diseños sin guardar antes de reiniciar.",
-                "Your library and history will stay in place. Save any unfinished designs before restarting.")), 0, 12)),
+                "Your library and history will stay in place. Save any unfinished designs before restarting.") +
+                (release != null ? "" : "\n\n" + L("La versión anterior puede no mostrar algunos cambios de carpetas hechos con esta. No se pierden: vuelven al actualizar. Si quieres deshacerlos, hazlo antes.",
+                    "The previous version may not show some folder changes made with this one. They are not lost and return when you update. If you want to undo them, do it first.",
+                    "旧版本可能不会显示用此版本进行的部分文件夹更改。这些更改不会丢失，更新后会重新出现。如需撤销，请先操作。"))), 0, 12)),
             () => { Dismiss(); ChangeVersion(release); },
             release == null ? L("Volver y reiniciar", "Return and restart") : L("Actualizar y reiniciar", "Update and restart"));
     }
@@ -196,8 +199,7 @@ internal partial class MainWindow
         catch (Exception ex)
         {
             vm.Engine.History.Log(ex);
-            Alert(L("No se pudo activar la versión. Revisa la conexión y el espacio disponible. Puedes seguir usando Cromaleta.",
-                "Could not activate this version. Check connectivity and free space. You can keep using Cromaleta."), true);
+            Alert(Lang.Friendly(ex), true);
         }
         finally { if (busy) End(); }
     }

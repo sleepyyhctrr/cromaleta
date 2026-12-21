@@ -124,7 +124,7 @@ internal static partial class Program
         click("AMOLED");
         snapshot("accent-settings");
         click("Biblioteca");
-        CheckPrimary(window, "Aplicar a carpeta");
+        CheckPrimary(window, "Elegir carpeta para aplicar");
         var tile = NamedButton("Aurora");
         Require(Solid(tile.BorderBrush) == Solid(App.BrushFor("Accent")) &&
             Solid(tile.Background) == Solid(App.BrushFor("Tint")), "Thumbnail selection accent");
@@ -149,7 +149,7 @@ internal static partial class Program
         click("Estudio de diseño");
         CheckStudioAccent(window, vm, wait);
         click("Ajustes"); Toggle("LiveChroma"); Toggle("SuperDock"); click("Biblioteca");
-        CheckPrimary(window, "Aplicar a carpeta");
+        CheckPrimary(window, "Elegir carpeta para aplicar");
         click("Ajustes"); Toggle("SuperDock"); click("Biblioteca");
         click("Fotos"); click("Aurora");
         Slider Channel(string key) => ById<Slider>(window, "Inspector" + key);

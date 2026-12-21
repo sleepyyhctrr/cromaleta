@@ -12,14 +12,28 @@ permissions:
 jobs:
   msix:
     runs-on: windows-2025
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Check that vX.Y.Z tags match the project version
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        run: |
+          $version = ([xml](Get-Content Directory.Build.props -Raw)).Project.PropertyGroup.Version.Trim()
+          if ("v$version" -ne "${{ github.ref_name }}") {
+            throw "Tag ${{ github.ref_name }} does not match <Version> $version in Directory.Build.props"
+          }
       - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
           global-json-file: global.json
+      - name: Restore with the committed package locks
+        run: dotnet restore --locked-mode
+      - name: Build
+        run: dotnet build -c Release --no-restore -warnaserror
+      - name: Test
+        run: dotnet test --project tests/Studio.Tests -c Release --no-build
       - name: Build and pack MSIX
         shell: pwsh
         run: pwsh -NoProfile -File scripts/Package-Msix.ps1

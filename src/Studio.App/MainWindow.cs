@@ -1,4 +1,5 @@
 using System.Windows;
+using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Shell;
@@ -86,6 +87,8 @@ internal partial class MainWindow : Window
             else AddFolders(paths);
         };
         Closing += (_, e) => { if (busy) { active!.Cancel(); e.Cancel = true; } };
+        SystemEvents.UserPreferenceChanged += SystemPreferencesChanged;
+        Closed += (_, _) => SystemEvents.UserPreferenceChanged -= SystemPreferencesChanged;
         PreviewKeyDown += Shortcuts;
         StateChanged += (_, _) => { if (Content is Grid grid) grid.Margin = new Thickness(WindowState == WindowState.Maximized ? 7 : 0); };
         SourceInitialized += (_, _) => Frame();
@@ -161,6 +164,17 @@ internal partial class MainWindow : Window
     }
 
     void Frame() => WindowFrame.Apply(this, App.Dark);
+
+    // Windows high contrast can be toggled while the window is open. The saved
+    // theme and accent stay untouched; only the system palette is reapplied.
+    void SystemPreferencesChanged(object? sender, UserPreferenceChangedEventArgs e)
+    {
+        Dispatcher.BeginInvoke(() =>
+        {
+            bool changed = Appearance.SyncHighContrast();
+            if (changed && IsLoaded) RefreshAppearance();
+        });
+    }
 
     void ToggleStudioFloating() => TogglePreference(vm.Prefs.StudioFloating, value => vm.Prefs.StudioFloating = value);
     void ToggleSuperDock() => TogglePreference(vm.Prefs.SuperDock, value => vm.Prefs.SuperDock = value);
@@ -280,7 +294,7 @@ internal partial class MainWindow : Window
         toast.HorizontalAlignment = HorizontalAlignment.Center;
         toast.VerticalAlignment = VerticalAlignment.Bottom;
         toast.Visibility = Visibility.Collapsed;
-        toast.Margin = M(10, 0, 10, dockMode ? 88 : 24);
+        toast.Margin = M(10, 0, 10, dockMode ? 88 : 132);
         toast.MaxWidth = 640;
         toast.Effect = new DropShadowEffect { BlurRadius = 22, ShadowDepth = 4, Opacity = App.Dark ? 0.42 : 0.14, Color = Colors.Black };
         root.Children.Add(toast);
@@ -300,7 +314,7 @@ internal partial class MainWindow : Window
 
         // Clean centered command trigger (eliminates redundant sidebar search bar)
         var cmdBtn = B(Split(H(I("\uE721", 13, "Muted"), Gap(T(L("Comandos rápidos…", "Quick commands…"), 12, "Muted"), 7)),
-            Gap(Box(T("Ctrl K", 10.5, "Muted"), "Canvas", 3, true, 5), 14)), Commands, L("Comandos", "Commands") + " · Ctrl K", "Field");
+            Gap(Box(T("Ctrl K", 11, "Muted"), "Canvas", 3, true, 5), 14)), Commands, L("Comandos", "Commands") + " · Ctrl K", "Field");
         cmdBtn.Height = 30; cmdBtn.Width = 232; cmdBtn.Padding = M(10, 0, 6, 0); cmdBtn.BorderBrush = C("Line");
         cmdBtn.HorizontalContentAlignment = HorizontalAlignment.Stretch;
         cmdBtn.HorizontalAlignment = HorizontalAlignment.Center;
@@ -360,7 +374,11 @@ internal partial class MainWindow : Window
         max.Loaded += (_, _) => { StateChanged += state; Sync(); };
         max.Unloaded += (_, _) => StateChanged -= state;
         var close = Caption("\uE8BB", L("Cerrar", "Close"), Close);
-        close.MouseEnter += (_, _) => { close.Background = C("#C63448"); ((TextBlock)close.Content).Foreground = Brushes.White; };
+        close.MouseEnter += (_, _) =>
+        {
+            close.Background = Appearance.IsHighContrast ? C("Accent") : C("#C63448");
+            ((TextBlock)close.Content).Foreground = Appearance.IsHighContrast ? C("CtaFg") : Brushes.White;
+        };
         close.MouseLeave += (_, _) => { close.Background = Brushes.Transparent; ((TextBlock)close.Content).Foreground = C("Text"); };
 
         var sep = new Border { Width = 1, Height = 15, Background = C("Line"), Margin = M(6, 0, 4, 0), VerticalAlignment = VerticalAlignment.Center };
@@ -516,7 +534,7 @@ internal partial class MainWindow : Window
             () => { if (vm.Checked.Count == 0) PickFolders(); else Navigate(1); }, L("Elegir carpetas", "Choose folders"), "Field");
         destBtn.Height = 33; destBtn.Padding = M(10, 0, 10, 0); destBtn.BorderBrush = C("Line");
 
-        dockApplyBtn = ActionButton("", "\uE73E", () => Apply(false), true, out dockApplyLabel);
+        dockApplyBtn = ActionButton("", "\uE73E", () => { if (vm.Checked.Count == 0) PickFolders(); else Apply(false); }, true, out dockApplyLabel);
         dockApplyBtn.Height = 34; dockApplyBtn.Padding = M(14, 0, 14, 0);
 
         var row = H(dockArt, Gap(dockTitle, 10, 0, 12), swatchBar, Gap(compareBtn, 6, 0, 6), destBtn, Gap(dockApplyBtn, 8));
@@ -539,7 +557,9 @@ internal partial class MainWindow : Window
         int n = vm.Checked.Count;
         string? single = n == 1 ? vm.Checked.First() : null;
         dockDestLabel.Text = n == 0 ? L("Elegir carpetas", "Choose folders") : single != null ? Path.GetFileName(single) : L($"{n} carpetas", $"{n} folders", $"{n} 个文件夹");
-        string action = n == 0 ? L("Aplicar a carpeta", "Apply to folder") : L("Aplicar cambios", "Apply changes");
+        string action = n == 0
+            ? (page == 2 ? L("Elegir carpeta para aplicar", "Choose folder to apply", "选择要应用的文件夹") : L("Aplicar a carpeta", "Apply to folder"))
+            : L("Aplicar cambios", "Apply changes");
         dockApplyLabel.Text = action;
         System.Windows.Automation.AutomationProperties.SetName(dockApplyBtn, action);
         dockApplyBtn.ToolTip = action;
@@ -599,7 +619,7 @@ internal partial class MainWindow : Window
             case 6: History(body); break;
             case 7: Settings(body); break;
         }
-        var scroll = Scroll(Gap(body, 24, 20, 24, vm.Prefs.SuperDock ? 88 : 26));
+        var scroll = Scroll(Gap(body, 24, 20, 24, vm.Prefs.SuperDock ? 116 : 26));
         if (pending.Count > 0) WatchThumbnails(scroll);
         center.Child = scroll;
     }
@@ -608,7 +628,9 @@ internal partial class MainWindow : Window
     {
         var t = Body(message); t.Foreground = C("Text");
         toast.Child = Split(Gap(I(error ? "\uE7BA" : "\uE73E", 17, error ? "Danger" : "Good"), 0, 0, 10), t, Dock.Left);
+        AutomationProperties.SetName(toast, message);
         toast.Visibility = Visibility.Visible; Motion.Enter(toast, 9); timer.Stop(); timer.Interval = TimeSpan.FromSeconds(error ? 8 : 3); timer.Start();
+        Appearance.Announce(toast, error);
     }
     void Modal(string title, UIElement body, Action? ok = null, string? yes = null, double width = 465)
     {

@@ -10,7 +10,13 @@ try {
     $payload = Join-Path $stage 'payload'
     New-Item $payload -ItemType Directory -Force | Out-Null
     foreach ($project in 'Studio.App','Studio.Cli') {
-        dotnet publish "src/$project" -c Release -r win-x64 --self-contained true "-p:SatelliteResourceLanguages=es" "-p:DebugType=none" "-p:DebugSymbols=false" -o $payload
+        # Regenerate the lock for the exact self-contained win-x64 graph (--force-evaluate
+        # guarantees the rewrite), then publish in locked mode so packaging cannot drift
+        # from the resolved dependencies. The final restore below returns the repository
+        # locks to their committed plain form.
+        dotnet restore "src/$project" -r win-x64 -p:SelfContained=true --force-evaluate
+        if ($LASTEXITCODE) {throw "restore $project"}
+        dotnet publish "src/$project" -c Release -r win-x64 --self-contained true "-p:RestoreLockedMode=true" "-p:SatelliteResourceLanguages=es" "-p:DebugType=none" "-p:DebugSymbols=false" -o $payload
         if ($LASTEXITCODE) {throw "publish $project"}
     }
     $compilerFile = (Resolve-Path $Compiler).Path

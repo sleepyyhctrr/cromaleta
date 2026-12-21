@@ -42,9 +42,19 @@ The v1 update client accepts files in the ZIP root, `es/` and `licenses/` only. 
 
 Upload the validated unsigned MSIX only to Partner Center for certification. Keep it out of the public GitHub downloads. The Microsoft Store edition is a separate package signed by Microsoft after submission and certification in Partner Center. Its public listing may lag behind GitHub. Never describe the Store listing as updated or accepted before it is live. The Store edition updates through the Store, does not use the GitHub self-updater and cannot register the classic Explorer context menu; those differences belong in the release notes and README. Direct GitHub packages (`Cromaleta-1.2.0-win-x64-Setup.exe` and `Cromaleta-1.2.0-win-x64-Portable.zip`) remain unsigned.
 
+## Release signatures
+
+The direct GitHub packages are unsigned binaries; authenticity relies on the SHA-256 manifest and the HTTPS transport. For a second, channel-independent proof, Cromaleta can also require an **ECDSA P-256 (SHA-256) signature over `SHA256SUMS.txt`**:
+
+1. Outside the repository, run `pwsh scripts/New-SigningKey.ps1 -KeyDir <private-folder>`. It refuses to write inside the repo, stores `cromaleta-signing-key.pem` (private) in that folder and prints the public key.
+2. Paste the printed public key into `ReleaseSigning.PublicKeyPem` in `src/Studio.Updates/ReleaseSigning.cs` and commit. While the constant is empty the updater keeps the current behavior; once it is filled in, every update download also fetches `SHA256SUMS.txt` and `SHA256SUMS.txt.sig` from the release, verifies the signature with the embedded key and checks that the manifest covers the exact package name and digest. A missing or invalid signature rejects the update.
+3. After `Package.ps1` writes `artifacts/SHA256SUMS.txt`, run `pwsh scripts/Sign-Release.ps1 -KeyFile <private-folder>\cromaleta-signing-key.pem -SumsFile artifacts\SHA256SUMS.txt` and attach both `SHA256SUMS.txt` and `SHA256SUMS.txt.sig` to the release.
+
+No real keys are committed to this repository. The updater tests exercise the signed path with ephemeral in-memory keys.
+
 ## Versioning
 
-Use semantic versioning and change `Directory.Build.props` and the release notes together. `scripts/Package.ps1`, `scripts/Package-Msix.ps1`, `scripts/Test-Package.ps1`, `Setup.nsi` and the output names derive the version from `Directory.Build.props`. Keep the changelog incremental for the newest release and preserve historical entries. Commit package lock files from a standard restore. The .NET compiler is deterministic and maps source paths. Timestamps, compression and unsigned host binaries may differ between builds. Do not claim identical archives without comparing their hashes.
+Use semantic versioning and change `Directory.Build.props` and the release notes together. `scripts/Package.ps1`, `scripts/Package-Msix.ps1`, `scripts/Test-Package.ps1`, `Setup.nsi` and the output names derive the version from `Directory.Build.props`. The `verify` workflow refuses a `vX.Y.Z` tag that does not match `<Version>` exactly. Keep the changelog incremental for the newest release and preserve historical entries. Commit package lock files from a standard restore; the packaging scripts additionally resolve the self-contained `win-x64` graph and publish with `-p:RestoreLockedMode=true`, and their trailing `dotnet restore --force-evaluate` returns the committed plain lock files. The .NET compiler is deterministic and maps source paths. Timestamps, compression and unsigned host binaries may differ between builds. Do not claim identical archives without comparing their hashes.
 
 ## Publishing
 

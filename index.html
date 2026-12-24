@@ -44,12 +44,12 @@
   "operatingSystem": "Windows 11 x64; Windows 10 x64 (1809 or later)",
   "applicationCategory": "UtilitiesApplication",
   "description": "Meet Atelier in Cromaleta 1.2: color-code folders, edit gradients and stickers, and use album art on Windows 10 and 11. 70 designs, 355 symbols, safe batch undo. Free, open source, portable.",
-  "softwareVersion": "1.3.0",
+  "softwareVersion": "1.4.0",
   "inLanguage": ["en", "es", "zh-CN"],
   "image": "https://sleepyyhctrr.github.io/cromaleta/assets/preview.png",
   "screenshot": "https://sleepyyhctrr.github.io/cromaleta/assets/design-library-en.png",
-  "license": "https://github.com/sleepyyhctrr/cromaleta/blob/v1.3.0/LICENSE",
-  "downloadUrl": "https://github.com/sleepyyhctrr/cromaleta/releases/download/v1.3.0/Cromaleta-1.3.0-win-x64-Portable.zip",
+  "license": "https://github.com/sleepyyhctrr/cromaleta/blob/v1.4.0/LICENSE",
+  "downloadUrl": "https://github.com/sleepyyhctrr/cromaleta/releases/download/v1.4.0/Cromaleta-1.4.0-win-x64-Portable.zip",
   "featureList": [
     "Home and Atelier workspaces, plus Obsidian, Orbit and Classic layouts",
     "Live gradient editing and up to eight stackable stickers per design",
@@ -86,11 +86,11 @@
 <p class="intro">Color-code your projects, give photos a camera icon or turn album covers into folders. Preview the changes, undo a whole batch and watch icons refresh in Explorer right away.</p>
 <div class="actions">
 <a class="cta primary" href="https://apps.microsoft.com/detail/9P7XBX272WJV"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h8.5v8.5H3V3zm9.5 0H21v8.5h-8.5V3zM3 12.5h8.5V21H3v-8.5zm9.5 0H21V21h-8.5v-8.5z"/></svg> Microsoft Store</a>
-<a class="cta" href="https://github.com/sleepyyhctrr/cromaleta/releases/download/v1.3.0/Cromaleta-1.3.0-win-x64-Setup.exe">Installer 1.3.0</a>
-<a class="cta" href="https://github.com/sleepyyhctrr/cromaleta/releases/download/v1.3.0/Cromaleta-1.3.0-win-x64-Portable.zip">Portable ZIP</a>
+<a class="cta" href="https://github.com/sleepyyhctrr/cromaleta/releases/download/v1.4.0/Cromaleta-1.4.0-win-x64-Setup.exe">Installer 1.4.0</a>
+<a class="cta" href="https://github.com/sleepyyhctrr/cromaleta/releases/download/v1.4.0/Cromaleta-1.4.0-win-x64-Portable.zip">Portable ZIP</a>
 </div>
-<p class="fine"><a href="https://github.com/sleepyyhctrr/cromaleta/releases/tag/v1.3.0">Version 1.3.0, “The Trust Update”</a>. GitHub downloads are unsigned; check the <a href="https://github.com/sleepyyhctrr/cromaleta/releases/download/v1.3.0/SHA256SUMS.txt">SHA-256</a> checksum.</p>
-<p class="fine fine-note">The Microsoft Store edition is signed by Microsoft. Its listing may lag behind GitHub releases and may not show 1.3.0 yet.</p>
+<p class="fine"><a href="https://github.com/sleepyyhctrr/cromaleta/releases/tag/v1.4.0">Version 1.4.0, “The Material Update”</a>. GitHub downloads are unsigned; check the <a href="https://github.com/sleepyyhctrr/cromaleta/releases/download/v1.4.0/SHA256SUMS.txt">SHA-256</a> checksum.</p>
+<p class="fine fine-note">The Microsoft Store edition is signed by Microsoft. Its listing may lag behind GitHub releases and may not show 1.4.0 yet.</p>
 </div>
 <div class="demo" role="group" aria-label="Interactive folder preview">
 <div class="controls">
@@ -174,9 +174,9 @@
 <div class="qa-item"><h3>Do I need to restart Explorer?</h3><p>No. After you apply or undo a design, Cromaleta notifies Explorer once its journal locks and folder handles are released; on apply it also asks the Shell to re-read the folder so cached content previews do not hide the new icon in Medium and Large views (folder paths under 260 characters; longer paths keep the notification refresh). Open views refresh without reapplying the icon or restarting Explorer. If a particular view is slow to repaint, press F5.</p></div>
 <div class="qa-item"><h3>Does it work offline?</h3><p>Yes. No account or telemetry. The app can check GitHub for updates on launch and every 12 hours while open; you can turn these checks off in Settings. Downloads always require your approval. The Help &amp; feedback buttons in Settings build their draft locally and open GitHub only when you click them.</p></div>
 <div class="qa-item"><h3>What happens to my library when I upgrade to 1.2?</h3><p>Existing profiles can choose <em>Explore Atelier</em> or <em>Keep my layout</em> the first time; you can switch among Atelier, Obsidian, Orbit and Classic in Settings later. Back up new designs before downgrading, because older editors can drop additional stickers when saving.</p></div>
-<div class="qa-item"><h3>Which download do I need?</h3><p>Microsoft Store installs and updates automatically with an edition signed by Microsoft; its public listing may lag behind GitHub releases and may still show an older version until the Store listing updates. The Store edition cannot register the classic Explorer context menu, so create styled folders from My folders or with <code>Ctrl+N</code>. The GitHub installer installs for your Windows account without admin rights, and the portable ZIP runs from any new folder; both are 1.3.0, include .NET and are unsigned. Create an empty <code>portable.flag</code> beside the executable before first launch to keep your data in a data folder next to it. WinGet is not available yet.</p></div>
-<div class="qa-item"><h3>Does it work on Windows 10?</h3><p>Cromaleta 1.3.0 targets Windows 11 and Windows 10 x64 (version 1809 or later). Development and automated checks run on Windows 11, including checks of the Windows 10 interface configuration; real-desktop verification on a Windows 10 PC is still pending.</p></div>
-<div class="qa-item"><h3>How can I verify the download?</h3><p>The GitHub downloads are unsigned; the Microsoft Store edition is signed by Microsoft. Compare the SHA-256 from PowerShell’s <code>Get-FileHash</code> with the matching entry in <a href="https://github.com/sleepyyhctrr/cromaleta/releases/download/v1.3.0/SHA256SUMS.txt">SHA256SUMS.txt</a>.</p></div>
+<div class="qa-item"><h3>Which download do I need?</h3><p>Microsoft Store installs and updates automatically with an edition signed by Microsoft; its public listing may lag behind GitHub releases and may still show an older version until the Store listing updates. The Store edition cannot register the classic Explorer context menu, so create styled folders from My folders or with <code>Ctrl+N</code>. The GitHub installer installs for your Windows account without admin rights, and the portable ZIP runs from any new folder; both are 1.4.0, include .NET and are unsigned. Create an empty <code>portable.flag</code> beside the executable before first launch to keep your data in a data folder next to it. WinGet is not available yet.</p></div>
+<div class="qa-item"><h3>Does it work on Windows 10?</h3><p>Cromaleta 1.4.0 targets Windows 11 and Windows 10 x64 (version 1809 or later). Development and automated checks run on Windows 11, including checks of the Windows 10 interface configuration; real-desktop verification on a Windows 10 PC is still pending.</p></div>
+<div class="qa-item"><h3>How can I verify the download?</h3><p>The GitHub downloads are unsigned; the Microsoft Store edition is signed by Microsoft. Compare the SHA-256 from PowerShell’s <code>Get-FileHash</code> with the matching entry in <a href="https://github.com/sleepyyhctrr/cromaleta/releases/download/v1.4.0/SHA256SUMS.txt">SHA256SUMS.txt</a>.</p></div>
 </div>
 </section>
 </main>

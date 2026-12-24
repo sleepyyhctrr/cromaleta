@@ -132,22 +132,22 @@
       "cromactl": {
         "type": "Project",
         "dependencies": {
-          "Studio.Art": "[2.0.0, )",
-          "Studio.Updates": "[2.0.0, )"
+          "Studio.Art": "[1.4.0, )",
+          "Studio.Updates": "[1.4.0, )"
         }
       },
       "Cromaleta": {
         "type": "Project",
         "dependencies": {
-          "Studio.Art": "[2.0.0, )",
-          "Studio.Updates": "[2.0.0, )"
+          "Studio.Art": "[1.4.0, )",
+          "Studio.Updates": "[1.4.0, )"
         }
       },
       "studio.art": {
         "type": "Project",
         "dependencies": {
-          "Studio.Core": "[2.0.0, )",
-          "Studio.Lumen": "[2.0.0, )"
+          "Studio.Core": "[1.4.0, )",
+          "Studio.Lumen": "[1.4.0, )"
         }
       },
       "studio.core": {
@@ -159,7 +159,7 @@
       "studio.updates": {
         "type": "Project",
         "dependencies": {
-          "Studio.Core": "[2.0.0, )"
+          "Studio.Core": "[1.4.0, )"
         }
       }
     }

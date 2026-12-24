@@ -5,8 +5,8 @@
       "studio.art": {
         "type": "Project",
         "dependencies": {
-          "Studio.Core": "[2.0.0, )",
-          "Studio.Lumen": "[2.0.0, )"
+          "Studio.Core": "[1.4.0, )",
+          "Studio.Lumen": "[1.4.0, )"
         }
       },
       "studio.core": {

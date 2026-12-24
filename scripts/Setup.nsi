@@ -32,12 +32,15 @@ VIAddVersionKey "LegalCopyright" "Cromaleta contributors"
 
 LangString NotEmpty ${LANG_ENGLISH} "The destination already exists. Uninstall the previous version first. Local history will be kept."
 LangString NotEmpty ${LANG_SPANISH} "El destino ya existe. Desinstala la versión anterior. Se conservará el historial."
+LangString Replace ${LANG_ENGLISH} "Cromaleta is already installed. Replace it with ${APP_VERSION}? Your library, history and folder icons are kept."
+LangString Replace ${LANG_SPANISH} "Cromaleta ya está instalado. ¿Sustituirlo por la ${APP_VERSION}? Se conservan tu biblioteca, el historial y los iconos de tus carpetas."
 LangString AppRunning ${LANG_ENGLISH} "Cromaleta is running. Close it and try again. Nothing was changed."
 LangString AppRunning ${LANG_SPANISH} "Cromaleta está abierto. Ciérralo e inténtalo de nuevo. No se cambió nada."
 LangString RemoveFailed ${LANG_ENGLISH} "The installed copy could not remove its updates. Nothing was uninstalled."
 LangString RemoveFailed ${LANG_SPANISH} "La copia instalada no pudo retirar sus actualizaciones. No se desinstaló nada."
 Var isolated
 Var remnant
+Var replace
 
 ; Neither the installer nor the uninstaller may change files under a running app: both
 ; would leave a half-updated installation. Abort before touching anything (error 4).
@@ -84,12 +87,38 @@ Function .onInit
   done:
   Return
   exists:
+  ; Only an installation of ours has all three. Anything else in the way is respected.
+  ${If} ${FileExists} "$INSTDIR\Uninstall.exe"
+  ${AndIf} ${FileExists} "$INSTDIR\Cromaleta.exe"
+  ${AndIf} ${FileExists} "$INSTDIR\Cromaleta.runtimeconfig.json"
+    MessageBox MB_OKCANCEL|MB_ICONQUESTION "$(Replace)" /SD IDOK IDOK agreed
+    SetErrorLevel 1
+    Abort
+    agreed:
+    StrCpy $replace "yes"
+    StrCpy $remnant "yes"
+    Return
+  ${EndIf}
   MessageBox MB_OK|MB_ICONEXCLAMATION "$(NotEmpty)" /SD IDOK
   SetErrorLevel 3
   Abort
 FunctionEnd
 
 Section
+  ${If} $replace == "yes"
+    ; Its own uninstaller knows its files. It runs in place, so that this waits for it, and stops
+    ; before deleting anything when the app is open or its updates cannot be removed.
+    ClearErrors
+    ExecWait '"$INSTDIR\Uninstall.exe" /S _?=$INSTDIR' $R2
+    ${If} ${Errors}
+    ${OrIf} $R2 != 0
+      ${IfNot} ${Silent}
+        MessageBox MB_OK|MB_ICONSTOP "$(RemoveFailed)" /SD IDOK
+      ${EndIf}
+      SetErrorLevel 5
+      Abort
+    ${EndIf}
+  ${EndIf}
   SetOutPath "$INSTDIR"
   ${If} $remnant == "yes"
     SetOverwrite on

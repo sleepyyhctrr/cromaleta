@@ -3,7 +3,8 @@
 ## 1.4.1 · 2026-12-24
 
 - Fixed the window going black, freezing or closing when opening **Settings**, **My folders** or any page with a slider or a scroll bar ([#18](https://github.com/sleepyyhctrr/cromaleta/issues/18)). The 1.4.0 packages lacked a Windows interface file that those controls need. Nothing in your library, history or folders was affected.
-- In 1.4.0 the update button is inside Settings, so it may not be reachable: uninstall 1.4.0 from Windows and run the 1.4.1 installer, or extract the portable ZIP in a new folder (copy your `data` folder and `portable.flag` if you use them). Uninstalling keeps your library, history and folder icons.
+- In 1.4.0 the update button is inside Settings, so it may not be reachable: run the 1.4.1 installer, or extract the portable ZIP in a new folder (copy your `data` folder and `portable.flag` if you use them). Your library, history and folder icons are kept.
+- The installer now replaces an earlier installation by itself. Before, you had to uninstall it first. If you had the right-click menu on, turn it on again in **Settings**.
 - The package checks now open every page and studio tool of the packaged app, not only its first window.
 
 ## 1.4.0 · The Material Update · 2026-12-24

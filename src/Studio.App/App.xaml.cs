@@ -67,6 +67,9 @@ public partial class App : Application
             catch { fallback = true; }
             // The startup probe may point the smoke test at a copied real library.
             bool smoke = e.Args is ["--smoke-test"] or ["--smoke-test", _];
+            // The package test opens every page, because a file missing from the package only shows when a page needs it.
+            bool pages = e.Args is ["--page-test"];
+            smoke |= pages;
             string? smokeJournal = e.Args is ["--smoke-test", var journal] && Path.IsPathRooted(journal) ? journal : null;
             if (smoke) RenderOptions.ProcessRenderMode = System.Windows.Interop.RenderMode.SoftwareOnly;
             var studio = new Workspace(smoke ? new Journal(smokeJournal ?? Directory.CreateTempSubdirectory("Cromaleta-package-").FullName) : new Journal());
@@ -127,6 +130,14 @@ public partial class App : Application
             }
             var view = new MainWindow(studio);
             MainWindow = view;
+            if (pages)
+            {
+                DispatcherUnhandledException += (_, args) =>
+                {
+                    Console.Error.WriteLine(args.Exception);
+                    Environment.Exit(view.PageTestCode);
+                };
+            }
             DispatcherUnhandledException += (_, args) =>
             {
                 studio.Engine.History.Log(args.Exception);
@@ -137,7 +148,8 @@ public partial class App : Application
             {
                 view.Left = -3600; view.Top = 30; view.WindowStartupLocation = WindowStartupLocation.Manual;
                 view.ShowInTaskbar = false; view.ShowActivated = false;
-                view.ContentRendered += (_, _) =>
+                if (pages) view.ContentRendered += async (_, _) => { await view.OpenEveryPage(); Shutdown(0); };
+                else view.ContentRendered += (_, _) =>
                 {
                     bool healthy = view.Content != null && view.ActualWidth > 0;
                     Shutdown(!healthy ? 1 : smokeJournal != null && studio.RecoveryMessage != null ? VersionStore.UnreadableLibrary : 0);
@@ -168,7 +180,7 @@ public partial class App : Application
                 }
             });
         }
-        catch (Exception ex) { if (e.Args is not (["--smoke-test"] or ["--smoke-test", _])) MessageBox.Show(Localization.DefaultFor(System.Globalization.CultureInfo.CurrentUICulture).Friendly(ex), "Cromaleta", MessageBoxButton.OK, MessageBoxImage.Error); Shutdown(1); }
+        catch (Exception ex) { if (e.Args is not (["--smoke-test"] or ["--smoke-test", _] or ["--page-test"])) MessageBox.Show(Localization.DefaultFor(System.Globalization.CultureInfo.CurrentUICulture).Friendly(ex), "Cromaleta", MessageBoxButton.OK, MessageBoxImage.Error); Shutdown(1); }
     }
 
     public static bool Dark { get; private set; }

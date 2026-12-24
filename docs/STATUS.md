@@ -1,6 +1,10 @@
 # Estado · 2026-12-24
 
-## 1.4.0 · The Material Update (versión publicada actual)
+## 1.4.1 · Corrección de los paquetes de la 1.4.0
+
+A los paquetes de la 1.4.0 les faltaba `System.Windows.Controls.Ribbon.dll`: `Directory.Build.targets` la dejaba fuera, pero WPF la abre al leer la plantilla de cualquier deslizador o barra de desplazamiento. Ajustes y Mis carpetas fallaban y la ventana quedaba en negro (#18). Las pruebas no lo veían porque usan la compilación normal, y la del paquete solo abría la primera ventana. Ahora `Cromaleta.exe --page-test` abre todas las páginas y herramientas desde el instalador, el ZIP y el MSIX.
+
+## 1.4.0 · The Material Update
 
 Por decisión del propietario (24-12-2026), Cromaleta es solo de carpetas: se retiraron Punteros, Mundos y todo lo que cambiaba ajustes de Windows (conservado en la rama local `genesis-con-mundos`). Atelier se mantiene como interfaz. Detalle en [decisiones](DECISIONS.md) y comprobaciones en [QA](QA.md).
 

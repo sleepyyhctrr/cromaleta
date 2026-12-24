@@ -15,6 +15,8 @@ function Invoke-PackageExecutable {
 [IO.Compression.ZipFile]::ExtractToDirectory("$root/Cromaleta-$ver-win-x64-Portable.zip",$portable)
 New-Item -ItemType File -Path "$portable/portable.flag" | Out-Null
 Invoke-PackageExecutable "$portable/Cromaleta.exe" '--smoke-test'
+Invoke-PackageExecutable "$portable/Cromaleta.exe" '--page-test'
+"Every page and studio tool opened from the package"
 Invoke-PackageExecutable "$portable/cromactl.exe" 'verify'
 $target = (New-Item -ItemType Directory -Path "$base/Portable test").FullName
 Invoke-PackageExecutable "$portable/cromactl.exe" ('apply camera "' + $target + '" --yes')
@@ -30,6 +32,7 @@ if (Get-ChildItem -LiteralPath $target -Force) { throw 'Portable undo left files
 Invoke-PackageExecutable "$root/Cromaleta-$ver-win-x64-Setup.exe" "/S /ISOLATED /D=$dir"
 if (!(Test-Path -LiteralPath "$dir/Uninstall.exe")) { throw "Missing uninstaller" }
 Invoke-PackageExecutable "$dir/Cromaleta.exe" '--smoke-test'
+Invoke-PackageExecutable "$dir/Cromaleta.exe" '--page-test'
 Invoke-PackageExecutable "$dir/cromactl.exe" 'verify'
 'keep' | Set-Content -LiteralPath "$dir/user-file.txt"
 Invoke-PackageExecutable "$dir/Uninstall.exe" "/S _?=$dir"

@@ -587,6 +587,30 @@ internal partial class MainWindow : Window
         else if (center.Child is ScrollViewer { Content: StackPanel { Children.Count: > 0 } content }) Motion.Enter(content.Children[0]);
     }
 
+    /// <summary>The exit code when a page fails in the package test: 100 plus the page, or 200 plus the studio tool.</summary>
+    internal int PageTestCode { get; private set; } = 100;
+    internal async Task OpenEveryPage()
+    {
+        async Task Settle()
+        {
+            UpdateLayout();
+            await Dispatcher.InvokeAsync(() => { }, DispatcherPriority.ContextIdle);
+        }
+        for (int i = 0; i < Pages.Length; i++)
+        {
+            PageTestCode = 100 + i;
+            Navigate(i);
+            await Settle();
+        }
+        Navigate(3);
+        for (int tool = 0; tool <= PhotoTool; tool++)
+        {
+            PageTestCode = 200 + tool;
+            SelectTool(tool);
+            await Settle();
+        }
+    }
+
     void LayoutInspector()
     {
         var show = InStudio || (!vm.Prefs.SuperDock && page is not (0 or 7 or >= TimePage) && !InGallery);

@@ -44,12 +44,12 @@
   "operatingSystem": "Windows 11 x64; Windows 10 x64 (1809 or later)",
   "applicationCategory": "UtilitiesApplication",
   "description": "Cromaleta 1.2 推出 Atelier 工作区：免费开源的 Windows 10/11 文件夹图标自定义工具，支持实时渐变、最多 8 个贴纸、70 套精选设计、355 个可搜索符号、85 种形状、13 种材质，以及批量应用和整批撤销。",
-  "softwareVersion": "1.4.0",
+  "softwareVersion": "1.4.1",
   "inLanguage": ["zh-CN", "en", "es"],
   "image": "https://sleepyyhctrr.github.io/cromaleta/assets/preview-zh.png",
   "screenshot": "https://sleepyyhctrr.github.io/cromaleta/assets/atelier-light-zh.png",
-  "license": "https://github.com/sleepyyhctrr/cromaleta/blob/v1.4.0/LICENSE",
-  "downloadUrl": "https://github.com/sleepyyhctrr/cromaleta/releases/download/v1.4.0/Cromaleta-1.4.0-win-x64-Portable.zip",
+  "license": "https://github.com/sleepyyhctrr/cromaleta/blob/v1.4.1/LICENSE",
+  "downloadUrl": "https://github.com/sleepyyhctrr/cromaleta/releases/download/v1.4.1/Cromaleta-1.4.1-win-x64-Portable.zip",
   "featureList": [
     "首页与 Atelier 工作区，另有 Obsidian、Orbit 与经典布局",
     "直接在文件夹上编辑渐变，最多可叠加 8 个贴纸",
@@ -87,11 +87,11 @@
 <p class="intro">按项目给文件夹配色、给照片文件夹加上相机图标，或把专辑封面变成文件夹图标。应用前先预览，整批操作可一键撤销，图标会在资源管理器中立即刷新。</p>
 <div class="actions">
 <a class="cta primary" href="https://apps.microsoft.com/detail/9P7XBX272WJV"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h8.5v8.5H3V3zm9.5 0H21v8.5h-8.5V3zM3 12.5h8.5V21H3v-8.5zm9.5 0H21V21h-8.5v-8.5z"/></svg> Microsoft Store</a>
-<a class="cta" href="https://github.com/sleepyyhctrr/cromaleta/releases/download/v1.4.0/Cromaleta-1.4.0-win-x64-Setup.exe">安装版 1.4.0</a>
-<a class="cta" href="https://github.com/sleepyyhctrr/cromaleta/releases/download/v1.4.0/Cromaleta-1.4.0-win-x64-Portable.zip">便携版 ZIP</a>
+<a class="cta" href="https://github.com/sleepyyhctrr/cromaleta/releases/download/v1.4.1/Cromaleta-1.4.1-win-x64-Setup.exe">安装版 1.4.1</a>
+<a class="cta" href="https://github.com/sleepyyhctrr/cromaleta/releases/download/v1.4.1/Cromaleta-1.4.1-win-x64-Portable.zip">便携版 ZIP</a>
 </div>
-<p class="fine"><a href="https://github.com/sleepyyhctrr/cromaleta/releases/tag/v1.4.0">版本 1.4.0，The Material Update</a>。GitHub 下载包未签名，请校验 <a href="https://github.com/sleepyyhctrr/cromaleta/releases/download/v1.4.0/SHA256SUMS.txt">SHA-256</a>。</p>
-<p class="fine fine-note">Microsoft Store 版由微软签名；其商店页面可能滞后于 GitHub，或许尚未显示 1.4.0。</p>
+<p class="fine"><a href="https://github.com/sleepyyhctrr/cromaleta/releases/tag/v1.4.1">版本 1.4.1，The Material Update</a>。GitHub 下载包未签名，请校验 <a href="https://github.com/sleepyyhctrr/cromaleta/releases/download/v1.4.1/SHA256SUMS.txt">SHA-256</a>。</p>
+<p class="fine fine-note">Microsoft Store 版由微软签名；其商店页面可能滞后于 GitHub，或许尚未显示 1.4.1。</p>
 </div>
 <div class="demo" role="group" aria-label="交互式文件夹预览">
 <div class="controls">
@@ -175,9 +175,9 @@
 <div class="qa-item"><h3>需要重启资源管理器吗？</h3><p>不需要。应用或撤销设计后，Cromaleta 会在释放锁与文件夹句柄后通知资源管理器；应用时还会请求外壳重新读取文件夹，避免缓存的文件夹预览在中等/大图标视图中遮住新图标（路径少于 260 个字符时生效；更长路径沿用通知刷新）。个别视图刷新慢时按 F5 即可。</p></div>
 <div class="qa-item"><h3>可以离线使用吗？</h3><p>核心的设计、应用与撤销功能无需联网，也没有账号或遥测。应用在启动时及打开期间每 12 小时可检查一次 GitHub 更新，可在“设置”中关闭；任何下载都需要你确认。“设置”中的帮助与反馈按钮只在本地生成草稿，只有你点击后才会打开 GitHub。</p></div>
 <div class="qa-item"><h3>升级到 1.2 后我的资料库会怎样？</h3><p>已有资料库首次启动时可选择“体验 Atelier”或“保留我的布局”；之后可在设置中随时切换 Atelier、Obsidian、Orbit 与经典布局。若退回旧版编辑器，请先备份新设计，因为旧版保存时可能丢弃额外贴纸。</p></div>
-<div class="qa-item"><h3>应该下载哪个版本？</h3><p>Microsoft Store 版自动安装和更新，由微软签名，但不能注册经典资源管理器右键菜单，可在“我的文件夹”或 <code>Ctrl+N</code> 中新建样式文件夹；其商店页面可能滞后于 GitHub 发布，在商店页面更新前仍可能显示较旧版本。GitHub 安装版为当前用户安装、无需管理员权限，便携版解压到任意新文件夹即可运行；两者均为 1.4.0、内置 .NET、未签名，请用 SHA-256 校验。若使用便携版并希望数据保存在旁边的 data 文件夹，可在首次运行前于程序旁新建空的 <code>portable.flag</code> 文件。WinGet 暂未收录，1.1.1 的软件包正在等待上游审核。</p></div>
-<div class="qa-item"><h3>支持 Windows 10 吗？</h3><p>Cromaleta 1.4.0 面向 Windows 11 与 Windows 10 x64（1809 或更高版本）。开发与自动化测试在 Windows 11 上完成，包含针对 Windows 10 界面配置的检查；Windows 10 实机验证仍在进行中。</p></div>
-<div class="qa-item"><h3>如何校验下载？</h3><p>GitHub 下载包未签名，Microsoft Store 版由微软签名。在 PowerShell 中运行 <code>Get-FileHash</code> 计算 SHA-256，并与 <a href="https://github.com/sleepyyhctrr/cromaleta/releases/download/v1.4.0/SHA256SUMS.txt">SHA256SUMS.txt</a> 中对应条目比对。</p></div>
+<div class="qa-item"><h3>应该下载哪个版本？</h3><p>Microsoft Store 版自动安装和更新，由微软签名，但不能注册经典资源管理器右键菜单，可在“我的文件夹”或 <code>Ctrl+N</code> 中新建样式文件夹；其商店页面可能滞后于 GitHub 发布，在商店页面更新前仍可能显示较旧版本。GitHub 安装版为当前用户安装、无需管理员权限，便携版解压到任意新文件夹即可运行；两者均为 1.4.1、内置 .NET、未签名，请用 SHA-256 校验。若使用便携版并希望数据保存在旁边的 data 文件夹，可在首次运行前于程序旁新建空的 <code>portable.flag</code> 文件。WinGet 暂未收录，1.1.1 的软件包正在等待上游审核。</p></div>
+<div class="qa-item"><h3>支持 Windows 10 吗？</h3><p>Cromaleta 1.4.1 面向 Windows 11 与 Windows 10 x64（1809 或更高版本）。开发与自动化测试在 Windows 11 上完成，包含针对 Windows 10 界面配置的检查；Windows 10 实机验证仍在进行中。</p></div>
+<div class="qa-item"><h3>如何校验下载？</h3><p>GitHub 下载包未签名，Microsoft Store 版由微软签名。在 PowerShell 中运行 <code>Get-FileHash</code> 计算 SHA-256，并与 <a href="https://github.com/sleepyyhctrr/cromaleta/releases/download/v1.4.1/SHA256SUMS.txt">SHA256SUMS.txt</a> 中对应条目比对。</p></div>
 <div class="qa-item"><h3>中文界面是谁翻译的？</h3><p>简体中文界面与多语言搜索由杭州的 <a href="https://github.com/yaoiyiXu">@yaoiyiXu</a> 在 PR #5 中贡献（1.1.0 起提供）；为适配 1.1 与 1.2 新增界面而补充的中文文案在 AI 辅助下完成，仍欢迎母语贡献者审校。如果发现不自然或含义不准的地方，欢迎在 <a href="https://github.com/sleepyyhctrr/cromaleta/issues">GitHub Issues</a> 指出。</p></div>
 </div>
 </section>

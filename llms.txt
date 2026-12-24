@@ -5,7 +5,7 @@
 ## Key facts (as of December 21, 2026)
 
 - **Developer:** Héctor Lorenzo Martínez — independent Spanish student developer, publishing under the Nirela brand. Non-commercial, no sponsors, no ads.
-- **Latest GitHub release:** v1.4.0 — “The Material Update”, published December 24, 2026 (Setup, Portable ZIP, SHA256SUMS.txt and its signature). Nine lit materials, 94 designs, 109 shapes, photos on folders, Dress all, a folder Time machine, Ideas, more than 4,200 symbols and 13 languages. GitHub binaries are unsigned; SHA-256 checksums are published. Direct downloads and portable ZIP are x64.
+- **Latest GitHub release:** v1.4.1 — “The Material Update”, published December 24, 2026 (Setup, Portable ZIP, SHA256SUMS.txt and its signature). Nine lit materials, 94 designs, 109 shapes, photos on folders, Dress all, a folder Time machine, Ideas, more than 4,200 symbols and 13 languages. GitHub binaries are unsigned; SHA-256 checksums are published. Direct downloads and portable ZIP are x64.
 - **v1.2.0 highlights:** new profiles open Home in Atelier with an AMOLED canvas and red accent; existing profiles can choose Explore Atelier or Keep my layout. Switch among Atelier, Obsidian, Orbit and Classic in Settings. Adjust gradients directly on the folder, preview 13 materials, compare seven ICO sizes and four simulated Explorer views, and stack up to eight stickers with individual color, size, rotation, order and position locks. Use F for Focus and Space for Quick Look. Older editors can drop extra stickers when saving, so back up new designs before downgrading.
 - **v1.1.1 fix:** after applying a design, Medium and Large icon views could keep showing a cached content preview (common on folders containing videos or images). Cromaleta asks the Shell to re-read the folder immediately after writing desktop.ini (`SHGetSetFolderCustomSettings`) for folder paths under 260 characters; longer paths keep the notification refresh. The fix does not modify the `[ViewState]` section. Reported by @yaoiyiXu in issue #6.
 - **v1.1.0 — The Chinese Update (December 18, 2026):** added the Simplified Chinese interface and multilingual search (search 音乐, Music or Música without switching languages). The Simplified Chinese UI and initial translations were contributed by @yaoiyiXu in PR #5; new Chinese strings added for 1.1 and 1.2 were adapted with AI assistance and are awaiting native review.
@@ -17,7 +17,7 @@
 - **Offline / privacy:** core design, apply and undo functions work offline. Update checks (on launch and every 12 hours while open) are optional and can be disabled in Settings; any download requires user approval. No account, telemetry or background service.
 - **Interface scope:** 70 curated designs with distinct silhouettes; 85 editor shapes (75 tactile models across 37 tactile objects, 30 classic and 8 crafted, plus 10 base outlines); 13 materials; 355 searchable symbols (55 original + 300 Tabler Icons MIT). 1.2 adds Atelier, Home, Obsidian, Orbit and Classic layouts, seven interface accents, AMOLED, and up to eight stickers per design.
 - **Pack gallery:** 24 official curated packs, 154 design slots; packs are plain JSON (`.cromapack`) with no installers or scripts and require no account. Gallery UI currently in English and Spanish.
-- **Testing snapshot:** local QA for 1.4.0 reports 655 automated tests passed with none skipped, 17 window runs, and isolated installer, portable and update/rollback checks.
+- **Testing snapshot:** local QA for 1.4.1 reports 655 automated tests passed with none skipped, 17 window runs, and isolated installer, portable and update/rollback checks.
 - **Traction (December 21, 2026):** 218 GitHub stars, 9 forks; about 1,600 binary download counts across GitHub Releases (download counters, not unique people) within the first week; r/SideProject launch thread with hundreds of upvotes and 80+ comments; organic coverage in English and Chinese, including GitHubDaily on X and Chinese tech curators.
 
 ## Main pages
@@ -31,7 +31,7 @@
 - [Cómo cambiar el icono de una carpeta en Windows 11 de forma segura](https://sleepyyhctrr.github.io/cromaleta/es/guias/cambiar-icono-carpeta-windows-11/): Spanish how-to guide.
 - [Design packs gallery](https://sleepyyhctrr.github.io/cromaleta/packs/): official packs and community sharing instructions.
 - [GitHub repository](https://github.com/sleepyyhctrr/cromaleta): source code, issues, releases.
-- [Release v1.4.0](https://github.com/sleepyyhctrr/cromaleta/releases/tag/v1.4.0): downloads, checksums and release notes.
+- [Release v1.4.1](https://github.com/sleepyyhctrr/cromaleta/releases/tag/v1.4.1): downloads, checksums and release notes.
 - [Release v1.2.0](https://github.com/sleepyyhctrr/cromaleta/releases/tag/v1.2.0): downloads, checksums, trailers and release notes.
 
 ## Optional

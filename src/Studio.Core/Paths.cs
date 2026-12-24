@@ -219,7 +219,9 @@ internal sealed class FolderLease : IDisposable
                 int end = next < 0 ? full.Length : next;
                 var part = full.AsSpan(pos, end - pos);
                 string path = end == full.Length ? full : full[..end];
-                var h = CreateFileW(@"\\?\" + path, 128, FileShare.ReadWrite, 0, 3, 0x02200000, 0);
+                // Windows ignores the sharing mode of a handle that only reads attributes. The open child keeps
+                // each ancestor in place, but the folder itself needs list access or it could be renamed.
+                var h = CreateFileW(@"\\?\" + path, end == full.Length ? 129u : 128u, FileShare.ReadWrite, 0, 3, 0x02200000, 0);
                 lease.handles.Add(h);
                 var info = Inspect(h);
                 if (!info.Attributes.HasFlag(FileAttributes.Directory)) throw new DirectoryNotFoundException(path);

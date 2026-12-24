@@ -1,6 +1,6 @@
 # Release checklist
 
-Build and validate on Windows 11 x64 with the pinned SDK, PowerShell 7 and 7-Zip. Cromaleta 1.3.0 targets Windows 10 x64 (1809 or later) and Windows 11 x64; Windows 10 presentation policies are exercised on Windows 11 only and the physical Windows 10 lab pass remains pending before claiming native Windows 10 validation. The NSIS script downloads the official NSIS 3.13 installer, checks the [WinGet manifest digest](https://github.com/microsoft/winget-pkgs/blob/master/manifests/n/NSIS/NSIS/3.13/NSIS.NSIS.installer.yaml) and extracts the compiler under `.tools` without running the vendor installer. The [NSIS license](https://nsis.sourceforge.io/License) permits redistribution of its installer engine. The zlib compression module is used.
+Build and validate on Windows 11 x64 with the pinned SDK, PowerShell 7 and 7-Zip. The latest published release is 1.4.0. Cromaleta targets Windows 10 x64 (1809 or later) and Windows 11 x64; Windows 10 presentation policies are exercised on Windows 11 only and the physical Windows 10 lab pass remains pending before claiming native Windows 10 validation. The NSIS script downloads the official NSIS 3.13 installer, checks the [WinGet manifest digest](https://github.com/microsoft/winget-pkgs/blob/master/manifests/n/NSIS/NSIS/3.13/NSIS.NSIS.installer.yaml) and extracts the compiler under `.tools` without running the vendor installer. The [NSIS license](https://nsis.sourceforge.io/License) permits redistribution of its installer engine. The zlib compression module is used.
 
 ```powershell
 dotnet restore --locked-mode
@@ -12,11 +12,14 @@ dotnet test --project tests/Studio.Tests -c Release --no-build
 ./scripts/Test-Update.ps1
 ```
 
-Run `tools/Studio.QA` on an interactive Windows desktop and review the real window in Spanish, English and Simplified Chinese, in both themes and compact sizes. For the 1.2.0 presentation checks on the Windows 11 host:
+Run `tools/Studio.QA` on an interactive Windows desktop (or `pwsh scripts/Verify.ps1`, which runs all 4 test partitions plus 14 QA modes including `--matter`, `--time` and `--image`) and review the real window in Spanish, English and Simplified Chinese, in both themes and compact sizes. For individual presentation checks on the Windows 11 host:
 
 ```powershell
 dotnet run -c Release --project tools/Studio.QA -- --verify-ui
 dotnet run -c Release --project tools/Studio.QA -- --atelier
+dotnet run -c Release --project tools/Studio.QA -- --matter
+dotnet run -c Release --project tools/Studio.QA -- --time
+dotnet run -c Release --project tools/Studio.QA -- --image
 dotnet run -c Release --project tools/Studio.QA -- --design-update
 dotnet run -c Release --project tools/Studio.QA -- --design-update en
 dotnet run -c Release --project tools/Studio.QA -- --design-update zh
@@ -50,7 +53,7 @@ The direct GitHub packages are unsigned binaries; authenticity relies on the SHA
 2. Paste the printed public key into `ReleaseSigning.PublicKeyPem` in `src/Studio.Updates/ReleaseSigning.cs` and commit. While the constant is empty the updater keeps the current behavior; once it is filled in, every update download also fetches `SHA256SUMS.txt` and `SHA256SUMS.txt.sig` from the release, verifies the signature with the embedded key and checks that the manifest covers the exact package name and digest. A missing or invalid signature rejects the update.
 3. After `Package.ps1` writes `artifacts/SHA256SUMS.txt`, run `pwsh scripts/Sign-Release.ps1 -KeyFile <private-folder>\cromaleta-signing-key.pem -SumsFile artifacts\SHA256SUMS.txt` and attach both `SHA256SUMS.txt` and `SHA256SUMS.txt.sig` to the release.
 
-No real keys are committed to this repository. The updater tests exercise the signed path with ephemeral in-memory keys.
+**The signature is mandatory since 1.4.0.** A release without a valid `SHA256SUMS.txt.sig` is rejected by every installed copy from 1.4.0 on, and losing the private key leaves them without updates. The private key is never committed to this repository; only the public one is. The updater tests exercise the signed path with ephemeral in-memory keys.
 
 ## Versioning
 
@@ -58,6 +61,6 @@ Use semantic versioning and change `Directory.Build.props` and the release notes
 
 ## Publishing
 
-The GitHub workflow builds and tests on pushes and pull requests. Manual dispatch and `v*` tag pushes prepare and verify installer, portable ZIP and update-cycle artifacts without creating a release. The already published `v1.2.0` tag predates this trigger, so its packaging evidence is the local QA recorded in `docs/QA.md`. After separate owner authorization, use a reviewed tag and GitHub Releases to prepare a draft. Attach `Cromaleta-1.3.0-win-x64-Setup.exe`, `Cromaleta-1.3.0-win-x64-Portable.zip` and `SHA256SUMS.txt`. Include the tested OS (Windows 11 x64; Windows 10 1809+ target with policy checks on Windows 11 only and the physical Windows 10 pass pending), the unsigned status of direct GitHub packages, the separate signed Microsoft Store edition and its listing lag, limitations (moved folders require manual restoration at the original path, external USB/sync/DPI/accessibility matrix pending, WinGet submission in review) and rollback instructions. Review the draft privately and publish only when authorized.
+The GitHub workflow builds and tests on pushes and pull requests. Manual dispatch and `v*` tag pushes prepare and verify installer, portable ZIP and update-cycle artifacts without creating a release. The already published `v1.2.0` tag predates this trigger, so its packaging evidence is the local QA recorded in `docs/QA.md`. After separate owner authorization, use a reviewed tag and GitHub Releases to prepare a draft. Attach `Cromaleta-<version>-win-x64-Setup.exe`, `Cromaleta-<version>-win-x64-Portable.zip`, `SHA256SUMS.txt` and `SHA256SUMS.txt.sig`. Include the tested OS (Windows 11 x64; Windows 10 1809+ target with policy checks on Windows 11 only and the physical Windows 10 pass pending), the unsigned status of direct GitHub packages, the separate signed Microsoft Store edition and its listing lag, limitations (Windows 10 / external USB / sync / DPI / accessibility matrix pending, WinGet submission status) and rollback instructions. Review the draft privately and publish only when authorized.
 
-Before publishing, review the Spanish and English documentation and public links: the [public pack gallery](https://sleepyyhctrr.github.io/cromaleta/packs/) ([español](https://sleepyyhctrr.github.io/cromaleta/packs/es/)), the [Ko-fi page](https://ko-fi.com/sleepyyhctrr), the [Microsoft Store listing](https://apps.microsoft.com/detail/9P7XBX272WJV) and the [GitHub repository](https://github.com/sleepyyhctrr/cromaleta). Verify the release figures against tests and the catalogue (70 distinct library designs, 355 searchable symbols, 85 editor shapes including 75 physical models — 37 + 30 + 8 — and 13 materials), verify internal links and images, and keep personal paths, credentials and unverified claims out of Git and release notes.
+Before publishing, review the Spanish, English and Simplified Chinese documentation and public links: the [public pack gallery](https://sleepyyhctrr.github.io/cromaleta/packs/) ([español](https://sleepyyhctrr.github.io/cromaleta/packs/es/)), the [Ko-fi page](https://ko-fi.com/sleepyyhctrr), the [Microsoft Store listing](https://apps.microsoft.com/detail/9P7XBX272WJV) and the [GitHub repository](https://github.com/sleepyyhctrr/cromaleta). Verify the release figures against tests and the catalogue (70 distinct library designs, 355 searchable symbols, 85 editor shapes including 75 physical models — 37 + 30 + 8 —, 13 classic textures, 9 illuminated matters and 13 ICO sizes), verify internal links and images, and keep personal paths, credentials and unverified claims out of Git and release notes. Before publishing 1.4.0, also confirm that `Test-Update.ps1` and the v1.3 update client accept the 1.4.0 ZIP layout `(por confirmar)`.

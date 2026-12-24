@@ -1,0 +1,1465 @@
+ (first 400)	 (前 400 個)
+ Other settings of each folder are kept.	各資料夾的其他設定會保留。
+ or 	 或 
+ · Pinned	 · 已釘選
+ · {0} invalid	 · {0} 個無效
+, put back later	，稍後還原
+1 custom icon	1 個自訂圖示
+1 file	1 個檔案
+1 file has changed	1 個檔案已變更
+1 file is still as it was	1 個檔案維持原樣
+1 folder	1 個資料夾
+1 folder changes.	1 個資料夾將會變更。
+1 folder dressed. 	已換裝 1 個資料夾。 
+1 folder will change	將變更 1 個資料夾
+1 unavailable	1 個無法使用
+1-256 presets	1–256 個預設集
+10,000 folder limit	10,000 個資料夾上限
+1–256 presets	1–256 個預設集
+A Cromaleta context-menu entry already exists. Remove it before adding it again.	已有 Cromaleta 的右鍵選單項目。請先移除後再重新加入。
+A backup is kept first.	變更前會先保存備份。
+A change was cut short	變更已中斷
+A drive root or this drive type cannot be used. Choose a folder on a local drive.	無法使用磁碟機根目錄或此類型的磁碟機。請選擇本機磁碟上的資料夾。
+A file in the package is incomplete or damaged. Nothing was installed.	套件中的檔案不完整或已毀損。未安裝任何內容。
+A folder grows in rings, like a tree. Only the dates of its files are looked at.	資料夾會像樹木一樣長出年輪。只會讀取檔案的日期。
+A folder or file with that name already exists.	同名資料夾或檔案已存在。
+A folder or file with that name already exists. Choose another name.	同名資料夾或檔案已存在。請選擇其他名稱。
+A part could not be read.	無法讀取部分內容。
+A saved image in My icons is not valid. Remove it and import it again.	「我的圖示」中儲存的圖片無效。請移除後重新匯入。
+A sticker's position or color is not valid. Adjust the sticker and try again.	貼紙的位置或顏色無效。請調整後再試一次。
+A version folder with that name already exists. Try again.	已有相同名稱的版本資料夾。請再試一次。
+A workspace of your own	專屬於你的工作區
+AMOLED	AMOLED
+Absolute path	絕對路徑
+Accent color	輔色
+Access denied. Cromaleta does not have permission for this folder or file. Use a folder you own or check its permissions.	拒絕存取。Cromaleta 沒有此資料夾或檔案的權限。請使用你擁有的資料夾，或檢查權限設定。
+Adaptive living chroma	跟隨資料夾配色
+Add	新增
+Add another design	新增其他設計
+Add another photo	新增其他照片
+Add folders	新增資料夾
+Add folders…	新增資料夾…
+Add middle stop	新增中間色標
+Add rules	新增規則
+Add shape to panel	在面板上新增形狀
+Add shortcut	新增右鍵選單
+Add sticker	新增貼紙
+Add suggested rules	新增建議規則
+Add with current design	使用目前設計新增
+Added at the end. You can reorder them later.	已加到清單最後。之後可調整順序。
+Adds a «Cromaleta» submenu to the right-click menu of folders for the current user, with up to eight favorites and presets that apply without opening the app, «Back to the Windows icon», «Open in Cromaleta» and Quick Paint. It also adds «New folder with Cromaleta» on empty space. It follows your favorites. Remove it here before moving the executable.	為目前使用者的資料夾右鍵選單新增「Cromaleta」子選單，包含最多八個不開啟應用程式即可套用的最愛與預設集、「還原為 Windows 圖示」、「在 Cromaleta 中開啟」與 Quick Paint，也會在空白處新增「以 Cromaleta 建立新資料夾」。內容會跟隨你的最愛。移動執行檔前請先在此移除。
+Adds missing history, presets, palettes, rules and icons. It does not replace anything you have or change any folder. Only use your own backups.	補上缺少的歷史紀錄、預設集、調色盤、規則與圖示。不會覆蓋現有項目，也不會變更任何資料夾。請僅使用你自己的備份。
+Adds «Cromaleta», «Cromaleta · Quick Paint», and «New folder with Cromaleta» (right-click empty space inside any folder or Desktop under Show more options / Shift+Right-click) for the current user. Remove it here before moving the executable.	為目前使用者新增「Cromaleta」、「Cromaleta · Quick Paint」與「以 Cromaleta 建立新資料夾」（在資料夾內或桌面空白處按右鍵，於「顯示更多選項」或 Shift+右鍵中查看）。移動執行檔前請先在此移除。
+Airmail	航空郵件
+Airmail Pouch	航空信袋
+Alabaster	雪花石白
+Alarm	鬧鐘
+Alarm Clock	鬧鐘
+Albums	專輯
+Alert Triangle	警告三角形
+Alerts	通知
+Aliased path	別名路徑
+All	全部
+All shapes	所有形狀
+Already dressed	已換裝
+Already restored	已還原
+Also includes a second level of folders	也包含第二層資料夾
+Also the ones I dressed	也包含已換裝的資料夾
+Amber	琥珀色
+Amber Satchel	琥珀色側背包
+Ambiguous asset	更新資產不明確
+An ICO image frame is not valid. Generate it again.	ICO 圖片影格無效。請重新產生。
+An icon with that name already exists. Remove it or move the folder and try again.	已有相同名稱的圖示。請移除圖示或移動資料夾後再試一次。
+Analogous	類似色
+Anchor	船錨
+And {0} more.	還有 {0} 個。
+Angle (°)	角度 (°)
+Animations	動畫
+Another	換一個
+Another install owns the entry.	此項目由其他安裝版本管理。
+Another installation controls the context menu. Remove it or use that installation.	右鍵選單由其他安裝版本管理。請移除它或使用該安裝版本。
+Another program has changed it since. It was not touched.	後來已被其他程式變更，未進行任何修改。
+Another set	換一組
+Appearance & themes	外觀與主題
+Apple	蘋果
+Apple Crate	蘋果木箱
+Applied	已套用
+Applies this style to the shown folders	將此樣式套用到顯示的資料夾
+Apply	套用
+Apply changes	套用變更
+Apply to folder	套用到資料夾
+Apply to {0}	套用到 {0} 個資料夾
+Applying designs…	正在套用設計…
+Applying…	正在套用…
+Aquarium	水族箱
+Arcade	街機
+Archive	封存
+Arctic Frost	極地寒霜
+Arctic frost	極地寒霜
+Are you sure? 1 folder will be dressed. You can put it back exactly.	確定要為 1 個資料夾換裝嗎？之後可以完整還原。
+Are you sure? {0} folders will be dressed. You can put them back exactly.	確定要為 {0} 個資料夾換裝嗎？之後可以完整還原。
+Armchair	扶手椅
+Armored Vault	裝甲保險箱
+Arrow keys change hue and saturation	使用方向鍵調整色相與飽和度
+Artboard	畫板
+As at the beginning…	回到最初狀態…
+Atom	原子
+Audio	音訊
+Aurora	極光
+Auto-covers	自動封面
+Auto-expand sidebar on hover	滑鼠懸停時展開側邊欄
+Auto-expand sidebar on mouse hover	滑鼠懸停時自動展開側邊欄
+Available · {0}	可更新 · {0}
+Avocado	酪梨
+Award	勳章
+Awards	獎項
+BG: Auto	背景：自動
+Back	背面
+Back to the Windows icon	還原為 Windows 圖示
+Background	背景
+Backpack	後背包
+Backup restored · {0} history records · {1} library items	已還原備份 · {0} 筆歷史紀錄 · {1} 個圖庫項目
+Badge	徽章
+Ball Basketball	籃球
+Ball Football	足球
+Ball Tennis	網球
+Balloon	氣球
+Bank	銀行
+Barbell	槓鈴
+Base silhouettes (10)	基礎輪廓 (10)
+Basket	提籃
+Bat	蝙蝠
+Bath	浴缸
+Battery	電池
+Bed	床
+Beer	啤酒
+Before	變更前
+Before Cromaleta	Cromaleta 之前
+Before and after	變更前後
+Bell	鈴鐺
+Bell Ringing	響鈴
+Biblioteca dañada o bloqueada. Solo lectura. El historial sigue disponible.	圖庫已毀損或被鎖定。目前為唯讀模式，歷史紀錄仍可使用。
+Bike	腳踏車
+Billing	帳單
+Binary	二進位
+Binoculars	雙筒望遠鏡
+Birthdays	生日
+Blocked	已封鎖
+Blocks	積木
+Blue	藍色
+Blueprint	藍圖
+Blueprint Grid	藍圖格線
+Bluetooth	Bluetooth
+Boarding Pass	登機證
+Bold	粗體
+Bolt	閃電
+Book	書本
+Bookmark	書籤
+Books	書籍
+Boreal Aurora	北極光
+Boreal aurora	北極光
+Botanical	植物
+Botanical Press	植物標本夾
+Bottle	瓶子
+Bottom left	左下
+Bottom right	右下
+Bounds	邊界
+Bow	弓箭
+Box	盒子
+Braces	大括號
+Brain	大腦
+Branches	分支
+Bread	麵包
+Breaks	休息
+Briefcase	公事包
+Bring the styled ones	顯示已自訂的資料夾
+Brush	畫筆
+Brush Roll	畫筆捲袋
+Brushed Titanium	拉絲鈦金屬
+Brushed metal	拉絲金屬
+Buckle	扣環
+Budget	預算
+Bug	昆蟲
+Bugs	程式錯誤
+Building	建築
+Building Bank	銀行大樓
+Building Castle	城堡
+Building Church	教堂
+Building Hospital	醫院
+Building Stadium	體育場
+Building Store	商店
+Bulb	燈泡
+Burgundy Leather	酒紅皮革
+Bus	公車
+Butterfly	蝴蝶
+Cactus	仙人掌
+Cake	蛋糕
+Cake Stand	蛋糕架
+Calculator	計算機
+Calendar	行事曆
+Calendar Event	活動行程
+Camera	相機
+Camera Lens	相機鏡頭
+Cancel	取消
+Cancelled with 1 folder dressed.	已取消。已換裝 1 個資料夾。
+Cancelled with {0} folders dressed.	已取消。已換裝 {0} 個資料夾。
+Cancelled.	已取消。
+Cancelled. Nothing has changed.	已取消。未變更任何內容。
+Candy	糖果
+Canvas Easel	畫架
+Capsule	膠囊
+Car	汽車
+Caravan	露營車
+Carbon	炭黑
+Carbon Stealth	暗夜碳纖維
+Carbon fiber	碳纖維
+Card	卡片
+Card Vault	卡夾
+Carrot	胡蘿蔔
+Cartridge	卡匣
+Cash	現金
+Cash Envelope	現金信封
+Cash Register	收銀機
+Cassette	卡式錄音帶
+Cat	貓
+Category	分類
+Center	置中
+Certificate	證書
+Chair Director	導演椅
+Chamfer	倒角
+Change	變更
+Change folder	變更資料夾
+Change global theme	變更全域主題
+Change global theme…	變更全域主題…
+Change “{0}” for another	將「{0}」換成其他設計
+Changed update	更新已變更
+Changes made before v0.3 use the current design’s symbol.	v0.3 之前的變更會使用目前設計的符號。
+Changes to folders	資料夾變更
+Charging Pile	充電樁
+Chart Area	區域圖
+Chart Bar	長條圖
+Chart Pie	圓餅圖
+Check	打勾
+Check for updates automatically	自動檢查更新
+Check now	立即檢查
+Check one folder or use the branch button to include all descendants, even those hidden by a filter.	勾選單一資料夾，或使用分支按鈕選取所有子資料夾（包含被篩選隱藏的項目）。
+Checking folders…	正在檢查資料夾…
+Checking folder…	正在檢查資料夾…
+Checking for updates…	正在檢查更新…
+Checking history…	正在檢查歷史紀錄…
+Checks GitHub on launch and every 12 hours while open. Downloads only on request.	啟動時及開啟期間每 12 小時檢查一次 GitHub。僅在你要求時下載。
+Cheese	起司
+Chef Hat	廚師帽
+Cherry	櫻桃
+Chess	西洋棋
+Chess King	西洋棋王
+Chess Knight	西洋棋騎士
+Chess Queen	西洋棋后
+Child {0}	子代 {0}
+Choose a folder	選擇資料夾
+Choose a folder to see its subfolders dressed.	選擇一個資料夾，即可預覽子資料夾換裝後的樣子。
+Choose a local absolute directory	請指定本機絕對路徑
+Choose a local folder with a full path (for example, C:\Photos).	請選擇具有完整路徑的本機資料夾（例如 C:\Photos）。
+Choose a local image; links and cloud-only files are not supported.	請選擇本機圖片；不支援連結與僅限雲端的檔案。
+Choose a photo, drop it here or paste it with Ctrl V	選擇照片、拖曳至此，或按 Ctrl V 貼上
+Choose a tone	選擇色調
+Choose a unique name.	請使用不重複的名稱。
+Choose another folder	選擇其他資料夾
+Choose color	選擇顏色
+Choose folder	選擇資料夾
+Choose folder to apply	選擇要套用的資料夾
+Choose folders	選擇資料夾
+Choose photo	選擇照片
+Choose symbol	選擇符號
+Choose…	選擇…
+Cinema Clapper	電影場記板
+Circle	圓形
+Circuit	電路
+Circuit Board	電路板
+Clapper	場記板
+Classic	經典
+Classics	經典
+Clean single-color base	簡潔單色基底
+Clear	清除
+Clear list	清除清單
+Clear search	清除搜尋
+Clear selection	取消選取
+Clear the list	清空清單
+Clip	夾子
+Clipboard	板夾
+Clock	時鐘
+Close	關閉
+Cloud	雲朵
+Cloud Rain	雨雲
+Cloud Snow	雪雲
+Cloud Storm	雷雨雲
+Cloud Sync	雲端同步
+Clover	幸運草
+Cobalt Vault	鈷藍保險箱
+Code	程式碼
+Code Heatmap	程式碼熱度圖
+Coffee	咖啡
+Coffee Maker	咖啡機
+Coin	硬幣
+Coin Jar	硬幣罐
+Collapse	摺疊
+Collections	系列
+Color	顏色
+Color Swatch	色票
+Color count	顏色數量
+Comet	彗星
+Command	指令
+Commands	指令
+Commits	提交紀錄
+Community	社群
+Community packs	社群設計包
+Compact mode	精簡模式
+Compact mode (Studio Floating)	精簡模式（浮動工作室）
+Compact mode (Studio Floating) · Ctrl B	精簡模式（浮動工作室） · Ctrl B
+Compare and view sizes	比較並檢視尺寸
+Compare before and after	比較變更前後
+Compare sizes	比較尺寸
+Compass	指南針
+Complementary	互補色
+Confirm deletion	確認刪除
+Conic	圓錐
+Contrast	對比度
+Cookie	餅乾
+Coral	珊瑚色
+Coral Tray	珊瑚紅文件盤
+Could not activate this version. Check connectivity and free space. You can keep using Cromaleta.	無法啟用此版本。請檢查網路連線與可用空間。你仍可繼續使用 Cromaleta。
+Could not open the browser. Link copied to clipboard.	無法開啟瀏覽器。連結已複製到剪貼簿。
+Could not reach the update service. Check your connection and try again.	無法連線至更新服務。請檢查連線後再試一次。
+Could not read the history.	無法讀取歷史紀錄。
+Covers	封面
+Cpu	CPU
+Craft	手作
+Craft physical models (8)	手作立體模型 (8)
+Create	建立
+Create folder	建立資料夾
+Creating folder…	正在建立資料夾…
+Creative	創意
+Credit Card	信用卡
+Cricket	板球
+Cromaleta will download the official package, verify its SHA-256 digest and test startup before switching.	Cromaleta 將下載官方套件、驗證 SHA-256 雜湊值並測試啟動，完成後才會切換版本。
+Cromaleta · Quick Paint	Cromaleta · Quick Paint
+Crop	裁切
+Crown	王冠
+Cup	杯子
+Current design	目前設計
+Custom	自訂
+Custom icon	自訂圖示
+Custom icon · untouched	自訂圖示 · 保持不變
+Cut	裁切
+Cutouts	剪影貼紙
+Cycle preview scale	切換預覽縮放比例
+Damaged photo	毀損的照片
+Dark	深色
+Dark Exp.	深色總管
+Database	資料庫
+Databases	資料庫
+Day Calendar	日曆
+Deer	鹿
+Del	Delete
+Delete	刪除
+Delete palette	刪除調色盤
+Delete preset	刪除預設集
+Delete rule	刪除規則
+Delete {0} presets	刪除 {0} 個預設集
+Depth	深度
+Depth must be a number between 0 and 255.	深度必須是 0 到 255 之間的數字。
+Describe your folder	描述你的資料夾
+Design	設計
+Design in Studio	在工作室中設計
+Design limits	設計上限
+Design studio	設計工作室
+Details	詳細資料
+Details (16 px)	詳細資料 (16 px)
+Device Desktop	桌上型電腦
+Device Gamepad	遊戲手把
+Device Laptop	筆記型電腦
+Device Mobile	智慧型手機
+Device Tablet	平板電腦
+Device Tv	電視
+Diamond	鑽石
+Dice 5	骰子五點
+Diploma	畢業證書
+Disc	光碟
+Distribute across folders…	分配至資料夾…
+Distribute colors	分配顏色
+Distribute colors…	分配顏色…
+Distribution	散佈資訊
+Dna	DNA
+Documents	文件
+Dog	狗
+Done, except for one folder.	完成（略過 1 個資料夾）。
+Done, except for {0} folders.	完成（略過 {0} 個資料夾）。
+Done.	完成。
+Done. 1 folder dressed.	完成。已換裝 1 個資料夾。
+Done. Your folder now tells its life.	完成。現在你的資料夾會訴說它的故事。
+Done. {0} folders dressed.	完成。已換裝 {0} 個資料夾。
+Door	門
+Dots	圓點
+Download	下載
+Downloading	下載中
+Downloading…	正在下載…
+Downloads	下載
+Drag a symbol onto the folder or click to place it in a corner.	將符號拖曳到資料夾上，或按一下放到角落。
+Drag the active layer	拖曳目前圖層
+Drag the sticker on the canvas. Use the handles to rotate and resize it.	在畫布上拖曳貼紙，使用控制點旋轉及調整大小。
+Drag the tab sideways or the front up and down.	左右拖曳標籤，或上下拖曳正面。
+Drag the tab sideways.	左右拖曳標籤。
+Drag to move	拖曳以移動
+Drag to move it, use the wheel to zoom	拖曳移動，滾輪縮放
+Draw the front in a 0–256 grid with SVG path commands.	使用 SVG 路徑指令在 0–256 格線內繪製正面。
+Dress 1 folder	為 1 個資料夾換裝
+Dress all	全部換裝
+Dress {0} folders	為 {0} 個資料夾換裝
+Dressing folders…	正在為資料夾換裝…
+Drop a folder	拖放資料夾
+Drop folders and select a design from the library. Pin the current design to a specific folder.	拖放資料夾並從圖庫選擇設計。可將目前設計釘選到特定資料夾。
+Drop folders here	把資料夾拖到這裡
+Drop folders here or browse your computer.	將資料夾拖放至此，或從電腦瀏覽選擇。
+Drop folders onto the window. Choose a design, then review the changes before applying them. Find each change in the Time machine.	將資料夾拖放到視窗中，選擇設計並在套用前檢視變更。每項變更都可在時光機中找到。
+Droplet	水滴
+Duplicate	複製
+Duplicate .ShellClassInfo	重複的 .ShellClassInfo
+Each ring is what has not changed since then.	每一道年輪代表從那時起未再變更的部分。
+Edit	編輯
+Edit gradient on canvas	在畫布上編輯漸層
+Edit layers and effects	編輯圖層與效果
+Editable design	可編輯設計
+Egg	雞蛋
+Elemental	元素
+Emboss	浮雕
+Emerald	翠綠
+Emerald Pouch	翠綠皮袋
+Empty state	空狀態
+Energy	能量
+Engine	引擎
+Engrave	雕刻
+Enter	Enter
+Enter a color like #7254FF.	請輸入如 #7254FF 的色碼。
+Enter a unique name.	請輸入不重複的名稱。
+Entry already exists.	項目已存在。
+Envelope	信封
+Essential	基礎純色
+Evaluation order	評估順序
+Everything as it was.	一切都已恢復原狀。
+Exact name	名稱完全相符
+Executive Case	商務公事包
+Existing icon · you can go back	現有圖示 · 可還原
+Exit focus	離開專注模式
+Expand	展開
+Expand or collapse	展開或摺疊
+Explore tree	瀏覽樹狀結構
+Explore tree…	瀏覽資料夾樹…
+Explorer Dark	檔案總管（深色）
+Explorer Light	檔案總管（淺色）
+Explorer simulator	檔案總管模擬器
+Exploring branches…	正在探索分支…
+Export	匯出
+Export all	全部匯出
+Export preset	匯出預設集
+Exported	已匯出
+Express Parcel	快遞包裹
+Extension	副檔名
+External changes detected. Original preserved. / Cambios externos detectados. Se conserva el original.	偵測到外部變更，已保留原始內容。
+Extract colors	擷取顏色
+Eye	眼睛
+Face geometry	面板幾何
+Family	家族
+Favorite	最愛
+Favorites	最愛
+Feather	羽毛
+Featured models	精選模型
+Fence	圍欄
+File	檔案
+File Code	程式碼檔案
+File Explorer	檔案總管
+File Music	音樂檔案
+File Text	文字檔案
+File Zip	ZIP 檔案
+File box	檔案盒
+File changed	檔案已變更
+File folder	資料夾
+Fill	填滿
+Film Strip	電影膠片
+Filter	篩選
+Filter folders	篩選資料夾
+Finance	財務
+Find a command	尋找指令
+Finish	表面質感
+Firetruck	消防車
+First Aid	急救箱
+First Aid Kit	急救包
+Fish	魚
+Fish Tank	魚缸
+Flag	旗幟
+Flame	火焰
+Flask	燒瓶
+Floating Super Dock	浮動工具列
+Floating Super Dock (hides right inspector)	浮動工具列（隱藏右側屬性面板）
+Flower	花朵
+Flowers	花卉
+Fluid	流暢
+Fluid animations enabled	已啟用流暢動畫
+Focus	專注
+Focus mode	專注模式
+Folded Origami	摺紙
+Folder	資料夾
+Folder color	資料夾顏色
+Folder created · 	已建立資料夾 · 
+Folder moved · restore manually	資料夾已移動 · 請手動還原
+Folder name contains invalid characters.	資料夾名稱包含無效字元。
+Folder name must be 1–120 characters.	資料夾名稱必須為 1–120 個字元。
+Folder placement	資料夾位置
+Folder preview	資料夾預覽
+Folder styled	已換裝資料夾
+Folio	對折夾
+Forest	森林
+Forklift	堆高機
+From	來源：
+From a folder	從資料夾
+From which one?	要以哪一個為基礎？
+Front	正面
+Front cover art	正面封面圖
+Front edge	正面邊緣
+Front offset	正面偏移
+Function	函式
+Game Cartridge	遊戲卡匣
+Gaming	遊戲
+Garden	花園
+Gas Station	加油站
+Gems	寶石
+Generate	產生
+Generation {0}	第 {0} 代
+Geometry Kit	幾何工具組
+Ghost	幽靈
+Gift	禮物
+Gift Box	禮物盒
+Gifts	禮品
+Git Branch	Git 分支
+Git Commit	Git 提交
+Git Fork	Git 分岔
+Git Merge	Git 合併
+Git will ignore desktop.ini and cm-*.ico via .git/info/exclude. These local rules remain after undo.	Git 會透過 .git/info/exclude 忽略 desktop.ini 與 cm-*.ico。這些本機規則在復原後仍會保留。
+Git will ignore the icons, also after undo.	Git 會忽略這些圖示，復原後亦然。
+Glass	玻璃
+Glass Full	裝滿的玻璃杯
+Globe	地球儀
+Go back here	回到這裡
+Goals	目標
+Going back…	正在返回…
+Golf	高爾夫
+Got it	知道了
+Gradient	漸層
+Gradient end	漸層終點
+Gradient start	漸層起點
+Graduation	畢業
+Grain	顆粒
+Grid	格線
+Grid Dots	點陣格線
+Growth rings	年輪
+HEIC extension	HEIC 擴充功能
+HEX #RRGGBB	HEX #RRGGBB
+Halloween	萬聖節
+Hammer	鐵鎚
+Hanger	衣架
+Hardcover Book	精裝書
+Has settings from the Internet that Windows ignores. Applying replaces them with a clean file. You can undo it.	包含來自網際網路且 Windows 會忽略的設定。套用後將以乾淨的檔案取代，可復原。
+Headphones	耳機
+Health	健康
+Heart	愛心
+Helicopter	直升機
+Help	說明
+Help & feedback	說明與意見回饋
+Hexagon	六邊形
+Holiday	假期
+Home	首頁
+Hourglass	沙漏
+How do you picture it?	你想像中它會是什麼樣子？
+How it will look in Explorer	在檔案總管中的外觀
+Hue	色相
+I do not know 	無法辨識 
+ICO	ICO
+ICO contains 16, 24, 32, 48, 64, 128 and 256 px. PNG exports at 512 px.	ICO 包含 16、24、32、48、64、128 與 256 px。PNG 會以 512 px 匯出。
+ICO frame	ICO 影格
+ICO resolutions	ICO 解析度
+ICO size	ICO 尺寸
+ICO table	ICO 表格
+INI too large	INI 過大
+Ice Cream	冰淇淋
+Icon collision	圖示名稱衝突
+Icon name	圖示名稱
+Icons travel with folders. If you share one in a ZIP downloaded from the Internet, Windows may hide them until the recipient trusts the file. Keep history files to restore originals. For 100% USB portable mode, place an empty «portable.flag» file next to Cromaleta.exe.	圖示會隨資料夾一同移動。若透過從網際網路下載的 ZIP 分享，Windows 可能會在收件者信任檔案前隱藏圖示。請保留歷史紀錄檔案以還原原始圖示。若要啟用 100% USB 可攜模式，請在 Cromaleta.exe 旁放置空的「portable.flag」檔案。
+Icons travel with folders. Keep history files to restore originals. For 100% USB portable mode, place an empty «portable.flag» file next to Cromaleta.exe.	圖示會隨資料夾一同移動。請保留歷史紀錄檔案以還原原始圖示。若要啟用 100% USB 可攜模式，請在 Cromaleta.exe 旁放置空的「portable.flag」檔案。
+Id	ID
+Ideas	靈感
+Illustration	插畫
+Image	圖片
+Image files	影像檔案
+Imagen transparente	透明圖片
+Import	匯入
+Import an image and click Save to my library in Layers.	匯入圖片後，在「圖層」中按一下「儲存到圖庫」。
+Import image	匯入圖片
+Import pack	匯入設計包
+Import presets	匯入預設集
+In 	位於 
+In the Microsoft Store version, Windows does not allow the classic context menu. Create styled folders from My folders or with Ctrl+N.	在 Microsoft Store 版本中，Windows 不允許傳統右鍵選單。請從「我的資料夾」或按 Ctrl+N 建立自訂樣式資料夾。
+Inbox	收件匣
+Include subfolders	包含子資料夾
+Includes assigned designs	包含指派的設計
+Including those set by other programs. Other settings are kept, and you can undo this in the Time machine.	包含其他程式設定的圖示。其他設定會保留，並可在時光機中復原。
+Incomplete package	不完整的套件
+Individual corners	個別圓角
+Infinity	無限大
+Info Circle	資訊圖示
+Ink	油墨
+Inspector	屬性
+Inspiration	靈感啟發
+Install {0}	安裝 {0}
+Instant Photo	拍立得照片
+Interface & workspace	介面與工作區
+Interrupted	已中斷
+Invalid INI section	無效的 INI 區段
+Invalid backup	無效的備份
+Invalid folder name.	資料夾名稱無效。
+Invalid history record	無效的歷史紀錄
+Invalid icon name	無效的圖示名稱
+Invalid name. It cannot start or end with a dot or space.	名稱無效。開頭或結尾不能是句點或空白。
+Invoice Folder	發票夾
+Invoices	發票
+It already has a custom icon that Cromaleta did not set. Undo brings it back.	已有並非由 Cromaleta 設定的自訂圖示。復原即可還原該圖示。
+It already has a picture, and the rings would cover it.	資料夾已有圖片，年輪會將其覆蓋。
+It has an icon that cannot be made again here. You can look at it, not change it.	此圖示無法在此重新製作。你可以檢視，但無法變更。
+It is empty.	這是空的。
+Its files are not touched.	不會變更裡面的檔案。
+Ivory Clip	象牙白夾板
+Keep my colors	保留我的配色
+Keep recorded symbols	保留記錄的符號
+Keep working offline and try again later.	請繼續離線使用，稍後再試。
+Key	鑰匙
+Keyboard	鍵盤
+Kintsugi	金繼
+Kintsugi Glass	金繼玻璃
+Kitchen	廚房
+La biblioteca cambió. Vuelve a abrir la aplicación.	圖庫已變更，請重新開啟應用程式。
+La entrada ya existe.	項目已存在。
+Lab	實驗室
+Lab Flask	實驗燒瓶
+Lab Glass	實驗玻璃器皿
+Lab Graduated	刻度燒瓶
+Lamp	檯燈
+Language	語言
+Language Cards	字卡
+Languages	語言學習
+Large	大
+Large gallery and vertical studio tools.	寬敞的圖庫與直立式工作室工具。
+Layer order · top first	圖層順序 · 最上層在前
+Layers	圖層
+Layers Intersect	圖層交集
+Layout	版面配置
+Leaf	葉子
+Leather	皮革
+Leave as is	維持原樣
+Leave it all as before…	全部回到原狀…
+Ledger	帳本
+Left as is	已維持原樣
+Left unchanged:	未變更：
+Lemon	檸檬
+Library	圖庫
+Library changed. Reopen the app.	圖庫已變更，請重新開啟應用程式。
+Library damaged or locked. Read only. History is still available.	圖庫已毀損或被鎖定。目前為唯讀模式，歷史紀錄仍可使用。
+Library limits	圖庫上限
+Library link	圖庫連結
+Library too large	圖庫過大
+Library too large. Read only.	圖庫過大。唯讀模式。
+Lifebuoy	救生圈
+Light	淺色
+Light Exp.	淺色總管
+Lighting (%)	光線 (%)
+Lightness	亮度
+Liked	已喜歡
+Linear	線性
+Link	連結
+Link, junction or offline placeholder	連結、接合點或離線預留位置
+Linked history path	歷史紀錄路徑為連結
+Linked or offline installation	連結或離線安裝
+Linked, encrypted or oversized file	連結、加密或過大的檔案
+Links and shortcuts are not supported. Use a regular local folder or file.	不支援連結與捷徑。請使用一般的本機資料夾或檔案。
+List	清單
+List (24 px)	清單 (24 px)
+Lit material	光影材質
+Living chroma	跟隨資料夾光暈
+Living chroma (halo & ring tinted to active folder)	跟隨資料夾光暈（光暈與外框套用作用中資料夾顏色）
+Living chroma in previews	預覽中啟用跟隨光暈
+Load full design	載入完整設計
+Local data and backups	本機資料與備份
+Local image required	需要本機圖片
+Location	位置
+Lock	鎖頭
+Lock position	鎖定位置
+Love Letter	情書
+Luggage	行李箱
+Lunchbox	便當盒
+Mail	郵件
+Manage	管理
+Manual review required · {0}	需要手動檢查 · {0}
+Map	地圖
+Map Pin	地圖釘
+Market Basket	購物籃
+Matching color	配色搭配
+Material	材質
+Material & texture	材質與紋理
+Matte	霧面
+Max. 100	上限 100
+Max. 128	上限 128
+Max. 20000 px / 120 MP	上限 20000 px / 120 MP
+Max. 256 presets	最多 256 個預設集
+Max. 4 MB	上限 4 MB
+Max. 40 MB	上限 40 MB
+Max. 4096 px / 12 MP	上限 4096 px / 12 MP
+Maximize	最大化
+Meal Plan	餐食計畫
+Meat	肉類
+Medal	獎牌
+Media	媒體
+Medium	中
+Mesh	網格
+Message	訊息
+Metal	金屬
+Microphone	麥克風
+Middle color stop	中間色標
+Middle stop	中間點
+Midnight Indigo	午夜靛藍
+Milk	牛奶
+Minimal	極簡
+Minimize	最小化
+Missing package	缺少套件
+Mixtape Deck	混音卡帶機
+Model	模型
+Moment	時刻
+Mono	單色
+Monochromatic	單色配色
+Monochrome	單色
+Mood	情緒
+Mood Happy	笑臉
+Mood Sad	難過臉
+Moon	月亮
+More	更多
+More designs in view with compact floating controls.	透過精簡的浮動控制項顯示更多設計。
+More symbols	更多符號
+Motorbike	機車
+Mountain	山峰
+Mountains	群山
+Mouse	滑鼠
+Move down	下移
+Move the photo	移動照片
+Move the slider to look back	拖曳滑桿以回顧過去
+Move up	上移
+Movie	電影
+Movies	電影
+Mushroom	蘑菇
+Music	音樂
+My folders	我的資料夾
+My icons	我的圖示
+My palettes	我的調色盤
+NUL in desktop.ini	desktop.ini 包含 NUL 字元
+Name	名稱
+Navigation	導覽
+Network	網路
+New folder	新增資料夾
+New folder name	新資料夾名稱
+New folder with Cromaleta	以 Cromaleta 建立新資料夾
+New folder · Cromaleta	新資料夾 · Cromaleta
+New folder…	新增資料夾…
+New rule	新規則
+New styled folder	新增樣式資料夾
+Next	下一個
+Next design	下一個設計
+Next generation	下一代
+Night	夜晚
+Nirela Prism	Nirela 稜鏡
+Nirela Sand	Nirela 暖沙
+No changes	沒有變更
+No changes yet	尚無變更
+No cover images or executables found in selected folders.	在所選資料夾中找不到封面圖片或執行檔。
+No new suggestions or no room left.	沒有新建議或已無空間。
+No results	找不到結果
+No rings yet	尚無年輪
+No sticker	無貼紙
+No subfolders	沒有子資料夾
+No symbol	無符號
+Not possible with 	無法處理： 
+Note	便利貼
+Notebook	筆記本
+Nothing is left from then	沒有留下當時的任何項目
+Nothing yet	目前尚無內容
+Now	現在
+OK	確定
+Oak Folio	橡木對折夾
+Objects	物件
+Ocean	海洋
+Ochre Buckle	赭黃扣環
+On Windows 11 it is under Show more options or with Shift+Right-click.	在 Windows 11 中位於「顯示更多選項」內，或按 Shift+右鍵查看。
+Opacity (%)	不透明度 (%)
+Open	開啟
+Open at startup	啟動時開啟
+Open in Cromaleta	在 Cromaleta 中開啟
+Open in Cromaleta to review?	要在 Cromaleta 中開啟檢視嗎？
+Open link	開啟連結
+Open local data	開啟本機資料
+Open studio	開啟工作室
+Open the portable or installed edition to apply updates.	請開啟可攜版或安裝版以套用更新。
+Open the website to download packs or share your own.	請前往網站下載設計包或分享你的作品。
+Operation cancelled.	操作已取消。
+Options	選項
+Origami	摺紙
+Other children	其他子代
+Otra instalación controla la entrada.	此項目由其他安裝版本管理。
+Outline	輪廓
+PNG / ICO / CROMAPACK / ZIP	PNG / ICO / CROMAPACK / ZIP
+PNG bounds	PNG 範圍
+PNG, JPG, ICO, SVG	PNG、JPG、ICO、SVG
+Package	套件
+Package size	套件大小
+Packages	套件
+Paint	油漆
+Paint Palette	調色盤
+Palette	調色盤
+Palette from image	從圖片建立調色盤
+Palette name	調色盤名稱
+Palette removed	已刪除調色盤
+Palette saved	已儲存調色盤
+Palette · 2–12	調色盤 · 2–12
+Palettes	調色盤
+Panel geometry	面板幾何形狀
+Paper insert	內頁
+Paperclip	迴紋針
+Parachute	降落傘
+Parcel	包裹
+Parent folder unavailable.	無法使用上層資料夾。
+Party Popper	派對拉炮
+Pass	票卡
+Passport	護照
+Password	密碼
+Pastel	粉彩
+Paw	肉球
+Pebbled leather	荔枝紋皮革
+Pencil	鉛筆
+Pennant	三角旗
+Pepper	辣椒
+Personal	個人
+Personal image	個人圖片
+Pets	寵物
+Phone	電話
+Photo	照片
+Photo placed	已放置照片
+Photo removed	已移除照片
+Photos	照片
+Phrase	語句
+Physics	物理
+Pick a design and review the folders before confirming. You can restore the icons in the Time machine.	挑選設計並在確認前檢查資料夾。之後可在時光機中還原圖示。
+Pick a design and select “Choose folder to apply”. You can review the change before confirming and undo it in the Time machine.	挑選設計並選取「選擇要套用的資料夾」。你可以在確認前檢視變更，並在時光機中復原。
+Piece. Arrow keys turn it	作品，可用方向鍵旋轉
+Pig Money	小豬撲滿
+Piggy Bank	小豬撲滿
+Pill Capsule	膠囊藥丸
+Pin	圖釘
+Pin current design	釘選目前設計
+Pin design	固定設計
+Pin design: it keeps it when the current design changes	固定設計：變更目前設計時仍保留
+Pizza	披薩
+Plane	飛機
+Planet	行星
+Planner	行事曆本
+Plant	盆栽
+Plant Pot	花盆
+Play Card	撲克牌
+Player Play	播放
+Plug	插頭
+Podcast	Podcast
+Podium	講台
+Poker Chip	籌碼
+Polaroid	拍立得
+Pool	游泳池
+Pop out	探出
+Porcelain	陶瓷
+Portable mode active (portable.flag detected). Preferences and history are stored in the data folder next to the executable.	可攜模式已啟用（偵測到 portable.flag）。偏好設定與歷史紀錄會儲存在執行檔旁的 data 資料夾中。
+Portfolio	作品集
+Position	位置
+Position (%)	位置 (%)
+Position locked	已鎖定位置
+Pouch	小包
+Power	電源
+Preferences	偏好設定
+Preparing files…	正在準備檔案…
+Preset saved	已儲存預設集
+Presets	預設集
+Preview	預覽
+Preview / Explorer	預覽 / 檔案總管
+Preview on dark or light Explorer	在深色或淺色檔案總管中預覽
+Preview rules	預覽規則
+Previous	上一個
+Previous color	上一個顏色
+Previous design	上一個設計
+Printer	印表機
+Prism	稜鏡
+Private	私人
+Project / Proyecto · 	專案 · 
+Project type	專案類型
+Projects	專案
+Protected directory	受保護的目錄
+Protected folder name.	受保護的資料夾名稱。
+Pumpkin	南瓜
+Put back as they were.	已還原為原本的樣子。
+Put it back	放回去
+Put it on the folder	套用到資料夾
+Put them back	全部放回去
+Putting back…	正在放回去…
+Putting folders back…	正在還原資料夾…
+Putting the icon…	正在套用圖示…
+Puzzle	拼圖
+Qrcode	QR 碼
+Quick Look	快速預覽
+Quick Paint	Quick Paint
+Quick UI settings	快速介面設定
+Quick actions	快速操作
+Quick commands…	快速指令…
+Quick symbol	快速符號
+Radial	放射狀
+Radio	收音機
+Rain	下雨
+Rainbow	彩虹
+Rate on Microsoft Store	在 Microsoft Store 評分
+Read-only desktop.ini	唯讀 desktop.ini
+Reading	閱讀
+Reading folders…	正在讀取資料夾…
+Reading the history…	正在讀取歷史紀錄…
+Reading…	正在讀取…
+Ready to apply	可以套用
+Receipt	收據
+Recent	最近使用
+Recipe Tin	食譜盒
+Recipes	食譜
+Red	紅色
+Redo	重做
+Redo edit	重做編輯
+Reduced	減少動畫
+Reduced motion	已減少動態效果
+References	參考資料
+Regular expression	正規表示式
+Release asset	發行資產
+Release length	發行長度
+Release redirect	發行重新導向
+Release version	發行版本
+Releases	版本發行
+Remove	移除
+Remove background	移除背景
+Remove from library	從圖庫移除
+Remove from list	從清單移除
+Remove middle stop	移除中間色標
+Remove shape	移除形狀
+Remove shortcut	移除右鍵選單
+Remove sticker	移除貼紙
+Replace designs on all active folders in history with the current one. Changed folders are skipped. You can undo the batch.	將歷史紀錄中所有作用中資料夾的設計取代為目前設計。已變更的資料夾會略過，可整批復原。
+Replace folder	取代資料夾圖示
+Report a problem	回報問題
+Reporting a problem opens a GitHub draft with the app version, distribution channel and Windows build. Review it before posting.	回報問題會開啟 GitHub 草稿，內容包含應用程式版本、發行管道與 Windows 組建編號。張貼前請先檢查內容。
+Reports	報告
+Reserved Windows device name.	Windows 保留的裝置名稱。
+Resize	調整大小
+Restore	還原
+Restore backup	還原備份
+Restore icons	還原圖示
+Restore window	還原視窗
+Restored	已還原
+Restored to previous state	已還原至先前狀態
+Restoring backup…	正在還原備份…
+Restoring version…	正在還原版本…
+Restoring…	正在還原…
+Resume editing	繼續編輯
+Retro	復古
+Return and restart	返回並重新啟動
+Return to previous version	返回上一版本
+Return to {0}	返回 {0}
+Reverse gradient	反轉漸層
+Review changes	檢視變更
+Review conflicts	檢視衝突
+Review folders	檢視資料夾
+Ring	年輪
+Rings	年輪
+Robot	機器人
+Rocket	火箭
+Root	根目錄
+Rotate	旋轉
+Rotation (°)	旋轉 (°)
+Routes	路線
+Rss	RSS
+Rule / Regla	規則
+Ruler	直尺
+Rules	規則
+Run	跑步
+SHA-256	SHA-256
+SVG · static shapes, local gradients and 2D transforms only	SVG · 僅支援靜態形狀、本機漸層與 2D 變形
+Safe Box	保險箱
+Sailboat	帆船
+Salad	沙拉
+Salt	鹽
+Satchel	側背包
+Satin	緞面
+Saturation	飽和度
+Save	儲存
+Save a preset first.	請先儲存一個預設集。
+Save as preset	另存為預設集
+Save backup	儲存備份
+Save palette	儲存調色盤
+Save preset	儲存預設集
+Save the current design to reuse it.	儲存目前設計以便重複使用。
+Save the design and reuse its image without the original file.	儲存設計，日後無須原始檔案即可重複使用圖片。
+Save to my library	儲存到圖庫
+Saving backup…	正在儲存備份…
+Savings	儲蓄
+Say what it is made of, its color, what it carries and how it feels.	說出它的材質、顏色、搭配的圖案與氛圍。
+Scale (%)	縮放 (%)
+Scanning covers…	正在掃描封面…
+School	學校
+Science	科學
+Scissors	剪刀
+Screen Crop	螢幕截圖
+Sculpt limits	浮雕上限
+Search	搜尋
+Search by name, tactile model, material or color…	依名稱、立體模型、材質或顏色搜尋…
+Search designs	搜尋設計
+Search designs, materials or colors…	搜尋設計、材質或顏色…
+Search in English, Spanish or Chinese · Camera, avión, 笔记本…	以英文、西班牙文或中文搜尋 · Camera, avión, 笔记本…
+Search symbols	搜尋符號
+Seasonal	季節
+Security	安全性
+Select	選取
+Select a swatch to edit it. Generate uses it as the base.	選取色票即可編輯。「產生」會以此作為基底。
+Select all	全選
+Select at least one folder.	請至少選取一個資料夾。
+Select or clear branch	選取或取消整個分支
+Selected	已選取
+Send	傳送
+Server	伺服器
+Server Rack	伺服器機架
+Settings	設定
+Shadow (%)	陰影 (%)
+Shape	形狀
+Shape operations	形狀操作
+Share	分享
+Shell Console	主控台
+Shield	盾牌
+Shift + click to tint all	Shift + 按一下可將全部上色
+Shine	光澤
+Shirt	襯衫
+Shoe	鞋子
+Shopping Bag	購物袋
+Shopping Cart	購物車
+Show in Explorer	在檔案總管中顯示
+Show more	顯示更多
+Signature	簽名
+Sitemap	網站地圖
+Size	大小
+Sizes	尺寸
+Skateboard	滑板
+Sketchpad	素描本
+Skipped	已略過
+Skips this folder when applying	套用時略過此資料夾
+Smart Dock	智慧工具列
+Smooth	平滑
+Snow Globe	雪景球
+Snowflake	雪花
+Sofa	沙發
+Soft	圓潤
+Solid	純色
+Some input is not valid. Check the values and try again.	部分輸入內容無效。請檢查數值後再試一次。
+Soup	湯
+Sparkles	星光
+Spiral	線圈裝訂
+Spiral Notes	線圈筆記本
+Square	正方形
+Stable channel · Windows x64	穩定管道 · Windows x64
+Stack	堆疊
+Stale release	過期的發行版本
+Star	星星
+Start	開始
+Startup test	啟動測試
+State	狀態
+Steering Wheel	方向盤
+Stellar Nebula	星雲
+Stellar nebula	星雲
+Stethoscope	聽診器
+Sticker	貼紙
+Sticker color	貼紙顏色
+Sticker limits	貼紙上限
+Sticker placement	貼紙位置
+Stickers	貼紙
+Stripes	條紋
+Studio	工作室
+Study	學習
+Styled on this PC	這部電腦上已換裝的資料夾
+Subject.net	Subject.net
+Suggest an idea	提出建議
+Suggested rules	建議規則
+Suitcase	行李箱
+Summer	夏日
+Sun	太陽
+Sunrise	日出
+Sunset	日落
+Surface	表面
+Swatch Deck	扇形色卡
+Swatches	色票
+Swimming	游泳
+Switches to the new style keeping shape, stickers, text and photo	切換為新樣式，同時保留形狀、貼紙、文字與照片
+Symbol	符號
+Symbol · 	符號 · 
+Symbols	符號
+System	系統
+Systems	系統
+Tab width	標籤寬度
+Tactile	立體
+Tactile storytelling models (30)	立體故事模型 (30)
+Tactile · classics (30)	立體 · 經典 (30)
+Tactile · objects (61)	立體 · 物件 (61)
+Tag	標籤
+Take 1 folder back to this moment?	要將 1 個資料夾帶回這個時刻嗎？
+Take it away	移除
+Take it to the Studio	帶至工作室
+Take {0} folders back to this moment?	要將 {0} 個資料夾帶回這個時刻嗎？
+Take “{0}” back to this moment?	要將「{0}」帶回這個時刻嗎？
+Target	靶心
+Tasks	任務
+Taxes	稅務
+Team	團隊
+Tent	帳篷
+Terminal	終端機
+Terra	自然
+Test Pipe	試管
+Testing startup…	正在測試啟動…
+Tetradic	四色配色
+Text	文字
+Text or emoji	文字或表情符號
+That folder could not be used from the menu. Nothing was changed.	無法從選單使用該資料夾。未變更任何內容。
+That name is protected by Windows. Choose another name.	該名稱受 Windows 保護。請選擇其他名稱。
+That name is reserved by Windows. Choose another name.	該名稱為 Windows 保留名稱。請選擇其他名稱。
+The ICO file is not valid. Generate it again.	ICO 檔案無效。請重新產生。
+The ICO icon size is not valid. Generate it again.	ICO 圖示尺寸無效。請重新產生。
+The ICO icon table is not valid. Generate it again.	ICO 圖示表格無效。請重新產生。
+The PNG data is not valid or is too large. Export the image again.	PNG 資料無效或過大。請重新匯出圖片。
+The SVG path is not valid. Check the commands (letters, numbers and signs only).	SVG 路徑無效。請檢查指令（僅限英文字母、數字與符號）。
+The Windows package is still being prepared. Try again later.	Windows 套件仍在準備中。請稍後再試。
+The background cannot be removed: the included model is damaged. Reinstall Cromaleta.	無法移除背景：內建模型已毀損。請重新安裝 Cromaleta。
+The color must use #RRGGBB format (for example, #7254FF).	顏色必須使用 #RRGGBB 格式（例如 #7254FF）。
+The data is not valid or is damaged. Try again with a valid file.	資料無效或已毀損。請使用有效的檔案再試一次。
+The dates of its files tell nothing.	檔案日期沒有提供足夠資訊。
+The design has values outside the limits. Adjust the colors, layers or sizes and try again.	設計包含超出上限的數值。請調整顏色、圖層或大小後再試一次。
+The distribution file is not valid. Download the app again.	散佈檔案無效。請重新下載應用程式。
+The download tried to leave the official site. It was cancelled for safety.	下載嘗試離開官方網站，基於安全考量已取消。
+The drawn shape is outside the limits. Reduce the stroke or center it.	繪製的形狀超出範圍。請縮小筆畫或置中。
+The drive is read-only or unavailable. Use a local writable folder.	磁碟機為唯讀或無法使用。請使用可寫入的本機資料夾。
+The file changed while working. Try again.	處理期間檔案已變更。請再試一次。
+The file is a link, encrypted or too large. Use a regular local file under 4 MB.	檔案是連結、已加密或過大。請使用小於 4 MB 的一般本機檔案。
+The file is being used by another program. Close it and try again.	檔案正由其他程式使用中。請關閉後再試一次。
+The file must contain between 1 and 256 presets.	檔案必須包含 1 至 256 個預設集。
+The first 20,000 files have been counted.	已統計前 20,000 個檔案。
+The first match sets the design. Rules run on demand on the selection in My folders.	第一個相符的規則會決定設計。規則僅在你手動執行時，套用到「我的資料夾」中的選取項目。
+The folder could not be read or written. Check that it is still available and try again.	無法讀取或寫入資料夾。請確認資料夾仍可使用後再試一次。
+The folder is a link, junction or cloud-only file. Use a regular local folder.	此資料夾是連結、接合點或僅限雲端的檔案。請使用一般的本機資料夾。
+The folder or file was not found. Check that it is still there and try again.	找不到資料夾或檔案。請確認它仍在原位後再試一次。
+The folder was moved or is unavailable. Restore it manually.	資料夾已移動或無法使用。請手動還原。
+The folder was moved or is unavailable. Restore it manually. / La carpeta se movió o no está disponible. Restáurala a mano.	資料夾已移動或無法使用。請手動還原。
+The folders Cromaleta has changed, as they were then	當時 Cromaleta 變更過的資料夾
+The history folder is a link or shortcut. Use a regular local folder.	歷史紀錄資料夾是連結或捷徑。請使用一般的本機資料夾。
+The history record is damaged. It cannot be used; keep a copy and continue.	歷史紀錄已毀損，無法使用；請保留一份複本後繼續。
+The icon name is not valid. Use a cm-…ico name.	圖示名稱無效。請使用 cm-…ico 格式。
+The image is completely transparent. Choose another image with visible colors.	圖片完全透明。請選擇其他含有可見色彩的圖片。
+The image is larger than 4 MB. Choose a smaller image.	圖片大於 4 MB。請選擇較小的圖片。
+The image is too large. Use one up to 4096 px per side and 12 megapixels.	圖片過大。請使用每邊不超過 4096 px 且不超過 1,200 萬畫素的圖片。
+The installation is a link or offline. Use a regular local installation.	安裝位置為連結或離線。請使用一般的本機安裝。
+The installed release is not the expected one. Try again.	安裝的版本與預期不符。請再試一次。
+The library changed elsewhere. Reopen the app.	圖庫已在其他位置變更。請重新開啟應用程式。
+The library exceeds the allowed limits. Remove some saved items.	圖庫超出允許上限。請移除部分已儲存項目。
+The library file is a link or shortcut. Use a regular local file.	圖庫檔案是連結或捷徑。請使用一般的本機檔案。
+The library is damaged or locked. It opened read-only; history is still available.	圖庫已毀損或被鎖定。已以唯讀方式開啟；歷史紀錄仍可使用。
+The library is too large (over 128 MiB). It opened read-only and the file was not changed; history is still available.	圖庫過大（超過 128 MiB）。已以唯讀方式開啟，檔案未被變更；歷史紀錄仍可使用。
+The library would be larger than 128 MiB, so it was not changed. Remove some presets or icons with pictures.	圖庫會超過 128 MiB，因此未做任何變更。請移除部分含圖片的預設集或圖示。
+The limit of {0} items was reached. Remove one before adding more.	已達 {0} 個項目上限。請先移除一個再新增更多。
+The name contains invalid characters. Avoid \ / : * ? " < > |.	名稱包含無效字元。請避免 \ / : * ? " < > |。
+The name contains invalid characters. Rewrite it without special characters.	名稱包含無效字元。請去除特殊字元後重新輸入。
+The name is not valid.	名稱無效。
+The new version could not be started. The current one is kept.	無法啟動新版本。將保留目前版本。
+The new version failed its startup test. The current one is kept.	新版本未通過啟動測試。將保留目前版本。
+The operation could not be completed. Check the folder and try again; look at the Time machine if needed.	無法完成操作。請檢查資料夾後再試一次；必要時請查看時光機。
+The operation took too long. Check your connection and try again.	操作逾時。請檢查連線後再試一次。
+The operation's root folder could not be determined. Add the folders again.	無法判斷操作的根資料夾。請重新加入資料夾。
+The original folder is no longer at that path or the volume does not match. Cromaleta will not touch a different folder in its place.	原始資料夾已不在該路徑，或磁碟區不相符。Cromaleta 不會異動該位置的其他資料夾。
+The other photo is locked.	另一張照片已鎖定。
+The package SHA-256 digest does not match. Nothing was installed; try again.	套件的 SHA-256 雜湊值不符。未安裝任何內容；請再試一次。
+The package changed after verification. It was not activated; try again.	驗證後套件已變更。未啟用；請再試一次。
+The package contains a disallowed path. Nothing was installed.	套件包含不允許的路徑。未安裝任何內容。
+The package contains a reserved device name. Nothing was installed.	套件包含保留的裝置名稱。未安裝任何內容。
+The package contains too many files. Nothing was installed.	套件中的檔案過多。未安裝任何內容。
+The package exceeds size limits or contains links. Nothing was installed.	套件超過大小上限或包含連結。未安裝任何內容。
+The package is incomplete. Download it again.	套件不完整。請重新下載。
+The package size does not match the published one. The download was cancelled.	套件大小與公布值不符。已取消下載。
+The palette must contain between 2 and 12 colors.	調色盤必須包含 2 至 12 種顏色。
+The path is too long. Shorten the folder name or move it to a shorter path.	路徑過長。請縮短資料夾名稱或移至較短路徑。
+The path uses an unsupported alias. Use the folder's real local path.	路徑使用不支援的別名。請使用資料夾的真實本機路徑。
+The photo cannot be larger than 20,000 px on a side or 120 megapixels.	照片每邊不可大於 20,000 px 或 1.2 億畫素。
+The photo cannot be larger than 40 MB.	照片不可大於 40 MB。
+The previous icon is missing from the history. Nothing was changed.	歷史紀錄中找不到先前的圖示。未變更任何內容。
+The previous icon is missing from the history. Nothing was changed. Restore a backup from Settings or use the standard Windows icon.	歷史紀錄中找不到先前的圖示。未變更任何內容。請從「設定」還原備份，或使用 Windows 標準圖示。
+The previous local version will open.	將開啟先前的本機版本。
+The previous version may not show some folder changes made with this one. They are not lost and return when you update. If you want to undo them, do it first.	舊版本可能無法顯示此版本所做的部分資料夾變更。這些變更不會遺失，更新後會再次出現。若想復原，請先執行復原。
+The published version is not valid. Try again later.	發行的版本無效。請稍後再試。
+The received package is larger than expected. The download was cancelled.	收到的套件大於預期。已取消下載。
+The release has no Windows package yet. Try again later.	此發行版本尚未提供 Windows 套件。請稍後再試。
+The release response was unexpected. Try again later.	發行回應與預期不符。請稍後再試。
+The relief geometry is not valid. Reset the relief settings.	浮雕幾何無效。請重設浮雕設定。
+The relief settings are outside the limits. Reduce them and try again.	浮雕設定超出上限。請調低後再試一次。
+The rule is not valid. Enter a value and choose a rule type.	規則無效。請輸入數值並選擇規則類型。
+The saved preferences are not valid. Default values will be used.	已儲存的偏好設定無效。將使用預設值。
+The update asset is ambiguous. Try again later.	更新資產不明確。請稍後再試。
+The update file is too large or not valid.	更新檔案過大或無效。
+The update is no longer available. Check again for a newer one.	此更新已不再提供。請重新檢查是否有更新版本。
+The update package is not valid. Try again later.	更新套件無效。請稍後再試。
+The update state is damaged. Try again.	更新狀態已毀損。請再試一次。
+Theme & surface	主題與表面
+There are already 256 saved presets. Remove one before adding more.	已儲存 256 個預設集。請先移除一個再新增更多。
+There are already eight stickers.	已經有八張貼紙了。
+There are too many stickers or a locked position is invalid. Remove some stickers and try again.	貼紙過多或鎖定的位置無效。請移除部分貼紙後再試一次。
+There is no copied photo.	沒有已複製的照片。
+There is no saved previous version to restore.	沒有可還原的先前版本。
+There is not enough free space on the disk. Free some space and try again.	磁碟空間不足。請釋放空間後再試一次。
+These folders already have the Windows icon.	這些資料夾已使用 Windows 圖示。
+This SVG uses something Cromaleta does not support. Save it with only shapes, gradients and rotations, without text or animation.	此 SVG 使用了 Cromaleta 不支援的元素。請僅保留形狀、漸層與旋轉，且不包含文字或動畫。
+This changes the icon of “{0}”. The current one is kept, and you can go back.	這將變更「{0}」的圖示。目前的圖示會保留，且可隨時還原。
+This desktop.ini came from the Internet, so Windows ignores it. Review the change and confirm it first.	此 desktop.ini 來自網際網路，因此 Windows 會忽略它。請先檢視變更並確認。
+This file is not a valid Cromaleta backup, or it is damaged.	此檔案不是有效的 Cromaleta 備份，或已毀損。
+This folder already has the standard Windows icon.	此資料夾已使用 Windows 標準圖示。
+This folder already has the standard icon.	此資料夾已使用標準圖示。
+This folder has no subfolders.	此資料夾沒有子資料夾。
+This folder is protected by Windows. Choose another folder.	此資料夾受 Windows 保護。請選擇其他資料夾。
+This folder was already restored. There is nothing else to undo.	此資料夾已還原，沒有其他內容可復原。
+This folder's settings came from the Internet, so Windows ignores them. Review the change and confirm it first.	此資料夾的設定來自網際網路，因此 Windows 會忽略它。請先檢視變更並確認。
+This month	本月
+This photo is damaged. Try another one.	這張照片已毀損。請試試其他照片。
+This session	本次工作階段
+This week	本週
+This year	今年
+Thumb Up	讚
+Ticket	門票
+Tilt (°)	傾斜 (°)
+Time machine	時光機
+Tint folder from image	從圖片為資料夾著色
+To Studio	前往工作室
+Today	今天
+Today, 	今天 
+Toolbox	工具箱
+Tools	工具
+Tools Kitchen 2	餐具
+Top left	左上
+Top right	右上
+Tornado	龍捲風
+Touch one first.	請先點選一個。
+Touch the ones you like.	請點選你喜歡的設計。
+Tractor	曳引機
+Train	火車
+Transparent image	透明圖片
+Trash	資源回收筒
+Travel	旅遊
+Tray	文件盤
+Tree	樹木
+Triadic	三色配色
+Triangle	三角形
+Trident	三叉戟
+Trophy	獎盃
+Truck	卡車
+Try another proposal for all	全部換一組提案
+Try another proposal for all folders	為所有資料夾換一組提案
+Try another search or filter.	請試試其他搜尋關鍵字或篩選條件。
+Type	類型
+Umbrella	雨傘
+Unavailable	無法使用
+Understood	了解
+Undo	復原
+Undo edit	復原編輯
+Undo the latest change per folder first. Restoration stops if the contents have changed.	請先復原每個資料夾最近的變更。若內容已變更，還原將會停止。
+Undo the latest change per folder first. Restoration stops if the contents have changed; if the folder was moved, its row appears greyed out for manual restoration.	請先復原每個資料夾最近的變更。若內容已變更，還原將會停止；若資料夾已移動，該列會顯示為灰色以供手動還原。
+Unexpected desktop.ini	非預期的 desktop.ini
+Unexpected release	非預期的發行版本
+Unknown project type. Choose one from the list: {0}.	無法辨識的專案類型。請從清單中選擇：{0}。
+Unlock position	解除鎖定位置
+Unmatched	未相符
+Unpin design	取消固定
+Unpin design: it follows the current design again	取消固定：重新跟隨目前設計
+Unsupported desktop.ini encoding	不支援的 desktop.ini 編碼
+Unsupported extension. Save as PNG, ICO, CROMAPACK or ZIP.	不支援的副檔名。請儲存為 PNG、ICO、CROMAPACK 或 ZIP。
+Unsupported format. Use PNG, JPG, ICO or SVG.	不支援的格式。請使用 PNG、JPG、ICO 或 SVG。
+Up to 10 characters or emoji. Press Enter to commit.	最多 10 個字元或表情符號。按 Enter 確認。
+Up to date · checked at {0}	已是最新 · {0} 檢查
+Update	更新
+Update and restart	更新並重新啟動
+Update collision	更新資料夾衝突
+Update service unavailable	無法使用更新服務
+Update to {0}	更新至 {0}
+Update unavailable. Started the base version.	無法使用更新，已啟動基礎版本。
+Updates	更新
+Upload	上傳
+Usb	USB
+Use a folder name between 1 and 120 characters.	請使用 1 至 120 個字元的資料夾名稱。
+Use color	使用顏色
+Use image only	僅使用圖片
+Use selection	使用選取項目
+Use shared design	使用共用設計
+Use the standard Windows icon	使用 Windows 標準圖示
+Use the standard Windows icon…	恢復 Windows 預設圖示…
+User	使用者
+Users	使用者群組
+Value	數值
+Vault	保險庫
+Vault Lock	保險庫鎖
+Vector path	向量路徑
+Version active · 	使用中版本 · 
+Video	影片
+Vinyl	黑膠唱片
+Vinyl Sleeve	黑膠唱片套
+Violet	紫羅蘭
+Visibility	顯示狀態
+Volcanic Magma	火山岩漿
+Volcanic magma	火山岩漿
+Volume	音量
+Volume root or unsupported drive	磁碟區根目錄或不支援的磁碟機
+Wallet	錢包
+Walnut Wood	胡桃木
+Wand	魔杖
+Watch it grow	看它成長
+Water	水
+Web	Web
+Week of {0}	{0} 當週
+What’s new	新功能
+Wheel & palettes	色相環與調色盤
+Wheelchair	輪椅
+Where should the new folder be created?	要在哪裡建立新資料夾？
+Wide canvas with tools below and settings on the right.	寬敞畫布，下方為工具列，右側為設定。
+Wifi	Wi-Fi
+Will be created and kept in the Time machine.	將會建立並保留在時光機中。
+Wind	風
+Windows 11	Windows 11
+Windows 11 Explorer simulator	Windows 11 檔案總管模擬器
+Windows color	Windows 色彩
+Windows high contrast turns motion off.	Windows 高對比度會關閉動態效果。
+Windows ignores settings downloaded from the Internet for safety. Applying replaces them with a new file that contains only the icon. Undo brings the originals back.	Windows 出於安全考量會忽略從網際網路下載的設定。套用時會取代為僅含圖示的新檔案，復原後可還原原始設定。
+Windows needs an extension to open this photo. Search for “HEIF” in Microsoft Store.	Windows 需要擴充功能才能開啟這張照片。請在 Microsoft Store 搜尋「HEIF」。
+Winter	冬日
+Wiper	雨刷
+With a pinned design	已固定設計
+With background	有背景
+Without background	無背景
+Wood	木頭
+Wood grain	木紋
+Work	工作
+Workspace	工作區
+Workspace layout	工作區版面配置
+World	世界
+Write how you want it.	寫下你想要的樣子。
+Writing	寫作
+Wrong release	版本不符
+X position	X 位置
+Y position	Y 位置
+Yes, dress	是，換裝
+Yes, go back	是，回去
+Yes, put it	是，套用
+Yesterday	昨天
+Yesterday, 	昨天 
+Yoga	瑜伽
+You can undo your changes here.	你可以在這裡復原變更。
+You dressed it already	你已經為它換裝了
+You reached the 10,000 folder limit. Select fewer folders.	已達 10,000 個資料夾上限。請選取較少的資料夾。
+You stopped before anything changed.	你在任何變更發生前已停止。
+You stopped. The rest can still be put back.	已停止。其餘部分仍可放回去。
+You stopped. What was left is still as it was.	已停止。其餘部分維持原樣。
+Your changes will be here.	你的變更會顯示在這裡。
+Your current design comes back with Ctrl Z.	按 Ctrl Z 可復原目前的設計。
+Your first preset	你的第一個預設集
+Your folder	你的資料夾
+Your icons	你的圖示
+Your library	你的圖庫
+Your library and history will stay in place. Save any unfinished designs before restarting.	圖庫與歷史紀錄會保留在原位。重新啟動前請先儲存未完成的設計。
+ZIP count	ZIP 檔案數量
+ZIP device	ZIP 裝置名稱
+ZIP length	ZIP 長度
+ZIP limits	ZIP 上限
+ZIP path	ZIP 路徑
+Zeppelin	飛船
+Zipper	拉鍊
+Zipper Archive	拉鍊封存夾
+Zoom In	放大
+Zoom the photo	縮放照片
+[INI] A desktop.ini exists. [INI + ICO] A custom icon is present. Other settings will be preserved.	[INI] 已有 desktop.ini。[INI + ICO] 已有自訂圖示。其他設定將會保留。
+another program has changed it	其他程式已變更
+changed by another program.	已被其他程式變更。
+desktop.ini > 1 MiB	desktop.ini > 1 MiB
+desktop.ini changed during the operation. Try again after closing other programs.	操作期間 desktop.ini 已變更。請關閉其他程式後再試一次。
+desktop.ini contains [.ShellClassInfo] twice. Keep it only once.	desktop.ini 包含兩個 [.ShellClassInfo]。請只保留一個。
+desktop.ini contains invalid characters. Fix or remove it before continuing.	desktop.ini 包含無效字元。請修正或移除後再繼續。
+desktop.ini has an invalid section. Check the [.ShellClassInfo] section.	desktop.ini 包含無效區段。請檢查 [.ShellClassInfo] 區段。
+desktop.ini is larger than 1 MiB. Reduce its size or remove it before continuing.	desktop.ini 大於 1 MiB。請縮減大小或移除後再繼續。
+desktop.ini is read-only. Clear the read-only attribute or undo the change manually.	desktop.ini 為唯讀。請取消唯讀屬性或手動復原。
+desktop.ini is too large. Reduce its size and try again.	desktop.ini 過大。請縮減大小後再試一次。
+desktop.ini uses an unsupported encoding. Save it as UTF-8 or Unicode.	desktop.ini 使用不支援的編碼。請另存為 UTF-8 或 Unicode。
+it already has an icon that Cromaleta did not set	已有非 Cromaleta 設定的圖示
+it could not be changed	無法變更
+its icon from then is lost.	當時的圖示已遺失。
+its settings came from the Internet	設定來自網際網路
+no longer there.	已不存在。
+subfolder	子資料夾
+that favorite is no longer in the menu	該最愛已不在選單中
+without their icon from then.	缺少當時的圖示。
+{0} applied · {1} errors · {2} unprocessed	已套用 {0} · 錯誤 {1} · 未處理 {2}
+{0} covers detected · click Apply to review	偵測到 {0} 個封面 · 按一下「套用」檢視
+{0} custom icons	{0} 個自訂圖示
+{0} files	{0} 個檔案
+{0} files are still as they were	{0} 個檔案維持原樣
+{0} files have changed	{0} 個檔案已變更
+{0} folders	{0} 個資料夾
+{0} folders 	{0} 個資料夾 
+{0} folders change.	{0} 個資料夾將會變更。
+{0} folders dressed. 	已換裝 {0} 個資料夾。 
+{0} folders styled	已換裝 {0} 個資料夾
+{0} folders will change	將變更 {0} 個資料夾
+{0} has settings from the Internet, which are replaced.	「{0}」帶有來自網際網路的設定，將會被取代。
+{0} have settings from the Internet, which are replaced.	{0} 個資料夾帶有來自網際網路的設定，將會被取代。
+{0} icons exported	已匯出 {0} 個圖示
+{0} lose an icon from another program.	{0} 個資料夾將失去其他程式設定的圖示。
+{0} loses an icon from another program.	「{0}」將失去其他程式設定的圖示。
+{0} of {1}	已選 {0} / {1}
+{0} of {1} · {2} skipped	{0} / {1} · 略過 {2}
+{0} restored	已還原 {0} 項
+{0} stay as they are: 	{0} 個保持不變：
+{0} stay as they are: no rule matches them.	{0} 個保持不變：沒有符合的規則。
+{0} stays as it is: 	「{0}」保持不變：
+{0} stays as it is: no rule matches it.	「{0}」保持不變：沒有符合的規則。
+{0} unavailable	{0} 個無法使用
+Treasure Chest	寶箱
+Camping Tent	露營帳篷
+Hot Air Balloon	熱氣球
+Game Controller	遊戲手把
+Acoustic Guitar	木吉他
+Piano Keys	鋼琴琴鍵
+Bookshelf	書架
+Brass Compass	黃銅指南針
+Watermelon	西瓜
+Popcorn	爆米花
+Honey Pot	蜂蜜罐
+Mailbox	郵件信箱
+Ramen Bowl	拉麵碗
+Theater Curtain	劇院布幕
+Road Work	施工中
+Retro TV	復古電視
+Camper Van	露營車
+Snowy Peak	雪峰

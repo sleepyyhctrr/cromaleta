@@ -33,7 +33,7 @@ internal sealed class NewFolderWindow : Window
     private UniformGrid grid = null!;
     private Border tabHost = null!;
     private Button createButton = null!;
-    private bool busy, closed;
+    private bool busy, closed, leaving;
     private readonly DispatcherTimer validateTimer = new() { Interval = TimeSpan.FromMilliseconds(150) };
     private int validationGeneration;
 
@@ -41,6 +41,8 @@ internal sealed class NewFolderWindow : Window
 
     private UiLanguage Lang => vm.Language;
     private string L(string es, string en, string? zh = null) => Lang.Tr(es, en, zh);
+    private string L(Told es, Told en) => Lang.Tr(es, en);
+    private string L(Told es, Told en, Told zh) => Lang.Tr(es, en, zh);
     private static Brush C(string key) => App.BrushFor(key);
 
     public NewFolderWindow(Workspace workspace, string targetParentDir, Action<string>? onFolderCreated = null, Action<string, Design>? onOpenStudio = null, bool positionAtCursor = true)
@@ -81,12 +83,18 @@ internal sealed class NewFolderWindow : Window
 
         SourceInitialized += (_, _) => WindowFrame.Apply(this, App.Dark);
         validateTimer.Tick += async (_, _) => { validateTimer.Stop(); await ValidateInputAsync(); };
+        // The process ends with its last window, and would leave the folder half done. It closes when the work is over.
+        Closing += (_, e) => { if (busy) { leaving = true; e.Cancel = true; } };
         Closed += (_, _) => { closed = true; validateTimer.Stop(); };
 
         PreviewKeyDown += (_, e) =>
         {
             if (e.Key == Key.Escape) { Close(); e.Handled = true; }
-            else if (e.Key == Key.Enter && !busy && createButton.IsEnabled) { CreateNow(); e.Handled = true; }
+            else if (e.Key == Key.Enter && PopupKeys.Confirms(e.IsRepeat, Keyboard.FocusedElement, createButton, IsChosen))
+            {
+                if (!e.IsRepeat && !busy && createButton.IsEnabled) CreateNow();
+                e.Handled = true;
+            }
         };
 
         BuildUi(positionAtCursor);
@@ -95,6 +103,22 @@ internal sealed class NewFolderWindow : Window
         {
             nameBox.Focus();
             nameBox.SelectAll();
+        };
+    }
+
+    // A design, a colour or a tab that is already the chosen one has nothing else to do with Enter.
+    private bool IsChosen(Button button) => button.Tag is string hex ? Tinted(hex) == selected
+        : tileButtons.TryGetValue(selected, out var tile) && tile == button
+        || tabHost.Child is UniformGrid tabs && tabs.Children.IndexOf(button) == activeTab;
+
+    private Design Tinted(string hex)
+    {
+        var c = ColorsEx.Parse(hex);
+        return selected with
+        {
+            Color = ColorsEx.Hex(ColorsEx.Mix(c, Colors.White, .22)),
+            End = ColorsEx.Hex(ColorsEx.Mix(c, Colors.Black, .24)),
+            Middle = null
         };
     }
 
@@ -206,18 +230,9 @@ internal sealed class NewFolderWindow : Window
         foreach (string hex in QuickSwatches)
         {
             var dot = new System.Windows.Shapes.Ellipse { Width = 19, Height = 19, Fill = C(hex), Stroke = Painter.Solid(Color.FromArgb(40, 128, 128, 128)), StrokeThickness = 1 };
-            var sb = new Button { Content = dot, Padding = new Thickness(3), ToolTip = hex };
+            var sb = new Button { Content = dot, Padding = new Thickness(3), ToolTip = hex, Tag = hex };
             AutomationProperties.SetName(sb, hex);
-            sb.Click += (_, _) =>
-            {
-                var c = ColorsEx.Parse(hex);
-                Select(selected with
-                {
-                    Color = ColorsEx.Hex(ColorsEx.Mix(c, Colors.White, .22)),
-                    End = ColorsEx.Hex(ColorsEx.Mix(c, Colors.Black, .24)),
-                    Middle = null
-                }, updateTiles: false);
-            };
+            sb.Click += (_, _) => Select(Tinted(hex), updateTiles: false);
             swatchGrid.Children.Add(sb);
         }
         body.Children.Add(swatchGrid);
@@ -242,7 +257,7 @@ internal sealed class NewFolderWindow : Window
             BorderBrush = C("Line"),
             Padding = new Thickness(11, 8, 11, 8)
         };
-        studioBtn.Click += (_, _) => { openInStudio?.Invoke(parentDir, selected); Close(); };
+        studioBtn.Click += (_, _) => { if (busy) return; openInStudio?.Invoke(parentDir, selected); Close(); };
 
         DockPanel.SetDock(createButton, Dock.Right);
         footer.Children.Add(createButton);
@@ -278,7 +293,7 @@ internal sealed class NewFolderWindow : Window
                 Padding = new Thickness(3, 5, 3, 5)
             };
             AutomationProperties.SetName(b, labels[idx]);
-            b.Click += (_, _) => { activeTab = idx; RebuildTabs(); RebuildGrid(); };
+            b.Click += (_, _) => { activeTab = idx; RebuildTabs(); RebuildGrid(); ((UniformGrid)tabHost.Child).Children[idx].Focus(); };
             row.Children.Add(b);
         }
         tabHost.Child = row;
@@ -395,7 +410,7 @@ internal sealed class NewFolderWindow : Window
     {
         if (result.Valid)
         {
-            SetStatus(L("Se creará y quedará registrada en Historial.", "Will be created and tracked in History.", "创建后会保存到历史记录。"), "Muted");
+            SetStatus(L("Se creará y quedará en la Máquina del tiempo.", "Will be created and kept in the Time machine.", "创建后可在时光机中查看。"), "Muted");
             createButton.IsEnabled = true;
             return;
         }
@@ -445,34 +460,39 @@ internal sealed class NewFolderWindow : Window
             // Always revalidate against the disk before creating, even after a
             // debounced validation reported the name as available.
             var validation = await Task.Run(() => CheckInput(parentDir, folderName));
-            if (closed) return;
+            if (closed || leaving) return;
             if (!validation.Valid)
             {
                 invalid = true;
                 ShowValidation(validation);
                 return;
             }
-            var icon = Painter.Ico(design);
+            var icon = vm.Looks.Icon(design);
             var title = Lang.Title(design);
             var symbol = design.Positions[0].Visible ? design.Symbol : "";
             var entry = await Task.Run(() => vm.Engine.CreateStyledFolder(parentDir, folderName, title, icon, symbol));
             succeeded = true;
             CreatedFolder = entry.Folder;
             onCreated?.Invoke(entry.Folder);
+            busy = false;
             Close();
         }
         catch (Exception ex)
         {
             vm.Engine.History.Log(ex);
+            // What went wrong has to be seen, even if the window was about to close.
+            leaving = false;
             SetStatus(Lang.Friendly(ex), "Danger", true);
         }
         finally
         {
             busy = false;
-            if (!succeeded && !closed)
+            if (leaving && !closed) Close();
+            else if (!succeeded && !closed)
             {
                 nameBox.IsEnabled = true;
                 if (!invalid) createButton.IsEnabled = true;
+                nameBox.Focus();
             }
         }
     }

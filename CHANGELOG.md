@@ -1,5 +1,81 @@
 # Changelog
 
+## 1.4.0 · The Material Update · 2026-12-24
+
+### New designs
+
+- Added 24 tactile folder designs, from a treasure chest to a camper van. The library now has 94 designs and the editor 109 shapes.
+
+### Reliability and updates
+
+- Updates from GitHub now need a signature made with a key kept outside GitHub. A download without it is rejected.
+- Undo touches only the folder you choose, even when two folders shared a path, and **Leave it all as before** no longer skips changes that were interrupted.
+- The destination folder can no longer be swapped for another one halfway through a change, and a full disk no longer blocks the recovery.
+- Closing a window with `Esc` while folders are being written no longer leaves a folder half done.
+- A rule with an expression that takes too long no longer stops the other rules.
+- Photos keep the colors of their embedded profile, and transparent holes no longer turn black when the background is removed.
+- Lit materials draw faster with the same pixels.
+
+### Library size
+
+- The library now holds up to 128 MiB (it was 32 MiB), enough for 256 presets with pictures of typical weight, and says so when it is too large. Going back to 1.3.0 with a library over 32 MiB opens it read-only there; nothing is lost.
+
+### Materials and folder rendering
+
+- Added `Studio.Lumen` and `Relief.cs`: nine illuminated CPU-rendered matters (`Satin`, `Glass`, `Steel`, `Leather`, `Magma`, `Wax`, `Wood`, `Porcelain`, `Paper`) across all 109 shapes, with live directional lighting (`LiveLight`) in the studio and matching deterministic export.
+- Preserved 1.x rendering: designs without an illuminated matter render identically to 1.3.0, and stickers, symbols and text continue to be painted with the 1.3 renderer on top of illuminated folders.
+- Added matter syntax (`<id>+<matter>`, e.g. `camera+leather`) to `cromactl apply` and `cromactl export`.
+
+### Your own photos
+
+- Added **Photo** to the Studio. Drop, paste or choose an image, then let it **fill** the front of the folder, **rise above** it, or become a **sticker**. A plain background comes off on its own; any other photo stays whole, with the border of a print.
+- Backgrounds come off by themselves: pets, cars, flowers or objects. A small model does it on your computer, with no connection. Landscapes stay whole.
+- Photo stickers are die-cut like the others and count towards the same limit of eight.
+- Opens HEIC photos from phones when Windows has its HEIF extension.
+- The Studio always shows the folder at the real size it will have in Explorer.
+
+### More to stick, more to color
+
+- More than 4,200 symbols, up from 355, and every emoji in color. All of them are die-cut stickers, and all work offline. Search in any language or paste an emoji.
+- Added conic gradients and a swatch with your current Windows color.
+- Select several presets with `Ctrl`, `Shift` or `Ctrl+A`. Export them as a pack, PNG or ICO.
+
+### My folders and languages
+
+- Redesigned **My folders** as a virtualized Explorer-style folder shelf with neutral selection, click / `Ctrl` / `Shift` / `Ctrl+A` / `Del` / arrow / `Space` / marquee selection, type-ahead, pinned per-folder designs, duplicate-name parent subtitles, and lazy hover before-and-after previews.
+- Replaced text-only confirmation lists with visual **before → after** miniature sheets across Review, Result, and **Use the standard Windows icon**, showing distinct multi-glyph notices for foreign icons, Internet `desktop.ini` settings, blocked folders, and Git repositories.
+- Added 10 offline interface languages (`de`, `fr`, `it`, `pt-BR`, `pl`, `tr`, `ja`, `ko`, `zh-Hant`, `ru`), bringing the total to **13 languages** (1,465 UI entries per file).
+- Preserved `Zone.Identifier` in `Engine.Reset` when a downloaded `desktop.ini` retains other non-icon settings, fixed `ShellIcon` COM release, and serialized concurrent `AddFolders` / `FolderPictures` work.
+
+### Dress all
+
+- Added **Dress all** to **My folders**. Pick a folder and Cromaleta proposes a design for each folder inside it, based on its name. Folders it does not recognize, or whose names touch on something sensitive, stay plain.
+- Switch the whole set between six styles, change any single folder, and take everything off at once.
+- Folders styled by another program and folders whose settings came from the Internet are left alone.
+
+### Explorer menu
+
+- With the Explorer shortcut turned on, right-clicking a folder shows a **Cromaleta** submenu that applies up to eight favorites and presets, or brings back the Windows icon, without opening the app; it keeps history and Undo, and never replaces an icon Cromaleta did not set.
+
+### Retired
+
+- Removed the Classic workspace layout and the layout-choice prompt. Existing 1.x libraries open in Atelier preserving their designs, history and preferences; Atelier, Obsidian and Orbit remain available.
+- Removed the flat white symbol and its effects from the editor. Existing designs that use it still open and look the same. Ready-made symbols are now added as die-cut stickers.
+
+### Folder Time Machine
+
+- Added **Time machine**, which takes the place of History. Walk the line to see how your folders looked at any moment, without changing anything, and go back with one button.
+- Press a folder to follow and return only that one. Folders you renamed or moved appear with their current name.
+- Folders changed by another program are left alone.
+- **Rules** moved from the menu to **My folders**.
+
+### Ideas
+
+- Added the **Ideas** page in Atelier, with three offline ways to create folder designs:
+  - **Phrase** (`Phrase`): local grammar in Spanish, English and Simplified Chinese using OKLCH, with transparent interpretation and correction.
+  - **Family** (`Breeding`): explore evolving generations of folder designs from one or two parents and take any chosen design to the Studio.
+  - **Rings** (`Rings`, `FolderStory`): folder growth rings drawn on demand from the last modification dates of a folder's files, without replacing an existing custom image or touching folders whose current icon cannot be recreated safely.
+
 ## 1.3.0 · The Trust Update · 2026-12-21
 
 ### Folders and history

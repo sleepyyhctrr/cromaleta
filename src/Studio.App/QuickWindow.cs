@@ -27,13 +27,15 @@ internal sealed class QuickWindow : Window
     private UniformGrid grid = null!;
     private TextBlock styleLabel = null!, statusLabel = null!;
     private Button applyButton = null!, undoButton = null!;
-    private bool busy, closed, userPicked;
+    private bool busy, closed, leaving, userPicked;
     private Design? coverStyle;
     private BitmapSource? beforeBitmap;
     private sealed record QuickInfo(BitmapSource? Before, Design? Cover);
 
     private UiLanguage Lang => vm.Language;
     private string L(string es, string en, string? zh = null) => Lang.Tr(es, en, zh);
+    private string L(Told es, Told en) => Lang.Tr(es, en);
+    private string L(Told es, Told en, Told zh) => Lang.Tr(es, en, zh);
     private static Brush C(string key) => App.BrushFor(key);
 
     public QuickWindow(Workspace workspace, string targetFolder, Action<string>? onOpenStudio = null, bool positionAtCursor = true)
@@ -70,12 +72,18 @@ internal sealed class QuickWindow : Window
         });
 
         SourceInitialized += (_, _) => WindowFrame.Apply(this, App.Dark);
+        // The process ends with its last window, and would leave the folder half done. It closes when the work is over.
+        Closing += (_, e) => { if (busy) { leaving = true; e.Cancel = true; } };
         Closed += (_, _) => closed = true;
 
         PreviewKeyDown += (_, e) =>
         {
             if (e.Key == Key.Escape) { Close(); e.Handled = true; }
-            else if (e.Key == Key.Enter && !busy && applyButton.IsEnabled) { ApplyNow(); e.Handled = true; }
+            else if (e.Key == Key.Enter && PopupKeys.Confirms(e.IsRepeat, Keyboard.FocusedElement, applyButton, b => tileButtons.TryGetValue(selected, out var tile) && tile == b))
+            {
+                if (!e.IsRepeat && !busy && applyButton.IsEnabled) ApplyNow();
+                e.Handled = true;
+            }
         };
 
         BuildPalette();
@@ -192,7 +200,7 @@ internal sealed class QuickWindow : Window
             BorderBrush = C("Line"),
             Padding = new Thickness(10, 7, 10, 7)
         };
-        studioBtn.Click += (_, _) => { openStudio?.Invoke(folder); Close(); };
+        studioBtn.Click += (_, _) => { if (busy) return; openStudio?.Invoke(folder); Close(); };
 
         applyButton = new Button
         {
@@ -280,12 +288,7 @@ internal sealed class QuickWindow : Window
                 PopulateGrid();
                 if (!userPicked && palette.Count > 0) Select(palette[0]);
             }
-            string status = Lang.Error(planned?.Error) ?? (planned?.FromInternet == true
-                ? L("Tiene ajustes descargados de Internet que Windows ignora. Al aplicar se sustituyen por un archivo limpio. Puedes deshacerlo.", "Has settings from the Internet that Windows ignores. Applying replaces them with a clean file. You can undo it.", "包含 Windows 会忽略的网络下载设置。应用时会替换为干净的文件，并可撤销。")
-                : planned?.HasIcon == true
-                ? L("Tiene icono previo · reversible en Historial", "Existing icon · reversible in History", "已有图标 · 可在历史记录中恢复")
-                : L("Listo para aplicar", "Ready to apply", "可以应用"));
-            SetStatus(status, planned?.Error != null ? "Danger" : "Muted");
+            SetStatus(Describe(planned), planned?.Error != null ? "Danger" : "Muted");
             applyButton.IsEnabled = validatedTarget != null && !busy;
             RefreshUndoState();
         }
@@ -370,70 +373,71 @@ internal sealed class QuickWindow : Window
         undoButton.IsEnabled = latest != null && !busy;
     }
 
-    private async void ApplyNow()
+    private void ApplyNow()
     {
-        if (busy || validatedTarget == null) return;
+        if (busy || validatedTarget is not { } target) return;
+        var design = selected;
+        Work(() => vm.Engine.Apply(new Job(target.Folder, Lang.Title(design), vm.Looks.Icon(design), target.Revision, Symbol: design.Positions[0].Visible ? design.Symbol : "", ReplaceUntrusted: target.FromInternet)),
+            L("Aplicando…", "Applying…", "正在应用…"), L("Aplicado", "Applied", "已应用"));
+    }
+
+    private void UndoLatest()
+    {
+        if (busy || LatestEntry() is not { } latest) return;
+        Work(() => vm.Engine.Undo(latest.Id), L("Restaurando…", "Restoring…", "正在恢复…"), L("Restaurado al estado anterior", "Restored to previous state", "已恢复到之前的状态"));
+    }
+
+    private async void Work(Action change, string doing, string done)
+    {
         busy = true;
-        applyButton.IsEnabled = false;
-        SetStatus(L("Aplicando…", "Applying…", "正在应用…"), "Muted");
+        var focused = Keyboard.FocusedElement as Button;
+        bool warned = validatedTarget?.FromInternet == true;
+        applyButton.IsEnabled = undoButton.IsEnabled = false;
+        SetStatus(doing, "Muted");
         try
         {
-            var design = selected;
-            var icon = Painter.Ico(design);
-            var target = validatedTarget;
-            await Task.Run(() => vm.Engine.Apply(new Job(target.Folder, Lang.Title(design), icon, target.Revision, Symbol: design.Positions[0].Visible ? design.Symbol : "", ReplaceUntrusted: target.FromInternet)));
-            var next = await Task.Run(() => vm.Engine.Plan([folder], false).FirstOrDefault(t => t.Error == null));
-            if (closed) return;
-            validatedTarget = next;
-            SetStatus(L("Aplicado · guardado en Historial", "Applied · saved in History", "已应用 · 已保存到历史记录"), "Good");
+            await Task.Run(change);
+            validatedTarget = await Task.Run(Look);
+            SetStatus(done, "Good");
         }
         catch (Exception ex)
         {
             vm.Engine.History.Log(ex);
-            if (closed) return;
-            SetStatus(Lang.Friendly(ex), "Danger");
+            // What went wrong has to be seen, even if the window was about to close.
+            leaving = false;
+            // The folder is not as it was when it was checked: without looking again, trying again would always fail.
+            validatedTarget = await Task.Run(Look);
+            // Settings from the Internet are never replaced without having said so.
+            bool untold = validatedTarget?.FromInternet == true && !warned;
+            SetStatus(untold ? Describe(validatedTarget) : Lang.Friendly(ex), "Danger");
         }
         finally
         {
-            if (!closed)
+            busy = false;
+            if (leaving) Close();
+            else
             {
-                busy = false;
                 applyButton.IsEnabled = validatedTarget != null;
                 RefreshUndoState();
+                if (focused is { IsEnabled: true, IsVisible: true }) focused.Focus();
             }
         }
     }
 
-    private async void UndoLatest()
-    {
-        var latest = LatestEntry();
-        if (busy || latest == null) return;
-        busy = true;
-        applyButton.IsEnabled = false;
-        undoButton.IsEnabled = false;
-        SetStatus(L("Restaurando…", "Restoring…", "正在恢复…"), "Muted");
-        try
-        {
-            await Task.Run(() => vm.Engine.Undo(latest.Id));
-            var next = await Task.Run(() => vm.Engine.Plan([folder], false).FirstOrDefault(t => t.Error == null));
-            if (closed) return;
-            validatedTarget = next;
-            SetStatus(L("Restaurado al estado anterior", "Restored to previous state", "已恢复到之前的状态"), "Good");
-        }
-        catch (Exception ex)
-        {
-            vm.Engine.History.Log(ex);
-            if (closed) return;
-            SetStatus(Lang.Friendly(ex), "Danger");
-        }
-        finally
-        {
-            if (!closed)
-            {
-                busy = false;
-                applyButton.IsEnabled = validatedTarget != null;
-                RefreshUndoState();
-            }
-        }
-    }
+    private Target? Look() => vm.Engine.Plan([folder], false).FirstOrDefault(t => t.Error == null);
+
+    private string Describe(Target? planned) => Lang.Error(planned?.Error) ?? (planned?.FromInternet == true
+        ? L("Tiene ajustes descargados de Internet que Windows ignora. Al aplicar se sustituyen por un archivo limpio. Puedes deshacerlo.", "Has settings from the Internet that Windows ignores. Applying replaces them with a clean file. You can undo it.", "包含 Windows 会忽略的网络下载设置。应用时会替换为干净的文件，并可撤销。")
+        : planned?.HasIcon == true
+        ? L("Tiene icono previo · podrás volver atrás", "Existing icon · you can go back", "已有图标 · 可以恢复")
+        : L("Listo para aplicar", "Ready to apply", "可以应用"));
+}
+
+/// <summary>What Enter does in a small window: it says yes, unless it is on a button with something else to do.</summary>
+internal static class PopupKeys
+{
+    /// <param name="chosen">Whether a button only repeats what is already chosen, so that a click and Enter are enough.</param>
+    internal static bool Confirms(bool repeated, object? focused, Button yes, Func<Button, bool> chosen) =>
+        // A key held down belongs to what was confirmed before, perhaps in another window.
+        repeated || focused is not Button button || button == yes || chosen(button);
 }

@@ -1,0 +1,1465 @@
+ (first 400)	 (ilk 400)
+ Other settings of each folder are kept.	 Her klasörün diğer ayarları korunur.
+ or 	 veya 
+ · Pinned	 · Sabitlendi
+ · {0} invalid	 · {0} geçersiz
+, put back later	, sonra geri alındı
+1 custom icon	1 özel simge
+1 file	1 dosya
+1 file has changed	1 dosya değişti
+1 file is still as it was	1 dosya olduğu gibi kaldı
+1 folder	1 klasör
+1 folder changes.	1 klasör değişir.
+1 folder dressed. 	1 klasör giydirildi. 
+1 folder will change	1 klasör değişecek
+1 unavailable	1 kullanılamıyor
+1-256 presets	1–256 ön ayar
+10,000 folder limit	10.000 klasör sınırı
+1–256 presets	1–256 ön ayar
+A Cromaleta context-menu entry already exists. Remove it before adding it again.	Sağ tık menüsünde zaten bir Cromaleta girişi var. Yeniden eklemeden önce kaldırın.
+A backup is kept first.	Önce bir yedek saklanır.
+A change was cut short	Bir değişiklik yarıda kesildi
+A drive root or this drive type cannot be used. Choose a folder on a local drive.	Sürücü kökü veya bu sürücü türü kullanılamaz. Yerel bir sürücüde klasör seçin.
+A file in the package is incomplete or damaged. Nothing was installed.	Paketteki bir dosya eksik veya bozuk. Hiçbir şey yüklenmedi.
+A folder grows in rings, like a tree. Only the dates of its files are looked at.	Bir klasör ağaç gibi halkalarla büyür. Yalnızca dosyalarının tarihlerine bakılır.
+A folder or file with that name already exists.	Bu adda bir klasör veya dosya zaten var.
+A folder or file with that name already exists. Choose another name.	Bu adda bir klasör veya dosya zaten var. Başka bir ad seçin.
+A part could not be read.	Bir bölüm okunamadı.
+A saved image in My icons is not valid. Remove it and import it again.	Simgelerim içindeki kayıtlı bir görsel geçersiz. Kaldırıp yeniden içe aktarın.
+A sticker's position or color is not valid. Adjust the sticker and try again.	Bir çıkartmanın konumu veya rengi geçersiz. Çıkartmayı ayarlayıp yeniden deneyin.
+A version folder with that name already exists. Try again.	Bu adda bir sürüm klasörü zaten var. Yeniden deneyin.
+A workspace of your own	Kendinize ait çalışma alanı
+AMOLED	AMOLED
+Absolute path	Mutlak yol
+Accent color	Vurgu rengi
+Access denied. Cromaleta does not have permission for this folder or file. Use a folder you own or check its permissions.	Erişim engellendi. Cromaleta bu klasör veya dosya için izne sahip değil. Size ait bir klasör kullanın veya izinleri kontrol edin.
+Adaptive living chroma	Uyarlanabilir canlı kroma
+Add	Ekle
+Add another design	Başka tasarım ekle
+Add another photo	Başka fotoğraf ekle
+Add folders	Klasör ekle
+Add folders…	Klasör ekle…
+Add middle stop	Orta durak ekle
+Add rules	Kural ekle
+Add shape to panel	Panele şekil ekle
+Add shortcut	Kısayol ekle
+Add sticker	Çıkartma ekle
+Add suggested rules	Önerilen kuralları ekle
+Add with current design	Mevcut tasarımla ekle
+Added at the end. You can reorder them later.	Sona eklendi. Sıralamayı daha sonra değiştirebilirsiniz.
+Adds a «Cromaleta» submenu to the right-click menu of folders for the current user, with up to eight favorites and presets that apply without opening the app, «Back to the Windows icon», «Open in Cromaleta» and Quick Paint. It also adds «New folder with Cromaleta» on empty space. It follows your favorites. Remove it here before moving the executable.	Geçerli kullanıcı için klasörlerin sağ tık menüsüne bir «Cromaleta» alt menüsü ekler: uygulamayı açmadan uygulanabilen sekize kadar favori ve ön ayar, «Windows simgesine dön», «Cromaleta ile aç» ve Quick Paint. Ayrıca boş alana «Cromaleta ile yeni klasör» ekler. Favorilerinizi izler. Uygulama dosyasını taşımadan önce buradan kaldırın.
+Adds missing history, presets, palettes, rules and icons. It does not replace anything you have or change any folder. Only use your own backups.	Eksik geçmiş, ön ayar, palet, kural ve simgeleri ekler. Mevcut verilerinizin üzerine yazmaz ve hiçbir klasörü değiştirmez. Yalnızca kendi yedeklerinizi kullanın.
+Adds «Cromaleta», «Cromaleta · Quick Paint», and «New folder with Cromaleta» (right-click empty space inside any folder or Desktop under Show more options / Shift+Right-click) for the current user. Remove it here before moving the executable.	Geçerli kullanıcı için «Cromaleta», «Cromaleta · Quick Paint» ve «Cromaleta ile yeni klasör» öğelerini ekler (herhangi bir klasör içinde veya Masaüstünde boş alana sağ tık > Diğer seçenekleri göster / Shift+Sağ tık). Uygulama dosyasını taşımadan önce buradan kaldırın.
+Airmail	Uçak postası
+Airmail Pouch	Uçak postası zarfı
+Alabaster	Su mermeri
+Alarm	Alarm
+Alarm Clock	Çalar saat
+Albums	Albümler
+Alert Triangle	Uyarı üçgeni
+Alerts	Uyarılar
+Aliased path	Takma adlı yol
+All	Tümü
+All shapes	Tüm şekiller
+Already dressed	Zaten giydirilmiş
+Already restored	Zaten geri yüklendi
+Also includes a second level of folders	İkinci düzey klasörleri de içerir
+Also the ones I dressed	Giydirdiklerim dahil
+Amber	Kehribar
+Amber Satchel	Kehribar çanta
+Ambiguous asset	Belirsiz dosya
+An ICO image frame is not valid. Generate it again.	Bir ICO görsel karesi geçersiz. Yeniden oluşturun.
+An icon with that name already exists. Remove it or move the folder and try again.	Bu adda bir simge zaten var. Kaldırın veya klasörü taşıyıp yeniden deneyin.
+Analogous	Benzer
+Anchor	Çapa
+And {0} more.	Ve {0} tane daha.
+Angle (°)	Açı (°)
+Animations	Animasyonlar
+Another	Diğer
+Another install owns the entry.	Giriş başka bir kuruluma ait.
+Another installation controls the context menu. Remove it or use that installation.	Sağ tık menüsünü başka bir kurulum yönetiyor. Onu kaldırın veya o kurulumu kullanın.
+Another program has changed it since. It was not touched.	Başka bir program sonradan değiştirdi. Dokunulmadı.
+Another set	Başka set
+Appearance & themes	Görünüm ve temalar
+Apple	Elma
+Apple Crate	Elma kasası
+Applied	Uygulandı
+Applies this style to the shown folders	Bu stili gösterilen klasörlere uygular
+Apply	Uygula
+Apply changes	Değişiklikleri uygula
+Apply to folder	Klasöre uygula
+Apply to {0}	{0} öğesine uygula
+Applying designs…	Tasarımlar uygulanıyor…
+Applying…	Uygulanıyor…
+Aquarium	Akvaryum
+Arcade	Atari
+Archive	Arşiv
+Arctic Frost	Kutup buzulu
+Arctic frost	Kutup buzulu
+Are you sure? 1 folder will be dressed. You can put it back exactly.	Emin misiniz? 1 klasör giydirilecek. Birebir geri alabilirsiniz.
+Are you sure? {0} folders will be dressed. You can put them back exactly.	Emin misiniz? {0} klasör giydirilecek. Birebir geri alabilirsiniz.
+Armchair	Koltuk
+Armored Vault	Zırhlı kasa
+Arrow keys change hue and saturation	Ok tuşları ton ve doygunluğu değiştirir
+Artboard	Çizim yüzeyi
+As at the beginning…	Başlangıçtaki gibi…
+Atom	Atom
+Audio	Ses
+Aurora	Kutup ışığı
+Auto-covers	Otomatik kapaklar
+Auto-expand sidebar on hover	Üzerine gelince kenar çubuğunu otomatik aç
+Auto-expand sidebar on mouse hover	Fareyle üzerine gelince kenar çubuğunu otomatik aç
+Available · {0}	Kullanılabilir · {0}
+Avocado	Avokado
+Award	Ödül
+Awards	Ödüller
+BG: Auto	Arka plan: Oto
+Back	Arka yüz
+Back to the Windows icon	Windows simgesine dön
+Background	Arka plan
+Backpack	Sırt çantası
+Backup restored · {0} history records · {1} library items	Yedek geri yüklendi · {0} geçmiş kaydı · {1} kitaplık öğesi
+Badge	Rozet
+Ball Basketball	Basketbol topu
+Ball Football	Futbol topu
+Ball Tennis	Tenis topu
+Balloon	Balon
+Bank	Banka
+Barbell	Halter
+Base silhouettes (10)	Temel siluetler (10)
+Basket	Sepet
+Bat	Yarasa
+Bath	Küvet
+Battery	Pil
+Bed	Yatak
+Beer	Bira
+Before	Önce
+Before Cromaleta	Cromaleta öncesi
+Before and after	Önce ve sonra
+Bell	Zil
+Bell Ringing	Çalan zil
+Biblioteca dañada o bloqueada. Solo lectura. El historial sigue disponible.	Kitaplık bozuk veya kilitli. Salt okunur. Geçmiş hâlâ kullanılabilir.
+Bike	Bisiklet
+Billing	Faturalama
+Binary	İkili
+Binoculars	Dürbün
+Birthdays	Doğum günleri
+Blocked	Engellendi
+Blocks	Bloklar
+Blue	Mavi
+Blueprint	Mavi kopya
+Blueprint Grid	Mavi kopya ızgarası
+Bluetooth	Bluetooth
+Boarding Pass	Biniş kartı
+Bold	Kalın
+Bolt	Yıldırım
+Book	Kitap
+Bookmark	Yer imi
+Books	Kitaplar
+Boreal Aurora	Kuzey ışıkları
+Boreal aurora	Kuzey ışıkları
+Botanical	Botanik
+Botanical Press	Bitki presi
+Bottle	Şişe
+Bottom left	Sol alt
+Bottom right	Sağ alt
+Bounds	Sınırlar
+Bow	Yay
+Box	Kutu
+Braces	Süslü parantez
+Brain	Beyin
+Branches	Dallar
+Bread	Ekmek
+Breaks	Molalar
+Briefcase	Evrak çantası
+Bring the styled ones	Özelleştirilenleri getir
+Brush	Fırça
+Brush Roll	Fırça rulosu
+Brushed Titanium	Fırçalanmış titanyum
+Brushed metal	Fırçalanmış metal
+Buckle	Toka
+Budget	Bütçe
+Bug	Böcek
+Bugs	Hatalar
+Building	Bina
+Building Bank	Banka binası
+Building Castle	Kale
+Building Church	Kilise
+Building Hospital	Hastane
+Building Stadium	Stadyum
+Building Store	Mağaza
+Bulb	Ampul
+Burgundy Leather	Bordo deri
+Bus	Otobüs
+Butterfly	Kelebek
+Cactus	Kaktüs
+Cake	Pasta
+Cake Stand	Pasta standı
+Calculator	Hesap makinesi
+Calendar	Takvim
+Calendar Event	Takvim etkinliği
+Camera	Kamera
+Camera Lens	Kamera lensi
+Cancel	İptal
+Cancelled with 1 folder dressed.	1 klasör giydirildikten sonra iptal edildi.
+Cancelled with {0} folders dressed.	{0} klasör giydirildikten sonra iptal edildi.
+Cancelled.	İptal edildi.
+Cancelled. Nothing has changed.	İptal edildi. Hiçbir şey değişmedi.
+Candy	Şeker
+Canvas Easel	Şövale
+Capsule	Kapsül
+Car	Araba
+Caravan	Karavan
+Carbon	Karbon
+Carbon Stealth	Mat karbon
+Carbon fiber	Karbon fiber
+Card	Kart
+Card Vault	Kartlık
+Carrot	Havuç
+Cartridge	Kartuş
+Cash	Nakit
+Cash Envelope	Nakit zarfı
+Cash Register	Yazar kasa
+Cassette	Kaset
+Cat	Kedi
+Category	Kategori
+Center	Orta
+Certificate	Sertifika
+Chair Director	Yönetmen koltuğu
+Chamfer	Pah
+Change	Değiştir
+Change folder	Klasör değiştir
+Change global theme	Genel temayı değiştir
+Change global theme…	Genel temayı değiştir…
+Change “{0}” for another	“{0}” yerine başka seç
+Changed update	Değiştirilmiş güncelleme
+Changes made before v0.3 use the current design’s symbol.	v0.3 öncesi değişiklikler mevcut tasarımın simgesini kullanır.
+Changes to folders	Klasör değişiklikleri
+Charging Pile	Şarj istasyonu
+Chart Area	Alan grafiği
+Chart Bar	Çubuk grafik
+Chart Pie	Pasta grafiği
+Check	Onay işareti
+Check for updates automatically	Güncellemeleri otomatik kontrol et
+Check now	Şimdi kontrol et
+Check one folder or use the branch button to include all descendants, even those hidden by a filter.	Bir klasör seçin veya filtreyle gizlenmiş olanlar dahil tüm alt klasörleri eklemek için dal düğmesini kullanın.
+Checking folders…	Klasörler kontrol ediliyor…
+Checking folder…	Klasör kontrol ediliyor…
+Checking for updates…	Güncellemeler kontrol ediliyor…
+Checking history…	Geçmiş kontrol ediliyor…
+Checks GitHub on launch and every 12 hours while open. Downloads only on request.	Açılışta ve açıkken 12 saatte bir GitHub’ı kontrol eder. Yalnızca istek üzerine indirir.
+Cheese	Peynir
+Chef Hat	Aşçı şapkası
+Cherry	Kiraz
+Chess	Satranç
+Chess King	Satranç şahı
+Chess Knight	Satranç atı
+Chess Queen	Satranç veziri
+Child {0}	Varyasyon {0}
+Choose a folder	Klasör seç
+Choose a folder to see its subfolders dressed.	Alt klasörlerinin giydirilmiş hâlini görmek için bir klasör seçin.
+Choose a local absolute directory	Yerel mutlak dizin seç
+Choose a local folder with a full path (for example, C:\Photos).	Tam yola sahip yerel bir klasör seçin (örneğin, C:\Photos).
+Choose a local image; links and cloud-only files are not supported.	Yerel bir görsel seçin; bağlantılar ve yalnızca bulutta bulunan dosyalar desteklenmez.
+Choose a photo, drop it here or paste it with Ctrl V	Fotoğraf seçin, buraya bırakın veya Ctrl V ile yapıştırın
+Choose a tone	Ton seç
+Choose a unique name.	Benzersiz bir ad seçin.
+Choose another folder	Başka klasör seç
+Choose color	Renk seç
+Choose folder	Klasör seç
+Choose folder to apply	Uygulanacak klasörü seç
+Choose folders	Klasörleri seç
+Choose photo	Fotoğraf seç
+Choose symbol	Simge seç
+Choose…	Seç…
+Cinema Clapper	Sinema klaketi
+Circle	Daire
+Circuit	Devre
+Circuit Board	Devre kartı
+Clapper	Klaket
+Classic	Klasik
+Classics	Klasikler
+Clean single-color base	Sade tek renkli taban
+Clear	Temizle
+Clear list	Listeyi temizle
+Clear search	Aramayı temizle
+Clear selection	Seçimi temizle
+Clear the list	Listeyi temizle
+Clip	Klips
+Clipboard	Pano
+Clock	Saat
+Close	Kapat
+Cloud	Bulut
+Cloud Rain	Yağmur bulutu
+Cloud Snow	Kar bulutu
+Cloud Storm	Fırtına bulutu
+Cloud Sync	Bulut eşitleme
+Clover	Yonca
+Cobalt Vault	Kobalt kasa
+Code	Kod
+Code Heatmap	Kod ısı haritası
+Coffee	Kahve
+Coffee Maker	Kahve makinesi
+Coin	Madeni para
+Coin Jar	Para kavanozu
+Collapse	Daralt
+Collections	Koleksiyonlar
+Color	Renk
+Color Swatch	Renk örneği
+Color count	Renk sayısı
+Comet	Kuyruklu yıldız
+Command	Komut
+Commands	Komutlar
+Commits	Commit’ler
+Community	Topluluk
+Community packs	Topluluk paketleri
+Compact mode	Kompakt mod
+Compact mode (Studio Floating)	Kompakt mod (Yüzen Stüdyo)
+Compact mode (Studio Floating) · Ctrl B	Kompakt mod (Yüzen Stüdyo) · Ctrl B
+Compare and view sizes	Karşılaştır ve boyutları gör
+Compare before and after	Öncesini ve sonrasını karşılaştır
+Compare sizes	Boyutları karşılaştır
+Compass	Pusula
+Complementary	Tamamlayıcı
+Confirm deletion	Silmeyi onayla
+Conic	Konik
+Contrast	Kontrast
+Cookie	Kurabiye
+Coral	Mercan
+Coral Tray	Mercan tepsi
+Could not activate this version. Check connectivity and free space. You can keep using Cromaleta.	Bu sürüm etkinleştirilemedi. Bağlantıyı ve boş alanı kontrol edin. Cromaleta’yı kullanmaya devam edebilirsiniz.
+Could not open the browser. Link copied to clipboard.	Tarayıcı açılamadı. Bağlantı panoya kopyalandı.
+Could not reach the update service. Check your connection and try again.	Güncelleme hizmetine ulaşılamadı. Bağlantınızı kontrol edip yeniden deneyin.
+Could not read the history.	Geçmiş okunamadı.
+Covers	Kapaklar
+Cpu	İşlemci
+Craft	El işçiliği
+Craft physical models (8)	Fiziksel el işçiliği modelleri (8)
+Create	Oluştur
+Create folder	Klasör oluştur
+Creating folder…	Klasör oluşturuluyor…
+Creative	Yaratıcı
+Credit Card	Kredi kartı
+Cricket	Kriket
+Cromaleta will download the official package, verify its SHA-256 digest and test startup before switching.	Cromaleta resmi paketi indirecek, SHA-256 özetini doğrulayacak ve geçişten önce başlangıcı test edecektir.
+Cromaleta · Quick Paint	Cromaleta · Quick Paint
+Crop	Kırp
+Crown	Taç
+Cup	Fincan
+Current design	Mevcut tasarım
+Custom	Özel
+Custom icon	Özel simge
+Custom icon · untouched	Özel simge · dokunulmadı
+Cut	Kes
+Cutouts	Kesikler
+Cycle preview scale	Önizleme ölçeğini değiştir
+Damaged photo	Bozuk fotoğraf
+Dark	Koyu
+Dark Exp.	Koyu Gez.
+Database	Veritabanı
+Databases	Veritabanları
+Day Calendar	Günlük takvim
+Deer	Geyik
+Del	Del
+Delete	Sil
+Delete palette	Paleti sil
+Delete preset	Ön ayarı sil
+Delete rule	Kuralı sil
+Delete {0} presets	{0} ön ayarı sil
+Depth	Derinlik
+Depth must be a number between 0 and 255.	Derinlik 0 ile 255 arasında bir sayı olmalıdır.
+Describe your folder	Klasörünüzü tarif edin
+Design	Tasarım
+Design in Studio	Stüdyoda tasarla
+Design limits	Tasarım sınırları
+Design studio	Tasarım stüdyosu
+Details	Ayrıntılar
+Details (16 px)	Ayrıntılar (16 px)
+Device Desktop	Masaüstü bilgisayar
+Device Gamepad	Oyun kumandası
+Device Laptop	Dizüstü bilgisayar
+Device Mobile	Telefon
+Device Tablet	Tablet
+Device Tv	Televizyon
+Diamond	Elmas
+Dice 5	Zar 5
+Diploma	Diploma
+Disc	Disk
+Distribute across folders…	Klasörlere dağıt…
+Distribute colors	Renkleri dağıt
+Distribute colors…	Renkleri dağıt…
+Distribution	Dağıtım
+Dna	DNA
+Documents	Belgeler
+Dog	Köpek
+Done, except for one folder.	Bir klasör hariç tamamlandı.
+Done, except for {0} folders.	{0} klasör hariç tamamlandı.
+Done.	Tamamlandı.
+Done. 1 folder dressed.	Tamamlandı. 1 klasör giydirildi.
+Done. Your folder now tells its life.	Tamamlandı. Klasörünüz artık hikâyesini anlatıyor.
+Done. {0} folders dressed.	Tamamlandı. {0} klasör giydirildi.
+Door	Kapı
+Dots	Noktalar
+Download	İndir
+Downloading	İndiriliyor
+Downloading…	İndiriliyor…
+Downloads	İndirilenler
+Drag a symbol onto the folder or click to place it in a corner.	Bir simgeyi klasöre sürükleyin veya bir köşeye yerleştirmek için tıklayın.
+Drag the active layer	Etkin katmanı sürükle
+Drag the sticker on the canvas. Use the handles to rotate and resize it.	Çıkartmayı tuvalde sürükleyin. Döndürmek ve boyutlandırmak için tutamaçları kullanın.
+Drag the tab sideways or the front up and down.	Sekmeyi yana veya ön yüzü yukarı aşağı sürükleyin.
+Drag the tab sideways.	Sekmeyi yana sürükleyin.
+Drag to move	Taşımak için sürükleyin
+Drag to move it, use the wheel to zoom	Taşımak için sürükleyin, yakınlaştırmak için tekerleği kullanın
+Draw the front in a 0–256 grid with SVG path commands.	Ön yüzü SVG yol komutlarıyla 0–256 ızgarasında çizin.
+Dress 1 folder	1 klasörü giydir
+Dress all	Tümünü giydir
+Dress {0} folders	{0} klasörü giydir
+Dressing folders…	Klasörler giydiriliyor…
+Drop a folder	Bir klasör bırakın
+Drop folders and select a design from the library. Pin the current design to a specific folder.	Klasörleri bırakın ve kitaplıktan bir tasarım seçin. Mevcut tasarımı belirli bir klasöre sabitleyin.
+Drop folders here	Klasörleri buraya bırakın
+Drop folders here or browse your computer.	Klasörleri buraya bırakın veya bilgisayarınıza göz atın.
+Drop folders onto the window. Choose a design, then review the changes before applying them. Find each change in the Time machine.	Klasörleri pencereye bırakın. Bir tasarım seçin, ardından uygulamadan önce değişiklikleri inceleyin. Her değişikliği Zaman makinesinde bulabilirsiniz.
+Droplet	Damla
+Duplicate	Çoğalt
+Duplicate .ShellClassInfo	Yinelenen .ShellClassInfo
+Each ring is what has not changed since then.	Her halka o zamandan beri değişmeyenleri gösterir.
+Edit	Düzenle
+Edit gradient on canvas	Tuvalde gradyanı düzenle
+Edit layers and effects	Katmanları ve efektleri düzenle
+Editable design	Düzenlenebilir tasarım
+Egg	Yumurta
+Elemental	Elementler
+Emboss	Kabart
+Emerald	Zümrüt
+Emerald Pouch	Zümrüt kese
+Empty state	Boş durum
+Energy	Enerji
+Engine	Motor
+Engrave	Kazı
+Enter	Enter
+Enter a color like #7254FF.	#7254FF gibi bir renk girin.
+Enter a unique name.	Benzersiz bir ad girin.
+Entry already exists.	Giriş zaten var.
+Envelope	Zarf
+Essential	Temel
+Evaluation order	Değerlendirme sırası
+Everything as it was.	Her şey eskisi gibi.
+Exact name	Tam ad
+Executive Case	Yönetici çantası
+Existing icon · you can go back	Mevcut simge · geri dönebilirsiniz
+Exit focus	Odaktan çık
+Expand	Genişlet
+Expand or collapse	Genişlet veya daralt
+Explore tree	Ağacı keşfet
+Explore tree…	Ağacı keşfet…
+Explorer Dark	Gezgin Koyu
+Explorer Light	Gezgin Açık
+Explorer simulator	Gezgin simülatörü
+Exploring branches…	Dallar taranıyor…
+Export	Dışa aktar
+Export all	Tümünü dışa aktar
+Export preset	Ön ayarı dışa aktar
+Exported	Dışa aktarıldı
+Express Parcel	Hızlı kargo
+Extension	Uzantı
+External changes detected. Original preserved. / Cambios externos detectados. Se conserva el original.	Başka bir program sonradan değiştirdi. Orijinal korundu.
+Extract colors	Renkleri çıkar
+Eye	Göz
+Face geometry	Ön yüz geometrisi
+Family	Aile
+Favorite	Favori
+Favorites	Favoriler
+Feather	Tüy
+Featured models	Öne çıkan modeller
+Fence	Çit
+File	Dosya
+File Code	Kod dosyası
+File Explorer	Dosya Gezgini
+File Music	Müzik dosyası
+File Text	Metin dosyası
+File Zip	ZIP dosyası
+File box	Arşiv kutusu
+File changed	Dosya değişti
+File folder	Dosya klasörü
+Fill	Doldur
+Film Strip	Film şeridi
+Filter	Filtrele
+Filter folders	Klasörleri filtrele
+Finance	Finans
+Find a command	Komut bul
+Finish	Kaplama
+Firetruck	İtfaiye aracı
+First Aid	İlk yardım
+First Aid Kit	İlk yardım çantası
+Fish	Balık
+Fish Tank	Akvaryum
+Flag	Bayrak
+Flame	Alev
+Flask	Deney şişesi
+Floating Super Dock	Yüzen Süper Dock
+Floating Super Dock (hides right inspector)	Yüzen Süper Dock (sağ denetleyiciyi gizler)
+Flower	Çiçek
+Flowers	Çiçekler
+Fluid	Akıcı
+Fluid animations enabled	Akıcı animasyonlar etkin
+Focus	Odak
+Focus mode	Odak modu
+Folded Origami	Katlanmış origami
+Folder	Klasör
+Folder color	Klasör rengi
+Folder created · 	Klasör oluşturuldu · 
+Folder moved · restore manually	Klasör taşındı · elle geri yükleyin
+Folder name contains invalid characters.	Klasör adı geçersiz karakterler içeriyor.
+Folder name must be 1–120 characters.	Klasör adı 1–120 karakter olmalıdır.
+Folder placement	Klasör yerleşimi
+Folder preview	Klasör önizlemesi
+Folder styled	Klasör giydirildi
+Folio	Folyo
+Forest	Orman
+Forklift	Forklift
+From	Kaynak
+From a folder	Bir klasörden
+From which one?	Hangisinden?
+Front	Ön yüz
+Front cover art	Ön kapak görseli
+Front edge	Ön kenar
+Front offset	Ön kaydırma
+Function	İşlev
+Game Cartridge	Oyun kartuşu
+Gaming	Oyun
+Garden	Bahçe
+Gas Station	Benzin istasyonu
+Gems	Değerli taşlar
+Generate	Oluştur
+Generation {0}	Nesil {0}
+Geometry Kit	Geometri seti
+Ghost	Hayalet
+Gift	Hediye
+Gift Box	Hediye kutusu
+Gifts	Hediyeler
+Git Branch	Git dalı
+Git Commit	Git commit
+Git Fork	Git çatalı
+Git Merge	Git birleştirme
+Git will ignore desktop.ini and cm-*.ico via .git/info/exclude. These local rules remain after undo.	Git, .git/info/exclude üzerinden desktop.ini ve cm-*.ico dosyalarını yoksayacaktır. Bu yerel kurallar geri almadan sonra da kalır.
+Git will ignore the icons, also after undo.	Git simgeleri geri alındıktan sonra da yok sayar.
+Glass	Cam
+Glass Full	Dolu bardak
+Globe	Küre
+Go back here	Buraya dön
+Goals	Hedefler
+Going back…	Geri dönülüyor…
+Golf	Golf
+Got it	Anladım
+Gradient	Gradyan
+Gradient end	Gradyan bitişi
+Gradient start	Gradyan başlangıcı
+Graduation	Mezuniyet
+Grain	Kumlanma
+Grid	Izgara
+Grid Dots	Noktalı ızgara
+Growth rings	Büyüme halkaları
+HEIC extension	HEIC uzantısı
+HEX #RRGGBB	HEX #RRGGBB
+Halloween	Cadılar Bayramı
+Hammer	Çekiç
+Hanger	Askı
+Hardcover Book	Ciltli kitap
+Has settings from the Internet that Windows ignores. Applying replaces them with a clean file. You can undo it.	Windows’un yoksaydığı İnternet kaynaklı ayarlar içeriyor. Uygulamak bunları temiz bir dosyayla değiştirir. Geri alabilirsiniz.
+Headphones	Kulaklık
+Health	Sağlık
+Heart	Kalp
+Helicopter	Helikopter
+Help	Yardım
+Help & feedback	Yardım ve geri bildirim
+Hexagon	Altıgen
+Holiday	Tatil
+Home	Ana sayfa
+Hourglass	Kum saati
+How do you picture it?	Nasıl hayal ediyorsunuz?
+How it will look in Explorer	Gezgin’de nasıl görünecek
+Hue	Renk tonu
+I do not know 	Bilmiyorum: 
+ICO	ICO
+ICO contains 16, 24, 32, 48, 64, 128 and 256 px. PNG exports at 512 px.	ICO 16, 24, 32, 48, 64, 128 ve 256 px içerir. PNG 512 px olarak dışa aktarılır.
+ICO frame	ICO karesi
+ICO resolutions	ICO çözünürlükleri
+ICO size	ICO boyutu
+ICO table	ICO tablosu
+INI too large	INI çok büyük
+Ice Cream	Dondurma
+Icon collision	Simge çakışması
+Icon name	Simge adı
+Icons travel with folders. If you share one in a ZIP downloaded from the Internet, Windows may hide them until the recipient trusts the file. Keep history files to restore originals. For 100% USB portable mode, place an empty «portable.flag» file next to Cromaleta.exe.	Simgeler klasörlerle birlikte taşınır. Bir klasörü İnternetten indirilen bir ZIP içinde paylaşırsanız, alıcı dosyaya güvenene kadar Windows simgeleri gizleyebilir. Orijinalleri geri yüklemek için geçmiş dosyalarını saklayın. %100 taşınabilir USB modu için Cromaleta.exe yanına boş bir «portable.flag» dosyası koyun.
+Icons travel with folders. Keep history files to restore originals. For 100% USB portable mode, place an empty «portable.flag» file next to Cromaleta.exe.	Simgeler klasörlerle birlikte taşınır. Orijinalleri geri yüklemek için geçmiş dosyalarını saklayın. %100 taşınabilir USB modu için Cromaleta.exe yanına boş bir «portable.flag» dosyası koyun.
+Id	Kimlik
+Ideas	Fikirler
+Illustration	İllüstrasyon
+Image	Görsel
+Image files	Görsel dosyaları
+Imagen transparente	Görsel tamamen saydam. Görünür renklere sahip başka bir görsel seçin.
+Import	İçe aktar
+Import an image and click Save to my library in Layers.	Bir görsel içe aktarın ve Katmanlar’da Kitaplığıma kaydet’e tıklayın.
+Import image	Görsel içe aktar
+Import pack	Paket içe aktar
+Import presets	Ön ayarları içe aktar
+In 	İçinde: 
+In the Microsoft Store version, Windows does not allow the classic context menu. Create styled folders from My folders or with Ctrl+N.	Microsoft Store sürümünde Windows klasik sağ tık menüsüne izin vermez. Giydirilmiş klasörleri Klasörlerim’den veya Ctrl+N ile oluşturun.
+Inbox	Gelen kutusu
+Include subfolders	Alt klasörleri dahil et
+Includes assigned designs	Atanan tasarımları içerir
+Including those set by other programs. Other settings are kept, and you can undo this in the Time machine.	Diğer programların ayarladıkları dahil. Diğer ayarlar korunur ve bunu Zaman makinesinde geri alabilirsiniz.
+Incomplete package	Eksik paket
+Individual corners	Tekil köşeler
+Infinity	Sonsuzluk
+Info Circle	Bilgi dairesi
+Ink	Mürekkep
+Inspector	Denetleyici
+Inspiration	İlham
+Install {0}	{0} sürümünü yükle
+Instant Photo	Anlık fotoğraf
+Interface & workspace	Arayüz ve çalışma alanı
+Interrupted	Kesintiye uğradı
+Invalid INI section	Geçersiz INI bölümü
+Invalid backup	Geçersiz yedek
+Invalid folder name.	Geçersiz klasör adı.
+Invalid history record	Geçersiz geçmiş kaydı
+Invalid icon name	Geçersiz simge adı
+Invalid name. It cannot start or end with a dot or space.	Geçersiz ad. Nokta veya boşlukla başlayıp bitemez.
+Invoice Folder	Fatura klasörü
+Invoices	Faturalar
+It already has a custom icon that Cromaleta did not set. Undo brings it back.	Klasörde Cromaleta dışından ayarlanmış özel bir simge zaten var. Geri alma onu getirir.
+It already has a picture, and the rings would cover it.	Zaten bir görseli var ve halkalar onu kapatırdı.
+It has an icon that cannot be made again here. You can look at it, not change it.	Burada yeniden oluşturulamayan bir simgeye sahip. İnceleyebilirsiniz ama değiştiremezsiniz.
+It is empty.	Boş.
+Its files are not touched.	Dosyalarına dokunulmaz.
+Ivory Clip	Fildişi klips
+Keep my colors	Renklerimi koru
+Keep recorded symbols	Kayıtlı simgeleri koru
+Keep working offline and try again later.	Çevrimdışı çalışmaya devam edip daha sonra yeniden deneyin.
+Key	Anahtar
+Keyboard	Klavye
+Kintsugi	Kintsugi
+Kintsugi Glass	Kintsugi cam
+Kitchen	Mutfak
+La biblioteca cambió. Vuelve a abrir la aplicación.	Kitaplık başka bir yerde değişti. Uygulamayı yeniden açın.
+La entrada ya existe.	Giriş zaten var.
+Lab	Laboratuvar
+Lab Flask	Deney balonu
+Lab Glass	Deney tüpü
+Lab Graduated	Ölçülü silindir
+Lamp	Lamba
+Language	Dil
+Language Cards	Dil kartları
+Languages	Diller
+Large	Büyük
+Large gallery and vertical studio tools.	Geniş galeri ve dikey Stüdyo araçları.
+Layer order · top first	Katman sırası · üstteki önce
+Layers	Katmanlar
+Layers Intersect	Katman kesişimi
+Layout	Düzen
+Leaf	Yaprak
+Leather	Deri
+Leave as is	Olduğu gibi bırak
+Leave it all as before…	Her şeyi eskisi gibi bırak…
+Ledger	Hesap defteri
+Left as is	Olduğu gibi bırakıldı
+Left unchanged:	Değiştirilmeden bırakılanlar:
+Lemon	Limon
+Library	Kitaplık
+Library changed. Reopen the app.	Kitaplık değişti. Uygulamayı yeniden açın.
+Library damaged or locked. Read only. History is still available.	Kitaplık bozuk veya kilitli. Salt okunur. Geçmiş hâlâ kullanılabilir.
+Library limits	Kitaplık sınırları
+Library link	Kitaplık bağlantısı
+Library too large	Kitaplık çok büyük
+Library too large. Read only.	Kitaplık çok büyük. Salt okunur.
+Lifebuoy	Can simidi
+Light	Açık
+Light Exp.	Açık Gez.
+Lighting (%)	Aydınlatma (%)
+Lightness	Parlaklık
+Liked	Beğenildi
+Linear	Doğrusal
+Link	Bağlantı
+Link, junction or offline placeholder	Bağlantı, birleşim veya çevrimdışı yer tutucu
+Linked history path	Bağlantılı geçmiş yolu
+Linked or offline installation	Bağlantılı veya çevrimdışı kurulum
+Linked, encrypted or oversized file	Bağlantılı, şifreli veya çok büyük dosya
+Links and shortcuts are not supported. Use a regular local folder or file.	Bağlantılar ve kısayollar desteklenmez. Normal bir yerel klasör veya dosya kullanın.
+List	Liste
+List (24 px)	Liste (24 px)
+Lit material	Işıklı malzeme
+Living chroma	Canlı kroma
+Living chroma (halo & ring tinted to active folder)	Canlı kroma (etkin klasöre göre tonlanan hale ve halka)
+Living chroma in previews	Önizlemelerde canlı kroma
+Load full design	Tam tasarımı yükle
+Local data and backups	Yerel veriler ve yedekler
+Local image required	Yerel görsel gerekli
+Location	Konum
+Lock	Kilit
+Lock position	Konumu kilitle
+Love Letter	Aşk mektubu
+Luggage	Bavul
+Lunchbox	Beslenme çantası
+Mail	Posta
+Manage	Yönet
+Manual review required · {0}	Elle inceleme gerekiyor · {0}
+Map	Harita
+Map Pin	Harita iğnesi
+Market Basket	Alışveriş sepeti
+Matching color	Uyumlu renk
+Material	Malzeme
+Material & texture	Malzeme ve doku
+Matte	Mat
+Max. 100	Maks. 100
+Max. 128	Maks. 128
+Max. 20000 px / 120 MP	Maks. 20000 px / 120 MP
+Max. 256 presets	Maks. 256 ön ayar
+Max. 4 MB	Maks. 4 MB
+Max. 40 MB	Maks. 40 MB
+Max. 4096 px / 12 MP	Maks. 4096 px / 12 MP
+Maximize	Ekranı kapla
+Meal Plan	Yemek planı
+Meat	Et
+Medal	Madalya
+Media	Medya
+Medium	Orta
+Mesh	Ağ
+Message	Mesaj
+Metal	Metal
+Microphone	Mikrofon
+Middle color stop	Orta renk durağı
+Middle stop	Orta durak
+Midnight Indigo	Gece mavisi
+Milk	Süt
+Minimal	Minimal
+Minimize	Simge durumuna küçült
+Missing package	Eksik paket
+Mixtape Deck	Kasetçalar
+Model	Model
+Moment	An
+Mono	Mono
+Monochromatic	Tek renkli
+Monochrome	Tek renk
+Mood	Ruh hâli
+Mood Happy	Mutlu
+Mood Sad	Üzgün
+Moon	Ay
+More	Diğer
+More designs in view with compact floating controls.	Kompakt yüzen denetimlerle daha fazla tasarım görünür.
+More symbols	Daha fazla simge
+Motorbike	Motosiklet
+Mountain	Dağ
+Mountains	Dağlar
+Mouse	Fare
+Move down	Aşağı taşı
+Move the photo	Fotoğrafı taşı
+Move the slider to look back	Geçmişe bakmak için kaydırıcıyı hareket ettirin
+Move up	Yukarı taşı
+Movie	Film
+Movies	Filmler
+Mushroom	Mantar
+Music	Müzik
+My folders	Klasörlerim
+My icons	Simgelerim
+My palettes	Paletlerim
+NUL in desktop.ini	desktop.ini içinde NUL
+Name	Ad
+Navigation	Gezinme
+Network	Ağ
+New folder	Yeni klasör
+New folder name	Yeni klasör adı
+New folder with Cromaleta	Cromaleta ile yeni klasör
+New folder · Cromaleta	Yeni klasör · Cromaleta
+New folder…	Yeni klasör…
+New rule	Yeni kural
+New styled folder	Yeni giydirilmiş klasör
+Next	İleri
+Next design	Sonraki tasarım
+Next generation	Sonraki nesil
+Night	Gece
+Nirela Prism	Nirela Prizma
+Nirela Sand	Nirela Kumu
+No changes	Değişiklik yok
+No changes yet	Henüz değişiklik yok
+No cover images or executables found in selected folders.	Seçili klasörlerde kapak görseli veya uygulama dosyası bulunamadı.
+No new suggestions or no room left.	Yeni öneri yok veya yer kalmadı.
+No results	Sonuç yok
+No rings yet	Henüz halka yok
+No sticker	Çıkartma yok
+No subfolders	Alt klasör yok
+No symbol	Simge yok
+Not possible with 	Uygulanamadı: 
+Note	Not
+Notebook	Defter
+Nothing is left from then	O zamandan hiçbir şey kalmadı
+Nothing yet	Henüz bir şey yok
+Now	Şimdi
+OK	Tamam
+Oak Folio	Meşe folyo
+Objects	Nesneler
+Ocean	Okyanus
+Ochre Buckle	Toprak rengi toka
+On Windows 11 it is under Show more options or with Shift+Right-click.	Windows 11’de Diğer seçenekleri göster altında veya Shift+Sağ tık ile bulunur.
+Opacity (%)	Opaklık (%)
+Open	Aç
+Open at startup	Başlangıçta aç
+Open in Cromaleta	Cromaleta ile aç
+Open in Cromaleta to review?	İncelemek için Cromaleta’da açılsın mı?
+Open link	Bağlantıyı aç
+Open local data	Yerel verileri aç
+Open studio	Stüdyoyu aç
+Open the portable or installed edition to apply updates.	Güncellemeleri uygulamak için taşınabilir veya kurulu sürümü açın.
+Open the website to download packs or share your own.	Paket indirmek veya kendi paketlerinizi paylaşmak için web sitesini açın.
+Operation cancelled.	İşlem iptal edildi.
+Options	Seçenekler
+Origami	Origami
+Other children	Diğer varyasyonlar
+Otra instalación controla la entrada.	Girişi başka bir kurulum yönetiyor.
+Outline	Dış çizgi
+PNG / ICO / CROMAPACK / ZIP	PNG / ICO / CROMAPACK / ZIP
+PNG bounds	PNG sınırları
+PNG, JPG, ICO, SVG	PNG, JPG, ICO, SVG
+Package	Paket
+Package size	Paket boyutu
+Packages	Paketler
+Paint	Boya
+Paint Palette	Boya paleti
+Palette	Palet
+Palette from image	Görselden palet
+Palette name	Palet adı
+Palette removed	Palet kaldırıldı
+Palette saved	Palet kaydedildi
+Palette · 2–12	Palet · 2–12
+Palettes	Paletler
+Panel geometry	Panel geometrisi
+Paper insert	Kâğıt eki
+Paperclip	Ataş
+Parachute	Paraşüt
+Parcel	Koli
+Parent folder unavailable.	Üst klasör kullanılamıyor.
+Party Popper	Konfeti
+Pass	Bilet
+Passport	Pasaport
+Password	Parola
+Pastel	Pastel
+Paw	Pati
+Pebbled leather	Dokulu deri
+Pencil	Kalem
+Pennant	Flama
+Pepper	Biber
+Personal	Kişisel
+Personal image	Kişisel görsel
+Pets	Evcil hayvanlar
+Phone	Telefon
+Photo	Fotoğraf
+Photo placed	Fotoğraf yerleştirildi
+Photo removed	Fotoğraf kaldırıldı
+Photos	Fotoğraflar
+Phrase	İfade
+Physics	Fizik
+Pick a design and review the folders before confirming. You can restore the icons in the Time machine.	Bir tasarım seçin ve onaylamadan önce klasörleri inceleyin. Simgeleri Zaman makinesinde geri yükleyebilirsiniz.
+Pick a design and select “Choose folder to apply”. You can review the change before confirming and undo it in the Time machine.	Bir tasarım seçin ve “Uygulanacak klasörü seç” öğesine tıklayın. Onaylamadan önce değişikliği inceleyebilir ve Zaman makinesinde geri alabilirsiniz.
+Piece. Arrow keys turn it	Parça. Ok tuşları döndürür
+Pig Money	Kumbara domuz
+Piggy Bank	Kumbara
+Pill Capsule	Kapsül
+Pin	Raptiye
+Pin current design	Mevcut tasarımı sabitle
+Pin design	Tasarımı sabitle
+Pin design: it keeps it when the current design changes	Tasarımı sabitle: geçerli tasarım değiştiğinde korunur
+Pizza	Pizza
+Plane	Uçak
+Planet	Gezegen
+Planner	Ajanda
+Plant	Bitki
+Plant Pot	Saksı
+Play Card	Oyun kartı
+Player Play	Oynat
+Plug	Fiş
+Podcast	Podcast
+Podium	Podyum
+Poker Chip	Poker fişi
+Polaroid	Polaroid
+Pool	Havuz
+Pop out	Öne çıkar
+Porcelain	Porselen
+Portable mode active (portable.flag detected). Preferences and history are stored in the data folder next to the executable.	Taşınabilir mod etkin (portable.flag algılandı). Tercihler ve geçmiş, uygulama dosyasının yanındaki data klasöründe saklanır.
+Portfolio	Portföy
+Position	Konum
+Position (%)	Konum (%)
+Position locked	Konum kilitli
+Pouch	Kese
+Power	Güç
+Preferences	Tercihler
+Preparing files…	Dosyalar hazırlanıyor…
+Preset saved	Ön ayar kaydedildi
+Presets	Ön ayarlar
+Preview	Önizleme
+Preview / Explorer	Önizleme / Gezgin
+Preview on dark or light Explorer	Koyu veya açık Gezgin’de önizle
+Preview rules	Kuralları önizle
+Previous	Önceki
+Previous color	Önceki renk
+Previous design	Önceki tasarım
+Printer	Yazıcı
+Prism	Prizma
+Private	Özel
+Project / Proyecto · 	Proje · 
+Project type	Proje türü
+Projects	Projeler
+Protected directory	Korunan dizin
+Protected folder name.	Korunan klasör adı.
+Pumpkin	Balkabağı
+Put back as they were.	Eski hâline geri getirildi.
+Put it back	Geri al
+Put it on the folder	Klasöre uygula
+Put them back	Tümünü geri al
+Putting back…	Geri alınıyor…
+Putting folders back…	Klasörler geri alınıyor…
+Putting the icon…	Simge uygulanıyor…
+Puzzle	Yapboz
+Qrcode	QR kodu
+Quick Look	Hızlı bakış
+Quick Paint	Quick Paint
+Quick UI settings	Hızlı arayüz ayarları
+Quick actions	Hızlı işlemler
+Quick commands…	Hızlı komutlar…
+Quick symbol	Hızlı simge
+Radial	Radyal
+Radio	Radyo
+Rain	Yağmur
+Rainbow	Gökkuşağı
+Rate on Microsoft Store	Microsoft Store’da değerlendir
+Read-only desktop.ini	Salt okunur desktop.ini
+Reading	Okuma
+Reading folders…	Klasörler okunuyor…
+Reading the history…	Geçmiş okunuyor…
+Reading…	Okunuyor…
+Ready to apply	Uygulanmaya hazır
+Receipt	Fiş
+Recent	Son kullanılanlar
+Recipe Tin	Tarif kutusu
+Recipes	Tarifler
+Red	Kırmızı
+Redo	Yinele
+Redo edit	Düzenlemeyi yinele
+Reduced	Azaltılmış
+Reduced motion	Azaltılmış hareket
+References	Kaynaklar
+Regular expression	Düzenli ifade
+Release asset	Sürüm dosyası
+Release length	Sürüm boyutu
+Release redirect	Sürüm yönlendirmesi
+Release version	Sürüm numarası
+Releases	Sürümler
+Remove	Kaldır
+Remove background	Arka planı kaldır
+Remove from library	Kitaplıktan kaldır
+Remove from list	Listeden kaldır
+Remove middle stop	Orta durağı kaldır
+Remove shape	Şekli kaldır
+Remove shortcut	Kısayolu kaldır
+Remove sticker	Çıkartmayı kaldır
+Replace designs on all active folders in history with the current one. Changed folders are skipped. You can undo the batch.	Geçmişteki tüm etkin klasörlerin tasarımlarını mevcut tasarımla değiştirir. Değiştirilmiş klasörler atlanır. Toplu işlemi geri alabilirsiniz.
+Replace folder	Klasörü değiştir
+Report a problem	Sorun bildir
+Reporting a problem opens a GitHub draft with the app version, distribution channel and Windows build. Review it before posting.	Sorun bildirmek; uygulama sürümü, dağıtım kanalı ve Windows derlemesiyle bir GitHub taslağı açar. Göndermeden önce inceleyin.
+Reports	Raporlar
+Reserved Windows device name.	Ayrılmış Windows aygıt adı.
+Resize	Yeniden boyutlandır
+Restore	Geri yükle
+Restore backup	Yedeği geri yükle
+Restore icons	Simgeleri geri yükle
+Restore window	Pencereyi geri yükle
+Restored	Geri yüklendi
+Restored to previous state	Önceki duruma geri yüklendi
+Restoring backup…	Yedek geri yükleniyor…
+Restoring version…	Sürüm geri yükleniyor…
+Restoring…	Geri yükleniyor…
+Resume editing	Düzenlemeye devam et
+Retro	Retro
+Return and restart	Geri dön ve yeniden başlat
+Return to previous version	Önceki sürüme dön
+Return to {0}	{0} sürümüne dön
+Reverse gradient	Gradyanı ters çevir
+Review changes	Değişiklikleri incele
+Review conflicts	Çakışmaları incele
+Review folders	Klasörleri incele
+Ring	Halka
+Rings	Halkalar
+Robot	Robot
+Rocket	Roket
+Root	Kök dizin
+Rotate	Döndür
+Rotation (°)	Döndürme (°)
+Routes	Rotalar
+Rss	RSS
+Rule / Regla	Kural
+Ruler	Cetvel
+Rules	Kurallar
+Run	Koşu
+SHA-256	SHA-256
+SVG · static shapes, local gradients and 2D transforms only	SVG · yalnızca durağan şekiller, yerel gradyanlar ve 2B dönüşümler
+Safe Box	Kasa
+Sailboat	Yelkenli
+Salad	Salata
+Salt	Tuz
+Satchel	Postacı çantası
+Satin	Saten
+Saturation	Doygunluk
+Save	Kaydet
+Save a preset first.	Önce bir ön ayar kaydedin.
+Save as preset	Ön ayar olarak kaydet
+Save backup	Yedeği kaydet
+Save palette	Paleti kaydet
+Save preset	Ön ayarı kaydet
+Save the current design to reuse it.	Yeniden kullanmak için mevcut tasarımı kaydedin.
+Save the design and reuse its image without the original file.	Tasarımı kaydedin ve görselini orijinal dosya olmadan yeniden kullanın.
+Save to my library	Kitaplığıma kaydet
+Saving backup…	Yedek kaydediliyor…
+Savings	Birikim
+Say what it is made of, its color, what it carries and how it feels.	Malzemesini, rengini, içeriğini ve dokusunu yazın.
+Scale (%)	Ölçek (%)
+Scanning covers…	Kapaklar taranıyor…
+School	Okul
+Science	Bilim
+Scissors	Makas
+Screen Crop	Ekran kırpma
+Sculpt limits	Kabartma sınırları
+Search	Ara
+Search by name, tactile model, material or color…	Ada, dokunsal modele, malzemeye veya renge göre ara…
+Search designs	Tasarımları ara
+Search designs, materials or colors…	Tasarımları, malzemeleri veya renkleri ara…
+Search in English, Spanish or Chinese · Camera, avión, 笔记本…	İngilizce, İspanyolca veya Çince arayın · Camera, avión, 笔记本…
+Search symbols	Simgeleri ara
+Seasonal	Mevsimsel
+Security	Güvenlik
+Select	Seç
+Select a swatch to edit it. Generate uses it as the base.	Düzenlemek için bir renk örneği seçin. Oluştur bunu temel alır.
+Select all	Tümünü seç
+Select at least one folder.	En az bir klasör seçin.
+Select or clear branch	Dalı seç veya temizle
+Selected	Seçili
+Send	Gönder
+Server	Sunucu
+Server Rack	Sunucu kabini
+Settings	Ayarlar
+Shadow (%)	Gölge (%)
+Shape	Şekil
+Shape operations	Şekil işlemleri
+Share	Paylaş
+Shell Console	Konsol
+Shield	Kalkan
+Shift + click to tint all	Tümünü renklendirmek için Shift + tıkla
+Shine	Parlaklık
+Shirt	Gömlek
+Shoe	Ayakkabı
+Shopping Bag	Alışveriş çantası
+Shopping Cart	Alışveriş sepeti
+Show in Explorer	Gezgin’de göster
+Show more	Daha fazla göster
+Signature	İmza
+Sitemap	Site haritası
+Size	Boyut
+Sizes	Boyutlar
+Skateboard	Kaykay
+Sketchpad	Eskiz defteri
+Skipped	Atlandı
+Skips this folder when applying	Uygularken bu klasörü atlar
+Smart Dock	Akıllı Dock
+Smooth	Pürüzsüz
+Snow Globe	Kar küresi
+Snowflake	Kar tanesi
+Sofa	Kanepe
+Soft	Yumuşak
+Solid	Düz renk
+Some input is not valid. Check the values and try again.	Bazı girdiler geçersiz. Değerleri kontrol edip yeniden deneyin.
+Soup	Çorba
+Sparkles	Kıvılcım
+Spiral	Spiral
+Spiral Notes	Spiralli defter
+Square	Kare
+Stable channel · Windows x64	Kararlı kanal · Windows x64
+Stack	Yığın
+Stale release	Güncel olmayan sürüm
+Star	Yıldız
+Start	Başlat
+Startup test	Başlangıç testi
+State	Durum
+Steering Wheel	Direksiyon
+Stellar Nebula	Yıldız bulutsusu
+Stellar nebula	Yıldız bulutsusu
+Stethoscope	Stetoskop
+Sticker	Çıkartma
+Sticker color	Çıkartma rengi
+Sticker limits	Çıkartma sınırları
+Sticker placement	Çıkartma yerleşimi
+Stickers	Çıkartmalar
+Stripes	Çizgiler
+Studio	Stüdyo
+Study	Çalışma
+Styled on this PC	Bu bilgisayarda giydirildi
+Subject.net	Subject.net
+Suggest an idea	Fikir öner
+Suggested rules	Önerilen kurallar
+Suitcase	Valiz
+Summer	Yaz
+Sun	Güneş
+Sunrise	Gün doğumu
+Sunset	Gün batımı
+Surface	Yüzey
+Swatch Deck	Renk kartelası
+Swatches	Renk örnekleri
+Swimming	Yüzme
+Switches to the new style keeping shape, stickers, text and photo	Şekil, çıkartmalar, metin ve fotoğrafı koruyarak yeni stile geçer
+Symbol	Simge
+Symbol · 	Simge · 
+Symbols	Simgeler
+System	Sistem
+Systems	Sistemler
+Tab width	Sekme genişliği
+Tactile	Dokunsal
+Tactile storytelling models (30)	Dokunsal hikâye modelleri (30)
+Tactile · classics (30)	Dokunsal · klasikler (30)
+Tactile · objects (61)	Dokunsal · nesneler (61)
+Tag	Etiket
+Take 1 folder back to this moment?	1 klasör bu ana geri alınsın mı?
+Take it away	Kaldır
+Take it to the Studio	Stüdyoya götür
+Take {0} folders back to this moment?	{0} klasör bu ana geri alınsın mı?
+Take “{0}” back to this moment?	“{0}” bu ana geri alınsın mı?
+Target	Hedef
+Tasks	Görevler
+Taxes	Vergiler
+Team	Ekip
+Tent	Çadır
+Terminal	Terminal
+Terra	Terra
+Test Pipe	Deney tüpü
+Testing startup…	Başlangıç test ediliyor…
+Tetradic	Dörtlü
+Text	Metin
+Text or emoji	Metin veya emoji
+That folder could not be used from the menu. Nothing was changed.	Bu klasör menüden kullanılamadı. Hiçbir şey değiştirilmedi.
+That name is protected by Windows. Choose another name.	Bu ad Windows tarafından korunuyor. Başka bir ad seçin.
+That name is reserved by Windows. Choose another name.	Bu ad Windows tarafından ayrılmış. Başka bir ad seçin.
+The ICO file is not valid. Generate it again.	ICO dosyası geçersiz. Yeniden oluşturun.
+The ICO icon size is not valid. Generate it again.	ICO simge boyutu geçersiz. Yeniden oluşturun.
+The ICO icon table is not valid. Generate it again.	ICO simge tablosu geçersiz. Yeniden oluşturun.
+The PNG data is not valid or is too large. Export the image again.	PNG verisi geçersiz veya çok büyük. Görseli yeniden dışa aktarın.
+The SVG path is not valid. Check the commands (letters, numbers and signs only).	SVG yolu geçersiz. Komutları kontrol edin (yalnızca harfler, rakamlar ve işaretler).
+The Windows package is still being prepared. Try again later.	Windows paketi hâlâ hazırlanıyor. Daha sonra yeniden deneyin.
+The background cannot be removed: the included model is damaged. Reinstall Cromaleta.	Arka plan kaldırılamıyor: birlikte gelen model bozuk. Cromaleta'yı yeniden yükleyin.
+The color must use #RRGGBB format (for example, #7254FF).	Renk #RRGGBB biçiminde olmalıdır (örneğin, #7254FF).
+The data is not valid or is damaged. Try again with a valid file.	Veri geçersiz veya bozuk. Geçerli bir dosyayla yeniden deneyin.
+The dates of its files tell nothing.	Dosyalarının tarihleri bir şey söylemiyor.
+The design has values outside the limits. Adjust the colors, layers or sizes and try again.	Tasarım sınırların dışında değerler içeriyor. Renkleri, katmanları veya boyutları ayarlayıp yeniden deneyin.
+The distribution file is not valid. Download the app again.	Dağıtım dosyası geçersiz. Uygulamayı yeniden indirin.
+The download tried to leave the official site. It was cancelled for safety.	İndirme resmi siteden ayrılmaya çalıştı. Güvenlik için iptal edildi.
+The drawn shape is outside the limits. Reduce the stroke or center it.	Çizilen şekil sınırların dışında. Çizgiyi küçültün veya ortalayın.
+The drive is read-only or unavailable. Use a local writable folder.	Sürücü salt okunur veya kullanılamıyor. Yazılabilir yerel bir klasör kullanın.
+The file changed while working. Try again.	Dosya işlem sırasında değişti. Yeniden deneyin.
+The file is a link, encrypted or too large. Use a regular local file under 4 MB.	Dosya bir bağlantı, şifreli veya çok büyük. 4 MB altında normal bir yerel dosya kullanın.
+The file is being used by another program. Close it and try again.	Dosya başka bir program tarafından kullanılıyor. Kapatıp yeniden deneyin.
+The file must contain between 1 and 256 presets.	Dosya 1 ile 256 arasında ön ayar içermelidir.
+The first 20,000 files have been counted.	İlk 20.000 dosya sayıldı.
+The first match sets the design. Rules run on demand on the selection in My folders.	İlk eşleşme tasarımı belirler. Kurallar Klasörlerim’deki seçim üzerinde isteğe bağlı çalışır.
+The folder could not be read or written. Check that it is still available and try again.	Klasör okunamadı veya yazılamadı. Hâlâ kullanılabilir olduğunu kontrol edip yeniden deneyin.
+The folder is a link, junction or cloud-only file. Use a regular local folder.	Klasör bir bağlantı, birleşim veya yalnızca bulut dosyası. Normal bir yerel klasör kullanın.
+The folder or file was not found. Check that it is still there and try again.	Klasör veya dosya bulunamadı. Hâlâ orada olduğunu kontrol edip yeniden deneyin.
+The folder was moved or is unavailable. Restore it manually.	Klasör taşındı veya kullanılamıyor. Elle geri yükleyin.
+The folder was moved or is unavailable. Restore it manually. / La carpeta se movió o no está disponible. Restáurala a mano.	Klasör taşındı veya kullanılamıyor. Elle geri yükleyin.
+The folders Cromaleta has changed, as they were then	Cromaleta’nın değiştirdiği klasörler, o zamanki hâlleriyle
+The history folder is a link or shortcut. Use a regular local folder.	Geçmiş klasörü bir bağlantı veya kısayol. Normal bir yerel klasör kullanın.
+The history record is damaged. It cannot be used; keep a copy and continue.	Geçmiş kaydı bozuk ve kullanılamıyor; bir kopyasını saklayıp devam edin.
+The icon name is not valid. Use a cm-…ico name.	Simge adı geçersiz. cm-…ico biçiminde bir ad kullanın.
+The image is completely transparent. Choose another image with visible colors.	Görsel tamamen saydam. Görünür renklere sahip başka bir görsel seçin.
+The image is larger than 4 MB. Choose a smaller image.	Görsel 4 MB’den büyük. Daha küçük bir görsel seçin.
+The image is too large. Use one up to 4096 px per side and 12 megapixels.	Görsel çok büyük. Kenar başına en fazla 4096 px ve 12 megapiksel kullanın.
+The installation is a link or offline. Use a regular local installation.	Kurulum bir bağlantı veya çevrimdışı. Normal bir yerel kurulum kullanın.
+The installed release is not the expected one. Try again.	Yüklenen sürüm beklenenden farklı. Yeniden deneyin.
+The library changed elsewhere. Reopen the app.	Kitaplık başka bir yerde değişti. Uygulamayı yeniden açın.
+The library exceeds the allowed limits. Remove some saved items.	Kitaplık izin verilen sınırları aşıyor. Kayıtlı bazı öğeleri kaldırın.
+The library file is a link or shortcut. Use a regular local file.	Kitaplık dosyası bir bağlantı veya kısayol. Normal bir yerel dosya kullanın.
+The library is damaged or locked. It opened read-only; history is still available.	Kitaplık bozuk veya kilitli. Salt okunur açıldı; geçmiş hâlâ kullanılabilir.
+The library is too large (over 128 MiB). It opened read-only and the file was not changed; history is still available.	Kitaplık çok büyük (128 MiB'tan fazla). Salt okunur açıldı ve dosya değiştirilmedi; geçmiş hâlâ kullanılabilir.
+The library would be larger than 128 MiB, so it was not changed. Remove some presets or icons with pictures.	Kitaplık 128 MiB'ı aşacağı için değiştirilmedi. Görselli bazı ön ayarları veya simgeleri kaldırın.
+The limit of {0} items was reached. Remove one before adding more.	{0} öğe sınırına ulaşıldı. Daha fazla eklemeden önce birini kaldırın.
+The name contains invalid characters. Avoid \ / : * ? " < > |.	Ad geçersiz karakterler içeriyor. \ / : * ? " < > | karakterlerinden kaçının.
+The name contains invalid characters. Rewrite it without special characters.	Ad geçersiz karakterler içeriyor. Özel karakterler olmadan yeniden yazın.
+The name is not valid.	Ad geçersiz.
+The new version could not be started. The current one is kept.	Yeni sürüm başlatılamadı. Mevcut sürüm korundu.
+The new version failed its startup test. The current one is kept.	Yeni sürüm başlangıç testinde başarısız oldu. Mevcut sürüm korundu.
+The operation could not be completed. Check the folder and try again; look at the Time machine if needed.	İşlem tamamlanamadı. Klasörü kontrol edip yeniden deneyin; gerekirse Zaman makinesine bakın.
+The operation took too long. Check your connection and try again.	İşlem çok uzun sürdü. Bağlantınızı kontrol edip yeniden deneyin.
+The operation's root folder could not be determined. Add the folders again.	İşlemin kök klasörü belirlenemedi. Klasörleri yeniden ekleyin.
+The original folder is no longer at that path or the volume does not match. Cromaleta will not touch a different folder in its place.	Orijinal klasör artık o yolda değil veya birim eşleşmiyor. Cromaleta onun yerindeki farklı bir klasöre dokunmaz.
+The other photo is locked.	Diğer fotoğraf kilitli.
+The package SHA-256 digest does not match. Nothing was installed; try again.	Paketin SHA-256 özeti eşleşmiyor. Hiçbir şey yüklenmedi; yeniden deneyin.
+The package changed after verification. It was not activated; try again.	Paket doğrulamadan sonra değişti. Etkinleştirilmedi; yeniden deneyin.
+The package contains a disallowed path. Nothing was installed.	Paket izin verilmeyen bir yol içeriyor. Hiçbir şey yüklenmedi.
+The package contains a reserved device name. Nothing was installed.	Paket ayrılmış bir aygıt adı içeriyor. Hiçbir şey yüklenmedi.
+The package contains too many files. Nothing was installed.	Paket çok fazla dosya içeriyor. Hiçbir şey yüklenmedi.
+The package exceeds size limits or contains links. Nothing was installed.	Paket boyut sınırlarını aşıyor veya bağlantı içeriyor. Hiçbir şey yüklenmedi.
+The package is incomplete. Download it again.	Paket eksik. Yeniden indirin.
+The package size does not match the published one. The download was cancelled.	Paket boyutu yayımlananla eşleşmiyor. İndirme iptal edildi.
+The palette must contain between 2 and 12 colors.	Palet 2 ile 12 arasında renk içermelidir.
+The path is too long. Shorten the folder name or move it to a shorter path.	Yol çok uzun. Klasör adını kısaltın veya daha kısa bir yola taşıyın.
+The path uses an unsupported alias. Use the folder's real local path.	Yol desteklenmeyen bir takma ad kullanıyor. Klasörün gerçek yerel yolunu kullanın.
+The photo cannot be larger than 20,000 px on a side or 120 megapixels.	Fotoğraf kenar başına 20.000 px veya 120 megapikselden büyük olamaz.
+The photo cannot be larger than 40 MB.	Fotoğraf 40 MB’den büyük olamaz.
+The previous icon is missing from the history. Nothing was changed.	Önceki simge geçmişte eksik. Hiçbir şey değiştirilmedi.
+The previous icon is missing from the history. Nothing was changed. Restore a backup from Settings or use the standard Windows icon.	Önceki simge geçmişte eksik. Hiçbir şey değiştirilmedi. Ayarlar’dan bir yedeği geri yükleyin veya standart Windows simgesini kullanın.
+The previous local version will open.	Önceki yerel sürüm açılacak.
+The previous version may not show some folder changes made with this one. They are not lost and return when you update. If you want to undo them, do it first.	Önceki sürüm bu sürümle yapılan bazı klasör değişikliklerini göstermeyebilir. Kaybolmazlar ve güncellediğinizde geri dönerler. Geri almak istiyorsanız bunu önce yapın.
+The published version is not valid. Try again later.	Yayımlanan sürüm geçersiz. Daha sonra yeniden deneyin.
+The received package is larger than expected. The download was cancelled.	Alınan paket beklenenden büyük. İndirme iptal edildi.
+The release has no Windows package yet. Try again later.	Bu sürümün henüz Windows paketi yok. Daha sonra yeniden deneyin.
+The release response was unexpected. Try again later.	Sürüm yanıtı beklenmedikti. Daha sonra yeniden deneyin.
+The relief geometry is not valid. Reset the relief settings.	Kabartma geometrisi geçersiz. Kabartma ayarlarını sıfırlayın.
+The relief settings are outside the limits. Reduce them and try again.	Kabartma ayarları sınırların dışında. Değerleri azaltıp yeniden deneyin.
+The rule is not valid. Enter a value and choose a rule type.	Kural geçersiz. Bir değer girin ve kural türü seçin.
+The saved preferences are not valid. Default values will be used.	Kayıtlı tercihler geçersiz. Varsayılan değerler kullanılacak.
+The update asset is ambiguous. Try again later.	Güncelleme dosyası belirsiz. Daha sonra yeniden deneyin.
+The update file is too large or not valid.	Güncelleme dosyası çok büyük veya geçersiz.
+The update is no longer available. Check again for a newer one.	Güncelleme artık kullanılamıyor. Daha yeni bir sürüm için yeniden kontrol edin.
+The update package is not valid. Try again later.	Güncelleme paketi geçersiz. Daha sonra yeniden deneyin.
+The update state is damaged. Try again.	Güncelleme durumu bozuk. Yeniden deneyin.
+Theme & surface	Tema ve yüzey
+There are already 256 saved presets. Remove one before adding more.	Zaten 256 kayıtlı ön ayar var. Daha fazla eklemeden önce birini kaldırın.
+There are already eight stickers.	Zaten sekiz çıkartma var.
+There are too many stickers or a locked position is invalid. Remove some stickers and try again.	Çok fazla çıkartma var veya kilitli bir konum geçersiz. Bazı çıkartmaları kaldırıp yeniden deneyin.
+There is no copied photo.	Kopyalanmış fotoğraf yok.
+There is no saved previous version to restore.	Geri yüklenecek kayıtlı önceki sürüm yok.
+There is not enough free space on the disk. Free some space and try again.	Diskte yeterli boş alan yok. Biraz alan açıp yeniden deneyin.
+These folders already have the Windows icon.	Bu klasörler zaten Windows simgesine sahip.
+This SVG uses something Cromaleta does not support. Save it with only shapes, gradients and rotations, without text or animation.	Bu SVG, Cromaleta’nın desteklemediği öğeler içeriyor. Metin veya animasyon olmadan yalnızca şekiller, gradyanlar ve döndürmelerle kaydedin.
+This changes the icon of “{0}”. The current one is kept, and you can go back.	Bu işlem “{0}” simgesini değiştirir. Mevcut olan saklanır ve geri dönebilirsiniz.
+This desktop.ini came from the Internet, so Windows ignores it. Review the change and confirm it first.	Bu desktop.ini İnternetten geldiği için Windows onu yoksayıyor. Önce değişikliği inceleyip onaylayın.
+This file is not a valid Cromaleta backup, or it is damaged.	Bu dosya geçerli bir Cromaleta yedeği değil veya bozuk.
+This folder already has the standard Windows icon.	Bu klasör zaten standart Windows simgesine sahip.
+This folder already has the standard icon.	Bu klasör zaten standart simgeye sahip.
+This folder has no subfolders.	Bu klasörde alt klasör yok.
+This folder is protected by Windows. Choose another folder.	Bu klasör Windows tarafından korunuyor. Başka bir klasör seçin.
+This folder was already restored. There is nothing else to undo.	Bu klasör zaten geri yüklendi. Geri alınacak başka bir şey yok.
+This folder's settings came from the Internet, so Windows ignores them. Review the change and confirm it first.	Bu klasörün ayarları İnternetten geldiği için Windows onları yoksayıyor. Önce değişikliği inceleyip onaylayın.
+This month	Bu ay
+This photo is damaged. Try another one.	Bu fotoğraf bozuk. Başka bir tane deneyin.
+This session	Bu oturum
+This week	Bu hafta
+This year	Bu yıl
+Thumb Up	Beğen
+Ticket	Bilet
+Tilt (°)	Eğim (°)
+Time machine	Zaman makinesi
+Tint folder from image	Klasörü görselden renklendir
+To Studio	Stüdyoya
+Today	Bugün
+Today, 	Bugün, 
+Toolbox	Araç kutusu
+Tools	Araçlar
+Tools Kitchen 2	Çatal bıçak
+Top left	Sol üst
+Top right	Sağ üst
+Tornado	Kasırga
+Touch one first.	Önce birine dokunun.
+Touch the ones you like.	Beğendiklerinize dokunun.
+Tractor	Traktör
+Train	Tren
+Transparent image	Saydam görsel
+Trash	Çöp kutusu
+Travel	Seyahat
+Tray	Tepsi
+Tree	Ağaç
+Triadic	Üçlü
+Triangle	Üçgen
+Trident	Üç dişli mızrak
+Trophy	Kupa
+Truck	Kamyon
+Try another proposal for all	Tümü için başka öneri dene
+Try another proposal for all folders	Tüm klasörler için başka öneri dene
+Try another search or filter.	Başka bir arama veya filtre deneyin.
+Type	Tür
+Umbrella	Şemsiye
+Unavailable	Kullanılamıyor
+Understood	Anlaşıldı
+Undo	Geri al
+Undo edit	Düzenlemeyi geri al
+Undo the latest change per folder first. Restoration stops if the contents have changed.	Önce her klasördeki en son değişikliği geri alın. İçerik değiştiyse geri yükleme durur.
+Undo the latest change per folder first. Restoration stops if the contents have changed; if the folder was moved, its row appears greyed out for manual restoration.	Önce her klasördeki en son değişikliği geri alın. İçerik değiştiyse geri yükleme durur; klasör taşındıysa satırı elle geri yükleme için soluk görünür.
+Unexpected desktop.ini	Beklenmeyen desktop.ini
+Unexpected release	Beklenmeyen sürüm
+Unknown project type. Choose one from the list: {0}.	Bilinmeyen proje türü. Listeden birini seçin: {0}.
+Unlock position	Konum kilidini aç
+Unmatched	Eşleşmedi
+Unpin design	Sabitlemeyi kaldır
+Unpin design: it follows the current design again	Sabitlemeyi kaldır: yeniden geçerli tasarımı izler
+Unsupported desktop.ini encoding	Desteklenmeyen desktop.ini kodlaması
+Unsupported extension. Save as PNG, ICO, CROMAPACK or ZIP.	Desteklenmeyen uzantı. PNG, ICO, CROMAPACK veya ZIP olarak kaydedin.
+Unsupported format. Use PNG, JPG, ICO or SVG.	Desteklenmeyen biçim. PNG, JPG, ICO veya SVG kullanın.
+Up to 10 characters or emoji. Press Enter to commit.	En fazla 10 karakter veya emoji. Onaylamak için Enter’a basın.
+Up to date · checked at {0}	Güncel · {0} saatinde kontrol edildi
+Update	Güncelle
+Update and restart	Güncelle ve yeniden başlat
+Update collision	Güncelleme çakışması
+Update service unavailable	Güncelleme hizmeti kullanılamıyor
+Update to {0}	{0} sürümüne güncelle
+Update unavailable. Started the base version.	Güncelleme kullanılamıyor. Temel sürüm başlatıldı.
+Updates	Güncellemeler
+Upload	Yükle
+Usb	USB
+Use a folder name between 1 and 120 characters.	1 ile 120 karakter arasında bir klasör adı kullanın.
+Use color	Rengi kullan
+Use image only	Yalnızca görseli kullan
+Use selection	Seçimi kullan
+Use shared design	Ortak tasarımı kullan
+Use the standard Windows icon	Standart Windows simgesini kullan
+Use the standard Windows icon…	Standart Windows simgesini kullan…
+User	Kullanıcı
+Users	Kullanıcılar
+Value	Değer
+Vault	Kasa
+Vault Lock	Kasa kilidi
+Vector path	Vektör yolu
+Version active · 	Etkin sürüm · 
+Video	Video
+Vinyl	Plak
+Vinyl Sleeve	Plak kapağı
+Violet	Mor
+Visibility	Görünürlük
+Volcanic Magma	Volkanik magma
+Volcanic magma	Volkanik magma
+Volume	Ses düzeyi
+Volume root or unsupported drive	Birim kökü veya desteklenmeyen sürücü
+Wallet	Cüzdan
+Walnut Wood	Ceviz ağacı
+Wand	Sihirli değnek
+Watch it grow	Büyümesini izle
+Water	Su
+Web	Web
+Week of {0}	{0} haftası
+What’s new	Yenilikler
+Wheel & palettes	Çark ve paletler
+Wheelchair	Tekerlekli sandalye
+Where should the new folder be created?	Yeni klasör nerede oluşturulsun?
+Wide canvas with tools below and settings on the right.	Altta araçlar ve sağda ayarlarla geniş tuval.
+Wifi	Wi-Fi
+Will be created and kept in the Time machine.	Oluşturulacak ve Zaman makinesinde saklanacaktır.
+Wind	Rüzgâr
+Windows 11	Windows 11
+Windows 11 Explorer simulator	Windows 11 Gezgin simülatörü
+Windows color	Windows rengi
+Windows high contrast turns motion off.	Windows yüksek karşıtlığı hareketleri kapatır.
+Windows ignores settings downloaded from the Internet for safety. Applying replaces them with a new file that contains only the icon. Undo brings the originals back.	Windows güvenlik nedeniyle İnternet’ten indirilen ayarları yok sayar. Uygulamak bunları yalnızca simgeyi içeren yeni bir dosyayla değiştirir. Geri alma orijinalleri döndürür.
+Windows needs an extension to open this photo. Search for “HEIF” in Microsoft Store.	Windows bu fotoğrafı açmak için bir uzantıya ihtiyaç duyar. Microsoft Store’da “HEIF” arayın.
+Winter	Kış
+Wiper	Silecek
+With a pinned design	Sabitlenmiş tasarımla
+With background	Arka planlı
+Without background	Arka plansız
+Wood	Ahşap
+Wood grain	Ahşap damarı
+Work	İş
+Workspace	Çalışma alanı
+Workspace layout	Çalışma alanı düzeni
+World	Dünya
+Write how you want it.	Nasıl istediğinizi yazın.
+Writing	Yazma
+Wrong release	Yanlış sürüm
+X position	X konumu
+Y position	Y konumu
+Yes, dress	Evet, giydir
+Yes, go back	Evet, geri dön
+Yes, put it	Evet, uygula
+Yesterday	Dün
+Yesterday, 	Dün, 
+Yoga	Yoga
+You can undo your changes here.	Değişikliklerinizi buradan geri alabilirsiniz.
+You dressed it already	Bunu zaten giydirdiniz
+You reached the 10,000 folder limit. Select fewer folders.	10.000 klasör sınırına ulaştınız. Daha az klasör seçin.
+You stopped before anything changed.	Hiçbir şey değişmeden durdurdunuz.
+You stopped. The rest can still be put back.	Durdurdunuz. Kalanlar hâlâ geri alınabilir.
+You stopped. What was left is still as it was.	Durdurdunuz. Kalanlar olduğu gibi kaldı.
+Your changes will be here.	Değişiklikleriniz burada görünecek.
+Your current design comes back with Ctrl Z.	Mevcut tasarımınız Ctrl Z ile geri gelir.
+Your first preset	İlk ön ayarınız
+Your folder	Klasörünüz
+Your icons	Simgeleriniz
+Your library	Kitaplığınız
+Your library and history will stay in place. Save any unfinished designs before restarting.	Kitaplığınız ve geçmişiniz yerinde kalacaktır. Yeniden başlatmadan önce bitmemiş tasarımları kaydedin.
+ZIP count	ZIP dosya sayısı
+ZIP device	ZIP aygıtı
+ZIP length	ZIP boyutu
+ZIP limits	ZIP sınırları
+ZIP path	ZIP yolu
+Zeppelin	Zeplin
+Zipper	Fermuar
+Zipper Archive	Fermuarlı arşiv
+Zoom In	Yakınlaştır
+Zoom the photo	Fotoğrafı yakınlaştır
+[INI] A desktop.ini exists. [INI + ICO] A custom icon is present. Other settings will be preserved.	[INI] Bir desktop.ini mevcut. [INI + ICO] Özel bir simge mevcut. Diğer ayarlar korunacaktır.
+another program has changed it	başka bir program değiştirdi
+changed by another program.	başka bir program tarafından değiştirildi.
+desktop.ini > 1 MiB	desktop.ini > 1 MiB
+desktop.ini changed during the operation. Try again after closing other programs.	İşlem sırasında desktop.ini değişti. Diğer programları kapatıp yeniden deneyin.
+desktop.ini contains [.ShellClassInfo] twice. Keep it only once.	desktop.ini iki kez [.ShellClassInfo] içeriyor. Yalnızca bir kez bırakın.
+desktop.ini contains invalid characters. Fix or remove it before continuing.	desktop.ini geçersiz karakterler içeriyor. Devam etmeden önce düzeltin veya kaldırın.
+desktop.ini has an invalid section. Check the [.ShellClassInfo] section.	desktop.ini geçersiz bir bölüm içeriyor. [.ShellClassInfo] bölümünü kontrol edin.
+desktop.ini is larger than 1 MiB. Reduce its size or remove it before continuing.	desktop.ini 1 MiB’den büyük. Devam etmeden önce boyutunu küçültün veya kaldırın.
+desktop.ini is read-only. Clear the read-only attribute or undo the change manually.	desktop.ini salt okunur. Salt okunur özniteliğini kaldırın veya değişikliği elle geri alın.
+desktop.ini is too large. Reduce its size and try again.	desktop.ini çok büyük. Boyutunu küçültüp yeniden deneyin.
+desktop.ini uses an unsupported encoding. Save it as UTF-8 or Unicode.	desktop.ini desteklenmeyen bir kodlama kullanıyor. UTF-8 veya Unicode olarak kaydedin.
+it already has an icon that Cromaleta did not set	zaten Cromaleta’nın ayarlamadığı bir simgeye sahip
+it could not be changed	değiştirilemedi
+its icon from then is lost.	o zamanki simgesi kayıp.
+its settings came from the Internet	ayarları İnternetten geldi
+no longer there.	artık orada değil.
+subfolder	alt klasör
+that favorite is no longer in the menu	bu favori artık menüde değil
+without their icon from then.	o zamanki simgeleri olmadan.
+{0} applied · {1} errors · {2} unprocessed	{0} uygulandı · {1} hata · {2} işlenmedi
+{0} covers detected · click Apply to review	{0} kapak algılandı · incelemek için Uygula’ya tıklayın
+{0} custom icons	{0} özel simge
+{0} files	{0} dosya
+{0} files are still as they were	{0} dosya olduğu gibi kaldı
+{0} files have changed	{0} dosya değişti
+{0} folders	{0} klasör
+{0} folders 	{0} klasör 
+{0} folders change.	{0} klasör değişir.
+{0} folders dressed. 	{0} klasör giydirildi. 
+{0} folders styled	{0} klasör giydirildi
+{0} folders will change	{0} klasör değişecek
+{0} has settings from the Internet, which are replaced.	{0}, değiştirilecek İnternet ayarları içeriyor.
+{0} have settings from the Internet, which are replaced.	{0} klasörde değiştirilecek İnternet ayarları var.
+{0} icons exported	{0} simge dışa aktarıldı
+{0} lose an icon from another program.	{0} klasör başka bir programın simgesini kaybeder.
+{0} loses an icon from another program.	{0} başka bir programın simgesini kaybeder.
+{0} of {1}	{0} / {1}
+{0} of {1} · {2} skipped	{1} içinden {0} · {2} atlandı
+{0} restored	{0} geri yüklendi
+{0} stay as they are: 	{0} olduğu gibi kalır: 
+{0} stay as they are: no rule matches them.	{0} olduğu gibi kalır: eşleşen kural yok.
+{0} stays as it is: 	{0} olduğu gibi kalır: 
+{0} stays as it is: no rule matches it.	{0} olduğu gibi kalır: eşleşen kural yok.
+{0} unavailable	{0} kullanılamıyor
+Treasure Chest	Hazine sandığı
+Camping Tent	Kamp çadırı
+Hot Air Balloon	Sıcak hava balonu
+Game Controller	Oyun kolu
+Acoustic Guitar	Akustik gitar
+Piano Keys	Piyano tuşları
+Bookshelf	Kitaplık
+Brass Compass	Pirinç pusula
+Watermelon	Karpuz
+Popcorn	Patlamış mısır
+Honey Pot	Bal kavanozu
+Mailbox	Posta kutusu
+Ramen Bowl	Ramen kasesi
+Theater Curtain	Tiyatro perdesi
+Road Work	Yol çalışması
+Retro TV	Retro televizyon
+Camper Van	Kamp minibüsü
+Snowy Peak	Karlı zirve

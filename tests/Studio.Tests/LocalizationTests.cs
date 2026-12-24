@@ -13,7 +13,7 @@ public sealed class LocalizationTests
     [Theory]
     [InlineData("zh-CN", nameof(UiLanguage.SimplifiedChinese))]
     [InlineData("zh-SG", nameof(UiLanguage.SimplifiedChinese))]
-    [InlineData("zh-TW", nameof(UiLanguage.English))]
+    [InlineData("zh-TW", nameof(UiLanguage.TraditionalChinese))]
     [InlineData("es-MX", nameof(UiLanguage.Spanish))]
     [InlineData("en-US", nameof(UiLanguage.English))]
     public void InitialLanguageFollowsLocale(string locale, string expected)

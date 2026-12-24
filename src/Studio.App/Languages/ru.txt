@@ -1,0 +1,1465 @@
+ (first 400)	 (первые 400)
+ Other settings of each folder are kept.	 Остальные настройки каждой папки сохраняются.
+ or 	 или 
+ · Pinned	 · Закреплено
+ · {0} invalid	 · Недействительных: {0}
+, put back later	, возвращено позже
+1 custom icon	Пользовательских иконок: 1
+1 file	Файлов: 1
+1 file has changed	Изменённых файлов: 1
+1 file is still as it was	Файлов без изменений: 1
+1 folder	Папок: 1
+1 folder changes.	Будет изменена 1 папка.
+1 folder dressed. 	Оформлена 1 папка. 
+1 folder will change	Изменится 1 папка
+1 unavailable	Недоступно: 1
+1-256 presets	1–256 пресетов
+10,000 folder limit	Лимит 10 000 папок
+1–256 presets	1–256 пресетов
+A Cromaleta context-menu entry already exists. Remove it before adding it again.	Пункт контекстного меню Cromaleta уже существует. Удалите его, прежде чем добавлять снова.
+A backup is kept first.	Сначала сохраняется резервная копия.
+A change was cut short	Изменение было прервано
+A drive root or this drive type cannot be used. Choose a folder on a local drive.	Корневой каталог диска или такой тип диска использовать нельзя. Выберите папку на локальном диске.
+A file in the package is incomplete or damaged. Nothing was installed.	Файл в пакете неполон или повреждён. Ничего не установлено.
+A folder grows in rings, like a tree. Only the dates of its files are looked at.	Папка растёт кольцами, как дерево. Учитываются только даты её файлов.
+A folder or file with that name already exists.	Папка или файл с таким именем уже существует.
+A folder or file with that name already exists. Choose another name.	Папка или файл с таким именем уже существует. Выберите другое имя.
+A part could not be read.	Не удалось прочитать часть данных.
+A saved image in My icons is not valid. Remove it and import it again.	Сохранённое изображение в разделе «Мои иконки» недействительно. Удалите его и импортируйте снова.
+A sticker's position or color is not valid. Adjust the sticker and try again.	Положение или цвет стикера недействительны. Скорректируйте стикер и повторите попытку.
+A version folder with that name already exists. Try again.	Папка версии с таким именем уже существует. Повторите попытку.
+A workspace of your own	Ваше собственное пространство
+AMOLED	AMOLED
+Absolute path	Абсолютный путь
+Accent color	Акцентный цвет
+Access denied. Cromaleta does not have permission for this folder or file. Use a folder you own or check its permissions.	Доступ запрещён. У Cromaleta нет разрешения на доступ к этой папке или файлу. Используйте свою папку или проверьте разрешения.
+Adaptive living chroma	Адаптивный цвет
+Add	Добавить
+Add another design	Добавить другой дизайн
+Add another photo	Добавить другое фото
+Add folders	Добавить папки
+Add folders…	Добавить папки…
+Add middle stop	Добавить среднюю точку
+Add rules	Добавить правила
+Add shape to panel	Добавить фигуру на панель
+Add shortcut	Добавить в меню
+Add sticker	Добавить стикер
+Add suggested rules	Добавить рекомендуемые правила
+Add with current design	Добавить с текущим дизайном
+Added at the end. You can reorder them later.	Добавлено в конец. Позже порядок можно изменить.
+Adds a «Cromaleta» submenu to the right-click menu of folders for the current user, with up to eight favorites and presets that apply without opening the app, «Back to the Windows icon», «Open in Cromaleta» and Quick Paint. It also adds «New folder with Cromaleta» on empty space. It follows your favorites. Remove it here before moving the executable.	Добавляет подменю «Cromaleta» в контекстное меню папок для текущего пользователя: до восьми избранных и пресетов, которые применяются без запуска приложения, пункты «Вернуть иконку Windows», «Открыть в Cromaleta» и Quick Paint, а также «Новая папка с Cromaleta» на пустом месте. Состав следует за вашим избранным. Удалите пункт здесь перед перемещением исполняемого файла.
+Adds missing history, presets, palettes, rules and icons. It does not replace anything you have or change any folder. Only use your own backups.	Добавляет недостающую историю, пресеты, палитры, правила и иконки. Не заменяет существующие элементы и не меняет папки. Используйте только собственные резервные копии.
+Adds «Cromaleta», «Cromaleta · Quick Paint», and «New folder with Cromaleta» (right-click empty space inside any folder or Desktop under Show more options / Shift+Right-click) for the current user. Remove it here before moving the executable.	Добавляет «Cromaleta», «Cromaleta · Quick Paint» и «Новая папка с Cromaleta» (правый клик по пустому месту в папке или на рабочем столе → «Показать дополнительные параметры» или Shift+ПКМ) для текущего пользователя. Удалите пункт здесь перед перемещением исполняемого файла.
+Airmail	Авиапочта
+Airmail Pouch	Сумка авиапочты
+Alabaster	Алебастр
+Alarm	Будильник
+Alarm Clock	Будильник
+Albums	Альбомы
+Alert Triangle	Знак предупреждения
+Alerts	Оповещения
+Aliased path	Путь-псевдоним
+All	Все
+All shapes	Все формы
+Already dressed	Уже оформлена
+Already restored	Уже восстановлено
+Also includes a second level of folders	Также включает второй уровень папок
+Also the ones I dressed	Также уже оформленные
+Amber	Янтарный
+Amber Satchel	Янтарная сумка
+Ambiguous asset	Неоднозначный файл
+An ICO image frame is not valid. Generate it again.	Кадр изображения ICO недействителен. Сгенерируйте иконку снова.
+An icon with that name already exists. Remove it or move the folder and try again.	Иконка с таким именем уже существует. Удалите её или переместите папку и повторите попытку.
+Analogous	Аналогичная
+Anchor	Якорь
+And {0} more.	И ещё {0}.
+Angle (°)	Угол (°)
+Animations	Анимация
+Another	Другой вариант
+Another install owns the entry.	Пункт принадлежит другой установке.
+Another installation controls the context menu. Remove it or use that installation.	Контекстным меню управляет другая установка. Удалите её или используйте ту установку.
+Another program has changed it since. It was not touched.	С тех пор папку изменила другая программа. Она не была затронута.
+Another set	Другой набор
+Appearance & themes	Оформление и темы
+Apple	Яблоко
+Apple Crate	Ящик для яблок
+Applied	Применено
+Applies this style to the shown folders	Применяет этот стиль к показанным папкам
+Apply	Применить
+Apply changes	Применить изменения
+Apply to folder	Применить к папке
+Apply to {0}	Применить ({0})
+Applying designs…	Применение дизайнов…
+Applying…	Применение…
+Aquarium	Аквариум
+Arcade	Игровой автомат
+Archive	Архив
+Arctic Frost	Арктический иней
+Arctic frost	Арктический иней
+Are you sure? 1 folder will be dressed. You can put it back exactly.	Вы уверены? Будет оформлена 1 папка. Её можно вернуть в точности как было.
+Are you sure? {0} folders will be dressed. You can put them back exactly.	Вы уверены? Будет оформлено папок: {0}. Их можно вернуть в точности как было.
+Armchair	Кресло
+Armored Vault	Бронированный сейф
+Arrow keys change hue and saturation	Клавиши со стрелками меняют тон и насыщенность
+Artboard	Монтажная область
+As at the beginning…	Как в начале…
+Atom	Атом
+Audio	Аудио
+Aurora	Сияние
+Auto-covers	Автообложки
+Auto-expand sidebar on hover	Раскрывать боковую панель при наведении
+Auto-expand sidebar on mouse hover	Автоматически раскрывать боковую панель при наведении мыши
+Available · {0}	Доступно · {0}
+Avocado	Авокадо
+Award	Награда
+Awards	Награды
+BG: Auto	Фон: авто
+Back	Задняя часть
+Back to the Windows icon	Вернуть иконку Windows
+Background	Фон
+Backpack	Рюкзак
+Backup restored · {0} history records · {1} library items	Резервная копия восстановлена · записей в истории: {0} · элементов в Библиотеке: {1}
+Badge	Значок
+Ball Basketball	Баскетбольный мяч
+Ball Football	Футбольный мяч
+Ball Tennis	Теннисный мяч
+Balloon	Воздушный шар
+Bank	Банк
+Barbell	Штанга
+Base silhouettes (10)	Базовые силуэты (10)
+Basket	Корзина
+Bat	Летучая мышь
+Bath	Ванна
+Battery	Батарея
+Bed	Кровать
+Beer	Пиво
+Before	До
+Before Cromaleta	До Cromaleta
+Before and after	До и после
+Bell	Колокольчик
+Bell Ringing	Звенящий колокольчик
+Biblioteca dañada o bloqueada. Solo lectura. El historial sigue disponible.	Библиотека повреждена или заблокирована. Режим только для чтения. История по-прежнему доступна.
+Bike	Велосипед
+Billing	Счета к оплате
+Binary	Двоичный код
+Binoculars	Бинокль
+Birthdays	Дни рождения
+Blocked	Заблокировано
+Blocks	Кубики
+Blue	Синий
+Blueprint	Чертёж
+Blueprint Grid	Сетка чертежа
+Bluetooth	Bluetooth
+Boarding Pass	Посадочный талон
+Bold	Жирный
+Bolt	Молния
+Book	Книга
+Bookmark	Закладка
+Books	Книги
+Boreal Aurora	Северное сияние
+Boreal aurora	Северное сияние
+Botanical	Ботаника
+Botanical Press	Ботанический пресс
+Bottle	Бутылка
+Bottom left	Внизу слева
+Bottom right	Внизу справа
+Bounds	Границы
+Bow	Лук
+Box	Коробка
+Braces	Фигурные скобки
+Brain	Мозг
+Branches	Ветви
+Bread	Хлеб
+Breaks	Перерывы
+Briefcase	Портфель
+Bring the styled ones	Показать оформленные
+Brush	Кисть
+Brush Roll	Скрутка для кистей
+Brushed Titanium	Шлифованный титан
+Brushed metal	Шлифованный металл
+Buckle	Пряжка
+Budget	Бюджет
+Bug	Жук
+Bugs	Ошибки
+Building	Здание
+Building Bank	Здание банка
+Building Castle	Замок
+Building Church	Церковь
+Building Hospital	Больница
+Building Stadium	Стадион
+Building Store	Магазин
+Bulb	Лампочка
+Burgundy Leather	Бордовая кожа
+Bus	Автобус
+Butterfly	Бабочка
+Cactus	Кактус
+Cake	Торт
+Cake Stand	Подставка для торта
+Calculator	Калькулятор
+Calendar	Календарь
+Calendar Event	Событие календаря
+Camera	Камера
+Camera Lens	Объектив камеры
+Cancel	Отмена
+Cancelled with 1 folder dressed.	Отменено. Оформлена 1 папка.
+Cancelled with {0} folders dressed.	Отменено. Папок оформлено: {0}.
+Cancelled.	Отменено.
+Cancelled. Nothing has changed.	Отменено. Ничего не изменилось.
+Candy	Конфета
+Canvas Easel	Мольберт
+Capsule	Капсула
+Car	Автомобиль
+Caravan	Дом на колёсах
+Carbon	Карбон
+Carbon Stealth	Скрытый карбон
+Carbon fiber	Углеволокно
+Card	Карточка
+Card Vault	Картхолдер
+Carrot	Морковь
+Cartridge	Картридж
+Cash	Наличные
+Cash Envelope	Конверт для наличных
+Cash Register	Кассовый аппарат
+Cassette	Кассета
+Cat	Кот
+Category	Категория
+Center	По центру
+Certificate	Сертификат
+Chair Director	Режиссёрское кресло
+Chamfer	Фаска
+Change	Изменить
+Change folder	Сменить папку
+Change global theme	Сменить общую тему
+Change global theme…	Сменить общую тему…
+Change “{0}” for another	Заменить «{0}» на другой вариант
+Changed update	Обновление изменилось
+Changes made before v0.3 use the current design’s symbol.	Изменения до v0.3 используют символ текущего дизайна.
+Changes to folders	Изменения в папках
+Charging Pile	Зарядная станция
+Chart Area	Диаграмма с областями
+Chart Bar	Столбчатая диаграмма
+Chart Pie	Круговая диаграмма
+Check	Галочка
+Check for updates automatically	Проверять обновления автоматически
+Check now	Проверить сейчас
+Check one folder or use the branch button to include all descendants, even those hidden by a filter.	Отметьте одну папку или нажмите кнопку ветви, чтобы выбрать все вложенные папки, включая скрытые фильтром.
+Checking folders…	Проверка папок…
+Checking folder…	Проверка папки…
+Checking for updates…	Проверка обновлений…
+Checking history…	Проверка истории…
+Checks GitHub on launch and every 12 hours while open. Downloads only on request.	Проверяет GitHub при запуске и каждые 12 часов во время работы. Загружает только по запросу.
+Cheese	Сыр
+Chef Hat	Поварской колпак
+Cherry	Вишня
+Chess	Шахматы
+Chess King	Король
+Chess Knight	Конь
+Chess Queen	Ферзь
+Child {0}	Потомок {0}
+Choose a folder	Выберите папку
+Choose a folder to see its subfolders dressed.	Выберите папку, чтобы увидеть её вложенные папки оформленными.
+Choose a local absolute directory	Укажите абсолютный локальный путь
+Choose a local folder with a full path (for example, C:\Photos).	Выберите локальную папку с полным путём (например, C:\Photos).
+Choose a local image; links and cloud-only files are not supported.	Выберите локальное изображение; ссылки и облачные файлы не поддерживаются.
+Choose a photo, drop it here or paste it with Ctrl V	Выберите фото, перетащите его сюда или вставьте через Ctrl V
+Choose a tone	Выберите оттенок
+Choose a unique name.	Выберите уникальное имя.
+Choose another folder	Выбрать другую папку
+Choose color	Выбрать цвет
+Choose folder	Выбрать папку
+Choose folder to apply	Выбрать папку для применения
+Choose folders	Выбрать папки
+Choose photo	Выбрать фото
+Choose symbol	Выбрать символ
+Choose…	Выбрать…
+Cinema Clapper	Хлопушка кино
+Circle	Круг
+Circuit	Схема
+Circuit Board	Печатная плата
+Clapper	Хлопушка
+Classic	Классика
+Classics	Классика
+Clean single-color base	Чистая однотонная основа
+Clear	Очистить
+Clear list	Очистить список
+Clear search	Очистить поиск
+Clear selection	Снять выделение
+Clear the list	Очистить список
+Clip	Зажим
+Clipboard	Планшет с зажимом
+Clock	Часы
+Close	Закрыть
+Cloud	Облако
+Cloud Rain	Дождевое облако
+Cloud Snow	Снежное облако
+Cloud Storm	Грозовое облако
+Cloud Sync	Облачная синхронизация
+Clover	Клевер
+Cobalt Vault	Кобальтовый сейф
+Code	Код
+Code Heatmap	Тепловая карта кода
+Coffee	Кофе
+Coffee Maker	Кофеварка
+Coin	Монета
+Coin Jar	Банка для монет
+Collapse	Свернуть
+Collections	Коллекции
+Color	Цвет
+Color Swatch	Образец цвета
+Color count	Количество цветов
+Comet	Комета
+Command	Команда
+Commands	Команды
+Commits	Коммиты
+Community	Сообщество
+Community packs	Наборы сообщества
+Compact mode	Компактный режим
+Compact mode (Studio Floating)	Компактный режим (плавающая Студия)
+Compact mode (Studio Floating) · Ctrl B	Компактный режим (плавающая Студия) · Ctrl B
+Compare and view sizes	Сравнить и посмотреть размеры
+Compare before and after	Сравнить до и после
+Compare sizes	Сравнить размеры
+Compass	Компас
+Complementary	Дополнительная
+Confirm deletion	Подтвердить удаление
+Conic	Конический
+Contrast	Контрастность
+Cookie	Печенье
+Coral	Коралловый
+Coral Tray	Коралловый лоток
+Could not activate this version. Check connectivity and free space. You can keep using Cromaleta.	Не удалось активировать эту версию. Проверьте подключение и свободное место. Вы можете продолжать использовать Cromaleta.
+Could not open the browser. Link copied to clipboard.	Не удалось открыть браузер. Ссылка скопирована в буфер обмена.
+Could not reach the update service. Check your connection and try again.	Не удалось связаться со службой обновлений. Проверьте подключение и повторите попытку.
+Could not read the history.	Не удалось прочитать историю.
+Covers	Обложки
+Cpu	CPU
+Craft	Ремесло
+Craft physical models (8)	Тактильные модели (8)
+Create	Создать
+Create folder	Создать папку
+Creating folder…	Создание папки…
+Creative	Творчество
+Credit Card	Банковская карта
+Cricket	Крикет
+Cromaleta will download the official package, verify its SHA-256 digest and test startup before switching.	Cromaleta загрузит официальный пакет, проверит его контрольную сумму SHA-256 и выполнит пробный запуск перед переключением.
+Cromaleta · Quick Paint	Cromaleta · Quick Paint
+Crop	Обрезать
+Crown	Корона
+Cup	Чашка
+Current design	Текущий дизайн
+Custom	Пользовательский
+Custom icon	Пользовательская иконка
+Custom icon · untouched	Пользовательская иконка · без изменений
+Cut	Вырезать
+Cutouts	Вырезки
+Cycle preview scale	Переключить масштаб предпросмотра
+Damaged photo	Повреждённое фото
+Dark	Тёмная
+Dark Exp.	Тёмный Проводник
+Database	База данных
+Databases	Базы данных
+Day Calendar	Отрывной календарь
+Deer	Олень
+Del	Del
+Delete	Удалить
+Delete palette	Удалить палитру
+Delete preset	Удалить пресет
+Delete rule	Удалить правило
+Delete {0} presets	Удалить пресеты ({0})
+Depth	Глубина
+Depth must be a number between 0 and 255.	Глубина должна быть числом от 0 до 255.
+Describe your folder	Опишите свою папку
+Design	Дизайн
+Design in Studio	Редактировать в Студии
+Design limits	Ограничения дизайна
+Design studio	Студия дизайна
+Details	Таблица
+Details (16 px)	Таблица (16 px)
+Device Desktop	Настольный ПК
+Device Gamepad	Геймпад
+Device Laptop	Ноутбук
+Device Mobile	Смартфон
+Device Tablet	Планшет
+Device Tv	Телевизор
+Diamond	Бриллиант
+Dice 5	Кубик 5
+Diploma	Диплом
+Disc	Диск
+Distribute across folders…	Распределить по папкам…
+Distribute colors	Распределить цвета
+Distribute colors…	Распределить цвета…
+Distribution	Файл распространения
+Dna	ДНК
+Documents	Документы
+Dog	Собака
+Done, except for one folder.	Готово, кроме 1 папки.
+Done, except for {0} folders.	Готово, но не удалось обработать папок: {0}.
+Done.	Готово.
+Done. 1 folder dressed.	Готово. Оформлена 1 папка.
+Done. Your folder now tells its life.	Готово. Теперь папка рассказывает свою историю.
+Done. {0} folders dressed.	Готово. Папок оформлено: {0}.
+Door	Дверь
+Dots	Точки
+Download	Скачать
+Downloading	Загрузка
+Downloading…	Загрузка…
+Downloads	Загрузки
+Drag a symbol onto the folder or click to place it in a corner.	Перетащите символ на папку или нажмите, чтобы разместить его в углу.
+Drag the active layer	Перетащите активный слой
+Drag the sticker on the canvas. Use the handles to rotate and resize it.	Перетаскивайте стикер по холсту. Используйте маркеры для поворота и изменения размера.
+Drag the tab sideways or the front up and down.	Тяните вкладку в стороны, а переднюю часть вверх и вниз.
+Drag the tab sideways.	Тяните вкладку в стороны.
+Drag to move	Перетащите для перемещения
+Drag to move it, use the wheel to zoom	Перетаскивайте для перемещения, колесо мыши — масштаб
+Draw the front in a 0–256 grid with SVG path commands.	Нарисуйте переднюю часть в сетке 0–256 командами пути SVG.
+Dress 1 folder	Оформить 1 папку
+Dress all	Оформить все
+Dress {0} folders	Оформить папки ({0})
+Dressing folders…	Оформление папок…
+Drop a folder	Перетащите папку
+Drop folders and select a design from the library. Pin the current design to a specific folder.	Перетащите папки и выберите дизайн в Библиотеке. Текущий дизайн можно закрепить за конкретной папкой.
+Drop folders here	Перетащите папки сюда
+Drop folders here or browse your computer.	Перетащите папки сюда или выберите их на компьютере.
+Drop folders onto the window. Choose a design, then review the changes before applying them. Find each change in the Time machine.	Перетащите папки в окно. Выберите дизайн и проверьте изменения перед применением. Каждое изменение можно найти в Машине времени.
+Droplet	Капля
+Duplicate	Дублировать
+Duplicate .ShellClassInfo	Повторяется .ShellClassInfo
+Each ring is what has not changed since then.	Каждое кольцо показывает, что не менялось с тех пор.
+Edit	Изменить
+Edit gradient on canvas	Редактировать градиент на холсте
+Edit layers and effects	Редактировать слои и эффекты
+Editable design	Редактируемый дизайн
+Egg	Яйцо
+Elemental	Стихии
+Emboss	Тиснение
+Emerald	Изумрудный
+Emerald Pouch	Изумрудная сумка
+Empty state	Пустое состояние
+Energy	Энергия
+Engine	Двигатель
+Engrave	Гравировка
+Enter	Enter
+Enter a color like #7254FF.	Введите цвет в формате #7254FF.
+Enter a unique name.	Введите уникальное имя.
+Entry already exists.	Запись уже существует.
+Envelope	Конверт
+Essential	Базовый
+Evaluation order	Порядок проверки
+Everything as it was.	Всё как было прежде.
+Exact name	Точное имя
+Executive Case	Деловой портфель
+Existing icon · you can go back	Текущая иконка · можно вернуть
+Exit focus	Выйти из фокуса
+Expand	Развернуть
+Expand or collapse	Развернуть или свернуть
+Explore tree	Открыть дерево
+Explore tree…	Обзор дерева…
+Explorer Dark	Проводник (тёмный)
+Explorer Light	Проводник (светлый)
+Explorer simulator	Симулятор Проводника
+Exploring branches…	Обход дерева папок…
+Export	Экспорт
+Export all	Экспортировать всё
+Export preset	Экспорт пресета
+Exported	Экспортировано
+Express Parcel	Экспресс-посылка
+Extension	Расширение
+External changes detected. Original preserved. / Cambios externos detectados. Se conserva el original.	Обнаружены внешние изменения. Оригинал сохранён.
+Extract colors	Извлечь цвета
+Eye	Глаз
+Face geometry	Геометрия рельефа
+Family	Семья
+Favorite	Избранное
+Favorites	Избранное
+Feather	Перо
+Featured models	Избранные модели
+Fence	Забор
+File	Файл
+File Code	Файл кода
+File Explorer	Проводник
+File Music	Музыкальный файл
+File Text	Текстовый файл
+File Zip	ZIP-файл
+File box	Картотека
+File changed	Файл изменился
+File folder	Папка
+Fill	Заполнение
+Film Strip	Киноплёнка
+Filter	Фильтр
+Filter folders	Фильтр папок
+Finance	Финансы
+Find a command	Найти команду
+Finish	Покрытие
+Firetruck	Пожарная машина
+First Aid	Аптечка
+First Aid Kit	Аптечка
+Fish	Рыба
+Fish Tank	Аквариум с рыбой
+Flag	Флаг
+Flame	Пламя
+Flask	Колба
+Floating Super Dock	Плавающая панель
+Floating Super Dock (hides right inspector)	Плавающая панель (скрывает правый инспектор)
+Flower	Цветок
+Flowers	Цветы
+Fluid	Плавные
+Fluid animations enabled	Плавная анимация включена
+Focus	Фокус
+Focus mode	Режим фокуса
+Folded Origami	Оригами
+Folder	Папка
+Folder color	Цвет папки
+Folder created · 	Папка создана · 
+Folder moved · restore manually	Папка перемещена · восстановите вручную
+Folder name contains invalid characters.	Имя папки содержит недопустимые символы.
+Folder name must be 1–120 characters.	Имя папки должно содержать от 1 до 120 символов.
+Folder placement	Расположение на папке
+Folder preview	Предпросмотр папки
+Folder styled	Оформленная папка
+Folio	Фолио
+Forest	Лес
+Forklift	Погрузчик
+From	Откуда:
+From a folder	Из папки
+From which one?	Какой дизайн взять за основу?
+Front	Передняя часть
+Front cover art	Обложка спереди
+Front edge	Кромка спереди
+Front offset	Смещение спереди
+Function	Функция
+Game Cartridge	Игровой картридж
+Gaming	Игры
+Garden	Сад
+Gas Station	Заправка
+Gems	Самоцветы
+Generate	Создать
+Generation {0}	Поколение {0}
+Geometry Kit	Набор для геометрии
+Ghost	Привидение
+Gift	Подарок
+Gift Box	Подарочная коробка
+Gifts	Подарки
+Git Branch	Ветвь Git
+Git Commit	Коммит Git
+Git Fork	Форк Git
+Git Merge	Слияние Git
+Git will ignore desktop.ini and cm-*.ico via .git/info/exclude. These local rules remain after undo.	Git будет игнорировать desktop.ini и cm-*.ico через .git/info/exclude. Эти локальные правила сохранятся после отмены.
+Git will ignore the icons, also after undo.	Git будет игнорировать иконки, в том числе после отмены.
+Glass	Стекло
+Glass Full	Полный стакан
+Globe	Глобус
+Go back here	Вернуться сюда
+Goals	Цели
+Going back…	Возврат…
+Golf	Гольф
+Got it	Понятно
+Gradient	Градиент
+Gradient end	Конец градиента
+Gradient start	Начало градиента
+Graduation	Выпускной
+Grain	Зернистость
+Grid	Сетка
+Grid Dots	Точечная сетка
+Growth rings	Годовые кольца
+HEIC extension	Расширение HEIC
+HEX #RRGGBB	HEX #RRGGBB
+Halloween	Хэллоуин
+Hammer	Молоток
+Hanger	Вешалка
+Hardcover Book	Книга в твёрдом переплёте
+Has settings from the Internet that Windows ignores. Applying replaces them with a clean file. You can undo it.	Есть настройки из Интернета, которые Windows игнорирует. Применение заменит их чистым файлом. Это можно отменить.
+Headphones	Наушники
+Health	Здоровье
+Heart	Сердце
+Helicopter	Вертолёт
+Help	Справка
+Help & feedback	Справка и отзывы
+Hexagon	Шестиугольник
+Holiday	Отпуск
+Home	Главная
+Hourglass	Песочные часы
+How do you picture it?	Какой вы её представляете?
+How it will look in Explorer	Как это будет выглядеть в Проводнике
+Hue	Оттенок
+I do not know 	Не распознано: 
+ICO	ICO
+ICO contains 16, 24, 32, 48, 64, 128 and 256 px. PNG exports at 512 px.	ICO содержит 16, 24, 32, 48, 64, 128 и 256 px. PNG экспортируется в 512 px.
+ICO frame	Кадр ICO
+ICO resolutions	Разрешения ICO
+ICO size	Размер ICO
+ICO table	Таблица ICO
+INI too large	INI слишком велик
+Ice Cream	Мороженое
+Icon collision	Конфликт имён иконок
+Icon name	Имя иконки
+Icons travel with folders. If you share one in a ZIP downloaded from the Internet, Windows may hide them until the recipient trusts the file. Keep history files to restore originals. For 100% USB portable mode, place an empty «portable.flag» file next to Cromaleta.exe.	Иконки переносятся вместе с папками. Если отправить папку в ZIP из Интернета, Windows может скрывать их, пока получатель не подтвердит доверие к файлу. Храните файлы истории для восстановления оригиналов. Для полностью переносимого режима с USB создайте пустой файл «portable.flag» рядом с Cromaleta.exe.
+Icons travel with folders. Keep history files to restore originals. For 100% USB portable mode, place an empty «portable.flag» file next to Cromaleta.exe.	Иконки переносятся вместе с папками. Храните файлы истории для восстановления оригиналов. Для полностью переносимого режима с USB создайте пустой файл «portable.flag» рядом с Cromaleta.exe.
+Id	ID
+Ideas	Идеи
+Illustration	Иллюстрации
+Image	Изображение
+Image files	Файлы изображений
+Imagen transparente	Прозрачное изображение
+Import	Импорт
+Import an image and click Save to my library in Layers.	Импортируйте изображение и нажмите «Сохранить в Библиотеку» в разделе «Слои».
+Import image	Импортировать изображение
+Import pack	Импортировать набор
+Import presets	Импортировать пресеты
+In 	В папке 
+In the Microsoft Store version, Windows does not allow the classic context menu. Create styled folders from My folders or with Ctrl+N.	В версии из Microsoft Store Windows не разрешает классическое контекстное меню. Создавайте оформленные папки из раздела «Мои папки» или с помощью Ctrl+N.
+Inbox	Входящие
+Include subfolders	Включая вложенные папки
+Includes assigned designs	Включает назначенные дизайны
+Including those set by other programs. Other settings are kept, and you can undo this in the Time machine.	В том числе заданные другими программами. Остальные настройки сохранятся, а изменение можно отменить в Машине времени.
+Incomplete package	Неполный пакет
+Individual corners	Отдельные углы
+Infinity	Бесконечность
+Info Circle	Значок информации
+Ink	Чернила
+Inspector	Инспектор
+Inspiration	Вдохновение
+Install {0}	Установить {0}
+Instant Photo	Моментальное фото
+Interface & workspace	Интерфейс и рабочее пространство
+Interrupted	Прервано
+Invalid INI section	Недопустимая секция INI
+Invalid backup	Недействительная резервная копия
+Invalid folder name.	Недопустимое имя папки.
+Invalid history record	Повреждённая запись истории
+Invalid icon name	Недопустимое имя иконки
+Invalid name. It cannot start or end with a dot or space.	Недопустимое имя. Оно не может начинаться или заканчиваться точкой или пробелом.
+Invoice Folder	Папка для счетов
+Invoices	Счета
+It already has a custom icon that Cromaleta did not set. Undo brings it back.	У папки уже есть пользовательская иконка, установленная не Cromaleta. Отмена вернёт её.
+It already has a picture, and the rings would cover it.	У папки уже есть изображение, и кольца закроют его.
+It has an icon that cannot be made again here. You can look at it, not change it.	У этой папки иконка, которую нельзя воссоздать здесь. Её можно посмотреть, но нельзя изменить.
+It is empty.	Здесь пусто.
+Its files are not touched.	Файлы внутри не затрагиваются.
+Ivory Clip	Белый зажим
+Keep my colors	Сохранять мои цвета
+Keep recorded symbols	Сохранять записанные символы
+Keep working offline and try again later.	Продолжайте работать офлайн и повторите попытку позже.
+Key	Ключ
+Keyboard	Клавиатура
+Kintsugi	Кинцуги
+Kintsugi Glass	Стекло кинцуги
+Kitchen	Кухня
+La biblioteca cambió. Vuelve a abrir la aplicación.	Библиотека изменилась. Откройте приложение заново.
+La entrada ya existe.	Запись уже существует.
+Lab	Лаборатория
+Lab Flask	Лабораторная колба
+Lab Glass	Лабораторная посуда
+Lab Graduated	Мерная колба
+Lamp	Лампа
+Language	Язык
+Language Cards	Карточки для изучения
+Languages	Языки
+Large	Крупные
+Large gallery and vertical studio tools.	Крупная галерея и вертикальные инструменты Студии.
+Layer order · top first	Порядок слоёв · верхний сверху
+Layers	Слои
+Layers Intersect	Пересечение слоёв
+Layout	Макет
+Leaf	Лист
+Leather	Кожа
+Leave as is	Оставить как есть
+Leave it all as before…	Вернуть всё как было…
+Ledger	Гроссбух
+Left as is	Оставлено как есть
+Left unchanged:	Без изменений:
+Lemon	Лимон
+Library	Библиотека
+Library changed. Reopen the app.	Библиотека изменилась. Откройте приложение заново.
+Library damaged or locked. Read only. History is still available.	Библиотека повреждена или заблокирована. Режим только для чтения. История по-прежнему доступна.
+Library limits	Ограничения Библиотеки
+Library link	Ссылка на Библиотеку
+Library too large	Библиотека слишком большая
+Library too large. Read only.	Библиотека слишком большая. Только чтение.
+Lifebuoy	Спасательный круг
+Light	Светлая
+Light Exp.	Светлый Проводник
+Lighting (%)	Освещение (%)
+Lightness	Яркость
+Liked	Понравилось
+Linear	Линейный
+Link	Ссылка
+Link, junction or offline placeholder	Ссылка, соединение или облачный файл
+Linked history path	Путь истории — ссылка
+Linked or offline installation	Ссылка или автономная установка
+Linked, encrypted or oversized file	Ссылка, зашифрованный или слишком большой файл
+Links and shortcuts are not supported. Use a regular local folder or file.	Ссылки и ярлыки не поддерживаются. Используйте обычную локальную папку или файл.
+List	Список
+List (24 px)	Список (24 px)
+Lit material	Световой материал
+Living chroma	Живой цвет
+Living chroma (halo & ring tinted to active folder)	Живой цвет (ореол и рамка в тон активной папки)
+Living chroma in previews	Живой цвет в предпросмотре
+Load full design	Загрузить полный дизайн
+Local data and backups	Локальные данные и резервные копии
+Local image required	Требуется локальное изображение
+Location	Расположение
+Lock	Навесной замок
+Lock position	Закрепить положение
+Love Letter	Любовное письмо
+Luggage	Багаж
+Lunchbox	Ланч-бокс
+Mail	Почта
+Manage	Управление
+Manual review required · {0}	Требуется ручная проверка · {0}
+Map	Карта
+Map Pin	Метка на карте
+Market Basket	Корзина для покупок
+Matching color	Подходящий цвет
+Material	Материал
+Material & texture	Материал и текстура
+Matte	Матовый
+Max. 100	Макс. 100
+Max. 128	Макс. 128
+Max. 20000 px / 120 MP	Макс. 20000 px / 120 MP
+Max. 256 presets	Макс. 256 пресетов
+Max. 4 MB	Макс. 4 MB
+Max. 40 MB	Макс. 40 MB
+Max. 4096 px / 12 MP	Макс. 4096 px / 12 MP
+Maximize	Развернуть
+Meal Plan	План питания
+Meat	Мясо
+Medal	Медаль
+Media	Медиа
+Medium	Средние
+Mesh	Сетка
+Message	Сообщение
+Metal	Металл
+Microphone	Микрофон
+Middle color stop	Средняя точка цвета
+Middle stop	Средняя точка
+Midnight Indigo	Полуночный индиго
+Milk	Молоко
+Minimal	Минимал
+Minimize	Свернуть
+Missing package	Пакет отсутствует
+Mixtape Deck	Кассетная дека
+Model	Модель
+Moment	Момент
+Mono	Моно
+Monochromatic	Монохромная
+Monochrome	Монохром
+Mood	Настроение
+Mood Happy	Улыбка
+Mood Sad	Грусть
+Moon	Луна
+More	Ещё
+More designs in view with compact floating controls.	Больше дизайнов на экране с компактными плавающими панелями.
+More symbols	Другие символы
+Motorbike	Мотоцикл
+Mountain	Гора
+Mountains	Горы
+Mouse	Мышь
+Move down	Переместить вниз
+Move the photo	Переместить фото
+Move the slider to look back	Двигайте ползунок, чтобы заглянуть в прошлое
+Move up	Переместить вверх
+Movie	Фильм
+Movies	Фильмы
+Mushroom	Гриб
+Music	Музыка
+My folders	Мои папки
+My icons	Мои иконки
+My palettes	Мои палитры
+NUL in desktop.ini	NUL в desktop.ini
+Name	Имя
+Navigation	Навигация
+Network	Сеть
+New folder	Новая папка
+New folder name	Имя новой папки
+New folder with Cromaleta	Новая папка с Cromaleta
+New folder · Cromaleta	Новая папка · Cromaleta
+New folder…	Новая папка…
+New rule	Новое правило
+New styled folder	Новая оформленная папка
+Next	Далее
+Next design	Следующий дизайн
+Next generation	Следующее поколение
+Night	Ночь
+Nirela Prism	Nirela Призма
+Nirela Sand	Nirela Песок
+No changes	Нет изменений
+No changes yet	Пока нет изменений
+No cover images or executables found in selected folders.	В выбранных папках не найдено обложек или исполняемых файлов.
+No new suggestions or no room left.	Нет новых предложений или закончилось место.
+No results	Ничего не найдено
+No rings yet	Колец пока нет
+No sticker	Без стикера
+No subfolders	Нет вложенных папок
+No symbol	Без символа
+Not possible with 	Не удалось обработать: 
+Note	Заметка
+Notebook	Блокнот
+Nothing is left from then	От того момента ничего не осталось
+Nothing yet	Пока ничего нет
+Now	Сейчас
+OK	ОК
+Oak Folio	Дубовое фолио
+Objects	Предметы
+Ocean	Океан
+Ochre Buckle	Охристая пряжка
+On Windows 11 it is under Show more options or with Shift+Right-click.	В Windows 11 находится в пункте «Показать дополнительные параметры» или через Shift+ПКМ.
+Opacity (%)	Непрозрачность (%)
+Open	Открыть
+Open at startup	Открывать при запуске
+Open in Cromaleta	Открыть в Cromaleta
+Open in Cromaleta to review?	Открыть в Cromaleta для проверки?
+Open link	Открыть ссылку
+Open local data	Открыть локальные данные
+Open studio	Открыть Студию
+Open the portable or installed edition to apply updates.	Откройте переносимую или установленную версию, чтобы применить обновления.
+Open the website to download packs or share your own.	Откройте сайт, чтобы скачать наборы или поделиться своими.
+Operation cancelled.	Операция отменена.
+Options	Параметры
+Origami	Оригами
+Other children	Другие потомки
+Otra instalación controla la entrada.	Пункт принадлежит другой установке.
+Outline	Контур
+PNG / ICO / CROMAPACK / ZIP	PNG / ICO / CROMAPACK / ZIP
+PNG bounds	Границы PNG
+PNG, JPG, ICO, SVG	PNG, JPG, ICO, SVG
+Package	Пакет
+Package size	Размер пакета
+Packages	Пакеты
+Paint	Краска
+Paint Palette	Палитра красок
+Palette	Палитра
+Palette from image	Палитра из изображения
+Palette name	Название палитры
+Palette removed	Палитра удалена
+Palette saved	Палитра сохранена
+Palette · 2–12	Палитра · 2–12
+Palettes	Палитры
+Panel geometry	Геометрия панели
+Paper insert	Бумажная вставка
+Paperclip	Скрепка
+Parachute	Парашют
+Parcel	Посылка
+Parent folder unavailable.	Родительская папка недоступна.
+Party Popper	Хлопушка
+Pass	Пропуск
+Passport	Паспорт
+Password	Пароль
+Pastel	Пастель
+Paw	Лапа
+Pebbled leather	Зернистая кожа
+Pencil	Карандаш
+Pennant	Вымпел
+Pepper	Перец
+Personal	Личное
+Personal image	Личное изображение
+Pets	Питомцы
+Phone	Телефон
+Photo	Фото
+Photo placed	Фото размещено
+Photo removed	Фото удалено
+Photos	Фотографии
+Phrase	Фраза
+Physics	Физика
+Pick a design and review the folders before confirming. You can restore the icons in the Time machine.	Выберите дизайн и проверьте папки перед подтверждением. Вернуть иконки можно в Машине времени.
+Pick a design and select “Choose folder to apply”. You can review the change before confirming and undo it in the Time machine.	Выберите дизайн и нажмите «Выбрать папку для применения». Вы сможете проверить изменение перед подтверждением и отменить его в Машине времени.
+Piece. Arrow keys turn it	Фигура. Клавиши со стрелками поворачивают её
+Pig Money	Свинья-копилка
+Piggy Bank	Копилка
+Pill Capsule	Капсула таблетки
+Pin	Булавка
+Pin current design	Закрепить текущий дизайн
+Pin design	Закрепить дизайн
+Pin design: it keeps it when the current design changes	Закрепить дизайн: сохраняется при смене текущего дизайна
+Pizza	Пицца
+Plane	Самолёт
+Planet	Планета
+Planner	Планировщик
+Plant	Растение
+Plant Pot	Горшок с растением
+Play Card	Игральная карта
+Player Play	Воспроизведение
+Plug	Вилка
+Podcast	Подкаст
+Podium	Трибуна
+Poker Chip	Покерная фишка
+Polaroid	Полароид
+Pool	Бассейн
+Pop out	Выступ
+Porcelain	Фарфор
+Portable mode active (portable.flag detected). Preferences and history are stored in the data folder next to the executable.	Активен переносимый режим (обнаружен portable.flag). Настройки и история сохраняются в папке data рядом с исполняемым файлом.
+Portfolio	Портфолио
+Position	Положение
+Position (%)	Положение (%)
+Position locked	Положение закреплено
+Pouch	Чехол
+Power	Питание
+Preferences	Настройки
+Preparing files…	Подготовка файлов…
+Preset saved	Пресет сохранён
+Presets	Пресеты
+Preview	Предпросмотр
+Preview / Explorer	Предпросмотр / Проводник
+Preview on dark or light Explorer	Предпросмотр в тёмном или светлом Проводнике
+Preview rules	Предпросмотр правил
+Previous	Назад
+Previous color	Предыдущий цвет
+Previous design	Предыдущий дизайн
+Printer	Принтер
+Prism	Призма
+Private	Приватное
+Project / Proyecto · 	Проект · 
+Project type	Тип проекта
+Projects	Проекты
+Protected directory	Защищённый каталог
+Protected folder name.	Защищённое имя папки.
+Pumpkin	Тыква
+Put back as they were.	Всё возвращено как было.
+Put it back	Вернуть
+Put it on the folder	Поместить на папку
+Put them back	Вернуть все
+Putting back…	Возврат…
+Putting folders back…	Возврат папок…
+Putting the icon…	Установка иконки…
+Puzzle	Пазл
+Qrcode	QR-код
+Quick Look	Быстрый просмотр
+Quick Paint	Quick Paint
+Quick UI settings	Быстрые настройки интерфейса
+Quick actions	Быстрые действия
+Quick commands…	Быстрые команды…
+Quick symbol	Быстрый символ
+Radial	Радиальный
+Radio	Радио
+Rain	Дождь
+Rainbow	Радуга
+Rate on Microsoft Store	Оценить в Microsoft Store
+Read-only desktop.ini	desktop.ini только для чтения
+Reading	Чтение
+Reading folders…	Чтение папок…
+Reading the history…	Чтение истории…
+Reading…	Чтение…
+Ready to apply	Готово к применению
+Receipt	Чек
+Recent	Недавние
+Recipe Tin	Коробка для рецептов
+Recipes	Рецепты
+Red	Красный
+Redo	Повторить
+Redo edit	Повторить правку
+Reduced	Уменьшенные
+Reduced motion	Уменьшенная анимация
+References	Справочники
+Regular expression	Регулярное выражение
+Release asset	Файл выпуска
+Release length	Размер выпуска
+Release redirect	Перенаправление выпуска
+Release version	Версия выпуска
+Releases	Выпуски
+Remove	Удалить
+Remove background	Убрать фон
+Remove from library	Удалить из Библиотеки
+Remove from list	Удалить из списка
+Remove middle stop	Удалить среднюю точку
+Remove shape	Удалить фигуру
+Remove shortcut	Удалить из меню
+Remove sticker	Удалить стикер
+Replace designs on all active folders in history with the current one. Changed folders are skipped. You can undo the batch.	Заменяет дизайны во всех активных папках из истории на текущий. Изменённые папки пропускаются. Пакет можно отменить целиком.
+Replace folder	Заменить иконку папки
+Report a problem	Сообщить о проблеме
+Reporting a problem opens a GitHub draft with the app version, distribution channel and Windows build. Review it before posting.	При отправке отчёта откроется черновик на GitHub с версией приложения, каналом распространения и сборкой Windows. Проверьте его перед публикацией.
+Reports	Отчёты
+Reserved Windows device name.	Зарезервированное имя устройства Windows.
+Resize	Изменить размер
+Restore	Восстановить
+Restore backup	Восстановить копию
+Restore icons	Восстановить иконки
+Restore window	Восстановить
+Restored	Восстановлено
+Restored to previous state	Восстановлено предыдущее состояние
+Restoring backup…	Восстановление копии…
+Restoring version…	Восстановление версии…
+Restoring…	Восстановление…
+Resume editing	Продолжить редактирование
+Retro	Ретро
+Return and restart	Вернуться и перезапустить
+Return to previous version	Вернуться к предыдущей версии
+Return to {0}	Вернуться к {0}
+Reverse gradient	Инвертировать градиент
+Review changes	Проверить изменения
+Review conflicts	Проверить конфликты
+Review folders	Проверить папки
+Ring	Кольцо
+Rings	Кольца
+Robot	Робот
+Rocket	Ракета
+Root	Корень
+Rotate	Повернуть
+Rotation (°)	Поворот (°)
+Routes	Маршруты
+Rss	RSS
+Rule / Regla	Правило
+Ruler	Линейка
+Rules	Правила
+Run	Бег
+SHA-256	SHA-256
+SVG · static shapes, local gradients and 2D transforms only	SVG · только статические фигуры, локальные градиенты и 2D-преобразования
+Safe Box	Сейф
+Sailboat	Парусник
+Salad	Салат
+Salt	Соль
+Satchel	Сумка через плечо
+Satin	Сатин
+Saturation	Насыщенность
+Save	Сохранить
+Save a preset first.	Сначала сохраните пресет.
+Save as preset	Сохранить как пресет
+Save backup	Сохранить копию
+Save palette	Сохранить палитру
+Save preset	Сохранить пресет
+Save the current design to reuse it.	Сохраните текущий дизайн для повторного использования.
+Save the design and reuse its image without the original file.	Сохраните дизайн, чтобы использовать изображение без исходного файла.
+Save to my library	Сохранить в Библиотеку
+Saving backup…	Сохранение копии…
+Savings	Сбережения
+Say what it is made of, its color, what it carries and how it feels.	Укажите, из чего она сделана, какого цвета, что на ней и какое настроение.
+Scale (%)	Масштаб (%)
+Scanning covers…	Поиск обложек…
+School	Школа
+Science	Наука
+Scissors	Ножницы
+Screen Crop	Обрезка экрана
+Sculpt limits	Ограничения рельефа
+Search	Поиск
+Search by name, tactile model, material or color…	Поиск по имени, модели, материалу или цвету…
+Search designs	Поиск дизайнов
+Search designs, materials or colors…	Поиск дизайнов, материалов или цветов…
+Search in English, Spanish or Chinese · Camera, avión, 笔记本…	Поиск на английском, испанском или китайском · Camera, avión, 笔记本…
+Search symbols	Поиск символов
+Seasonal	Сезоны
+Security	Безопасность
+Select	Выбрать
+Select a swatch to edit it. Generate uses it as the base.	Выберите образец для редактирования. «Создать» использует его как основу.
+Select all	Выбрать все
+Select at least one folder.	Выберите хотя бы одну папку.
+Select or clear branch	Выбрать или снять всю ветвь
+Selected	Выбрано
+Send	Отправить
+Server	Сервер
+Server Rack	Серверная стойка
+Settings	Настройки
+Shadow (%)	Тень (%)
+Shape	Форма
+Shape operations	Операции с фигурой
+Share	Поделиться
+Shell Console	Консоль
+Shield	Щит
+Shift + click to tint all	Shift + клик, чтобы окрасить все
+Shine	Блеск
+Shirt	Рубашка
+Shoe	Обувь
+Shopping Bag	Пакет для покупок
+Shopping Cart	Тележка
+Show in Explorer	Показать в Проводнике
+Show more	Показать больше
+Signature	Подпись
+Sitemap	Карта сайта
+Size	Размер
+Sizes	Размеры
+Skateboard	Скейтборд
+Sketchpad	Скетчбук
+Skipped	Пропущено
+Skips this folder when applying	Пропускает эту папку при применении
+Smart Dock	Умная панель
+Smooth	Гладкая
+Snow Globe	Снежный шар
+Snowflake	Снежинка
+Sofa	Диван
+Soft	Мягкая
+Solid	Сплошной
+Some input is not valid. Check the values and try again.	Некоторые данные недействительны. Проверьте значения и повторите попытку.
+Soup	Суп
+Sparkles	Искры
+Spiral	На пружине
+Spiral Notes	Блокнот на пружине
+Square	Квадрат
+Stable channel · Windows x64	Стабильный канал · Windows x64
+Stack	Стопка
+Stale release	Устаревший выпуск
+Star	Звезда
+Start	Начать
+Startup test	Пробный запуск
+State	Состояние
+Steering Wheel	Руль
+Stellar Nebula	Звёздная туманность
+Stellar nebula	Звёздная туманность
+Stethoscope	Стетоскоп
+Sticker	Стикер
+Sticker color	Цвет стикера
+Sticker limits	Ограничения стикеров
+Sticker placement	Размещение стикера
+Stickers	Стикеры
+Stripes	Полосы
+Studio	Студия
+Study	Учёба
+Styled on this PC	Оформлено на этом ПК
+Subject.net	Subject.net
+Suggest an idea	Предложить идею
+Suggested rules	Рекомендуемые правила
+Suitcase	Чемодан
+Summer	Лето
+Sun	Солнце
+Sunrise	Рассвет
+Sunset	Закат
+Surface	Поверхность
+Swatch Deck	Веер образцов
+Swatches	Образцы
+Swimming	Плавание
+Switches to the new style keeping shape, stickers, text and photo	Переключает на новый стиль, сохраняя форму, стикеры, текст и фото
+Symbol	Символ
+Symbol · 	Символ · 
+Symbols	Символы
+System	Система
+Systems	Системы
+Tab width	Ширина вкладки
+Tactile	Тактильные
+Tactile storytelling models (30)	Сюжетные тактильные модели (30)
+Tactile · classics (30)	Тактильные · классика (30)
+Tactile · objects (61)	Тактильные · предметы (61)
+Tag	Метка
+Take 1 folder back to this moment?	Вернуть 1 папку к этому моменту?
+Take it away	Убрать
+Take it to the Studio	Открыть в Студии
+Take {0} folders back to this moment?	Вернуть папки ({0}) к этому моменту?
+Take “{0}” back to this moment?	Вернуть «{0}» к этому моменту?
+Target	Мишень
+Tasks	Задачи
+Taxes	Налоги
+Team	Команда
+Tent	Палатка
+Terminal	Терминал
+Terra	Природа
+Test Pipe	Пробирка
+Testing startup…	Выполняется пробный запуск…
+Tetradic	Тетрада
+Text	Текст
+Text or emoji	Текст или эмодзи
+That folder could not be used from the menu. Nothing was changed.	Эту папку не удалось использовать из меню. Ничего не изменилось.
+That name is protected by Windows. Choose another name.	Это имя защищено Windows. Выберите другое имя.
+That name is reserved by Windows. Choose another name.	Это имя зарезервировано Windows. Выберите другое имя.
+The ICO file is not valid. Generate it again.	Файл ICO недействителен. Сгенерируйте его снова.
+The ICO icon size is not valid. Generate it again.	Размер иконки ICO недействителен. Сгенерируйте его снова.
+The ICO icon table is not valid. Generate it again.	Таблица иконок ICO недействительна. Сгенерируйте её снова.
+The PNG data is not valid or is too large. Export the image again.	Данные PNG недействительны или слишком велики. Экспортируйте изображение снова.
+The SVG path is not valid. Check the commands (letters, numbers and signs only).	Путь SVG недействителен. Проверьте команды (только буквы, цифры и знаки).
+The Windows package is still being prepared. Try again later.	Пакет для Windows ещё готовится. Повторите попытку позже.
+The background cannot be removed: the included model is damaged. Reinstall Cromaleta.	Не удаётся убрать фон: встроенная модель повреждена. Переустановите Cromaleta.
+The color must use #RRGGBB format (for example, #7254FF).	Цвет должен быть в формате #RRGGBB (например, #7254FF).
+The data is not valid or is damaged. Try again with a valid file.	Данные недействительны или повреждены. Повторите попытку с корректным файлом.
+The dates of its files tell nothing.	Даты файлов ни о чём не говорят.
+The design has values outside the limits. Adjust the colors, layers or sizes and try again.	Дизайн содержит значения вне допустимых пределов. Скорректируйте цвета, слои или размеры и повторите попытку.
+The distribution file is not valid. Download the app again.	Файл распространения недействителен. Скачайте приложение снова.
+The download tried to leave the official site. It was cancelled for safety.	Загрузка попыталась покинуть официальный сайт. Она была отменена в целях безопасности.
+The drawn shape is outside the limits. Reduce the stroke or center it.	Нарисованная фигура выходит за пределы. Уменьшите обводку или отцентрируйте её.
+The drive is read-only or unavailable. Use a local writable folder.	Диск открыт только для чтения или недоступен. Используйте локальную папку с правом записи.
+The file changed while working. Try again.	Файл изменился во время работы. Повторите попытку.
+The file is a link, encrypted or too large. Use a regular local file under 4 MB.	Файл является ссылкой, зашифрован или слишком велик. Используйте обычный локальный файл размером менее 4 MB.
+The file is being used by another program. Close it and try again.	Файл используется другой программой. Закройте её и повторите попытку.
+The file must contain between 1 and 256 presets.	Файл должен содержать от 1 до 256 пресетов.
+The first 20,000 files have been counted.	Подсчитаны первые 20 000 файлов.
+The first match sets the design. Rules run on demand on the selection in My folders.	Дизайн задаёт первое совпавшее правило. Правила запускаются вручную для выбранных папок в разделе «Мои папки».
+The folder could not be read or written. Check that it is still available and try again.	Не удалось прочитать или записать папку. Проверьте, что она по-прежнему доступна, и повторите попытку.
+The folder is a link, junction or cloud-only file. Use a regular local folder.	Эта папка — ссылка, соединение или облачный файл. Используйте обычную локальную папку.
+The folder or file was not found. Check that it is still there and try again.	Папка или файл не найдены. Убедитесь, что они на месте, и повторите попытку.
+The folder was moved or is unavailable. Restore it manually.	Папка перемещена или недоступна. Восстановите её вручную.
+The folder was moved or is unavailable. Restore it manually. / La carpeta se movió o no está disponible. Restáurala a mano.	Папка перемещена или недоступна. Восстановите её вручную.
+The folders Cromaleta has changed, as they were then	Папки, изменённые Cromaleta, какими они были тогда
+The history folder is a link or shortcut. Use a regular local folder.	Папка истории — ссылка или ярлык. Используйте обычную локальную папку.
+The history record is damaged. It cannot be used; keep a copy and continue.	Запись истории повреждена. Использовать её нельзя; сохраните копию и продолжайте.
+The icon name is not valid. Use a cm-…ico name.	Имя иконки недействительно. Используйте формат cm-…ico.
+The image is completely transparent. Choose another image with visible colors.	Изображение полностью прозрачно. Выберите другое изображение с видимыми цветами.
+The image is larger than 4 MB. Choose a smaller image.	Изображение больше 4 MB. Выберите изображение поменьше.
+The image is too large. Use one up to 4096 px per side and 12 megapixels.	Изображение слишком велико. Используйте файл до 4096 px по стороне и до 12 мегапикселей.
+The installation is a link or offline. Use a regular local installation.	Установка является ссылкой или недоступна офлайн. Используйте обычную локальную установку.
+The installed release is not the expected one. Try again.	Установленная версия не соответствует ожидаемой. Повторите попытку.
+The library changed elsewhere. Reopen the app.	Библиотека изменилась в другом месте. Откройте приложение заново.
+The library exceeds the allowed limits. Remove some saved items.	Библиотека превышает допустимые ограничения. Удалите часть сохранённых элементов.
+The library file is a link or shortcut. Use a regular local file.	Файл Библиотеки — ссылка или ярлык. Используйте обычный локальный файл.
+The library is damaged or locked. It opened read-only; history is still available.	Библиотека повреждена или заблокирована. Она открыта только для чтения; история по-прежнему доступна.
+The library is too large (over 128 MiB). It opened read-only and the file was not changed; history is still available.	Библиотека слишком большая (более 128 МиБ). Она открыта только для чтения, файл не изменён; история по-прежнему доступна.
+The library would be larger than 128 MiB, so it was not changed. Remove some presets or icons with pictures.	Библиотека превысила бы 128 МиБ, поэтому она не изменена. Удалите часть пресетов или значков с изображениями.
+The limit of {0} items was reached. Remove one before adding more.	Достигнут лимит элементов ({0}). Удалите один, прежде чем добавлять новые.
+The name contains invalid characters. Avoid \ / : * ? " < > |.	Имя содержит недопустимые символы. Избегайте \ / : * ? " < > |.
+The name contains invalid characters. Rewrite it without special characters.	Имя содержит недопустимые символы. Введите его без специальных символов.
+The name is not valid.	Недопустимое имя.
+The new version could not be started. The current one is kept.	Не удалось запустить новую версию. Сохраняется текущая.
+The new version failed its startup test. The current one is kept.	Новая версия не прошла пробный запуск. Сохраняется текущая.
+The operation could not be completed. Check the folder and try again; look at the Time machine if needed.	Не удалось завершить операцию. Проверьте папку и повторите попытку; при необходимости загляните в Машину времени.
+The operation took too long. Check your connection and try again.	Превышено время ожидания. Проверьте подключение и повторите попытку.
+The operation's root folder could not be determined. Add the folders again.	Не удалось определить корневую папку операции. Добавьте папки заново.
+The original folder is no longer at that path or the volume does not match. Cromaleta will not touch a different folder in its place.	Исходная папка больше не находится по этому пути или том не совпадает. Cromaleta не тронет другую папку на её месте.
+The other photo is locked.	Другое фото заблокировано.
+The package SHA-256 digest does not match. Nothing was installed; try again.	Контрольная сумма SHA-256 пакета не совпадает. Ничего не установлено; повторите попытку.
+The package changed after verification. It was not activated; try again.	Пакет изменился после проверки. Он не был активирован; повторите попытку.
+The package contains a disallowed path. Nothing was installed.	Пакет содержит недопустимый путь. Ничего не установлено.
+The package contains a reserved device name. Nothing was installed.	Пакет содержит зарезервированное имя устройства. Ничего не установлено.
+The package contains too many files. Nothing was installed.	Пакет содержит слишком много файлов. Ничего не установлено.
+The package exceeds size limits or contains links. Nothing was installed.	Пакет превышает ограничения размера или содержит ссылки. Ничего не установлено.
+The package is incomplete. Download it again.	Пакет неполон. Скачайте его снова.
+The package size does not match the published one. The download was cancelled.	Размер пакета не совпадает с опубликованным. Загрузка отменена.
+The palette must contain between 2 and 12 colors.	Палитра должна содержать от 2 до 12 цветов.
+The path is too long. Shorten the folder name or move it to a shorter path.	Путь слишком длинный. Сократите имя папки или переместите её по более короткому пути.
+The path uses an unsupported alias. Use the folder's real local path.	В пути используется неподдерживаемый псевдоним. Используйте реальный локальный путь папки.
+The photo cannot be larger than 20,000 px on a side or 120 megapixels.	Фото не может быть больше 20 000 px по стороне или 120 мегапикселей.
+The photo cannot be larger than 40 MB.	Фото не может быть больше 40 MB.
+The previous icon is missing from the history. Nothing was changed.	Предыдущая иконка отсутствует в истории. Ничего не изменено.
+The previous icon is missing from the history. Nothing was changed. Restore a backup from Settings or use the standard Windows icon.	Предыдущая иконка отсутствует в истории. Ничего не изменено. Восстановите резервную копию из «Настроек» или используйте стандартную иконку Windows.
+The previous local version will open.	Откроется предыдущая локальная версия.
+The previous version may not show some folder changes made with this one. They are not lost and return when you update. If you want to undo them, do it first.	Предыдущая версия может не показывать часть изменений папок, сделанных в этой версии. Они не потеряны и вернутся после обновления. Если хотите их отменить, сделайте это сначала.
+The published version is not valid. Try again later.	Опубликованная версия недействительна. Повторите попытку позже.
+The received package is larger than expected. The download was cancelled.	Полученный пакет больше ожидаемого. Загрузка отменена.
+The release has no Windows package yet. Try again later.	В этом выпуске пока нет пакета для Windows. Повторите попытку позже.
+The release response was unexpected. Try again later.	Получен неожиданный ответ о выпуске. Повторите попытку позже.
+The relief geometry is not valid. Reset the relief settings.	Геометрия рельефа недействительна. Сбросьте настройки рельефа.
+The relief settings are outside the limits. Reduce them and try again.	Настройки рельефа выходят за пределы. Уменьшите их и повторите попытку.
+The rule is not valid. Enter a value and choose a rule type.	Правило недействительно. Укажите значение и выберите тип правила.
+The saved preferences are not valid. Default values will be used.	Сохранённые настройки недействительны. Будут использованы значения по умолчанию.
+The update asset is ambiguous. Try again later.	Файл обновления неоднозначен. Повторите попытку позже.
+The update file is too large or not valid.	Файл обновления слишком велик или недействителен.
+The update is no longer available. Check again for a newer one.	Обновление больше недоступно. Проверьте, нет ли более нового.
+The update package is not valid. Try again later.	Пакет обновления недействителен. Повторите попытку позже.
+The update state is damaged. Try again.	Состояние обновления повреждено. Повторите попытку.
+Theme & surface	Тема и поверхность
+There are already 256 saved presets. Remove one before adding more.	Уже сохранено 256 пресетов. Удалите один, прежде чем добавлять новые.
+There are already eight stickers.	Уже добавлено восемь стикеров.
+There are too many stickers or a locked position is invalid. Remove some stickers and try again.	Стикеров слишком много или закреплённое положение недействительно. Удалите часть стикеров и повторите попытку.
+There is no copied photo.	Нет скопированного фото.
+There is no saved previous version to restore.	Нет сохранённой предыдущей версии для восстановления.
+There is not enough free space on the disk. Free some space and try again.	Недостаточно свободного места на диске. Освободите место и повторите попытку.
+These folders already have the Windows icon.	У этих папок уже установлена иконка Windows.
+This SVG uses something Cromaleta does not support. Save it with only shapes, gradients and rotations, without text or animation.	Этот SVG содержит элементы, которые Cromaleta не поддерживает. Сохраните его только с фигурами, градиентами и поворотами, без текста и анимации.
+This changes the icon of “{0}”. The current one is kept, and you can go back.	Иконка папки «{0}» будет изменена. Текущая сохранится, и вы сможете вернуться к ней.
+This desktop.ini came from the Internet, so Windows ignores it. Review the change and confirm it first.	Этот desktop.ini получен из Интернета, поэтому Windows игнорирует его. Сначала проверьте изменение и подтвердите его.
+This file is not a valid Cromaleta backup, or it is damaged.	Этот файл не является допустимой резервной копией Cromaleta или повреждён.
+This folder already has the standard Windows icon.	У этой папки уже установлена стандартная иконка Windows.
+This folder already has the standard icon.	У этой папки уже установлена стандартная иконка.
+This folder has no subfolders.	В этой папке нет вложенных папок.
+This folder is protected by Windows. Choose another folder.	Эта папка защищена Windows. Выберите другую папку.
+This folder was already restored. There is nothing else to undo.	Эта папка уже восстановлена. Больше нечего отменять.
+This folder's settings came from the Internet, so Windows ignores them. Review the change and confirm it first.	Настройки этой папки получены из Интернета, поэтому Windows игнорирует их. Сначала проверьте изменение и подтвердите его.
+This month	Этот месяц
+This photo is damaged. Try another one.	Это фото повреждено. Попробуйте другое.
+This session	Этот сеанс
+This week	Эта неделя
+This year	Этот год
+Thumb Up	Нравится
+Ticket	Билет
+Tilt (°)	Наклон (°)
+Time machine	Машина времени
+Tint folder from image	Окрасить папку по изображению
+To Studio	В Студию
+Today	Сегодня
+Today, 	Сегодня, 
+Toolbox	Ящик с инструментами
+Tools	Инструменты
+Tools Kitchen 2	Столовые приборы
+Top left	Вверху слева
+Top right	Вверху справа
+Tornado	Торнадо
+Touch one first.	Сначала выберите один вариант.
+Touch the ones you like.	Нажмите на те, что вам нравятся.
+Tractor	Трактор
+Train	Поезд
+Transparent image	Прозрачное изображение
+Trash	Корзина
+Travel	Путешествия
+Tray	Лоток
+Tree	Дерево
+Triadic	Триада
+Triangle	Треугольник
+Trident	Трезубец
+Trophy	Кубок
+Truck	Грузовик
+Try another proposal for all	Другой вариант для всех
+Try another proposal for all folders	Другой вариант для всех папок
+Try another search or filter.	Попробуйте другой запрос или фильтр.
+Type	Тип
+Umbrella	Зонт
+Unavailable	Недоступно
+Understood	Понятно
+Undo	Отменить
+Undo edit	Отменить правку
+Undo the latest change per folder first. Restoration stops if the contents have changed.	Сначала отмените последнее изменение каждой папки. Если содержимое изменилось, восстановление остановится.
+Undo the latest change per folder first. Restoration stops if the contents have changed; if the folder was moved, its row appears greyed out for manual restoration.	Сначала отмените последнее изменение каждой папки. Если содержимое изменилось, восстановление остановится; если папка перемещена, её строка будет выделена серым для ручного восстановления.
+Unexpected desktop.ini	Неожиданный desktop.ini
+Unexpected release	Неожиданный выпуск
+Unknown project type. Choose one from the list: {0}.	Неизвестный тип проекта. Выберите один из списка: {0}.
+Unlock position	Разблокировать положение
+Unmatched	Нет совпадений
+Unpin design	Открепить дизайн
+Unpin design: it follows the current design again	Открепить дизайн: снова следует текущему дизайну
+Unsupported desktop.ini encoding	Неподдерживаемая кодировка desktop.ini
+Unsupported extension. Save as PNG, ICO, CROMAPACK or ZIP.	Неподдерживаемое расширение. Сохраните как PNG, ICO, CROMAPACK или ZIP.
+Unsupported format. Use PNG, JPG, ICO or SVG.	Неподдерживаемый формат. Используйте PNG, JPG, ICO или SVG.
+Up to 10 characters or emoji. Press Enter to commit.	До 10 символов или эмодзи. Нажмите Enter для подтверждения.
+Up to date · checked at {0}	Актуальная версия · проверено в {0}
+Update	Обновить
+Update and restart	Обновить и перезапустить
+Update collision	Конфликт папок обновления
+Update service unavailable	Служба обновлений недоступна
+Update to {0}	Обновить до {0}
+Update unavailable. Started the base version.	Обновление недоступно. Запущена базовая версия.
+Updates	Обновления
+Upload	Загрузить
+Usb	USB
+Use a folder name between 1 and 120 characters.	Используйте имя папки от 1 до 120 символов.
+Use color	Использовать цвет
+Use image only	Только изображение
+Use selection	Использовать выбранное
+Use shared design	Использовать общий дизайн
+Use the standard Windows icon	Использовать стандартную иконку Windows
+Use the standard Windows icon…	Использовать стандартную иконку Windows…
+User	Пользователь
+Users	Пользователи
+Value	Значение
+Vault	Хранилище
+Vault Lock	Замок сейфа
+Vector path	Векторный контур
+Version active · 	Активная версия · 
+Video	Видео
+Vinyl	Винил
+Vinyl Sleeve	Конверт для винила
+Violet	Фиолетовый
+Visibility	Видимость
+Volcanic Magma	Вулканическая магма
+Volcanic magma	Вулканическая магма
+Volume	Том
+Volume root or unsupported drive	Корень тома или неподдерживаемый диск
+Wallet	Кошелёк
+Walnut Wood	Ореховое дерево
+Wand	Волшебная палочка
+Watch it grow	Наблюдать рост
+Water	Вода
+Web	Web
+Week of {0}	Неделя с {0}
+What’s new	Что нового
+Wheel & palettes	Круг и палитры
+Wheelchair	Инвалидная коляска
+Where should the new folder be created?	Где создать новую папку?
+Wide canvas with tools below and settings on the right.	Широкий холст с инструментами внизу и настройками справа.
+Wifi	Wi-Fi
+Will be created and kept in the Time machine.	Будет создана и сохранена в Машине времени.
+Wind	Ветер
+Windows 11	Windows 11
+Windows 11 Explorer simulator	Симулятор Проводника Windows 11
+Windows color	Цвет Windows
+Windows high contrast turns motion off.	Высокая контрастность Windows отключает анимацию.
+Windows ignores settings downloaded from the Internet for safety. Applying replaces them with a new file that contains only the icon. Undo brings the originals back.	В целях безопасности Windows игнорирует настройки, загруженные из интернета. Применение заменит их новым файлом только с иконкой. Отмена вернёт оригиналы.
+Windows needs an extension to open this photo. Search for “HEIF” in Microsoft Store.	Для открытия этого фото требуется расширение Windows. Найдите «HEIF» в Microsoft Store.
+Winter	Зима
+Wiper	Дворник
+With a pinned design	С закрепленным дизайном
+With background	С фоном
+Without background	Без фона
+Wood	Дерево
+Wood grain	Текстура дерева
+Work	Работа
+Workspace	Рабочее пространство
+Workspace layout	Макет рабочего пространства
+World	Мир
+Write how you want it.	Опишите, какой вы её видите.
+Writing	Письмо
+Wrong release	Неверный выпуск
+X position	Позиция X
+Y position	Позиция Y
+Yes, dress	Да, оформить
+Yes, go back	Да, вернуться
+Yes, put it	Да, применить
+Yesterday	Вчера
+Yesterday, 	Вчера, 
+Yoga	Йога
+You can undo your changes here.	Здесь можно отменить изменения.
+You dressed it already	Вы её уже оформили
+You reached the 10,000 folder limit. Select fewer folders.	Достигнут лимит 10 000 папок. Выберите меньше папок.
+You stopped before anything changed.	Вы остановились до того, как что-то изменилось.
+You stopped. The rest can still be put back.	Вы остановились. Остальное ещё можно вернуть.
+You stopped. What was left is still as it was.	Вы остановились. Остальное осталось как было.
+Your changes will be here.	Здесь будут ваши изменения.
+Your current design comes back with Ctrl Z.	Текущий дизайн можно вернуть через Ctrl Z.
+Your first preset	Ваш первый пресет
+Your folder	Ваша папка
+Your icons	Ваши иконки
+Your library	Ваша Библиотека
+Your library and history will stay in place. Save any unfinished designs before restarting.	Библиотека и история сохранятся. Перед перезапуском сохраните незавершённые дизайны.
+ZIP count	Число файлов в ZIP
+ZIP device	Имя устройства в ZIP
+ZIP length	Длина файла в ZIP
+ZIP limits	Лимит ZIP
+ZIP path	Путь в ZIP
+Zeppelin	Дирижабль
+Zipper	Молния
+Zipper Archive	Архив на молнии
+Zoom In	Увеличить
+Zoom the photo	Масштаб фото
+[INI] A desktop.ini exists. [INI + ICO] A custom icon is present. Other settings will be preserved.	[INI] Есть desktop.ini. [INI + ICO] Есть пользовательская иконка. Остальные настройки сохранятся.
+another program has changed it	изменено другой программой
+changed by another program.	изменено другой программой.
+desktop.ini > 1 MiB	desktop.ini > 1 MiB
+desktop.ini changed during the operation. Try again after closing other programs.	desktop.ini изменился во время операции. Повторите попытку после закрытия других программ.
+desktop.ini contains [.ShellClassInfo] twice. Keep it only once.	desktop.ini содержит [.ShellClassInfo] дважды. Оставьте только один раз.
+desktop.ini contains invalid characters. Fix or remove it before continuing.	desktop.ini содержит недопустимые символы. Исправьте или удалите его перед продолжением.
+desktop.ini has an invalid section. Check the [.ShellClassInfo] section.	desktop.ini содержит недопустимую секцию. Проверьте секцию [.ShellClassInfo].
+desktop.ini is larger than 1 MiB. Reduce its size or remove it before continuing.	desktop.ini превышает 1 MiB. Уменьшите его размер или удалите перед продолжением.
+desktop.ini is read-only. Clear the read-only attribute or undo the change manually.	desktop.ini доступен только для чтения. Снимите атрибут «только для чтения» или отмените изменение вручную.
+desktop.ini is too large. Reduce its size and try again.	desktop.ini слишком велик. Уменьшите его размер и повторите попытку.
+desktop.ini uses an unsupported encoding. Save it as UTF-8 or Unicode.	Неподдерживаемая кодировка desktop.ini. Сохраните его как UTF-8 или Unicode.
+it already has an icon that Cromaleta did not set	уже установлена иконка, которую задала не Cromaleta
+it could not be changed	не удалось изменить
+its icon from then is lost.	иконка того момента утрачена.
+its settings came from the Internet	настройки получены из Интернета
+no longer there.	больше не существует.
+subfolder	подпапка
+that favorite is no longer in the menu	это избранное больше не в меню
+without their icon from then.	иконка того момента утрачена.
+{0} applied · {1} errors · {2} unprocessed	Применено: {0} · ошибок: {1} · не обработано: {2}
+{0} covers detected · click Apply to review	Обнаружено обложек: {0} · нажмите «Применить» для проверки
+{0} custom icons	Пользовательских иконок: {0}
+{0} files	Файлов: {0}
+{0} files are still as they were	Файлов без изменений: {0}
+{0} files have changed	Изменённых файлов: {0}
+{0} folders	Папок: {0}
+{0} folders 	Папок: {0} — 
+{0} folders change.	Будет изменено папок: {0}.
+{0} folders dressed. 	Папок оформлено: {0}. 
+{0} folders styled	Оформлено папок: {0}
+{0} folders will change	Изменится папок: {0}
+{0} has settings from the Internet, which are replaced.	В «{0}» есть настройки из интернета — они будут заменены.
+{0} have settings from the Internet, which are replaced.	Папок с настройками из интернета (будут заменены): {0}.
+{0} icons exported	Экспортировано иконок: {0}
+{0} lose an icon from another program.	Папок потеряют иконку другой программы: {0}.
+{0} loses an icon from another program.	«{0}» потеряет иконку другой программы.
+{0} of {1}	{0} из {1}
+{0} of {1} · {2} skipped	{0} из {1} · пропущено: {2}
+{0} restored	Восстановлено: {0}
+{0} stay as they are: 	Без изменений ({0}): 
+{0} stay as they are: no rule matches them.	Без изменений ({0}): нет подходящего правила.
+{0} stays as it is: 	«{0}» без изменений: 
+{0} stays as it is: no rule matches it.	«{0}» без изменений: нет подходящего правила.
+{0} unavailable	Недоступно: {0}
+Treasure Chest	Сундук с сокровищами
+Camping Tent	Туристическая палатка
+Hot Air Balloon	Воздушный шар
+Game Controller	Игровой геймпад
+Acoustic Guitar	Акустическая гитара
+Piano Keys	Клавиши пианино
+Bookshelf	Книжная полка
+Brass Compass	Латунный компас
+Watermelon	Арбуз
+Popcorn	Попкорн
+Honey Pot	Горшочек мёда
+Mailbox	Почтовый ящик
+Ramen Bowl	Миска рамэна
+Theater Curtain	Театральный занавес
+Road Work	Дорожные работы
+Retro TV	Ретротелевизор
+Camper Van	Кемпер
+Snowy Peak	Снежная вершина

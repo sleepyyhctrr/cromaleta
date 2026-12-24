@@ -111,8 +111,10 @@ internal static partial class Program
         click("Cuadrícula");
         click("Fotos");
         click("Estudio de diseño");
+        click("Capas");
         CheckStudioAccent(window, vm, wait);
-        click("Silueta");
+        click("Modelo");
+        click("Todas las siluetas");
         var previews = Descendants<Image>(window).Where(i => i.Width == 46 && i.IsVisible).ToArray();
         if (previews.Length != Enum.GetValues<Shape>().Length) throw new InvalidOperationException("Shape count");
         var scroll = ParentScroll(previews[0]);

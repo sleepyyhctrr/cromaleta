@@ -9,7 +9,7 @@ RequestExecutionLevel user
 Name "Cromaleta"
 OutFile "Cromaleta-${APP_VERSION}-win-x64-Setup.exe"
 InstallDir "$LOCALAPPDATA\Programs\Cromaleta"
-SetCompressor /SOLID zlib
+SetCompressor /SOLID lzma
 !define MUI_ICON "Brand.ico"
 !define MUI_UNICON "Brand.ico"
 !define UNKEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\Cromaleta"
@@ -66,8 +66,12 @@ Function .onInit
   normal:
     StrCpy $INSTDIR "$LOCALAPPDATA\Programs\Cromaleta"
     ReadRegStr $R0 HKCU "${UNKEY}" "UninstallString"
-    StrCmp $R0 "" 0 exists
-    ; No registration left: these are remains of an interrupted uninstall, and
+    StrCmp $R0 "" unregistered
+    ; A registration without its uninstaller means the folder was deleted by hand.
+    ; Asking to uninstall first would leave no way to install again.
+    IfFileExists "$INSTDIR\Uninstall.exe" exists
+    unregistered:
+    ; No usable registration: these are remains of an interrupted uninstall, and
     ; reinstalling over them is safe. The user's data folders are not in the payload.
     ; A portable copy placed here keeps its own data and is never overwritten.
     IfFileExists "$INSTDIR\portable.flag" exists

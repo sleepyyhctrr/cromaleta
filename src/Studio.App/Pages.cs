@@ -33,7 +33,7 @@ internal partial class MainWindow
     void ManagePreset(Design d)
     {
         var duplicate = ActionButton(L("Duplicar", "Duplicate"), "\uE8C8", () => SaveCopy(d));
-        var export = ActionButton(L("Exportar", "Export"), "\uE74E", () => ExportPack([d]));
+        var export = ActionButton(L("Exportar", "Export"), "\uE74E", () => ExportDesigns([d]));
         var delete = ActionButton(L("Eliminar", "Delete"), "\uE74D", () => Modal(L("Eliminar preset", "Delete preset"), Body(d.Name), () =>
         {
             vm.Change(vm.Prefs.Presets, d, remove: true); Dismiss(); BuildPage();
@@ -43,15 +43,11 @@ internal partial class MainWindow
     void AddPresets(List<Design> designs)
     {
         if (vm.Prefs.Presets.Count + designs.Count > 256) throw new InvalidDataException("Max. 256 presets");
+        // One that could not be read again would leave the whole library read only.
+        foreach (var d in designs) d.Validate();
         var old = vm.Prefs.Presets;
         vm.Prefs.Presets = [.. old, .. designs];
         try { vm.Save(); } catch { vm.Prefs.Presets = old; throw; }
-    }
-    void ExportPack(List<Design> designs)
-    {
-        if (designs.Count == 0) { Alert(L("Primero guarda un preset.", "Save a preset first.")); return; }
-        var dialog = new SaveFileDialog { FileName = "Cromaleta", Filter = "Cromaleta|*.cromapack" };
-        if (dialog.ShowDialog(this) == true) SaveExport(dialog.FileName, JsonSerializer.SerializeToUtf8Bytes(designs));
     }
     void LoadPack()
     {
@@ -125,8 +121,9 @@ internal partial class MainWindow
     {
         try
         {
-            Platform.ContextMenu.Apply(Registry.CurrentUser, enable, Path.Combine(Installation.Root, "Cromaleta.exe"),
-                Lang.Text("Cromaleta · Quick Paint"), L("Nueva carpeta con Cromaleta", "New folder with Cromaleta"));
+            var exe = Path.Combine(Installation.Root, "Cromaleta.exe");
+            if (enable) Platform.MenuStore.Enable(Registry.CurrentUser, vm.Engine.History, exe, Platform.MenuSource.Of(vm));
+            else Platform.MenuStore.Disable(Registry.CurrentUser, vm.Engine.History, exe);
         }
         catch (Platform.MenuConflictException ex)
         {
@@ -269,7 +266,7 @@ internal partial class MainWindow
         Add("StudioFloating", L("Modo compacto", "Compact mode"), vm.Prefs.StudioFloating, ToggleStudioFloating);
         Add("HoverSidebar", L("Expandir barra al pasar el cursor", "Auto-expand sidebar on hover"), vm.Prefs.HoverSidebar, ToggleHoverSidebar);
         Add("SuperDock", L("Super Dock flotante", "Floating Super Dock"), vm.Prefs.SuperDock, ToggleSuperDock);
-        if (Modern) Add("SmartDock", L("Dock inteligente", "Smart Dock", "智能工具栏"), vm.Prefs.SmartDock, ToggleSmartDock);
+        Add("SmartDock", L("Dock inteligente", "Smart Dock", "智能工具栏"), vm.Prefs.SmartDock, ToggleSmartDock);
         Add("LiveChroma", L("Croma vivo en las vistas previas", "Living chroma in previews"), vm.Prefs.LiveChroma, ToggleLiveChroma);
         return list;
     }
@@ -285,12 +282,11 @@ internal partial class MainWindow
         panel.Children.Add(Gap(LayoutPicker(), 0, 0, 0, 8));
         string[] descriptions =
         [
-            L("Vista original con controles junto a la biblioteca.", "Original view with controls next to the library.", "原始布局，控件位于资源库旁。"),
             L("Lienzo amplio con herramientas debajo y ajustes a la derecha.", "Wide canvas with tools below and settings on the right.", "宽大画布，底部工具栏和右侧设置。"),
             L("Galería ampliada y herramientas verticales en el estudio.", "Large gallery and vertical studio tools.", "大图标资源库和竖排工作室工具。"),
             L("Más diseños a la vista y controles flotantes compactos.", "More designs in view with compact floating controls.", "紧凑的浮动控件，可同时浏览更多设计。")
         ];
-        panel.Children.Add(Gap(Body(descriptions[vm.Prefs.WorkspaceLayout]), 4, 0, 4, 12));
+        panel.Children.Add(Gap(Body(descriptions[vm.Prefs.WorkspaceLayout - 1]), 4, 0, 4, 12));
         panel.Children.Add(Box(WorkspaceSwitches(), "Card", 6, false, 12));
         panel.Children.Add(Heading(L("Animaciones", "Animations")));
         panel.Children.Add(Box(Tabs(Lang.Labels(["Sistema", "Fluidas", "Reducidas"], ["System", "Fluid", "Reduced"]), vm.Prefs.MotionMode,
@@ -309,8 +305,17 @@ internal partial class MainWindow
         if (SystemParameters.HighContrast)
             panel.Children.Add(Body(L("El contraste alto de Windows desactiva el movimiento.", "Windows high contrast turns motion off.")));
         panel.Children.Add(Heading(L("Idioma", "Language")));
-        panel.Children.Add(Box(Tabs(["Español", "English", "简体中文"], (int)Lang,
-            i => { vm.SelectLanguage((UiLanguage)i); RefreshAll(); }), "Field", 3));
+        // Each one in its own words: that is how it is found by who needs it.
+        var tongues = new UniformGrid { Columns = 5 };
+        foreach (var (language, code, name) in Tongues.All)
+        {
+            bool on = language == Lang;
+            var pick = B(T(name, 13, on ? "Accent" : "Text", on), () => { vm.SelectLanguage(language); RefreshAll(); }, name, on ? "ActivePill" : null);
+            pick.Height = 36; pick.ToolTip = null;
+            System.Windows.Automation.AutomationProperties.SetAutomationId(pick, "Language-" + code);
+            tongues.Children.Add(pick);
+        }
+        panel.Children.Add(Box(tongues, "Field", 3));
         panel.Children.Add(Heading(L("Actualizaciones", "Updates")));
         UpdateSection(panel);
         ExplorerSection(panel);
@@ -338,11 +343,13 @@ internal partial class MainWindow
         }
         var enabled = Platform.ContextMenu.State(Registry.CurrentUser, Path.Combine(Installation.Root, "Cromaleta.exe")) == Platform.MenuEntryState.Own;
         bool modernMenu = WindowsSupport.IsWindows11OrLater(App.WindowsBuild);
-        panel.Children.Add(Body(modernMenu
-            ? L("Añade «Cromaleta», «Cromaleta · Quick Paint» y «Nueva carpeta con Cromaleta» (clic derecho en el espacio vacío de cualquier carpeta o del Escritorio, bajo «Mostrar más opciones» o con Shift+Clic derecho) solo para este usuario. Quítalo aquí antes de mover el ejecutable.",
-                "Adds «Cromaleta», «Cromaleta · Quick Paint», and «New folder with Cromaleta» (right-click empty space inside any folder or Desktop, under Show more options or with Shift+Right-click) for the current user. Remove it here before moving the executable.")
-            : L("Añade «Cromaleta», «Cromaleta · Quick Paint» y «Nueva carpeta con Cromaleta» (clic derecho en el espacio vacío de cualquier carpeta o del Escritorio) solo para este usuario. Quítalo aquí antes de mover el ejecutable.",
-                "Adds «Cromaleta», «Cromaleta · Quick Paint», and «New folder with Cromaleta» (right-click empty space inside any folder or Desktop) for the current user. Remove it here before moving the executable.")));
+        var about = L("Añade para este usuario el submenú «Cromaleta» al clic derecho de las carpetas, con hasta ocho favoritos y presets que se aplican sin abrir la aplicación, «Volver al icono de Windows», «Abrir en Cromaleta» y Quick Paint. También añade «Nueva carpeta con Cromaleta» al espacio vacío. Se actualiza al cambiar tus favoritos. Quítalo aquí antes de mover el ejecutable.",
+            "Adds a «Cromaleta» submenu to the right-click menu of folders for the current user, with up to eight favorites and presets that apply without opening the app, «Back to the Windows icon», «Open in Cromaleta» and Quick Paint. It also adds «New folder with Cromaleta» on empty space. It follows your favorites. Remove it here before moving the executable.",
+            "为当前用户在文件夹右键菜单中添加“Cromaleta”子菜单：最多八个收藏和预设（无需打开应用即可应用）、“恢复 Windows 默认图标”、“在 Cromaleta 中打开”和快速配色。还会在空白处添加“使用 Cromaleta 新建文件夹”。菜单随收藏自动更新。移动程序前请先在此移除。");
+        if (modernMenu) about += " " + L("En Windows 11 está bajo «Mostrar más opciones» o con Shift+Clic derecho.",
+            "On Windows 11 it is under Show more options or with Shift+Right-click.",
+            "在 Windows 11 中，它位于“显示更多选项”下，或使用 Shift+右键单击。");
+        panel.Children.Add(Body(about));
         panel.Children.Add(Gap(ActionButton(enabled ? L("Quitar acceso", "Remove shortcut") : L("Añadir acceso", "Add shortcut"), "\uE8B7", () => ChangeContextMenu(!enabled)), 0, 8));
     }
     void FeedbackSection(StackPanel panel)

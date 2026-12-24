@@ -29,7 +29,8 @@ public static class Painter
         ["db"] = Freeze(Geometry.Parse("M3 6 Q12 0 21 6 V18 Q12 24 3 18 Z M3 7 Q12 13 21 7")),
         ["chart"] = Freeze(Geometry.Parse("M4 20 V13 M12 20 V4 M20 20 V9"))
     };
-    private static readonly ScaleTransform Expand = Freeze(new ScaleTransform(1.035, 1.082, 128, 128));
+    internal static bool Widened(Design d) => d.Shape is Shape.Classic or Shape.Soft or Shape.Cut or Shape.Card;
+    internal static readonly ScaleTransform Expand = Freeze(new ScaleTransform(1.035, 1.082, 128, 128));
     private static readonly TranslateTransform GlyphCenter = Freeze(new TranslateTransform(-12, -12));
     private static readonly Dictionary<int, ScaleTransform> SizeScales = new[] { 16, 20, 24, 28, 32, 40, 48, 60, 64, 72, 96, 128, 160, 256, 512 }
         .ToDictionary(s => s, s => Freeze(new ScaleTransform(s / 256d, s / 256d)));
@@ -80,7 +81,8 @@ public static class Painter
     private const int IcoCacheCapacity = 32;
 
     private static T Freeze<T>(T item) where T : Freezable { item.Freeze(); return item; }
-    public static Geometry GlyphGeometry(string key) => GlyphGeometries[key].Value;
+    public static Geometry GlyphGeometry(string key) => GlyphGeometries.TryGetValue(key, out var known) ? known.Value : SymbolShelf.Shape(key).Line;
+    private static Geometry? SolidGeometry(string key) => SolidGeometries.TryGetValue(key, out var known) ? known.Value : GlyphGeometries.ContainsKey(key) ? null : SymbolShelf.Shape(key).Solid;
 
     public static Brush Solid(Color color, double opacity = 1)
     {
@@ -90,6 +92,24 @@ public static class Painter
         var b = Freeze(new SolidColorBrush(Color.FromArgb(a, color.R, color.G, color.B)));
         if (SolidCache.Count < 768) SolidCache.TryAdd(key, b);
         return b;
+    }
+
+    // WPF has no brush that turns round a point. This one goes from the first colour to the last one and back, so that it has no seam.
+    private static ImageBrush Conic(Color a, Color? middle, double stop, Color b, double angle)
+    {
+        const int side = 256;
+        var pixels = new byte[side * side * 4];
+        for (int y = 0; y < side; y++)
+            for (int x = 0; x < side; x++)
+            {
+                double turn = (Math.Atan2(y - 148, x - 128) * 180 / Math.PI - angle) / 360;
+                double t = 1 - Math.Abs(2 * (turn - Math.Floor(turn)) - 1);
+                var c = middle is not { } m ? ColorsEx.Mix(a, b, t) : t < stop ? ColorsEx.Mix(a, m, t / stop) : ColorsEx.Mix(m, b, stop >= 1 ? 1 : (t - stop) / (1 - stop));
+                int at = (y * side + x) * 4;
+                (pixels[at], pixels[at + 1], pixels[at + 2], pixels[at + 3]) = (c.B, c.G, c.R, 255);
+            }
+        var picture = Freeze(BitmapSource.Create(side, side, 96, 96, PixelFormats.Bgra32, null, pixels, side * 4));
+        return Freeze(new ImageBrush(picture) { ViewportUnits = BrushMappingMode.Absolute, Viewport = FullRect });
     }
 
     internal static LinearGradientBrush Grad(Color a, Color b, double angle = 90) => Freeze(new LinearGradientBrush(a, b, angle));
@@ -199,6 +219,7 @@ public static class Painter
         private readonly Placement[] positions;
         private readonly Stamp[] stamps;
         private readonly Sticker[] stickers;
+        private readonly object?[] pictures;
         private readonly double[]? front, rear;
         private readonly int hash;
 
@@ -212,11 +233,12 @@ public static class Painter
                 Order = [], Positions = [], Stamps = [], Stickers = [], PositionLocks = 0, Unknown = null,
                 Front = d.Front with { Corners = null }, Rear = d.Rear with { Corners = null }
             };
-            image = d.Image == null ? null : Images.GetValue(d.Image, static _ => new object());
+            image = Token(d.Image);
             order = d.Order.ToArray();
             positions = d.Positions.ToArray();
             stamps = d.Stamps.ToArray();
-            stickers = d.Stickers.ToArray();
+            stickers = Array.ConvertAll(d.Stickers, Bare);
+            pictures = Array.ConvertAll(d.Stickers, static s => Token(s.Picture));
             front = d.Front.Corners?.ToArray();
             rear = d.Rear.Corners?.ToArray();
             var code = new HashCode();
@@ -225,17 +247,29 @@ public static class Painter
             foreach (var p in positions) code.Add(p);
             foreach (var s in stamps) code.Add(s);
             foreach (var s in stickers) code.Add(s);
+            foreach (var p in pictures) code.Add(p);
             hash = code.ToHashCode();
+        }
+
+        private static object? Token(byte[]? picture) => picture == null ? null : Images.GetValue(picture, static _ => new object());
+        private static Sticker Bare(Sticker s) => s.Picture == null ? s : s with { Picture = null };
+
+        private bool SameStickers(Sticker[] other)
+        {
+            if (stickers.Length != other.Length) return false;
+            for (int i = 0; i < other.Length; i++)
+                if (pictures[i] != Token(other[i].Picture) || stickers[i] != Bare(other[i])) return false;
+            return true;
         }
 
         private bool SameArrays(Layer[] layers, Placement[] places, Stamp[] shapes, double[]? a, double[]? b) =>
             order.AsSpan().SequenceEqual(layers) && positions.AsSpan().SequenceEqual(places) &&
             stamps.AsSpan().SequenceEqual(shapes) && front.AsSpan().SequenceEqual(a) && rear.AsSpan().SequenceEqual(b);
 
-        internal bool Matches(Design d) => stickers.AsSpan().SequenceEqual(d.Stickers) && SameArrays(d.Order, d.Positions, d.Stamps, d.Front.Corners, d.Rear.Corners);
+        internal bool Matches(Design d) => SameStickers(d.Stickers) && SameArrays(d.Order, d.Positions, d.Stamps, d.Front.Corners, d.Rear.Corners);
         public bool Equals(RenderKey? other) => ReferenceEquals(this, other) ||
             other != null && image == other.image && appearance == other.appearance &&
-            stickers.AsSpan().SequenceEqual(other.stickers) && SameArrays(other.order, other.positions, other.stamps, other.front, other.rear);
+            stickers.AsSpan().SequenceEqual(other.stickers) && pictures.AsSpan().SequenceEqual(other.pictures) && SameArrays(other.order, other.positions, other.stamps, other.front, other.rear);
         public override bool Equals(object? obj) => obj is RenderKey other && Equals(other);
         public override int GetHashCode() => hash;
     }
@@ -276,11 +310,11 @@ public static class Painter
         var frames = new byte[sizes.Length][];
         int total = 6 + 16 * sizes.Length;
         // Build one shared vector DrawingGroup for sizes >= 48 to avoid repeating the geometry/brush rebuilds.
-        var largeGroup = BuildVectorGroup(design, 256);
+        var largeGroup = Relief.Handles(design) ? null : BuildVectorGroup(design, 256);
         for (int i = 0; i < sizes.Length; ++i)
         {
             int s = sizes[i];
-            var bmp = s >= 48 ? RasterizeGroup(largeGroup, s) : Draw(design, s);
+            var bmp = s >= 48 && largeGroup != null ? RasterizeGroup(largeGroup, s) : Draw(design, s);
             frames[i] = Png(bmp);
             total += frames[i].Length;
         }
@@ -342,7 +376,7 @@ public static class Painter
             if (cache.Get(cacheKey) is { } hit) return hit;
         }
         var scale = SizeScales.TryGetValue(size, out var cachedScale) ? cachedScale : Freeze(new ScaleTransform(size / 256d, size / 256d));
-        var bmp = SafeImage.Rasterize(dc =>
+        var bmp = Relief.Handles(d) ? Relief.Draw(d, size) : SafeImage.Rasterize(dc =>
         {
             dc.PushTransform(scale);
             RenderScene(dc, d, size);
@@ -362,11 +396,18 @@ public static class Painter
         }
         else
         {
-            bool expand = d.Shape is Shape.Classic or Shape.Soft or Shape.Cut or Shape.Card;
+            bool expand = Widened(d);
             if (expand) dc.PushTransform(Expand);
             Folder(dc, d, size);
             if (expand) dc.Pop();
         }
+        Decorate(dc, d, size);
+        if (d.Opacity < 1) dc.Pop();
+    }
+
+    /// <summary>Symbols, text, pictures, badge and stickers, in the chosen order.</summary>
+    internal static void Decorate(DrawingContext dc, Design d, int size)
+    {
         foreach (var layer in d.Order)
         {
             if (layer == Layer.Image && (d.Image == null || d.FullImage || d.CoverArt) ||
@@ -418,14 +459,13 @@ public static class Painter
                 dc.DrawText(text, new Point(-text.Width / 2, -text.Height / 2));
             }
             if (layer == Layer.Image && d.Image != null)
-                dc.DrawImage(SafeImage.LoadPng(d.Image), new Rect(-63, -63, 126, 126));
+                { var picture = SafeImage.LoadPng(d.Image); var fit = SafeImage.Fit(picture, 126); fit.Offset(-63, -63); dc.DrawImage(picture, fit); }
             if (p.Scale != 1) dc.Pop();
             if (p.Angle != 0) dc.Pop();
             dc.Pop();
             if (p.Opacity < 1) dc.Pop();
             if (layer == Layer.Symbol) DrawStickers(dc, d.Stickers, size);
         }
-        if (d.Opacity < 1) dc.Pop();
     }
 
     private static double GlyphScale(int size) => size <= 24 ? 5.55 : size <= 32 ? 4.8 : 4;
@@ -440,7 +480,8 @@ public static class Painter
             dc.PushTransform(new TranslateTransform(p.X + 128, p.Y + 151));
             dc.PushTransform(new RotateTransform(p.Angle == 0 ? -6 : p.Angle));
             dc.PushTransform(new ScaleTransform(p.Scale, p.Scale));
-            Glyph(dc, sticker.Symbol, Solid(ColorsEx.Parse(sticker.Ink)), GlyphScale(size), size, GlyphStyle.Sticker, true);
+            if (sticker.Picture is { } picture) PhotoSticker.Draw(dc, picture, new Rect(-64, -64, 128, 128), (int)Math.Ceiling(size / 2d * Math.Max(1, p.Scale)) + 32);
+            else Glyph(dc, sticker.Symbol, Solid(ColorsEx.Parse(sticker.Ink)), GlyphScale(size), size, GlyphStyle.Sticker, true);
             dc.Pop();
             dc.Pop();
             dc.Pop();
@@ -455,7 +496,7 @@ public static class Painter
         if (style == GlyphStyle.Sticker)
         {
             var geometry = GlyphGeometry(key);
-            var fillGeo = SolidGeometries.TryGetValue(key, out var solidGeo) ? solidGeo.Value : geometry;
+            var fillGeo = SolidGeometry(key) ?? geometry;
             // Soft die-cut lift shadow
             if (size >= 32)
             {
@@ -481,8 +522,8 @@ public static class Painter
             return;
         }
         bool small = size <= 32 && style == GlyphStyle.Adaptive;
-        if ((style == GlyphStyle.Bold || small) && SolidGeometries.TryGetValue(key, out var solid))
-            dc.DrawGeometry(brush, null, solid.Value);
+        if ((style == GlyphStyle.Bold || small) && SolidGeometry(key) is { } solid)
+            dc.DrawGeometry(brush, null, solid);
         else
         {
             bool fill = style != GlyphStyle.Outline && key is ("spark" or "play" or "heart" or "bolt" or "star");
@@ -494,12 +535,9 @@ public static class Painter
         dc.Pop(); dc.Pop();
     }
 
-    private static void Folder(DrawingContext dc, Design d, int size)
+    /// <summary>The untrimmed silhouettes of the two panels.</summary>
+    internal static (Geometry Back, Geometry Front) Panels(Design d)
     {
-        var a = ColorsEx.Parse(d.Color);
-        var b = d.Fill == Fill.Solid ? a : ColorsEx.Parse(d.End);
-        var dark = ColorsEx.Mix(b, Colors.Black, .34);
-        var light = ColorsEx.Mix(a, Colors.White, .48);
         bool isV2 = TactileV2.IsV2(d.Shape);
         bool isTactile = TactileModels.IsTactile(d.Shape) && !isV2;
         bool isCraft = d.Shape >= Shape.Vault && !isTactile && !isV2;
@@ -543,6 +581,53 @@ public static class Painter
                 _ => d.Flap == 0 ? DefaultClassicFront : BuildClassicFront(y)
             };
         }
+        return (back, front);
+    }
+
+    /// <summary>Opens the symbol through the front panel.</summary>
+    internal static Geometry Punch(Design d, Geometry front)
+    {
+        if (d.Effect != Embellish.Cutout || !d.Positions[0].Visible) return front;
+        var p = d.Positions[0];
+        Geometry mark = GlyphGeometry(d.Symbol).GetWidenedPathGeometry(Freeze(new Pen(Brushes.Black, 2.5) { LineJoin = PenLineJoin.Round }));
+        var m = Matrix.Identity;
+        m.Translate(-12, -12); m.Scale(4 * p.Scale, 4 * p.Scale); m.Rotate(p.Angle); m.Translate(128 + p.X, 151 + p.Y);
+        mark.Transform = Freeze(new MatrixTransform(m));
+        return new CombinedGeometry(GeometryCombineMode.Exclude, front, mark);
+    }
+
+    /// <summary>Fills the front panel with the chosen picture. The caller clips to the panel.</summary>
+    internal static void Cover(DrawingContext dc, Design d, Geometry front)
+    {
+        if (!d.CoverArt || d.Image == null) return;
+        var p = d.Positions[(int)Layer.Image];
+        if (p.Visible)
+        {
+            var cover = SafeImage.LoadPng(d.Image);
+            var bounds = front.Bounds;
+            if (bounds.IsEmpty) return; // The cuts took the whole panel.
+            double scale = Math.Max(bounds.Width / cover.PixelWidth, bounds.Height / cover.PixelHeight);
+            double w = cover.PixelWidth * scale, h = cover.PixelHeight * scale;
+            double cx = bounds.X + bounds.Width / 2, cy = bounds.Y + bounds.Height / 2;
+            dc.PushOpacity(p.Opacity);
+            dc.PushTransform(new TranslateTransform(cx + p.X, cy + p.Y));
+            dc.PushTransform(new RotateTransform(p.Angle));
+            dc.PushTransform(new ScaleTransform(p.Scale, p.Scale));
+            dc.DrawImage(cover, new Rect(-w / 2, -h / 2, w, h));
+            dc.Pop(); dc.Pop(); dc.Pop(); dc.Pop();
+        }
+    }
+
+    private static void Folder(DrawingContext dc, Design d, int size)
+    {
+        var a = ColorsEx.Parse(d.Color);
+        var b = d.Fill == Fill.Solid ? a : ColorsEx.Parse(d.End);
+        var dark = ColorsEx.Mix(b, Colors.Black, .34);
+        var light = ColorsEx.Mix(a, Colors.White, .48);
+        bool isV2 = TactileV2.IsV2(d.Shape);
+        bool isTactile = TactileModels.IsTactile(d.Shape) && !isV2;
+        bool isCraft = d.Shape >= Shape.Vault && !isTactile && !isV2;
+        var (back, front) = Panels(d);
 
         // Single-pass smooth radial contact shadow (7x fewer draw calls than loop)
         if (size > 24 && d.Shadow > 0 && d.Shape != Shape.Notebook)
@@ -578,46 +663,22 @@ public static class Painter
         }
 
         front = Sculpt.Compose(d, false, front);
-        if (d.Effect == Embellish.Cutout && d.Positions[0].Visible)
-        {
-            var p = d.Positions[0];
-            Geometry mark = GlyphGeometry(d.Symbol).GetWidenedPathGeometry(Freeze(new Pen(Brushes.Black, 2.5) { LineJoin = PenLineJoin.Round }));
-            var m = Matrix.Identity;
-            m.Translate(-12, -12); m.Scale(4 * p.Scale, 4 * p.Scale); m.Rotate(p.Angle); m.Translate(128 + p.X, 151 + p.Y);
-            mark.Transform = Freeze(new MatrixTransform(m));
-            front = new CombinedGeometry(GeometryCombineMode.Exclude, front, mark);
-        }
+        front = Punch(d, front);
 
-        GradientBrush fill = d.Fill == Fill.Radial
+        GradientBrush fade = d.Fill == Fill.Radial
             ? new RadialGradientBrush { Center = new Point(.35, .25), GradientOrigin = new Point(.35, .25), RadiusX = .78, RadiusY = 1.05 }
             : new LinearGradientBrush(a, b, d.Angle);
-        fill.GradientStops.Clear();
-        fill.GradientStops.Add(new GradientStop(a, 0));
-        if (d.Middle != null && d.Fill != Fill.Solid) fill.GradientStops.Add(new GradientStop(ColorsEx.Parse(d.Middle), d.Stop));
-        fill.GradientStops.Add(new GradientStop(b, 1));
-        fill.Freeze();
+        fade.GradientStops.Clear();
+        fade.GradientStops.Add(new GradientStop(a, 0));
+        if (d.Middle != null && d.Fill != Fill.Solid) fade.GradientStops.Add(new GradientStop(ColorsEx.Parse(d.Middle), d.Stop));
+        fade.GradientStops.Add(new GradientStop(b, 1));
+        fade.Freeze();
+        Brush fill = d.Fill == Fill.Conic ? Conic(a, d.Middle == null ? null : ColorsEx.Parse(d.Middle), d.Stop, b, d.Angle) : fade;
 
         dc.DrawGeometry(fill, null, front);
         dc.PushClip(front);
 
-        if (d.CoverArt && d.Image != null)
-        {
-            var p = d.Positions[(int)Layer.Image];
-            if (p.Visible)
-            {
-                var cover = SafeImage.LoadPng(d.Image);
-                var bounds = front.Bounds;
-                double scale = Math.Max(bounds.Width / cover.PixelWidth, bounds.Height / cover.PixelHeight);
-                double w = cover.PixelWidth * scale, h = cover.PixelHeight * scale;
-                double cx = bounds.X + bounds.Width / 2, cy = bounds.Y + bounds.Height / 2;
-                dc.PushOpacity(p.Opacity);
-                dc.PushTransform(new TranslateTransform(cx + p.X, cy + p.Y));
-                dc.PushTransform(new RotateTransform(p.Angle));
-                dc.PushTransform(new ScaleTransform(p.Scale, p.Scale));
-                dc.DrawImage(cover, new Rect(-w / 2, -h / 2, w, h));
-                dc.Pop(); dc.Pop(); dc.Pop(); dc.Pop();
-            }
-        }
+        Cover(dc, d, front);
 
         // Rich procedural surface materials (work cleanly from 24px+ for bold elemental materials, 48px+ for fine patterns)
         if (d.Texture != Texture.Smooth)

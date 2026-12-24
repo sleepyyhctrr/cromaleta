@@ -252,4 +252,23 @@ public sealed class VersionStoreTests : IDisposable
         Assert.True(Directory.Exists(unknown));
         Assert.True(File.Exists(Path.Combine(unknown, "library.json")));
     }
+
+    [Fact]
+    public void TheTrialOfAnUpdateAlwaysTakesTheLibraryAndStillSamplesHistory()
+    {
+        var source = Directory.CreateTempSubdirectory("Cromaleta-store-test-").FullName;
+        labs.Add(source);
+        // More than the budget of the sample by itself.
+        using (var library = File.Create(Path.Combine(source, "library.json"))) library.SetLength(100L * 1024 * 1024);
+        File.WriteAllText(Path.Combine(source, $"{Guid.NewGuid():N}.json"), "{}");
+
+        var copy = VersionStore.CopyLibrary(source);
+        try
+        {
+            Assert.NotNull(copy);
+            Assert.Equal(100L * 1024 * 1024, new FileInfo(Path.Combine(copy, "library.json")).Length);
+            Assert.Equal(2, Directory.GetFiles(copy).Length);
+        }
+        finally { if (copy != null) Directory.Delete(copy, true); }
+    }
 }

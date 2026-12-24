@@ -59,6 +59,126 @@ public sealed class TrustTests : IDisposable
     });
 
     [Fact]
+    public void ResetPreservesInternetMarkWhenOtherSettingsStay() => EngineTests.Sta(() =>
+    {
+        var before = "[.ShellClassInfo]\r\nIconResource=\\\\server\\share\\x.dll,3\r\nLocalizedResourceName=@evil.dll,-1\r\n"u8.ToArray();
+        File.WriteAllBytes(ini, before);
+        File.WriteAllText(ini + ":Zone.Identifier", Mark);
+
+        var e = engine.Reset(folder);
+        string after = Text(ini);
+        Assert.DoesNotContain("IconResource", after);
+        Assert.Contains("LocalizedResourceName=@evil.dll,-1", after);
+        Assert.Equal(Mark, File.ReadAllText(ini + ":Zone.Identifier"));
+
+        engine.Undo(e.Id);
+        Assert.Equal(before, File.ReadAllBytes(ini));
+        Assert.Equal(Mark, File.ReadAllText(ini + ":Zone.Identifier"));
+        return true;
+    });
+
+    [Fact]
+    public void ResetThatRemovesTheFileGivesTheInternetMarkBack()
+    {
+        var before = "[.ShellClassInfo]\r\nIconResource=x.dll,3\r\n"u8.ToArray();
+        File.WriteAllBytes(ini, before);
+        File.WriteAllText(ini + ":Zone.Identifier", Mark);
+        var e = engine.Reset(folder);
+        Assert.False(File.Exists(ini));
+        engine.Undo(e.Id);
+        Assert.Equal(before, File.ReadAllBytes(ini));
+        Assert.Equal(Mark, File.ReadAllText(ini + ":Zone.Identifier"));
+        Assert.Single(Directory.GetFiles(folder));
+    }
+
+    // A disk that fills up leaves half a file behind.
+    private Engine FailingAt(int write)
+    {
+        int count = 0;
+        return new Engine(engine.History)
+        {
+            WriteFile = (path, data) =>
+            {
+                if (++count != write) { Journal.WriteNew(path, data); return; }
+                Journal.WriteNew(path, data[..(data.Length / 2)]);
+                throw new IOException("Disk full");
+            }
+        };
+    }
+    private string[] State() => [.. Directory.GetFiles(folder).Order().Select(f => $"{Path.GetFileName(f)} {File.GetAttributes(f)} {Journal.Hash(File.ReadAllBytes(f))}"),
+        File.GetAttributes(folder).ToString(), Directory.GetLastWriteTimeUtc(folder).Ticks.ToString(),
+        File.Exists(ini + ":Zone.Identifier") ? File.ReadAllText(ini + ":Zone.Identifier") : ""];
+
+    [Theory]
+    [InlineData(1, false)]
+    [InlineData(2, false)]
+    [InlineData(1, true)]
+    [InlineData(2, true)]
+    public void FailureWhileApplyingLeavesTheFolderAsItWas(int write, bool styled)
+    {
+        File.WriteAllText(ini, "[.ShellClassInfo]\r\nIconResource=other.ico,0\r\nInfoTip=Nota\r\n");
+        File.WriteAllText(ini + ":Zone.Identifier", Mark);
+        if (styled) engine.Apply(new(folder, "A", Icons.Value[0], ReplaceUntrusted: true));
+        var before = State();
+        Assert.Equal("Disk full", Assert.Throws<IOException>(() => FailingAt(write).Apply(new(folder, "B", Icons.Value[1], ReplaceUntrusted: true))).Message);
+        Assert.Equal(before, State());
+        Assert.Equal(Phase.Restored, engine.History.List(Token)[0].State);
+    }
+
+    [Fact]
+    public void FailureWhileResettingLeavesTheFolderAsItWas()
+    {
+        File.WriteAllText(ini, "[.ShellClassInfo]\r\nIconResource=other.ico,0\r\nInfoTip=Nota\r\n");
+        File.WriteAllText(ini + ":Zone.Identifier", Mark);
+        var before = State();
+        Assert.Throws<IOException>(() => FailingAt(1).Reset(folder));
+        Assert.Equal(before, State());
+        Assert.Equal(Phase.Restored, Assert.Single(engine.History.List(Token)).State);
+    }
+
+    [Theory]
+    [InlineData(1)]
+    [InlineData(2)]
+    public void InterruptedUndoCanBeFinished(int write)
+    {
+        engine.Apply(new(folder, "A", Icons.Value[0]));
+        var before = State();
+        var b = engine.Apply(new(folder, "B", Icons.Value[1]));
+        Assert.Throws<IOException>(() => FailingAt(write).Undo(b.Id));
+        Assert.Equal(b.After, File.ReadAllBytes(ini));
+        Assert.Empty(Directory.GetFiles(folder, "*.tmp"));
+        Assert.Equal(Phase.Restoring, engine.History.List(Token)[0].State);
+        engine.Undo(b.Id);
+        Assert.Equal(before, State());
+    }
+
+    [Fact]
+    public void FolderCannotBeExchangedDuringAChange()
+    {
+        using (FolderLease.Open(folder, engine.History.Root))
+        {
+            Assert.Throws<IOException>(() => Directory.Move(folder, folder + " 2"));
+            Assert.Throws<IOException>(() => Directory.Delete(folder));
+            // Another reader, such as the window itself, is not in the way.
+            using var other = FolderLease.Open(folder, engine.History.Root);
+            File.WriteAllText(Path.Combine(folder, "a.txt"), "a");
+        }
+        Directory.Move(folder, folder + " 2");
+    }
+
+    [Fact]
+    public void AnotherProgramsLongValueIsNeverCut()
+    {
+        var before = Encoding.UTF8.GetBytes("[.ShellClassInfo]\r\nIconResource=x.ico,0\r\nInfoTip=uno\u2028dos\r\n");
+        File.WriteAllBytes(ini, before);
+        Assert.NotNull(engine.Plan([folder], false, Token).Single().Error);
+        Assert.Throws<InvalidDataException>(() => engine.Apply(new(folder, "A", Icon)));
+        Assert.Throws<InvalidDataException>(() => engine.Reset(folder));
+        Assert.Equal(before, File.ReadAllBytes(ini));
+        Assert.Empty(engine.History.List(Token));
+    }
+
+    [Fact]
     public void EarlierVersionsAcceptAFirstDesignAndRefuseWhatTheyCannotUndo()
     {
         File.WriteAllText(ini, "[ViewState]\r\nMode=4\r\n");
@@ -119,7 +239,8 @@ public sealed class TrustTests : IDisposable
             }
         }
         Assert.Empty(Directory.GetFiles(folder));
-        Assert.Empty(Directory.GetFiles(Path.Combine(engine.History.Root, "icons")));
+        // The icons stay in the history, never in the folder: the time machine needs them to come forward again.
+        Assert.NotEmpty(Directory.GetFiles(Path.Combine(engine.History.Root, "icons")));
     }
 
     [Fact]

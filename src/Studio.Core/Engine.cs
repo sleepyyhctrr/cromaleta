@@ -12,6 +12,8 @@ public sealed class Engine(Journal journal)
 {
     public Journal History => journal;
     internal Func<string, string, bool> RefreshIcon { get; init; } = WindowsShell.ShowCustomIcon;
+    // Every file written inside a folder goes through here, so that a full disk can be tested.
+    internal Action<string, byte[]> WriteFile { get; init; } = Journal.WriteNew;
     private const FileAttributes Mark = FileAttributes.Hidden | FileAttributes.System;
     private static readonly HashSet<string> ReservedDeviceNames = new(StringComparer.OrdinalIgnoreCase)
     {
@@ -65,11 +67,21 @@ public sealed class Engine(Journal journal)
         }
     }
     private static string Revision(FolderLease lease, byte[]? ini)
-        => lease.Identity + "/" + (ini == null ? "-" : Journal.Hash(ini));
+    {
+        // With an icon of ours, what it looks like is part of what was seen.
+        byte[]? icon = null;
+        string? managed;
+        try { managed = DesktopIni.ManagedIcon(ini); } catch (InvalidDataException) { managed = null; }
+        if (managed is { } name)
+            try { icon = FolderLease.Read(Path.Combine(lease.Folder, name), 2_000_000); }
+            catch (Exception ex) when (ex is InvalidDataException || IsPathProblem(ex)) { return lease.Identity + "/" + Journal.Hash(ini!) + "/?"; }
+        return lease.Identity + "/" + (ini == null ? "-" : Journal.Hash(ini)) + (icon == null ? "" : "/" + Journal.Hash(icon));
+    }
 
     // Tool output is rebuilt all the time and nobody browses it. A folder chosen by hand is never skipped.
     private static readonly HashSet<string> GeneratedNames = new(StringComparer.OrdinalIgnoreCase) { "node_modules", "bower_components", "__pycache__" };
-    private static bool SkipInside(string sub)
+    /// <summary>What is not looked at inside a folder unless it is chosen by hand: what is hidden and what tools make.</summary>
+    public static bool SkipInside(string sub)
     {
         var name = Path.GetFileName(sub);
         if (name.StartsWith('.') || GeneratedNames.Contains(name)) return true;
@@ -99,8 +111,10 @@ public sealed class Engine(Journal journal)
                 using var lease = FolderLease.Open(path, journal.Root);
                 if (!visited.Add(lease.Folder)) continue;
                 var data = FolderLease.Read(lease.Ini);
+                bool untrusted = data != null && lease.ReadInternetMark() != null;
                 if (data != null)
                 {
+                    if (!untrusted) DesktopIni.CheckLines(data, DesktopIni.LegacyCodePage(data));
                     if (File.GetAttributes(lease.Ini).HasFlag(FileAttributes.ReadOnly)) throw new UnauthorizedAccessException("Read-only desktop.ini");
                     DesktopIni.WithIcon(data, "cm-00000000000000000000000000000000.ico");
                 }
@@ -114,7 +128,7 @@ public sealed class Engine(Journal journal)
                     }
                 }
                 result.Add(new(lease.Folder, data != null, Revision: Revision(lease, data), HasIcon: DesktopIni.HasIcon(data), InGitRepository: GitExclude.InRepository(lease.Folder),
-                    FromInternet: data != null && lease.ReadInternetMark() != null));
+                    FromInternet: untrusted));
             }
             catch (Exception ex) when (ex is not OperationCanceledException and not InvalidOperationException)
             {
@@ -151,6 +165,10 @@ public sealed class Engine(Journal journal)
         }
         catch (Exception ex) when (IsPathProblem(ex)) { return []; }
     }
+
+    /// <summary>What a batch left unfinished: written in part, and neither completed nor taken back.</summary>
+    public IReadOnlyList<Entry> Unfinished(Guid batch) =>
+        [.. journal.List().Where(e => e.Batch == batch && e.State is (Phase.Pending or Phase.Restoring))];
 
     /// <summary>Where the folder of a record is now, or null if it cannot be found on a connected local drive.</summary>
     public string? Locate(Entry entry)
@@ -195,10 +213,11 @@ public sealed class Engine(Journal journal)
         return inspect(lease.Folder);
     }
 
-    public Task<List<Outcome>> ApplyAsync(IReadOnlyList<Job> jobs, IProgress<ProgressInfo>? progress, CancellationToken token)
+    /// <param name="batch">Lets the caller recognise its own records in the history, whatever happens.</param>
+    public Task<List<Outcome>> ApplyAsync(IReadOnlyList<Job> jobs, IProgress<ProgressInfo>? progress, CancellationToken token, Guid? batch = null)
         => Task.Run(() =>
         {
-            var batch = Guid.NewGuid();
+            batch ??= Guid.NewGuid();
             var results = new List<Outcome>();
             foreach (var job in jobs)
             {
@@ -228,11 +247,12 @@ public sealed class Engine(Journal journal)
                 throw new IOException("This desktop.ini came from the Internet, so Windows ignores it. Review the change and confirm it first.");
             Guid id = Guid.NewGuid();
             var page = DesktopIni.LegacyCodePage(before);
+            if (zone == null) DesktopIni.CheckLines(before, page);
             var (priorIcon, priorHash) = ArchivePrior(lease, before);
             // 1.2.0 can undo a first design after a downgrade, so keep the form it accepts. It does not know about
             // archived icons, though, and would leave a missing one behind: the other form makes it refuse.
             var after = DesktopIni.WithIcon(before, $"cm-{id:N}.ico", page, extraLine: priorIcon == null);
-            var e = new Entry(id, batch ?? Guid.NewGuid(), DateTimeOffset.UtcNow, lease.Folder,
+            var e = new Entry(id, batch ?? Guid.NewGuid(), journal.NextTime(), lease.Folder,
                 lease.Identity, File.GetAttributes(lease.Folder), attr, before,
                 zone == null ? after : DesktopIni.WithIcon(null, $"cm-{id:N}.ico"), Journal.Hash(job.Icon), job.Style, Symbol: job.Symbol,
                 Zone: zone, CodePage: page, PriorIcon: priorIcon, PriorHash: priorHash, ModifiedBefore: date.Original.Ticks);
@@ -241,7 +261,7 @@ public sealed class Engine(Journal journal)
             journal.Save(e);
             try
             {
-                Journal.WriteNew(icon, job.Icon);
+                Place(icon, job.Icon);
                 FolderLease.SetFileFlags(icon, Mark, job.Icon);
                 Replace(lease.Ini, e.Before, e.After);
                 if (zone != null) lease.RemoveInternetMark();
@@ -291,14 +311,15 @@ public sealed class Engine(Journal journal)
             if (attr.HasFlag(FileAttributes.ReadOnly)) throw new UnauthorizedAccessException("Read-only desktop.ini");
             var zone = lease.ReadInternetMark();
             var page = DesktopIni.LegacyCodePage(before);
+            DesktopIni.CheckLines(before, page);
             var (priorIcon, priorHash) = ArchivePrior(lease, before);
-            var e = new Entry(Guid.NewGuid(), batch ?? Guid.NewGuid(), DateTimeOffset.UtcNow, lease.Folder,
+            var e = new Entry(Guid.NewGuid(), batch ?? Guid.NewGuid(), journal.NextTime(), lease.Folder,
                 lease.Identity, File.GetAttributes(lease.Folder), attr, before, DesktopIni.WithoutIcon(before, page), "", "Windows",
                 Zone: zone, CodePage: page, PriorIcon: priorIcon, PriorHash: priorHash, Cleared: true, ModifiedBefore: date.Original.Ticks);
             journal.Save(e);
             try
             {
-                Replace(lease.Ini, e.Before, e.Expected);
+                Replace(lease.Ini, e.Before, e.Expected, zone);
                 if (e.Expected != null) FolderLease.SetFileFlags(lease.Ini, attr, e.Expected);
                 else File.SetAttributes(lease.Folder, File.GetAttributes(lease.Folder) & ~FileAttributes.ReadOnly);
                 date.Advance();
@@ -406,9 +427,19 @@ public sealed class Engine(Journal journal)
             // Give the exact date back, unless the contents have changed since then.
             if (e.ModifiedBefore != 0 && (e.State != Phase.Applied || date.Original.Ticks == e.ModifiedAfter)) date.Target = new DateTime(e.ModifiedBefore, DateTimeKind.Utc);
             else date.Advance();
-            if (e.PriorHash != null) journal.Prune(e.PriorHash);
         }
         WindowsShell.NotifyChanged(e.Folder);
+    }
+
+    /// <summary>The state of a folder, if it is exactly what the history says it should be. Null when somebody else has changed it.</summary>
+    internal string? RevisionIf(Entry record, byte[]? expected, string? icon = null, string? iconHash = null)
+    {
+        using var lease = FolderLease.OpenByIdentity(record.Folder, record.Identity, journal.Root);
+        var now = FolderLease.Read(lease.Ini);
+        if (!Same(now, expected)) return null;
+        // The settings may be ours and the picture they show somebody else's.
+        if (icon != null && FolderLease.Read(Path.Combine(lease.Folder, icon), 2_000_000) is { } shown && Journal.Hash(shown) != iconHash) return null;
+        return Revision(lease, now);
     }
 
     /// <summary>Undoes every change still in place on the folder of this record, latest first.</summary>
@@ -453,10 +484,12 @@ public sealed class Engine(Journal journal)
         var prior = priorPath == null || File.Exists(priorPath) ? null
             : journal.ReadArchived(e.PriorHash!) ?? throw new IOException("The previous icon is missing from the history. Nothing was changed.");
         journal.Save(e with { State = Phase.Restoring });
+        // Kept so that the time machine can come forward again. Without it, going back still works.
+        if (bytes != null) try { journal.Archive(bytes); } catch (Exception ex) when (IsPathProblem(ex)) { journal.Log(ex); }
         // desktop.ini must never point to an icon that is not there yet.
         if (prior != null)
         {
-            Journal.WriteNew(priorPath!, prior);
+            Place(priorPath!, prior);
             FolderLease.SetFileFlags(priorPath!, Mark, prior);
         }
         // The original settings never appear on disk without their Internet mark.
@@ -466,7 +499,7 @@ public sealed class Engine(Journal journal)
         var attr = File.GetAttributes(lease.Folder);
         File.SetAttributes(lease.Folder, (attr & ~FileAttributes.ReadOnly) | (e.Attributes & FileAttributes.ReadOnly));
         if (bytes != null) Replace(icon, bytes, null);
-        journal.Save(e with { State = Phase.Restored });
+        journal.Save(e with { State = Phase.Restored, Undone = journal.NextTime() });
     }
 
     private static bool Same(byte[]? a, byte[]? b) => a == null ? b == null : b != null && a.AsSpan().SequenceEqual(b);
@@ -476,20 +509,41 @@ public sealed class Engine(Journal journal)
         : FolderLease.ReadPooled(path, 2_000_000, contents => contents.SequenceEqual(expected));
     private static IOException Conflict() => new("External changes detected. Original preserved. / Cambios externos detectados. Se conserva el original.");
 
-    // Keep the displaced file until its contents have been compared again.
-    // If a concurrent writer won, give its bytes back or retain the sidecar.
-    private static void Replace(string path, byte[]? expected, byte[]? next, byte[]? mark = null)
+    // The final name only ever holds the whole file. Half an icon would look like somebody else's
+    // and block its own recovery. It never replaces a file that is already there.
+    private void Place(string path, byte[] data, byte[]? mark = null)
     {
-        if (!MatchesFile(path, expected)) throw Conflict();
         var temp = Path.Combine(Path.GetDirectoryName(path)!, $".cm-{Guid.NewGuid():N}.tmp");
-        var backup = temp + ".bak";
-        if (next != null) Journal.WriteNew(temp, next);
         try
         {
+            WriteFile(temp, data);
+            if (mark != null) FolderLease.WriteInternetMark(temp, mark);
+            File.Move(temp, path);
+        }
+        finally { File.Delete(temp); }
+    }
+
+    // Keep the displaced file until its contents have been compared again.
+    // If a concurrent writer won, give its bytes back or retain the sidecar.
+    private void Replace(string path, byte[]? expected, byte[]? next, byte[]? mark = null)
+    {
+        if (!MatchesFile(path, expected)) throw Conflict();
+        if (expected == null) { if (next != null) Place(path, next, mark); return; }
+        var temp = Path.Combine(Path.GetDirectoryName(path)!, $".cm-{Guid.NewGuid():N}.tmp");
+        var backup = temp + ".bak";
+        try
+        {
+            if (next != null) WriteFile(temp, next);
             if (next != null && mark != null) FolderLease.WriteInternetMark(temp, mark);
-            if (expected == null) { File.Move(temp, path); return; }
             if (next == null) File.Move(path, backup);
-            else File.Replace(temp, path, backup);
+            else
+                try { File.Replace(temp, path, backup); }
+                catch (IOException) when (!File.Exists(path) && File.Exists(backup))
+                {
+                    // Windows can fail after moving the original away and before putting the new file there.
+                    File.Move(backup, path);
+                    throw;
+                }
             if (!MatchesFile(backup, expected))
             {
                 if (next == null) File.Move(backup, path);

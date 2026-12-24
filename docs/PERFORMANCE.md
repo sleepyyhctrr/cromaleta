@@ -1,3 +1,27 @@
+# Cromaleta 1.4.0 · Arranque y memoria · 23 de diciembre de 2026
+
+## 1.4.0 · 24-12-2026
+
+|Medida|Antes|Ahora|
+|---|---:|---:|
+|Instalador|62,2 MB|48 MB o menos|
+|Arranque completo con `--smoke-test`, mediana de 9|662 ms|653 ms|
+
+Una ventana WPF vacía, medida igual, tarda 450 ms. Lo que depende de Cromaleta son unos 190 ms, y la mayor parte es WPF cargando sus propias piezas. Bajar de ahí exige cambiar de tecnología.
+
+Siete parejas alternas en procesos nuevos, con una pasada previa de calentamiento, en el mismo equipo y sin otras compilaciones. `Studio.QA --startup-atelier`, autónomo x64. La 1.3 se compiló desde `1c097ce` como se distribuyó, y la 1.4 con precompilación, como sus paquetes.
+
+|Mediana|1.3|1.4|Cambio|
+|---|---:|---:|---:|
+|Primer contenido|552,88 ms|521,75 ms|−5,6 %|
+|Memoria residente|119,3 MiB|129,3 MiB|+8,4 %|
+
+**No se ha cumplido el objetivo de GÉNESIS**, que pedía menos de la mitad del tiempo y menos memoria. Los iconos de Inicio se dibujan en paralelo, el logo grande se lee después del primer dibujo y los paquetes van precompilados. El resto se reparte entre .NET, WPF y la construcción de la ventana, sin un único culpable.
+
+La memoria no se puede comparar con los 486 MiB del día 0: aquel dato incluía el dispositivo gráfico, y en esta sesión ninguna de las dos versiones lo reservó. No se ha averiguado por qué. Los cambios posteriores a la medición son textos y correcciones menores.
+
+---
+
 # Cromaleta 1.0.0 · Rendimiento · Windows x64 · 18 de diciembre de 2026
 
 **El cambio más visible está en la Biblioteca.** Ocho búsquedas con el trabajo de WPF procesado entre teclas pasaron de 53,11 a 8,71 ms. Seleccionar cinco diseños pasó de 60,71 a 16,71 ms. Procesar la misma secuencia sin vaciar la cola entre teclas pasó de 380,17 a 3,42 ms (111,1×). Ese último factor describe una ráfaga sintética. No mide la velocidad de toda la aplicación.

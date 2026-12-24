@@ -114,12 +114,14 @@ internal partial class MainWindow
                 Draw(draft);
             };
             grip.DragCompleted += (_, e) => Finish(e.Canceled);
+            var gesture = EditGesture.Of(grip);
             grip.KeyDown += (_, e) =>
             {
                 int delta = e.Key switch { KeyCode.Left or KeyCode.Down => -1, KeyCode.Right or KeyCode.Up => 1, _ => 0 };
                 if (delta == 0 || seed != null) return;
                 vm.Edit(index == 1 ? D with { Stop = Math.Clamp(D.Stop + delta / 100.0, .01, .99) }
-                    : D with { Angle = (D.Angle + delta + 720) % 360 });
+                    : D with { Angle = (D.Angle + delta + 720) % 360 }, !gesture.Continues);
+                gesture.Record();
                 e.Handled = true;
             };
         }

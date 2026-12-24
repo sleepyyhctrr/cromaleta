@@ -9,7 +9,7 @@ using System.Text.Json;
 
 internal static class UpdateScenario
 {
-    internal sealed class Feed(string tag, byte[] bytes, string notes = "") : HttpMessageHandler
+    internal sealed class Feed(string tag, byte[] bytes, string notes = "", ECDsa? signer = null) : HttpMessageHandler
     {
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken token)
         {
@@ -27,8 +27,16 @@ internal static class UpdateScenario
                 }}
             };
             HttpContent payload = request.RequestUri!.Host == "api.github.com"
-                ? new StringContent(JsonSerializer.Serialize(info)) : new ByteArrayContent(bytes);
+                ? new StringContent(JsonSerializer.Serialize(info)) : new ByteArrayContent(File(request.RequestUri.AbsolutePath, name));
             return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) { Content = payload });
+        }
+
+        // The same three files a signed release has: the package, its manifest and the signature.
+        byte[] File(string path, string name)
+        {
+            if (signer == null || !path.Contains("/SHA256SUMS.txt")) return bytes;
+            var sums = System.Text.Encoding.ASCII.GetBytes(Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant() + "  " + name + "\n");
+            return path.EndsWith(".sig") ? signer.SignData(sums, HashAlgorithmName.SHA256) : sums;
         }
     }
 
@@ -43,8 +51,10 @@ internal static class UpdateScenario
         File.WriteAllText(Path.Combine(folder, "portable.flag"), "");
         File.WriteAllText(Path.Combine(data, "example.txt"), "keep");
         var bytes = await File.ReadAllBytesAsync(archive);
-        using var client = new HttpClient(new Feed(tag, bytes));
-        var checker = new UpdateChecker(client);
+        // A laboratory key, never the owner's: the shipped one must reject this same release.
+        using var signer = ECDsa.Create(ECCurve.NamedCurves.nistP256);
+        using var client = new HttpClient(new Feed(tag, bytes, "", signer));
+        var checker = new UpdateChecker(client) { SigningKey = signer.ExportSubjectPublicKeyInfoPem() };
         var store = new VersionStore(folder, checker);
         var token = new CancellationTokenSource(TimeSpan.FromMinutes(2)).Token;
         var release = await checker.CheckAsync(token);
@@ -58,6 +68,8 @@ internal static class UpdateScenario
         }
         var original = await Run("cromactl.exe", "--version");
         if (original != UpdateChecker.CurrentVersion) throw new Exception("Unexpected base " + original);
+        try { await new VersionStore(folder, new UpdateChecker(client)).Install(release, null, token, false); throw new Exception("Foreign signature"); }
+        catch (InvalidDataException) { }
         bytes[0] ^= 1;
         try { await store.Install(release, null, token, false); throw new Exception("Tampered package"); }
         catch (InvalidDataException) { }

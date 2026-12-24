@@ -35,7 +35,7 @@ internal partial class MainWindow
         patternCache = (App.CurrentTheme, brush);
         return brush;
     }
-    Action? refreshColors, syncHsl, refreshEditorColors;
+    Action? refreshColors, syncHsl;
     int InspectorDensity => ActualHeight switch { > 0 and < 716 => 0, >= 716 and < 812 => 1, _ => 2 };
     Action? refreshDestination;
     (int, int, UiLanguage, int, Fill, int) InspectorSignature()
@@ -50,7 +50,7 @@ internal partial class MainWindow
 
     void UpdateInspector(System.Windows.Media.Imaging.BitmapSource preview)
     {
-        if (InGallery || page == 0) return;
+        if (InGallery || page is 0 or >= TimePage) return;
         if ((InStudio || inspectorArt != null) && displayed != null && inspectorKey == InspectorSignature())
         {
             // Reuse the controls and keep the scroll position while browsing the gallery.
@@ -69,6 +69,7 @@ internal partial class MainWindow
                 if (finishOptions != null) finishOptions.Child = FinishTabs();
             }
             displayed = D;
+            refreshPhoto?.Invoke();
             if (inspectorArt != null) inspectorArt.Source = stageSizeIdx == 0 ? preview : Painter.Draw(D, StageSizes[stageSizeIdx]);
             inspectorUndo!.IsEnabled = vm.CanUndo;
             inspectorRedo!.IsEnabled = vm.CanRedo;
@@ -78,12 +79,12 @@ internal partial class MainWindow
     }
     void BuildInspector(System.Windows.Media.Imaging.BitmapSource? preview = null)
     {
-        if (InGallery || page == 0)
+        if (InGallery || page is 0 or >= TimePage)
         {
             inspector.Child = null;
             inspectorKey = null; displayed = null;
             inspectorArt = ghostArt = null; stageAura = null;
-            refreshColors = syncHsl = refreshDestination = null;
+            refreshColors = syncHsl = refreshDestination = refreshPhoto = null;
             quickSymbols = finishOptions = stickerHost = null;
             return;
         }
@@ -107,7 +108,12 @@ internal partial class MainWindow
         var section = Stack();
         if (InStudio)
         {
-            if (!vm.Prefs.SmartDock) section.Children.Add(ToolStrip(false));
+            if (!vm.Prefs.SmartDock)
+            {
+                var strip = ToolStrip(false);
+                section.Children.Add(strip);
+                section.SizeChanged += (_, _) => FitDock(strip, section.ActualWidth);
+            }
         }
         else
         {
@@ -116,10 +122,14 @@ internal partial class MainWindow
                 inspectorTab, i => { if (i != inspectorTab) { inspectorTab = i; BuildInspector(); } });
             section.Children.Add(Gap(Box(tabs, "Field", 3, false, 10), 0, gap + 2));
         }
-        refreshColors = syncHsl = null;
+        refreshColors = syncHsl = refreshPhoto = null;
         finishOptions = quickSymbols = stickerHost = null;
         if (InAtelier) samples.Clear();
-        if (InAtelier && studioTool == SizesTool)
+        if (InStudio && studioTool == PhotoTool)
+        {
+            PhotoPanel(section);
+        }
+        else if (InAtelier && studioTool == SizesTool)
         {
             AtelierSizes(section);
         }
@@ -136,9 +146,7 @@ internal partial class MainWindow
                 section.Children.Add(back);
             }
             pending.Clear();
-            refreshEditorColors = null;
-            editorTab = studioTool - 2;
-            Editor(section, toolsOnly: true);
+            Editor(section, studioTool - 2);
         }
         else if ((InStudio ? studioTool : inspectorTab) == 0)
         {
@@ -149,7 +157,7 @@ internal partial class MainWindow
             section.Children.Add(Gap(Split(paletteLink, FillChoice()), 0, gap));
             section.Children.Add(Gap(InStudio ? StudioStops(out refreshColors) : ColorBoxes(out refreshColors), 0, gap));
             if (InAtelier && D.Fill != Fill.Solid) section.Children.Add(Gap(GradientControls(), 0, density == 0 ? 1 : 5));
-            section.Children.Add(Gap(PaletteRow(Swatches, editPoint: InAtelier), 0, gap));
+            section.Children.Add(Gap(PaletteRow([.. Swatches.Take(7), WindowsColour()], editPoint: InAtelier), 0, gap));
             section.Children.Add(Gap(HslSliders(), 0, gap));
             if (density == 2) section.Children.Add(Gap(T(L("Acabado", "Finish"), 12, "Muted", true), 0, gap));
             section.Children.Add(Gap(finishOptions = Box(FinishTabs(), "Field", 3, false, 9), 0, density == 2 ? 6 : gap, 0, 4));
@@ -162,6 +170,9 @@ internal partial class MainWindow
             FrameworkElement symbolRow = InAtelier ? Split(symbolHeading, StickerColor()) : symbolHeading;
             section.Children.Add(Gap(symbolRow, 0, gap + 5, 0, 6));
             section.Children.Add(quickSymbols = new Border { Child = QuickSymbols() });
+            symbolRow.IsEnabled = !StickerIsPhoto;
+            // A photo is not lost by pressing a symbol. An emoji is changed for another one as a symbol is.
+            quickSymbols.IsEnabled = !StickerIsPhoto || D.Stickers[ExtraIndex(D)].IsEmoji;
             section.Children.Add(Gap(T(L("Posición", "Position"), 12, "Muted", true), 0, gap + 6, 0, 6));
             section.Children.Add(stickerHost = new Border { Child = StickerPositionBar() });
             if (InStudio) AddStickerTools(section);
@@ -169,9 +180,8 @@ internal partial class MainWindow
                 for (int i = stickerStart; i < section.Children.Count; i++) section.Children[i].IsEnabled = false;
             var open = ActionButton(L("Editar capas y efectos", "Edit layers and effects"), "\uE8FD", () =>
             {
-                editorTab = 2;
                 if (InStudio) { SelectTool(4); return; }
-                if (Modern) studioTool = 4;
+                studioTool = 4;
                 Navigate(3);
             });
             section.Children.Add(Gap(open, 0, InStudio && density == 0 ? 5 : gap + 10, 0, 6));
@@ -350,9 +360,7 @@ internal partial class MainWindow
             AutomationProperties.SetName(slider, labels[i]);
             AutomationProperties.SetAutomationId(slider, ids[i]);
             host.Children.Add(Split(caption, Split(slider, value), Dock.Left));
-            bool dragging = false, recorded = false;
-            slider.AddHandler(System.Windows.Controls.Primitives.Thumb.DragStartedEvent, new DragStartedEventHandler((_, _) => { dragging = true; recorded = false; }), true);
-            slider.AddHandler(System.Windows.Controls.Primitives.Thumb.DragCompletedEvent, new DragCompletedEventHandler((_, _) => dragging = false), true);
+            var gesture = EditGesture.Of(slider);
             slider.ValueChanged += (_, _) =>
             {
                 if (syncing) return;
@@ -361,7 +369,7 @@ internal partial class MainWindow
                 if (hex == StopColor(ActiveStop)) return;
                 // Keep the hue even across greys and preserve all other gradient stops.
                 writing = true;
-                try { vm.Edit(SetStop(ActiveStop, hex), !dragging || !recorded); recorded = true; }
+                try { vm.Edit(SetStop(ActiveStop, hex), !gesture.Continues); gesture.Record(); }
                 finally { writing = false; }
             };
         }
@@ -401,7 +409,7 @@ internal partial class MainWindow
         var symbols = new UniformGrid { Rows = 2, Columns = 6 };
         foreach (var symbol in new[] { ActiveSymbol, "spark", "heart", "code", "leaf", "music", "star", "docs", "camera", "brief", "home", "book" }.Distinct().Take(11))
         {
-            bool selected = ActiveSymbol == symbol && StickerPosition.Visible;
+            bool selected = ActiveSymbol == symbol && StickerPosition.Visible && !StickerIsPhoto;
             var path = new System.Windows.Shapes.Path
             {
                 Data = Painter.GlyphGeometry(symbol),
@@ -420,19 +428,21 @@ internal partial class MainWindow
             b.Padding = new Thickness(3); b.Height = 36;
             b.Margin = new Thickness(2); symbols.Children.Add(b);
         }
-        symbols.Children.Add(Gap(Key("\uE712", L("Más símbolos", "More symbols"), () => Symbols(false)), 3));
+        symbols.Children.Add(Gap(Key("\uE712", L("Más símbolos", "More symbols"), () => Symbols()), 3));
         return symbols;
     }
 
     void Edit(Design design, bool rebuild = true)
     {
-        vm.Edit(design, !continueSliderEdit);
+        vm.Edit(Refit(design), !continueSliderEdit);
         if (rebuild && page == 3) RebuildEditor();
     }
     void RebuildEditor()
     {
         if (InStudio)
         {
+            // This one is brought up to date where it is, so the keyboard does not lose its place.
+            if (studioTool == PhotoTool && refreshPhoto != null) { refreshPhoto(); refreshCanvas?.Invoke(); return; }
             double top = toolsScroll?.VerticalOffset ?? 0;
             BuildInspector();
             toolsScroll?.ScrollToVerticalOffset(top);
@@ -444,8 +454,8 @@ internal partial class MainWindow
     }
     Button FillChoice()
     {
-        string[] opts = Lang.Labels(["Sólido", "Lineal", "Radial"], ["Solid", "Linear", "Radial"]);
-        var b = Choice(opts[(int)D.Fill], opts, i => Edit(D with { Fill = (Fill)i }), (int)D.Fill); b.Width = 104; return b;
+        string[] opts = Lang.Labels(["Sólido", "Lineal", "Radial", "Cónico"], ["Solid", "Linear", "Radial", "Conic"]);
+        var b = Choice(opts[(int)D.Fill], opts, i => Edit(D with { Fill = (Fill)i }), (int)D.Fill); b.Width = 114; return b;
     }
     UniformGrid ColorBoxes(out Action refresh)
     {
@@ -473,6 +483,8 @@ internal partial class MainWindow
         refresh();
         return grid;
     }
+    static string WindowsColour() => ColorsEx.Hex(SystemColors.AccentColor);
+
     UniformGrid PaletteRow(IEnumerable<string> colors, bool editPoint = false)
     {
         var panel = new UniformGrid { Rows = 1 };
@@ -482,6 +494,8 @@ internal partial class MainWindow
             string hint = editPoint && D.Fill != Fill.Solid
                 ? hex + "    " + L("Mayús + clic para teñir todo", "Shift + click to tint all", "Shift + 单击为整体着色")
                 : hex;
+            // The last one is the colour that Windows has now.
+            if (editPoint && hex == WindowsColour()) hint = L("Color de Windows", "Windows color", "Windows 主题色");
             var b = B(Swatch(hex, size), () =>
             {
                 if (D.Fill == Fill.Solid) Edit(D with { Color = hex });
@@ -512,7 +526,9 @@ internal partial class MainWindow
         if (Pinned(D, Layer.Symbol)) return D;
         placement = placement with { Visible = true, Opacity = placement.Opacity == 0 ? 1 : placement.Opacity };
         int i = ExtraIndex(D);
-        if (i >= 0) return D with { Stickers = StickerStack.Replace(D.Stickers, i, D.Stickers[i] with { Symbol = key, Position = placement }) };
+        if (i >= 0) return D with { Stickers = StickerStack.Replace(D.Stickers, i, D.Stickers[i] with { Symbol = key, Position = placement,
+            // Only another symbol takes the place of a picture. Moving it does not.
+            Picture = key == D.Stickers[i].Symbol ? D.Stickers[i].Picture : null }) };
         var positions = D.Positions.ToArray();
         positions[0] = placement;
         // Cutout bypasses symbol painting. Restore it with the same undo step as the sticker.
@@ -547,21 +563,15 @@ internal partial class MainWindow
             Height = 25
         };
         AutomationProperties.SetName(slider, label);
-        bool dragging = false, recorded = false;
-        slider.AddHandler(System.Windows.Controls.Primitives.Thumb.DragStartedEvent, new DragStartedEventHandler((_, _) =>
-        {
-            dragging = true;
-            recorded = false;
-        }), true);
-        slider.AddHandler(System.Windows.Controls.Primitives.Thumb.DragCompletedEvent, new DragCompletedEventHandler((_, _) => dragging = false), true);
+        var gesture = EditGesture.Of(slider);
         slider.ValueChanged += (_, _) =>
         {
             text.Text = slider.Value.ToString("0.##");
             var before = D;
-            continueSliderEdit = dragging && recorded;
+            continueSliderEdit = gesture.Continues;
             try { change(slider.Value); }
             finally { continueSliderEdit = false; }
-            recorded |= before != D;
+            if (before != D) gesture.Record();
         };
         return Gap(Stack(Split(T(label, 13, "Muted"), text), Gap(slider, 0, 4)), 0, 10);
     }
@@ -643,5 +653,33 @@ internal partial class MainWindow
         panel.Children.Add(row);
         panel.Children.Add(H(ActionButton("PNG", "\uE74E", () => Export(false)), Gap(ActionButton("ICO", "\uE74E", () => Export(true)), 10)));
         Modal(L("Vista previa", "Preview"), panel, null, null, 680);
+    }
+}
+
+/// <summary>One drag, or one key that is held down, is one step of the history. Otherwise a few seconds
+/// of an arrow key would push out everything that was done before.</summary>
+internal sealed class EditGesture
+{
+    bool dragging, pressed, recorded;
+    internal bool Continues => (dragging || pressed) && recorded;
+    internal void Record() => recorded = true;
+    internal void Drag(bool on) { dragging = on; if (on) recorded = false; }
+    internal void Press(bool repeat)
+    {
+        if (dragging || repeat && pressed) return;
+        pressed = true;
+        recorded = false;
+    }
+    internal void Release() => pressed = false;
+
+    internal static EditGesture Of(UIElement control)
+    {
+        var gesture = new EditGesture();
+        control.AddHandler(Thumb.DragStartedEvent, new DragStartedEventHandler((_, _) => gesture.Drag(true)), true);
+        control.AddHandler(Thumb.DragCompletedEvent, new DragCompletedEventHandler((_, _) => gesture.Drag(false)), true);
+        control.PreviewKeyDown += (_, e) => gesture.Press(e.IsRepeat);
+        control.PreviewKeyUp += (_, _) => gesture.Release();
+        control.LostKeyboardFocus += (_, _) => gesture.Release();
+        return gesture;
     }
 }

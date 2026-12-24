@@ -155,6 +155,7 @@ public static partial class SafeImage
             {
                 if (el.AncestorsAndSelf().Any(x => x.Name.LocalName is "defs" or "radialGradient" or "linearGradient")) continue;
                 double N(string name) => Number(el.Attribute(name)?.Value ?? "0");
+                double Side(string name) => N(name) is >= 0 and var side ? side : throw BadSvg();
                 string Inherit(string name, string def) => el.AncestorsAndSelf().Select(p => p.Attribute(name)?.Value).FirstOrDefault(s => s != null) ?? def;
                 Brush? Paint(string name, string def)
                 {
@@ -172,7 +173,7 @@ public static partial class SafeImage
                 {
                     "path" => PathGeometry(el.Attribute("d")?.Value ?? ""),
                     "polygon" or "polyline" => PathGeometry("M" + el.Attribute("points")?.Value + (el.Name.LocalName == "polygon" ? "Z" : "")),
-                    "rect" => new RectangleGeometry(new Rect(N("x"), N("y"), N("width"), N("height")), N("rx"), N("ry")),
+                    "rect" => new RectangleGeometry(new Rect(N("x"), N("y"), Side("width"), Side("height")), N("rx"), N("ry")),
                     "circle" => new EllipseGeometry(new Point(N("cx"), N("cy")), N("r"), N("r")),
                     "ellipse" => new EllipseGeometry(new Point(N("cx"), N("cy")), N("rx"), N("ry")),
                     "line" => new LineGeometry(new Point(N("x1"), N("y1")), new Point(N("x2"), N("y2"))),

@@ -14,9 +14,9 @@ try {
         # guarantees the rewrite), then publish in locked mode so packaging cannot drift
         # from the resolved dependencies. The final restore below returns the repository
         # locks to their committed plain form.
-        dotnet restore "src/$project" -r win-x64 -p:SelfContained=true --force-evaluate
+        dotnet restore "src/$project" -r win-x64 -p:SelfContained=true -p:PublishReadyToRun=true --force-evaluate
         if ($LASTEXITCODE) {throw "restore $project"}
-        dotnet publish "src/$project" -c Release -r win-x64 --self-contained true "-p:RestoreLockedMode=true" "-p:SatelliteResourceLanguages=es" "-p:DebugType=none" "-p:DebugSymbols=false" -o $payload
+        dotnet publish "src/$project" -c Release -r win-x64 --self-contained true "-p:RestoreLockedMode=true" "-p:PublishReadyToRun=true" "-p:SatelliteResourceLanguages=es" "-p:DebugType=none" "-p:DebugSymbols=false" -o $payload
         if ($LASTEXITCODE) {throw "publish $project"}
     }
     $compilerFile = (Resolve-Path $Compiler).Path
@@ -30,6 +30,7 @@ try {
             Copy-Item $notice.FullName "$payload/licenses/$($fx.name)-$($notice.Name)"
         }
     }
+    Copy-Item licenses/* "$payload/licenses"
     if ((Get-ChildItem "$payload/licenses").Count -lt 3) { throw 'Missing runtime licenses' }
     Copy-Item "$nsis/COPYING" "$payload/licenses/NSIS.txt"
     # Released v1 updaters accept only these two subdirectories. App translations
@@ -53,12 +54,18 @@ try {
     if ($LASTEXITCODE) { throw 'NSIS build failed' }
     $setup="Cromaleta-$ver-win-x64-Setup.exe"
     $archive="Cromaleta-$ver-win-x64-Portable.zip"
-    Copy-Item "$stage/$setup" "$out/$setup" -Force
     [IO.Compression.ZipFile]::CreateFromDirectory($payload,"$stage/$archive")
+    # The previous manifest and its signature describe other files. Without them, an
+    # interrupted copy cannot pass for a verified release.
+    foreach ($stale in 'SHA256SUMS.txt','SHA256SUMS.txt.sig') {
+        if (Test-Path -LiteralPath "$out/$stale") { Remove-Item -LiteralPath "$out/$stale" }
+    }
+    Copy-Item "$stage/$setup" "$out/$setup" -Force
     Copy-Item "$stage/$archive" "$out/$archive" -Force
     Get-FileHash "$out/$archive","$out/$setup" | ForEach-Object {
         "$($_.Hash.ToLowerInvariant())  $([IO.Path]::GetFileName($_.Path))"
     } | Set-Content "$out/SHA256SUMS.txt" -Encoding ascii
+    & "$PSScriptRoot/Save-Checksums.ps1" -Folder $out -Version $ver -Name $archive,$setup
     dotnet restore --force-evaluate | Out-Null
     if ($LASTEXITCODE) {throw 'Restore solution lock files'}
     Get-Content "$out/SHA256SUMS.txt"

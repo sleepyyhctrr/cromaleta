@@ -12,15 +12,18 @@ public record Rule(MatchKind Kind, string Value, Design Style)
         if (string.IsNullOrWhiteSpace(Value) || Value.Length > 256 || !Enum.IsDefined(Kind)) throw new InvalidDataException("Rule / Regla");
         if (Kind == MatchKind.Project && !Projects.Contains(Value, StringComparer.OrdinalIgnoreCase))
             throw new InvalidDataException("Project / Proyecto · " + string.Join(", ", Projects));
-        if (Kind == MatchKind.Pattern) _ = Pattern();
+        if (Kind == MatchKind.Pattern)
+            // What cannot run in linear time (lookarounds, backreferences, huge repetitions) is a wrong value, not a failure of the program.
+            try { _ = Pattern(); } catch (NotSupportedException ex) { throw new ArgumentException(ex.Message, ex); }
         if (Kind == MatchKind.Depth && (!int.TryParse(Value, out var n) || n < 0)) throw new FormatException("0 ... 255");
         Style.Validate();
         return this;
     }
     // Key by instance. A record copied with a different expression gets a new compiled pattern.
     static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Rule, Regex> Patterns = new();
+    // The first match also builds the automaton, which later folders reuse. A tenth of a second was not enough for some ordinary patterns.
     private Regex Pattern() => Patterns.GetValue(this, static rule => new Regex(rule.Value,
-        RegexOptions.NonBacktracking | RegexOptions.IgnoreCase | RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(100)));
+        RegexOptions.NonBacktracking | RegexOptions.IgnoreCase | RegexOptions.CultureInvariant, TimeSpan.FromSeconds(1)));
 
     public bool Matches(string folder, int depth)
     {
@@ -29,8 +32,8 @@ public record Rule(MatchKind Kind, string Value, Design Style)
         return Kind switch
         {
             MatchKind.Name => name.Equals(Value, ic),
-            MatchKind.Pattern => Pattern().IsMatch(name),
-            MatchKind.Location => (folder + "\\").StartsWith(Path.TrimEndingDirectorySeparator(Path.GetFullPath(Value)) + "\\", ic),
+            MatchKind.Pattern => MatchesPattern(name),
+            MatchKind.Location => Path.IsPathFullyQualified(Value) && WithSeparator(folder).StartsWith(WithSeparator(Path.GetFullPath(Value)), ic),
             MatchKind.Depth => depth == int.Parse(Value),
             MatchKind.Content => Extensions(folder).Contains("." + Value.TrimStart('.'), StringComparer.OrdinalIgnoreCase),
             MatchKind.Project => DetectProjects(folder).Contains(Value),
@@ -38,6 +41,16 @@ public record Rule(MatchKind Kind, string Value, Design Style)
             _ => false
         };
     }
+
+    // An expression too slow to answer does not match: one rule must not stop the others.
+    private bool MatchesPattern(string name)
+    {
+        try { return Pattern().IsMatch(name); }
+        catch (RegexMatchTimeoutException) { return false; }
+    }
+
+    // The root of a drive already ends in one.
+    static string WithSeparator(string path) => Path.EndsInDirectorySeparator(path) ? path : path + "\\";
 
     public static readonly string[] Projects =
         ["node", "rust", "python", "dotnet", "docker", "obsidian", "git", "go", "java", "php", "ruby", "flutter", "cmake", "unity"];

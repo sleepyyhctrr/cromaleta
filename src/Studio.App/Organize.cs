@@ -43,6 +43,7 @@ internal partial class MainWindow
 
     void GlobalTheme()
     {
+        if (busy) return;
         bool keep = true;
         var panel = Stack(Pic(Painter.Draw(D, 128), 98),
             Body(L("Sustituye los diseños de todas las carpetas activas del historial por el actual. Las carpetas que hayan cambiado se omitirán. Podrás deshacer el lote.",
@@ -53,6 +54,7 @@ internal partial class MainWindow
     }
     async void PlanTheme(bool keep)
     {
+        if (busy) return;
         var token = Begin(L("Verificando historial…", "Checking history…"), out _);
         var style = D;
         List<Proposed> plan = [];
@@ -63,13 +65,13 @@ internal partial class MainWindow
             foreach (var target in targets)
             {
                 var design = style;
-                if (keep && !style.FullImage && target.Symbol is { } key && (key == "" || Catalog.Glyphs.ContainsKey(key)))
+                if (keep && !style.FullImage && target.Symbol is { } key && (key == "" || Catalog.Has(key)))
                 {
                     if (!variants.TryGetValue(key, out var saved))
                     {
                         var positions = style.Positions.ToArray();
                         positions[0] = positions[0] with { Visible = key != "" };
-                        variants[key] = saved = style with { Symbol = key == "" ? style.Symbol : key, Positions = positions };
+                        variants[key] = saved = StickerStack.Stuck(style with { Symbol = key == "" ? style.Symbol : key, Positions = positions });
                     }
                     design = saved;
                 }
@@ -83,6 +85,7 @@ internal partial class MainWindow
 
     async void ExploreTree()
     {
+        if (busy) return;
         var roots = vm.Folders.ToArray();
         var token = Begin(L("Explorando ramas…", "Exploring branches…"), out _);
         IReadOnlyList<Target> plan;

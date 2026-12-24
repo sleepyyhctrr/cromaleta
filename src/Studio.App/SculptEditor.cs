@@ -69,24 +69,37 @@ internal partial class MainWindow
         art.Cursor = D.Shape >= Shape.Custom ? Cursors.SizeWE : Cursors.SizeAll;
         if (enabled == null) art.ToolTip = D.Shape >= Shape.Custom ? L("Arrastra la pestaña en horizontal.", "Drag the tab sideways.") : L("Arrastra la pestaña en horizontal o el frente en vertical.", "Drag the tab sideways or the front up and down.");
         Point origin = default;
-        bool tab = false;
+        bool tab = false, dragging = false;
         var seed = D;
         Design Move(Point pt) => tab ?
             seed with { Tab = Math.Clamp(seed.Tab + (pt.X - origin.X) * 256 / art.Width, -40, 50) } :
             seed with { Flap = Math.Clamp(seed.Flap + (pt.Y - origin.Y) * 256 / art.Height, -20, 25) };
+        // Only releasing the button keeps the shape. Losing the mouse or pressing Escape puts back the one there was.
+        void End(Design? kept)
+        {
+            if (!dragging) return;
+            dragging = false;
+            cancelGesture = null;
+            art.ReleaseMouseCapture();
+            if (kept != null) Edit(kept);
+            else art.Source = Painter.Draw(D, StudioResolution);
+        }
         art.MouseLeftButtonDown += (_, e) =>
         {
             if (D.Shape > Shape.Native || enabled?.Invoke() == false) return;
             tab = e.GetPosition(art).Y * 256 / art.Height < 70;
             if (!tab && D.Shape >= Shape.Custom) return;
-            origin = e.GetPosition(board); seed = D; art.CaptureMouse(); e.Handled = true;
+            origin = e.GetPosition(board); seed = D; e.Handled = true;
+            if (!art.CaptureMouse()) return;
+            dragging = true;
+            cancelGesture = () => End(null);
         };
-        art.MouseMove += (_, e) => { if (art.IsMouseCaptured) art.Source = Painter.Draw(Move(e.GetPosition(board)), 256); };
+        art.MouseMove += (_, e) => { if (dragging) art.Source = Painter.Draw(Move(e.GetPosition(board)), 256); };
         art.MouseLeftButtonUp += (_, e) =>
         {
-            if (!art.IsMouseCaptured) return;
-            art.ReleaseMouseCapture();
-            Edit(Move(e.GetPosition(board))); e.Handled = true;
+            if (!dragging) return;
+            End(Move(e.GetPosition(board))); e.Handled = true;
         };
+        art.LostMouseCapture += (_, _) => End(null);
     }
 }

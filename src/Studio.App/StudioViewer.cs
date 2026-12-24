@@ -48,7 +48,7 @@ internal partial class MainWindow
 
     bool HandleStudioKey(KeyEventArgs e)
     {
-        if (!Modern || busy) return false;
+        if (busy) return false;
         if (cancelGesture != null)
         {
             if (e.Key == KeyCode.Escape) cancelGesture();
@@ -104,7 +104,8 @@ internal partial class MainWindow
         if (focus)
         {
             canvasPreview = art;
-            refreshCanvas = studioTool is 1 or 4 ? AttachHandles(board, art) : null;
+            refreshCanvas = studioTool is 1 or 4 or PhotoTool ? AttachHandles(board, art) : null;
+            if (studioTool == PhotoTool) refreshCanvas += AttachPhoto(board, art);
             if (InAtelier && studioTool == 0 && editAxis && D.Fill == Fill.Linear && !D.FullImage)
             {
                 var draw = AttachGradient(board, art, count);

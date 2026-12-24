@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "dependencies": {
+    "net10.0-windows7.0": {
+      "studio.art": {
+        "type": "Project",
+        "dependencies": {
+          "Studio.Core": "[2.0.0, )",
+          "Studio.Lumen": "[2.0.0, )"
+        }
+      },
+      "studio.core": {
+        "type": "Project"
+      },
+      "studio.lumen": {
+        "type": "Project"
+      }
+    }
+  }
+}

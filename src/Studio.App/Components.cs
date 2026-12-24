@@ -87,7 +87,7 @@ internal partial class MainWindow
     {
         var fg = primary ? "CtaFg" : "Text";
         caption = T(label, 13, fg, true);
-        var button = B(H(I(code, 15, fg), Gap(caption, 7)), click, label, primary ? "CtaBg" : "Field");
+        var button = B(new DockPanel { VerticalAlignment = VerticalAlignment.Center, Children = { Docked(I(code, 15, fg), Dock.Left), Gap(caption, 7) } }, click, label, primary ? "CtaBg" : "Field");
         button.Foreground = C(fg);
         button.Height = 37;
         if (!primary) button.BorderBrush = C("Line");
@@ -134,19 +134,39 @@ internal partial class MainWindow
         Popup? menu = null;
         Popup CreateMenu()
         {
+            Button? first = null;
             var popup = new Popup { PopupAnimation = Motion.Enabled ? PopupAnimation.Fade : PopupAnimation.None, PlacementTarget = button, Placement = PlacementMode.Bottom, AllowsTransparency = true, StaysOpen = false, VerticalOffset = 3 };
             var stack = Stack();
             foreach (var (index, opt) in labels.Index())
             {
-                var row = B(T(opt, 13, selected == index ? "Accent" : "Text"), () => { popup.IsOpen = false; caption.Text = opt; select(index); }, opt, selected == index ? "Tint" : null);
+                var row = B(T(opt, 13, selected == index ? "Accent" : "Text"), () => Pick(index), opt, selected == index ? "Tint" : null);
                 row.HorizontalContentAlignment = HorizontalAlignment.Left;
                 stack.Children.Add(row);
+                if (first == null || selected == index) first = row;
             }
+            KeyboardNavigation.SetDirectionalNavigation(stack, KeyboardNavigationMode.Cycle);
+            KeyboardNavigation.SetTabNavigation(stack, KeyboardNavigationMode.Cycle);
             var card = Box(Scroll(stack), "Panel", 5, true, 9); card.MaxHeight = 320;
             card.SetValue(TextElement.ForegroundProperty, C("Text"));
             popup.Child = card;
-            card.PreviewKeyDown += (_, e) => { if (e.Key == System.Windows.Input.Key.Escape) popup.IsOpen = false; };
+            card.PreviewKeyDown += (_, e) => { if (e.Key == System.Windows.Input.Key.Escape) { e.Handled = true; button.Focus(); popup.IsOpen = false; } };
+            // The menu is another window: the arrows only reach its rows once the focus is inside.
+            popup.Opened += (_, _) => { if (InputManager.Current.MostRecentInputDevice is KeyboardDevice) first?.Focus(); };
             return popup;
+        }
+        void Pick(int index)
+        {
+            // While it fades out, a second click is not another choice.
+            if (menu is not { IsOpen: true }) return;
+            if (((FrameworkElement)menu.Child).IsKeyboardFocusWithin) button.Focus();
+            menu.IsOpen = false;
+            // Some pages stay as they are after choosing: the name and the marked row have to follow.
+            string shown = caption.Text, opt = labels[index];
+            caption.Text = opt;
+            if (AutomationProperties.GetName(button) == shown) AutomationProperties.SetName(button, opt);
+            if (button.ToolTip as string == shown) button.ToolTip = opt;
+            selected = index; menu = null;
+            select(index);
         }
         button.Click += (_, _) =>
         {
@@ -158,16 +178,44 @@ internal partial class MainWindow
     }
     static UniformGrid Tabs(string[] labels, int active, Action<int> select)
     {
-        var grid = new UniformGrid { Rows = 1 };
+        var grid = new TabRow { Rows = 1 };
         foreach (var (index, label) in labels.Index())
         {
             bool on = active == index;
-            var b = B(T(label, 12.5, on ? "Accent" : "Muted", on), () => select(index), label, on ? "ActivePill" : null);
-            b.Padding = new Thickness(3, 6, 3, 6);
+            var b = B(T(label, 12, on ? "Accent" : "Muted", on), () => select(index), label, on ? "ActivePill" : null);
+            b.Padding = new Thickness(2, 6, 2, 6);
             if (on) b.BorderBrush = C("ActivePill");
             grid.Children.Add(b);
         }
         return grid;
+    }
+    /// <summary>Equal tabs, as always, while their words fit. If one does not, each takes the room that it needs.</summary>
+    internal sealed class TabRow : UniformGrid
+    {
+        double[] natural = [];
+        double[]? Shares(double width)
+        {
+            if (natural.Length == 0 || !double.IsFinite(width) || natural.Max() <= width / natural.Length) return null;
+            double total = natural.Sum();
+            return [.. natural.Select(w => total <= width ? w + (width - total) / natural.Length : w * width / total)];
+        }
+        protected override Size MeasureOverride(Size available)
+        {
+            var items = InternalChildren.Cast<UIElement>().ToArray();
+            foreach (var item in items) item.Measure(new(double.PositiveInfinity, available.Height));
+            natural = [.. items.Select(i => i.DesiredSize.Width)];
+            var size = base.MeasureOverride(available);
+            if (Shares(available.Width) is not { } shares) return size;
+            foreach (var (item, share) in items.Zip(shares)) item.Measure(new(share, available.Height));
+            return new(Math.Min(available.Width, natural.Sum()), items.Max(i => i.DesiredSize.Height));
+        }
+        protected override Size ArrangeOverride(Size size)
+        {
+            if (Shares(size.Width) is not { } shares) return base.ArrangeOverride(size);
+            double at = 0;
+            foreach (var (item, share) in InternalChildren.Cast<UIElement>().Zip(shares)) { item.Arrange(new(at, 0, share, size.Height)); at += share; }
+            return size;
+        }
     }
     static Ellipse Swatch(string hex, double diameter = 24)
         => new Ellipse { Width = diameter, Height = diameter, Fill = C(hex), Stroke = SwatchStroke, StrokeThickness = 1 };

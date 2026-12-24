@@ -1,0 +1,1465 @@
+ (first 400)
+ Other settings of each folder are kept.
+ or 
+ · Pinned
+ · {0} invalid
+, put back later
+1 custom icon
+1 file
+1 file has changed
+1 file is still as it was
+1 folder
+1 folder changes.
+1 folder dressed. 
+1 folder will change
+1 unavailable
+1-256 presets
+10,000 folder limit
+1–256 presets
+A Cromaleta context-menu entry already exists. Remove it before adding it again.
+A backup is kept first.
+A change was cut short
+A drive root or this drive type cannot be used. Choose a folder on a local drive.
+A file in the package is incomplete or damaged. Nothing was installed.
+A folder grows in rings, like a tree. Only the dates of its files are looked at.
+A folder or file with that name already exists.
+A folder or file with that name already exists. Choose another name.
+A part could not be read.
+A saved image in My icons is not valid. Remove it and import it again.
+A sticker's position or color is not valid. Adjust the sticker and try again.
+A version folder with that name already exists. Try again.
+A workspace of your own
+AMOLED
+Absolute path
+Accent color
+Access denied. Cromaleta does not have permission for this folder or file. Use a folder you own or check its permissions.
+Adaptive living chroma
+Add
+Add another design
+Add another photo
+Add folders
+Add folders…
+Add middle stop
+Add rules
+Add shape to panel
+Add shortcut
+Add sticker
+Add suggested rules
+Add with current design
+Added at the end. You can reorder them later.
+Adds a «Cromaleta» submenu to the right-click menu of folders for the current user, with up to eight favorites and presets that apply without opening the app, «Back to the Windows icon», «Open in Cromaleta» and Quick Paint. It also adds «New folder with Cromaleta» on empty space. It follows your favorites. Remove it here before moving the executable.
+Adds missing history, presets, palettes, rules and icons. It does not replace anything you have or change any folder. Only use your own backups.
+Adds «Cromaleta», «Cromaleta · Quick Paint», and «New folder with Cromaleta» (right-click empty space inside any folder or Desktop under Show more options / Shift+Right-click) for the current user. Remove it here before moving the executable.
+Airmail
+Airmail Pouch
+Alabaster
+Alarm
+Alarm Clock
+Albums
+Alert Triangle
+Alerts
+Aliased path
+All
+All shapes
+Already dressed
+Already restored
+Also includes a second level of folders
+Also the ones I dressed
+Amber
+Amber Satchel
+Ambiguous asset
+An ICO image frame is not valid. Generate it again.
+An icon with that name already exists. Remove it or move the folder and try again.
+Analogous
+Anchor
+And {0} more.
+Angle (°)
+Animations
+Another
+Another install owns the entry.
+Another installation controls the context menu. Remove it or use that installation.
+Another program has changed it since. It was not touched.
+Another set
+Appearance & themes
+Apple
+Apple Crate
+Applied
+Applies this style to the shown folders
+Apply
+Apply changes
+Apply to folder
+Apply to {0}
+Applying designs…
+Applying…
+Aquarium
+Arcade
+Archive
+Arctic Frost
+Arctic frost
+Are you sure? 1 folder will be dressed. You can put it back exactly.
+Are you sure? {0} folders will be dressed. You can put them back exactly.
+Armchair
+Armored Vault
+Arrow keys change hue and saturation
+Artboard
+As at the beginning…
+Atom
+Audio
+Aurora
+Auto-covers
+Auto-expand sidebar on hover
+Auto-expand sidebar on mouse hover
+Available · {0}
+Avocado
+Award
+Awards
+BG: Auto
+Back
+Back to the Windows icon
+Background
+Backpack
+Backup restored · {0} history records · {1} library items
+Badge
+Ball Basketball
+Ball Football
+Ball Tennis
+Balloon
+Bank
+Barbell
+Base silhouettes (10)
+Basket
+Bat
+Bath
+Battery
+Bed
+Beer
+Before
+Before Cromaleta
+Before and after
+Bell
+Bell Ringing
+Biblioteca dañada o bloqueada. Solo lectura. El historial sigue disponible.
+Bike
+Billing
+Binary
+Binoculars
+Birthdays
+Blocked
+Blocks
+Blue
+Blueprint
+Blueprint Grid
+Bluetooth
+Boarding Pass
+Bold
+Bolt
+Book
+Bookmark
+Books
+Boreal Aurora
+Boreal aurora
+Botanical
+Botanical Press
+Bottle
+Bottom left
+Bottom right
+Bounds
+Bow
+Box
+Braces
+Brain
+Branches
+Bread
+Breaks
+Briefcase
+Bring the styled ones
+Brush
+Brush Roll
+Brushed Titanium
+Brushed metal
+Buckle
+Budget
+Bug
+Bugs
+Building
+Building Bank
+Building Castle
+Building Church
+Building Hospital
+Building Stadium
+Building Store
+Bulb
+Burgundy Leather
+Bus
+Butterfly
+Cactus
+Cake
+Cake Stand
+Calculator
+Calendar
+Calendar Event
+Camera
+Camera Lens
+Cancel
+Cancelled with 1 folder dressed.
+Cancelled with {0} folders dressed.
+Cancelled.
+Cancelled. Nothing has changed.
+Candy
+Canvas Easel
+Capsule
+Car
+Caravan
+Carbon
+Carbon Stealth
+Carbon fiber
+Card
+Card Vault
+Carrot
+Cartridge
+Cash
+Cash Envelope
+Cash Register
+Cassette
+Cat
+Category
+Center
+Certificate
+Chair Director
+Chamfer
+Change
+Change folder
+Change global theme
+Change global theme…
+Change “{0}” for another
+Changed update
+Changes made before v0.3 use the current design’s symbol.
+Changes to folders
+Charging Pile
+Chart Area
+Chart Bar
+Chart Pie
+Check
+Check for updates automatically
+Check now
+Check one folder or use the branch button to include all descendants, even those hidden by a filter.
+Checking folders…
+Checking folder…
+Checking for updates…
+Checking history…
+Checks GitHub on launch and every 12 hours while open. Downloads only on request.
+Cheese
+Chef Hat
+Cherry
+Chess
+Chess King
+Chess Knight
+Chess Queen
+Child {0}
+Choose a folder
+Choose a folder to see its subfolders dressed.
+Choose a local absolute directory
+Choose a local folder with a full path (for example, C:\Photos).
+Choose a local image; links and cloud-only files are not supported.
+Choose a photo, drop it here or paste it with Ctrl V
+Choose a tone
+Choose a unique name.
+Choose another folder
+Choose color
+Choose folder
+Choose folder to apply
+Choose folders
+Choose photo
+Choose symbol
+Choose…
+Cinema Clapper
+Circle
+Circuit
+Circuit Board
+Clapper
+Classic
+Classics
+Clean single-color base
+Clear
+Clear list
+Clear search
+Clear selection
+Clear the list
+Clip
+Clipboard
+Clock
+Close
+Cloud
+Cloud Rain
+Cloud Snow
+Cloud Storm
+Cloud Sync
+Clover
+Cobalt Vault
+Code
+Code Heatmap
+Coffee
+Coffee Maker
+Coin
+Coin Jar
+Collapse
+Collections
+Color
+Color Swatch
+Color count
+Comet
+Command
+Commands
+Commits
+Community
+Community packs
+Compact mode
+Compact mode (Studio Floating)
+Compact mode (Studio Floating) · Ctrl B
+Compare and view sizes
+Compare before and after
+Compare sizes
+Compass
+Complementary
+Confirm deletion
+Conic
+Contrast
+Cookie
+Coral
+Coral Tray
+Could not activate this version. Check connectivity and free space. You can keep using Cromaleta.
+Could not open the browser. Link copied to clipboard.
+Could not reach the update service. Check your connection and try again.
+Could not read the history.
+Covers
+Cpu
+Craft
+Craft physical models (8)
+Create
+Create folder
+Creating folder…
+Creative
+Credit Card
+Cricket
+Cromaleta will download the official package, verify its SHA-256 digest and test startup before switching.
+Cromaleta · Quick Paint
+Crop
+Crown
+Cup
+Current design
+Custom
+Custom icon
+Custom icon · untouched
+Cut
+Cutouts
+Cycle preview scale
+Damaged photo
+Dark
+Dark Exp.
+Database
+Databases
+Day Calendar
+Deer
+Del
+Delete
+Delete palette
+Delete preset
+Delete rule
+Delete {0} presets
+Depth
+Depth must be a number between 0 and 255.
+Describe your folder
+Design
+Design in Studio
+Design limits
+Design studio
+Details
+Details (16 px)
+Device Desktop
+Device Gamepad
+Device Laptop
+Device Mobile
+Device Tablet
+Device Tv
+Diamond
+Dice 5
+Diploma
+Disc
+Distribute across folders…
+Distribute colors
+Distribute colors…
+Distribution
+Dna
+Documents
+Dog
+Done, except for one folder.
+Done, except for {0} folders.
+Done.
+Done. 1 folder dressed.
+Done. Your folder now tells its life.
+Done. {0} folders dressed.
+Door
+Dots
+Download
+Downloading
+Downloading…
+Downloads
+Drag a symbol onto the folder or click to place it in a corner.
+Drag the active layer
+Drag the sticker on the canvas. Use the handles to rotate and resize it.
+Drag the tab sideways or the front up and down.
+Drag the tab sideways.
+Drag to move
+Drag to move it, use the wheel to zoom
+Draw the front in a 0–256 grid with SVG path commands.
+Dress 1 folder
+Dress all
+Dress {0} folders
+Dressing folders…
+Drop a folder
+Drop folders and select a design from the library. Pin the current design to a specific folder.
+Drop folders here
+Drop folders here or browse your computer.
+Drop folders onto the window. Choose a design, then review the changes before applying them. Find each change in the Time machine.
+Droplet
+Duplicate
+Duplicate .ShellClassInfo
+Each ring is what has not changed since then.
+Edit
+Edit gradient on canvas
+Edit layers and effects
+Editable design
+Egg
+Elemental
+Emboss
+Emerald
+Emerald Pouch
+Empty state
+Energy
+Engine
+Engrave
+Enter
+Enter a color like #7254FF.
+Enter a unique name.
+Entry already exists.
+Envelope
+Essential
+Evaluation order
+Everything as it was.
+Exact name
+Executive Case
+Existing icon · you can go back
+Exit focus
+Expand
+Expand or collapse
+Explore tree
+Explore tree…
+Explorer Dark
+Explorer Light
+Explorer simulator
+Exploring branches…
+Export
+Export all
+Export preset
+Exported
+Express Parcel
+Extension
+External changes detected. Original preserved. / Cambios externos detectados. Se conserva el original.
+Extract colors
+Eye
+Face geometry
+Family
+Favorite
+Favorites
+Feather
+Featured models
+Fence
+File
+File Code
+File Explorer
+File Music
+File Text
+File Zip
+File box
+File changed
+File folder
+Fill
+Film Strip
+Filter
+Filter folders
+Finance
+Find a command
+Finish
+Firetruck
+First Aid
+First Aid Kit
+Fish
+Fish Tank
+Flag
+Flame
+Flask
+Floating Super Dock
+Floating Super Dock (hides right inspector)
+Flower
+Flowers
+Fluid
+Fluid animations enabled
+Focus
+Focus mode
+Folded Origami
+Folder
+Folder color
+Folder created · 
+Folder moved · restore manually
+Folder name contains invalid characters.
+Folder name must be 1–120 characters.
+Folder placement
+Folder preview
+Folder styled
+Folio
+Forest
+Forklift
+From
+From a folder
+From which one?
+Front
+Front cover art
+Front edge
+Front offset
+Function
+Game Cartridge
+Gaming
+Garden
+Gas Station
+Gems
+Generate
+Generation {0}
+Geometry Kit
+Ghost
+Gift
+Gift Box
+Gifts
+Git Branch
+Git Commit
+Git Fork
+Git Merge
+Git will ignore desktop.ini and cm-*.ico via .git/info/exclude. These local rules remain after undo.
+Git will ignore the icons, also after undo.
+Glass
+Glass Full
+Globe
+Go back here
+Goals
+Going back…
+Golf
+Got it
+Gradient
+Gradient end
+Gradient start
+Graduation
+Grain
+Grid
+Grid Dots
+Growth rings
+HEIC extension
+HEX #RRGGBB
+Halloween
+Hammer
+Hanger
+Hardcover Book
+Has settings from the Internet that Windows ignores. Applying replaces them with a clean file. You can undo it.
+Headphones
+Health
+Heart
+Helicopter
+Help
+Help & feedback
+Hexagon
+Holiday
+Home
+Hourglass
+How do you picture it?
+How it will look in Explorer
+Hue
+I do not know 
+ICO
+ICO contains 16, 24, 32, 48, 64, 128 and 256 px. PNG exports at 512 px.
+ICO frame
+ICO resolutions
+ICO size
+ICO table
+INI too large
+Ice Cream
+Icon collision
+Icon name
+Icons travel with folders. If you share one in a ZIP downloaded from the Internet, Windows may hide them until the recipient trusts the file. Keep history files to restore originals. For 100% USB portable mode, place an empty «portable.flag» file next to Cromaleta.exe.
+Icons travel with folders. Keep history files to restore originals. For 100% USB portable mode, place an empty «portable.flag» file next to Cromaleta.exe.
+Id
+Ideas
+Illustration
+Image
+Image files
+Imagen transparente
+Import
+Import an image and click Save to my library in Layers.
+Import image
+Import pack
+Import presets
+In 
+In the Microsoft Store version, Windows does not allow the classic context menu. Create styled folders from My folders or with Ctrl+N.
+Inbox
+Include subfolders
+Includes assigned designs
+Including those set by other programs. Other settings are kept, and you can undo this in the Time machine.
+Incomplete package
+Individual corners
+Infinity
+Info Circle
+Ink
+Inspector
+Inspiration
+Install {0}
+Instant Photo
+Interface & workspace
+Interrupted
+Invalid INI section
+Invalid backup
+Invalid folder name.
+Invalid history record
+Invalid icon name
+Invalid name. It cannot start or end with a dot or space.
+Invoice Folder
+Invoices
+It already has a custom icon that Cromaleta did not set. Undo brings it back.
+It already has a picture, and the rings would cover it.
+It has an icon that cannot be made again here. You can look at it, not change it.
+It is empty.
+Its files are not touched.
+Ivory Clip
+Keep my colors
+Keep recorded symbols
+Keep working offline and try again later.
+Key
+Keyboard
+Kintsugi
+Kintsugi Glass
+Kitchen
+La biblioteca cambió. Vuelve a abrir la aplicación.
+La entrada ya existe.
+Lab
+Lab Flask
+Lab Glass
+Lab Graduated
+Lamp
+Language
+Language Cards
+Languages
+Large
+Large gallery and vertical studio tools.
+Layer order · top first
+Layers
+Layers Intersect
+Layout
+Leaf
+Leather
+Leave as is
+Leave it all as before…
+Ledger
+Left as is
+Left unchanged:
+Lemon
+Library
+Library changed. Reopen the app.
+Library damaged or locked. Read only. History is still available.
+Library limits
+Library link
+Library too large
+Library too large. Read only.
+Lifebuoy
+Light
+Light Exp.
+Lighting (%)
+Lightness
+Liked
+Linear
+Link
+Link, junction or offline placeholder
+Linked history path
+Linked or offline installation
+Linked, encrypted or oversized file
+Links and shortcuts are not supported. Use a regular local folder or file.
+List
+List (24 px)
+Lit material
+Living chroma
+Living chroma (halo & ring tinted to active folder)
+Living chroma in previews
+Load full design
+Local data and backups
+Local image required
+Location
+Lock
+Lock position
+Love Letter
+Luggage
+Lunchbox
+Mail
+Manage
+Manual review required · {0}
+Map
+Map Pin
+Market Basket
+Matching color
+Material
+Material & texture
+Matte
+Max. 100
+Max. 128
+Max. 20000 px / 120 MP
+Max. 256 presets
+Max. 4 MB
+Max. 40 MB
+Max. 4096 px / 12 MP
+Maximize
+Meal Plan
+Meat
+Medal
+Media
+Medium
+Mesh
+Message
+Metal
+Microphone
+Middle color stop
+Middle stop
+Midnight Indigo
+Milk
+Minimal
+Minimize
+Missing package
+Mixtape Deck
+Model
+Moment
+Mono
+Monochromatic
+Monochrome
+Mood
+Mood Happy
+Mood Sad
+Moon
+More
+More designs in view with compact floating controls.
+More symbols
+Motorbike
+Mountain
+Mountains
+Mouse
+Move down
+Move the photo
+Move the slider to look back
+Move up
+Movie
+Movies
+Mushroom
+Music
+My folders
+My icons
+My palettes
+NUL in desktop.ini
+Name
+Navigation
+Network
+New folder
+New folder name
+New folder with Cromaleta
+New folder · Cromaleta
+New folder…
+New rule
+New styled folder
+Next
+Next design
+Next generation
+Night
+Nirela Prism
+Nirela Sand
+No changes
+No changes yet
+No cover images or executables found in selected folders.
+No new suggestions or no room left.
+No results
+No rings yet
+No sticker
+No subfolders
+No symbol
+Not possible with 
+Note
+Notebook
+Nothing is left from then
+Nothing yet
+Now
+OK
+Oak Folio
+Objects
+Ocean
+Ochre Buckle
+On Windows 11 it is under Show more options or with Shift+Right-click.
+Opacity (%)
+Open
+Open at startup
+Open in Cromaleta
+Open in Cromaleta to review?
+Open link
+Open local data
+Open studio
+Open the portable or installed edition to apply updates.
+Open the website to download packs or share your own.
+Operation cancelled.
+Options
+Origami
+Other children
+Otra instalación controla la entrada.
+Outline
+PNG / ICO / CROMAPACK / ZIP
+PNG bounds
+PNG, JPG, ICO, SVG
+Package
+Package size
+Packages
+Paint
+Paint Palette
+Palette
+Palette from image
+Palette name
+Palette removed
+Palette saved
+Palette · 2–12
+Palettes
+Panel geometry
+Paper insert
+Paperclip
+Parachute
+Parcel
+Parent folder unavailable.
+Party Popper
+Pass
+Passport
+Password
+Pastel
+Paw
+Pebbled leather
+Pencil
+Pennant
+Pepper
+Personal
+Personal image
+Pets
+Phone
+Photo
+Photo placed
+Photo removed
+Photos
+Phrase
+Physics
+Pick a design and review the folders before confirming. You can restore the icons in the Time machine.
+Pick a design and select “Choose folder to apply”. You can review the change before confirming and undo it in the Time machine.
+Piece. Arrow keys turn it
+Pig Money
+Piggy Bank
+Pill Capsule
+Pin
+Pin current design
+Pin design
+Pin design: it keeps it when the current design changes
+Pizza
+Plane
+Planet
+Planner
+Plant
+Plant Pot
+Play Card
+Player Play
+Plug
+Podcast
+Podium
+Poker Chip
+Polaroid
+Pool
+Pop out
+Porcelain
+Portable mode active (portable.flag detected). Preferences and history are stored in the data folder next to the executable.
+Portfolio
+Position
+Position (%)
+Position locked
+Pouch
+Power
+Preferences
+Preparing files…
+Preset saved
+Presets
+Preview
+Preview / Explorer
+Preview on dark or light Explorer
+Preview rules
+Previous
+Previous color
+Previous design
+Printer
+Prism
+Private
+Project / Proyecto · 
+Project type
+Projects
+Protected directory
+Protected folder name.
+Pumpkin
+Put back as they were.
+Put it back
+Put it on the folder
+Put them back
+Putting back…
+Putting folders back…
+Putting the icon…
+Puzzle
+Qrcode
+Quick Look
+Quick Paint
+Quick UI settings
+Quick actions
+Quick commands…
+Quick symbol
+Radial
+Radio
+Rain
+Rainbow
+Rate on Microsoft Store
+Read-only desktop.ini
+Reading
+Reading folders…
+Reading the history…
+Reading…
+Ready to apply
+Receipt
+Recent
+Recipe Tin
+Recipes
+Red
+Redo
+Redo edit
+Reduced
+Reduced motion
+References
+Regular expression
+Release asset
+Release length
+Release redirect
+Release version
+Releases
+Remove
+Remove background
+Remove from library
+Remove from list
+Remove middle stop
+Remove shape
+Remove shortcut
+Remove sticker
+Replace designs on all active folders in history with the current one. Changed folders are skipped. You can undo the batch.
+Replace folder
+Report a problem
+Reporting a problem opens a GitHub draft with the app version, distribution channel and Windows build. Review it before posting.
+Reports
+Reserved Windows device name.
+Resize
+Restore
+Restore backup
+Restore icons
+Restore window
+Restored
+Restored to previous state
+Restoring backup…
+Restoring version…
+Restoring…
+Resume editing
+Retro
+Return and restart
+Return to previous version
+Return to {0}
+Reverse gradient
+Review changes
+Review conflicts
+Review folders
+Ring
+Rings
+Robot
+Rocket
+Root
+Rotate
+Rotation (°)
+Routes
+Rss
+Rule / Regla
+Ruler
+Rules
+Run
+SHA-256
+SVG · static shapes, local gradients and 2D transforms only
+Safe Box
+Sailboat
+Salad
+Salt
+Satchel
+Satin
+Saturation
+Save
+Save a preset first.
+Save as preset
+Save backup
+Save palette
+Save preset
+Save the current design to reuse it.
+Save the design and reuse its image without the original file.
+Save to my library
+Saving backup…
+Savings
+Say what it is made of, its color, what it carries and how it feels.
+Scale (%)
+Scanning covers…
+School
+Science
+Scissors
+Screen Crop
+Sculpt limits
+Search
+Search by name, tactile model, material or color…
+Search designs
+Search designs, materials or colors…
+Search in English, Spanish or Chinese · Camera, avión, 笔记本…
+Search symbols
+Seasonal
+Security
+Select
+Select a swatch to edit it. Generate uses it as the base.
+Select all
+Select at least one folder.
+Select or clear branch
+Selected
+Send
+Server
+Server Rack
+Settings
+Shadow (%)
+Shape
+Shape operations
+Share
+Shell Console
+Shield
+Shift + click to tint all
+Shine
+Shirt
+Shoe
+Shopping Bag
+Shopping Cart
+Show in Explorer
+Show more
+Signature
+Sitemap
+Size
+Sizes
+Skateboard
+Sketchpad
+Skipped
+Skips this folder when applying
+Smart Dock
+Smooth
+Snow Globe
+Snowflake
+Sofa
+Soft
+Solid
+Some input is not valid. Check the values and try again.
+Soup
+Sparkles
+Spiral
+Spiral Notes
+Square
+Stable channel · Windows x64
+Stack
+Stale release
+Star
+Start
+Startup test
+State
+Steering Wheel
+Stellar Nebula
+Stellar nebula
+Stethoscope
+Sticker
+Sticker color
+Sticker limits
+Sticker placement
+Stickers
+Stripes
+Studio
+Study
+Styled on this PC
+Subject.net
+Suggest an idea
+Suggested rules
+Suitcase
+Summer
+Sun
+Sunrise
+Sunset
+Surface
+Swatch Deck
+Swatches
+Swimming
+Switches to the new style keeping shape, stickers, text and photo
+Symbol
+Symbol · 
+Symbols
+System
+Systems
+Tab width
+Tactile
+Tactile storytelling models (30)
+Tactile · classics (30)
+Tactile · objects (61)
+Tag
+Take 1 folder back to this moment?
+Take it away
+Take it to the Studio
+Take {0} folders back to this moment?
+Take “{0}” back to this moment?
+Target
+Tasks
+Taxes
+Team
+Tent
+Terminal
+Terra
+Test Pipe
+Testing startup…
+Tetradic
+Text
+Text or emoji
+That folder could not be used from the menu. Nothing was changed.
+That name is protected by Windows. Choose another name.
+That name is reserved by Windows. Choose another name.
+The ICO file is not valid. Generate it again.
+The ICO icon size is not valid. Generate it again.
+The ICO icon table is not valid. Generate it again.
+The PNG data is not valid or is too large. Export the image again.
+The SVG path is not valid. Check the commands (letters, numbers and signs only).
+The Windows package is still being prepared. Try again later.
+The background cannot be removed: the included model is damaged. Reinstall Cromaleta.
+The color must use #RRGGBB format (for example, #7254FF).
+The data is not valid or is damaged. Try again with a valid file.
+The dates of its files tell nothing.
+The design has values outside the limits. Adjust the colors, layers or sizes and try again.
+The distribution file is not valid. Download the app again.
+The download tried to leave the official site. It was cancelled for safety.
+The drawn shape is outside the limits. Reduce the stroke or center it.
+The drive is read-only or unavailable. Use a local writable folder.
+The file changed while working. Try again.
+The file is a link, encrypted or too large. Use a regular local file under 4 MB.
+The file is being used by another program. Close it and try again.
+The file must contain between 1 and 256 presets.
+The first 20,000 files have been counted.
+The first match sets the design. Rules run on demand on the selection in My folders.
+The folder could not be read or written. Check that it is still available and try again.
+The folder is a link, junction or cloud-only file. Use a regular local folder.
+The folder or file was not found. Check that it is still there and try again.
+The folder was moved or is unavailable. Restore it manually.
+The folder was moved or is unavailable. Restore it manually. / La carpeta se movió o no está disponible. Restáurala a mano.
+The folders Cromaleta has changed, as they were then
+The history folder is a link or shortcut. Use a regular local folder.
+The history record is damaged. It cannot be used; keep a copy and continue.
+The icon name is not valid. Use a cm-…ico name.
+The image is completely transparent. Choose another image with visible colors.
+The image is larger than 4 MB. Choose a smaller image.
+The image is too large. Use one up to 4096 px per side and 12 megapixels.
+The installation is a link or offline. Use a regular local installation.
+The installed release is not the expected one. Try again.
+The library changed elsewhere. Reopen the app.
+The library exceeds the allowed limits. Remove some saved items.
+The library file is a link or shortcut. Use a regular local file.
+The library is damaged or locked. It opened read-only; history is still available.
+The library is too large (over 128 MiB). It opened read-only and the file was not changed; history is still available.
+The library would be larger than 128 MiB, so it was not changed. Remove some presets or icons with pictures.
+The limit of {0} items was reached. Remove one before adding more.
+The name contains invalid characters. Avoid \ / : * ? " < > |.
+The name contains invalid characters. Rewrite it without special characters.
+The name is not valid.
+The new version could not be started. The current one is kept.
+The new version failed its startup test. The current one is kept.
+The operation could not be completed. Check the folder and try again; look at the Time machine if needed.
+The operation took too long. Check your connection and try again.
+The operation's root folder could not be determined. Add the folders again.
+The original folder is no longer at that path or the volume does not match. Cromaleta will not touch a different folder in its place.
+The other photo is locked.
+The package SHA-256 digest does not match. Nothing was installed; try again.
+The package changed after verification. It was not activated; try again.
+The package contains a disallowed path. Nothing was installed.
+The package contains a reserved device name. Nothing was installed.
+The package contains too many files. Nothing was installed.
+The package exceeds size limits or contains links. Nothing was installed.
+The package is incomplete. Download it again.
+The package size does not match the published one. The download was cancelled.
+The palette must contain between 2 and 12 colors.
+The path is too long. Shorten the folder name or move it to a shorter path.
+The path uses an unsupported alias. Use the folder's real local path.
+The photo cannot be larger than 20,000 px on a side or 120 megapixels.
+The photo cannot be larger than 40 MB.
+The previous icon is missing from the history. Nothing was changed.
+The previous icon is missing from the history. Nothing was changed. Restore a backup from Settings or use the standard Windows icon.
+The previous local version will open.
+The previous version may not show some folder changes made with this one. They are not lost and return when you update. If you want to undo them, do it first.
+The published version is not valid. Try again later.
+The received package is larger than expected. The download was cancelled.
+The release has no Windows package yet. Try again later.
+The release response was unexpected. Try again later.
+The relief geometry is not valid. Reset the relief settings.
+The relief settings are outside the limits. Reduce them and try again.
+The rule is not valid. Enter a value and choose a rule type.
+The saved preferences are not valid. Default values will be used.
+The update asset is ambiguous. Try again later.
+The update file is too large or not valid.
+The update is no longer available. Check again for a newer one.
+The update package is not valid. Try again later.
+The update state is damaged. Try again.
+Theme & surface
+There are already 256 saved presets. Remove one before adding more.
+There are already eight stickers.
+There are too many stickers or a locked position is invalid. Remove some stickers and try again.
+There is no copied photo.
+There is no saved previous version to restore.
+There is not enough free space on the disk. Free some space and try again.
+These folders already have the Windows icon.
+This SVG uses something Cromaleta does not support. Save it with only shapes, gradients and rotations, without text or animation.
+This changes the icon of “{0}”. The current one is kept, and you can go back.
+This desktop.ini came from the Internet, so Windows ignores it. Review the change and confirm it first.
+This file is not a valid Cromaleta backup, or it is damaged.
+This folder already has the standard Windows icon.
+This folder already has the standard icon.
+This folder has no subfolders.
+This folder is protected by Windows. Choose another folder.
+This folder was already restored. There is nothing else to undo.
+This folder's settings came from the Internet, so Windows ignores them. Review the change and confirm it first.
+This month
+This photo is damaged. Try another one.
+This session
+This week
+This year
+Thumb Up
+Ticket
+Tilt (°)
+Time machine
+Tint folder from image
+To Studio
+Today
+Today, 
+Toolbox
+Tools
+Tools Kitchen 2
+Top left
+Top right
+Tornado
+Touch one first.
+Touch the ones you like.
+Tractor
+Train
+Transparent image
+Trash
+Travel
+Tray
+Tree
+Triadic
+Triangle
+Trident
+Trophy
+Truck
+Try another proposal for all
+Try another proposal for all folders
+Try another search or filter.
+Type
+Umbrella
+Unavailable
+Understood
+Undo
+Undo edit
+Undo the latest change per folder first. Restoration stops if the contents have changed.
+Undo the latest change per folder first. Restoration stops if the contents have changed; if the folder was moved, its row appears greyed out for manual restoration.
+Unexpected desktop.ini
+Unexpected release
+Unknown project type. Choose one from the list: {0}.
+Unlock position
+Unmatched
+Unpin design
+Unpin design: it follows the current design again
+Unsupported desktop.ini encoding
+Unsupported extension. Save as PNG, ICO, CROMAPACK or ZIP.
+Unsupported format. Use PNG, JPG, ICO or SVG.
+Up to 10 characters or emoji. Press Enter to commit.
+Up to date · checked at {0}
+Update
+Update and restart
+Update collision
+Update service unavailable
+Update to {0}
+Update unavailable. Started the base version.
+Updates
+Upload
+Usb
+Use a folder name between 1 and 120 characters.
+Use color
+Use image only
+Use selection
+Use shared design
+Use the standard Windows icon
+Use the standard Windows icon…
+User
+Users
+Value
+Vault
+Vault Lock
+Vector path
+Version active · 
+Video
+Vinyl
+Vinyl Sleeve
+Violet
+Visibility
+Volcanic Magma
+Volcanic magma
+Volume
+Volume root or unsupported drive
+Wallet
+Walnut Wood
+Wand
+Watch it grow
+Water
+Web
+Week of {0}
+What’s new
+Wheel & palettes
+Wheelchair
+Where should the new folder be created?
+Wide canvas with tools below and settings on the right.
+Wifi
+Will be created and kept in the Time machine.
+Wind
+Windows 11
+Windows 11 Explorer simulator
+Windows color
+Windows high contrast turns motion off.
+Windows ignores settings downloaded from the Internet for safety. Applying replaces them with a new file that contains only the icon. Undo brings the originals back.
+Windows needs an extension to open this photo. Search for “HEIF” in Microsoft Store.
+Winter
+Wiper
+With a pinned design
+With background
+Without background
+Wood
+Wood grain
+Work
+Workspace
+Workspace layout
+World
+Write how you want it.
+Writing
+Wrong release
+X position
+Y position
+Yes, dress
+Yes, go back
+Yes, put it
+Yesterday
+Yesterday, 
+Yoga
+You can undo your changes here.
+You dressed it already
+You reached the 10,000 folder limit. Select fewer folders.
+You stopped before anything changed.
+You stopped. The rest can still be put back.
+You stopped. What was left is still as it was.
+Your changes will be here.
+Your current design comes back with Ctrl Z.
+Your first preset
+Your folder
+Your icons
+Your library
+Your library and history will stay in place. Save any unfinished designs before restarting.
+ZIP count
+ZIP device
+ZIP length
+ZIP limits
+ZIP path
+Zeppelin
+Zipper
+Zipper Archive
+Zoom In
+Zoom the photo
+[INI] A desktop.ini exists. [INI + ICO] A custom icon is present. Other settings will be preserved.
+another program has changed it
+changed by another program.
+desktop.ini > 1 MiB
+desktop.ini changed during the operation. Try again after closing other programs.
+desktop.ini contains [.ShellClassInfo] twice. Keep it only once.
+desktop.ini contains invalid characters. Fix or remove it before continuing.
+desktop.ini has an invalid section. Check the [.ShellClassInfo] section.
+desktop.ini is larger than 1 MiB. Reduce its size or remove it before continuing.
+desktop.ini is read-only. Clear the read-only attribute or undo the change manually.
+desktop.ini is too large. Reduce its size and try again.
+desktop.ini uses an unsupported encoding. Save it as UTF-8 or Unicode.
+it already has an icon that Cromaleta did not set
+it could not be changed
+its icon from then is lost.
+its settings came from the Internet
+no longer there.
+subfolder
+that favorite is no longer in the menu
+without their icon from then.
+{0} applied · {1} errors · {2} unprocessed
+{0} covers detected · click Apply to review
+{0} custom icons
+{0} files
+{0} files are still as they were
+{0} files have changed
+{0} folders
+{0} folders 
+{0} folders change.
+{0} folders dressed. 
+{0} folders styled
+{0} folders will change
+{0} has settings from the Internet, which are replaced.
+{0} have settings from the Internet, which are replaced.
+{0} icons exported
+{0} lose an icon from another program.
+{0} loses an icon from another program.
+{0} of {1}
+{0} of {1} · {2} skipped
+{0} restored
+{0} stay as they are: 
+{0} stay as they are: no rule matches them.
+{0} stays as it is: 
+{0} stays as it is: no rule matches it.
+{0} unavailable
+Treasure Chest
+Camping Tent
+Hot Air Balloon
+Game Controller
+Acoustic Guitar
+Piano Keys
+Bookshelf
+Brass Compass
+Watermelon
+Popcorn
+Honey Pot
+Mailbox
+Ramen Bowl
+Theater Curtain
+Road Work
+Retro TV
+Camper Van
+Snowy Peak

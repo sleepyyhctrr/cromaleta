@@ -21,14 +21,15 @@ public static class ShellIcon
     [ComImport, Guid("46EB5926-582E-4017-9FDF-E8998DAA0950"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
     private interface IImageList
     {
-        int Add(nint hbmImage, nint hbmMask, ref int pi);
-        int ReplaceIcon(int i, nint hicon, ref int pi);
-        int SetOverlayImage(int iImage, int iOverlay);
-        int Replace(int i, nint hbmImage, nint hbmMask);
-        int AddMasked(nint hbmImage, int crMask, ref int pi);
-        int Draw(nint pimldp);
-        int Remove(int i);
-        int GetIcon(int i, int flags, out nint picon);
+        // The result is looked at here: a list without the icon gives way to the next one.
+        [PreserveSig] int Add(nint hbmImage, nint hbmMask, ref int pi);
+        [PreserveSig] int ReplaceIcon(int i, nint hicon, ref int pi);
+        [PreserveSig] int SetOverlayImage(int iImage, int iOverlay);
+        [PreserveSig] int Replace(int i, nint hbmImage, nint hbmMask);
+        [PreserveSig] int AddMasked(nint hbmImage, int crMask, ref int pi);
+        [PreserveSig] int Draw(nint pimldp);
+        [PreserveSig] int Remove(int i);
+        [PreserveSig] int GetIcon(int i, int flags, out nint picon);
     }
 
     [DllImport("shell32.dll", CharSet = CharSet.Unicode)]
@@ -57,19 +58,22 @@ public static class ShellIcon
             var iid = new Guid("46EB5926-582E-4017-9FDF-E8998DAA0950");
             foreach (int listKind in new[] { 4, 2 }) // SHIL_JUMBO (256), SHIL_EXTRALARGE (48)
             {
-                if (SHGetImageList(listKind, ref iid, out var list) == 0 && list.GetIcon(info.Index, 1, out nint icon) == 0 && icon != 0)
+                if (SHGetImageList(listKind, ref iid, out var list) == 0)
                 {
                     try
                     {
-                        var src = Imaging.CreateBitmapSourceFromHIcon(icon, Int32Rect.Empty, BitmapSizeOptions.FromEmptyOptions());
-                        src.Freeze();
-                        return src;
+                        if (list.GetIcon(info.Index, 1, out nint icon) == 0 && icon != 0)
+                        {
+                            try
+                            {
+                                var src = Imaging.CreateBitmapSourceFromHIcon(icon, Int32Rect.Empty, BitmapSizeOptions.FromEmptyOptions());
+                                src.Freeze();
+                                return src;
+                            }
+                            finally { DestroyIcon(icon); }
+                        }
                     }
-                    finally
-                    {
-                        DestroyIcon(icon);
-                        Marshal.ReleaseComObject(list);
-                    }
+                    finally { Marshal.ReleaseComObject(list); }
                 }
             }
         }

@@ -11,12 +11,17 @@ namespace Studio.Updates;
 // a missing or invalid one rejects the update.
 internal static class ReleaseSigning
 {
-    // ECDSA P-256 public key in PEM ("-----BEGIN PUBLIC KEY-----"), or empty.
-    internal const string PublicKeyPem = "";
+    // ECDSA P-256 public key in PEM. Set by the owner on 2026-12-24: signatures are mandatory.
+    // Installed copies reject anything not signed by its private key, so never replace it lightly.
+    internal const string PublicKeyPem = "-----BEGIN PUBLIC KEY-----\n" +
+        "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEip7EplxZZfFYHgTgL9tv9QuXtjzw0OFBAnSskzGE\n" +
+        "iKEWpEeGbBHRLM0ei1COc0OQREhizAKSFQsZDEuRwHjfHA==\n" +
+        "-----END PUBLIC KEY-----\n";
 
     internal static bool Required => PublicKeyPem.Length > 0;
 
-    // ECDSA P-256 over SHA-256; the signature file holds the raw DER bytes.
+    // ECDSA P-256 over SHA-256; the signature file holds the 64 raw bytes r||s
+    // (IEEE P1363) that .NET writes by default, not the DER of other tools.
     internal static bool Verify(byte[] sums, byte[] signature, string publicKeyPem)
     {
         if (sums.Length is 0 or > 256 * 1024 || signature.Length is 0 or > 1024) return false;

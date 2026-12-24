@@ -21,9 +21,9 @@ try {
         # Same locked pattern as Package.ps1: resolve the exact win-x64 self-contained
         # graph (forced lock rewrite), publish with restore locked, and let the trailing
         # restore return the plain locks.
-        dotnet restore "src/$project" -r win-x64 -p:SelfContained=true --force-evaluate
+        dotnet restore "src/$project" -r win-x64 -p:SelfContained=true -p:PublishReadyToRun=true --force-evaluate
         if ($LASTEXITCODE) { throw "restore $project" }
-        dotnet publish "src/$project" -c Release -r win-x64 --self-contained true "-p:RestoreLockedMode=true" "-p:DebugType=none" "-p:DebugSymbols=false" -o $payload
+        dotnet publish "src/$project" -c Release -r win-x64 --self-contained true "-p:RestoreLockedMode=true" "-p:PublishReadyToRun=true" "-p:DebugType=none" "-p:DebugSymbols=false" -o $payload
         if ($LASTEXITCODE) { throw "publish $project" }
     }
 
@@ -40,6 +40,7 @@ try {
             Copy-Item $notice.FullName "$payload/licenses/$($fx.name)-$($notice.Name)"
         }
     }
+    Copy-Item licenses/* "$payload/licenses"
     if ((Get-ChildItem "$payload/licenses").Count -lt 3) { throw 'Missing runtime licenses' }
 
 
@@ -84,6 +85,7 @@ try {
     if ($MakeAppx -and (Test-Path -LiteralPath $MakeAppx)) {
         & $MakeAppx pack /d $payload /p $msixOut /o
         if ($LASTEXITCODE) { throw 'makeappx pack failed' }
+        & "$PSScriptRoot/Save-Checksums.ps1" -Folder $out -Version $ver -Name (Split-Path $msixOut -Leaf)
         $hash = (Get-FileHash -LiteralPath $msixOut -Algorithm SHA256).Hash.ToLowerInvariant()
         Write-Output "MSIX created: $msixOut"
         Write-Output "SHA-256: $hash"

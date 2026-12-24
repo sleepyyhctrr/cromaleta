@@ -180,6 +180,29 @@ public sealed class CliTests : IDisposable
     }
 
     [Fact]
+    public void APreviewWithAWrongIdIsAnErrorToo()
+    {
+        var folder = Directory.CreateDirectory(Path.Combine(root, "Wrong id")).FullName;
+        foreach (var mode in new[] { "--dry-run", "--json", "--yes" })
+            Assert.Throws<ArgumentException>(() => Run("apply", "no-such-symbol", folder, mode));
+        Assert.Empty(Directory.GetFiles(folder));
+    }
+
+    [Fact]
+    public void AnUndoThatFailsIsAFailedOperation()
+    {
+        var folder = Directory.CreateDirectory(Path.Combine(root, "Undone twice")).FullName;
+        var engine = new Engine(new Journal(journal));
+        var entry = engine.Apply(new Job(folder, "A", EngineTests.Sta(() => Painter.Ico(Catalog.All[0]))));
+        engine.Undo(entry.Id);
+
+        var (exit, _, error) = Run("undo", entry.Id.ToString(), "--yes");
+
+        Assert.Equal(2, exit);
+        Assert.NotEqual("", error);
+    }
+
+    [Fact]
     public void UndoOfAnUnknownOperationFailsClearly()
     {
         var (exit, _, error) = Run("undo", Guid.NewGuid().ToString("N"));
@@ -206,5 +229,14 @@ public sealed class CliTests : IDisposable
             Assert.True(DateTimeOffset.TryParse(found.GetProperty("time").GetString(), out _));
         }
         finally { engine.Undo(entry.Id); }   // restore the folder so the lab cleans up
+    }
+
+    [Fact]
+    public void AnIdCanNameItsMatter()
+    {
+        Assert.Null(Studio.Cli.Program.Find("camera").Matter);
+        Assert.Equal(Studio.Lumen.Matter.Leather, Studio.Cli.Program.Find("camera+Leather").Matter);
+        foreach (var wrong in new[] { "camera+", "camera+3", "camera+velvet", "nothing+glass" })
+            Assert.Throws<ArgumentException>(() => Studio.Cli.Program.Find(wrong));
     }
 }

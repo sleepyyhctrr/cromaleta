@@ -1,16 +1,33 @@
 #requires -Version 7.0
-# Check both artifacts for this checkout before any executable is started.
+# Check the artifacts of this checkout before any executable is started. After copying packages
+# to another folder, run it there too: -Folder <copy> -Local.
+param(
+    [string]$Folder = "$PSScriptRoot/../artifacts",
+    # Check only SHA256SUMS-<version>.txt, the manifest that travels with local copies.
+    [switch]$Local
+)
 $ErrorActionPreference = 'Stop'
-$out = Join-Path $PSScriptRoot '../artifacts'
 $ver = ([xml](Get-Content "$PSScriptRoot/../Directory.Build.props" -Raw)).Project.PropertyGroup.Version.Trim()
-$expected = @("Cromaleta-$ver-win-x64-Portable.zip", "Cromaleta-$ver-win-x64-Setup.exe")
-foreach ($line in Get-Content -LiteralPath "$out/SHA256SUMS.txt") {
-    if ($line -notmatch '^([a-fA-F0-9]{64})  (.+)$') { throw 'Malformed checksum record' }
-    $digest, $name = $Matches[1], $Matches[2]
-    if ($name -cnotin $expected) { throw "Unexpected or repeated artifact: $name" }
-    if ((Get-FileHash -LiteralPath "$out/$name" -Algorithm SHA256).Hash -ne $digest) {
-        throw "SHA-256 mismatch: $name"
+$packages = @("Cromaleta-$ver-win-x64-Portable.zip", "Cromaleta-$ver-win-x64-Setup.exe")
+$msix = "Cromaleta-$ver-win-x64.msix"
+function Test-Manifest([string]$File, [string[]]$Required, [string[]]$Allowed) {
+    $seen = @()
+    foreach ($line in Get-Content -LiteralPath "$Folder/$File") {
+        if ($line -notmatch '^([a-fA-F0-9]{64})  (.+)$') { throw "Malformed checksum record in $File" }
+        $digest, $name = $Matches[1], $Matches[2]
+        if ($name -cnotin $Allowed -or $name -cin $seen) { throw "Unexpected or repeated artifact in ${File}: $name" }
+        if ((Get-FileHash -LiteralPath "$Folder/$name" -Algorithm SHA256).Hash -ne $digest) {
+            throw "SHA-256 mismatch in ${File}: $name"
+        }
+        $seen += $name
     }
-    $expected = @($expected | Where-Object { $_ -cne $name })
+    $missing = @($Required | Where-Object { $_ -cnotin $seen })
+    if ($missing.Count) { throw "Missing SHA-256 in $File for $missing" }
 }
-if ($expected.Count) { throw "Missing SHA-256 for $expected" }
+if (!$Local) { Test-Manifest 'SHA256SUMS.txt' $packages $packages }
+$versioned = "SHA256SUMS-$ver.txt"
+if ($Local -or (Test-Path -LiteralPath "$Folder/$versioned")) {
+    # In a copy, an MSIX lying next to the packages needs its record as well.
+    $required = @($packages) + @(if ($Local -and (Test-Path -LiteralPath "$Folder/$msix")) { $msix })
+    Test-Manifest $versioned $required (@($packages) + $msix)
+}

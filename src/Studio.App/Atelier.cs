@@ -16,7 +16,7 @@ internal partial class MainWindow
     {
         var items = H();
         var labels = ToolNames;
-        foreach (int i in new[] { 3, 0, 1, SizesTool, 2, 4, 5 })
+        foreach (int i in new[] { 3, 0, 1, PhotoTool, SizesTool, 2, 4, 5 })
         {
             if (i == 2 && floating)
                 items.Children.Add(new Border { Background = C("Line"), Width = 1, Height = 18, Margin = M(4, 0, 4) });

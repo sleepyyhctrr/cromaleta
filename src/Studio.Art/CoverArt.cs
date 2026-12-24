@@ -87,7 +87,8 @@ public static class CoverScanner
             }
             string rawName = Path.GetFileName(Path.TrimEndingDirectorySeparator(folder));
             if (string.IsNullOrWhiteSpace(rawName)) rawName = "Cover";
-            string title = rawName.Length > 40 ? rawName[..40] : rawName;
+            // Never half of an emoji: it could not be saved.
+            string title = rawName.Length > 40 ? rawName[..(char.IsHighSurrogate(rawName[39]) ? 39 : 40)] : rawName;
             var style = template.WithCover(png, autoTint) with { Name = title, English = title, Collection = "Covers" };
             return new CoverMatch(folder, source, style.Validate());
         }

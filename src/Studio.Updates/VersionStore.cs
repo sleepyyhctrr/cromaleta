@@ -415,12 +415,12 @@ public sealed class VersionStore
 
     // Copy the real journal (library plus history) into a temporary folder. Bounded and
     // best effort: a locked or unreadable library keeps the empty-journal startup test.
-    static string? CopyLibrary()
+    internal static string? CopyLibrary(string? from = null)
     {
         DirectoryInfo? target = null;
         try
         {
-            string source = Journal.DefaultRoot;
+            string source = from ?? Journal.DefaultRoot;
             if (!Directory.Exists(source)) return null;
             target = Directory.CreateTempSubdirectory("Cromaleta-library-");
             int count = 0;
@@ -432,11 +432,13 @@ public sealed class VersionStore
                 try
                 {
                     var info = new FileInfo(file);
-                    if (info.Length > 32 * 1024 * 1024 ||
+                    bool library = info.Name.Equals("library.json", StringComparison.OrdinalIgnoreCase);
+                    if (info.Length > (library ? Journal.LibraryLimit : 4 * 1024 * 1024) ||
                         (info.Attributes & (FileAttributes.ReparsePoint | FileAttributes.Offline)) != 0) continue;
                     File.Copy(file, Path.Combine(target.FullName, info.Name));
                     count++;
-                    total += info.Length;
+                    // The budget is for the sample of history: the library always goes in.
+                    if (!library) total += info.Length;
                 }
                 catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
             }

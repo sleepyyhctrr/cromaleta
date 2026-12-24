@@ -1,0 +1,1465 @@
+ (first 400)	 (erste 400)
+ Other settings of each folder are kept.	 Weitere Einstellungen der einzelnen Ordner bleiben erhalten.
+ or 	 oder 
+ · Pinned	 · Angeheftet
+ · {0} invalid	 · {0} ungültig
+, put back later	, später zurückgesetzt
+1 custom icon	1 eigenes Symbol
+1 file	1 Datei
+1 file has changed	1 Datei hat sich geändert
+1 file is still as it was	1 Datei ist unverändert
+1 folder	1 Ordner
+1 folder changes.	1 Ordner ändert sich.
+1 folder dressed. 	1 Ordner eingekleidet. 
+1 folder will change	1 Ordner wird geändert
+1 unavailable	1 nicht verfügbar
+1-256 presets	1–256 Vorlagen
+10,000 folder limit	Limit von 10.000 Ordnern
+1–256 presets	1–256 Vorlagen
+A Cromaleta context-menu entry already exists. Remove it before adding it again.	Ein Cromaleta-Kontextmenüeintrag ist bereits vorhanden. Entfernen Sie ihn, bevor Sie ihn erneut hinzufügen.
+A backup is kept first.	Zuerst wird eine Sicherung angelegt.
+A change was cut short	Eine Änderung wurde abgebrochen
+A drive root or this drive type cannot be used. Choose a folder on a local drive.	Ein Laufwerksstamm oder dieser Laufwerkstyp kann nicht verwendet werden. Wählen Sie einen Ordner auf einem lokalen Laufwerk.
+A file in the package is incomplete or damaged. Nothing was installed.	Eine Datei im Paket ist unvollständig oder beschädigt. Es wurde nichts installiert.
+A folder grows in rings, like a tree. Only the dates of its files are looked at.	Ein Ordner wächst in Ringen wie ein Baum. Dabei werden nur die Daten seiner Dateien betrachtet.
+A folder or file with that name already exists.	Ein Ordner oder eine Datei mit diesem Namen ist bereits vorhanden.
+A folder or file with that name already exists. Choose another name.	Ein Ordner oder eine Datei mit diesem Namen ist bereits vorhanden. Wählen Sie einen anderen Namen.
+A part could not be read.	Ein Teil konnte nicht gelesen werden.
+A saved image in My icons is not valid. Remove it and import it again.	Ein gespeichertes Bild in „Meine Symbole“ ist ungültig. Entfernen Sie es und importieren Sie es erneut.
+A sticker's position or color is not valid. Adjust the sticker and try again.	Position oder Farbe eines Stickers sind ungültig. Passen Sie den Sticker an und versuchen Sie es erneut.
+A version folder with that name already exists. Try again.	Ein Versionsordner mit diesem Namen ist bereits vorhanden. Versuchen Sie es erneut.
+A workspace of your own	Ein eigener Arbeitsbereich
+AMOLED	AMOLED
+Absolute path	Absoluter Pfad
+Accent color	Akzentfarbe
+Access denied. Cromaleta does not have permission for this folder or file. Use a folder you own or check its permissions.	Zugriff verweigert. Cromaleta hat keine Berechtigung für diesen Ordner oder diese Datei. Verwenden Sie einen eigenen Ordner oder prüfen Sie die Berechtigungen.
+Adaptive living chroma	Adaptives lebendiges Chroma
+Add	Hinzufügen
+Add another design	Weiteres Design hinzufügen
+Add another photo	Weiteres Foto hinzufügen
+Add folders	Ordner hinzufügen
+Add folders…	Ordner hinzufügen…
+Add middle stop	Mittleren Farbstopp hinzufügen
+Add rules	Regeln hinzufügen
+Add shape to panel	Form zum Feld hinzufügen
+Add shortcut	Verknüpfung hinzufügen
+Add sticker	Sticker hinzufügen
+Add suggested rules	Vorgeschlagene Regeln hinzufügen
+Add with current design	Mit aktuellem Design hinzufügen
+Added at the end. You can reorder them later.	Am Ende hinzugefügt. Die Reihenfolge lässt sich später ändern.
+Adds a «Cromaleta» submenu to the right-click menu of folders for the current user, with up to eight favorites and presets that apply without opening the app, «Back to the Windows icon», «Open in Cromaleta» and Quick Paint. It also adds «New folder with Cromaleta» on empty space. It follows your favorites. Remove it here before moving the executable.	Fügt für den aktuellen Benutzer ein Untermenü „Cromaleta“ zum Kontextmenü von Ordnern hinzu – mit bis zu acht Favoriten und Vorlagen, die ohne Öffnen der App angewendet werden, „Zurück zum Windows-Symbol“, „In Cromaleta öffnen“ und Quick Paint. Außerdem wird „Neuer Ordner mit Cromaleta“ auf freier Fläche hinzugefügt. Es folgt Ihren Favoriten. Entfernen Sie es hier, bevor Sie die Programmdatei verschieben.
+Adds missing history, presets, palettes, rules and icons. It does not replace anything you have or change any folder. Only use your own backups.	Fügt fehlenden Verlauf sowie fehlende Vorlagen, Paletten, Regeln und Symbole hinzu. Bestehende Inhalte und Ordner bleiben unverändert. Verwenden Sie nur eigene Sicherungen.
+Adds «Cromaleta», «Cromaleta · Quick Paint», and «New folder with Cromaleta» (right-click empty space inside any folder or Desktop under Show more options / Shift+Right-click) for the current user. Remove it here before moving the executable.	Fügt für den aktuellen Benutzer „Cromaleta“, „Cromaleta · Quick Paint“ und „Neuer Ordner mit Cromaleta“ hinzu (Rechtsklick auf freie Fläche in einem Ordner oder auf dem Desktop unter „Weitere Optionen anzeigen“ / Shift+Rechtsklick). Entfernen Sie es hier, bevor Sie die Programmdatei verschieben.
+Airmail	Luftpost
+Airmail Pouch	Luftposttasche
+Alabaster	Alabaster
+Alarm	Wecker
+Alarm Clock	Weckeruhr
+Albums	Alben
+Alert Triangle	Warndreieck
+Alerts	Warnungen
+Aliased path	Alias-Pfad
+All	Alle
+All shapes	Alle Formen
+Already dressed	Bereits eingekleidet
+Already restored	Bereits wiederhergestellt
+Also includes a second level of folders	Schließt auch eine zweite Ordnerebene ein
+Also the ones I dressed	Auch bereits eingekleidete
+Amber	Bernstein
+Amber Satchel	Bernstein-Umhängetasche
+Ambiguous asset	Mehrdeutige Datei
+An ICO image frame is not valid. Generate it again.	Ein ICO-Bildrahmen ist ungültig. Erzeugen Sie ihn erneut.
+An icon with that name already exists. Remove it or move the folder and try again.	Ein Symbol mit diesem Namen ist bereits vorhanden. Entfernen Sie es oder verschieben Sie den Ordner und versuchen Sie es erneut.
+Analogous	Analog
+Anchor	Anker
+And {0} more.	Und {0} weitere.
+Angle (°)	Winkel (°)
+Animations	Animationen
+Another	Andere
+Another install owns the entry.	Eine andere Installation verwaltet den Eintrag.
+Another installation controls the context menu. Remove it or use that installation.	Eine andere Installation verwaltet das Kontextmenü. Entfernen Sie sie oder verwenden Sie jene Installation.
+Another program has changed it since. It was not touched.	Ein anderes Programm hat ihn seitdem geändert. Er wurde nicht verändert.
+Another set	Andere Auswahl
+Appearance & themes	Darstellung & Designs
+Apple	Apfel
+Apple Crate	Apfelkiste
+Applied	Angewendet
+Applies this style to the shown folders	Wendet diesen Stil auf die angezeigten Ordner an
+Apply	Anwenden
+Apply changes	Änderungen anwenden
+Apply to folder	Auf Ordner anwenden
+Apply to {0}	Auf {0} anwenden
+Applying designs…	Designs werden angewendet…
+Applying…	Wird angewendet…
+Aquarium	Aquarium
+Arcade	Arcade
+Archive	Archiv
+Arctic Frost	Arktisfrost
+Arctic frost	Arktisfrost
+Are you sure? 1 folder will be dressed. You can put it back exactly.	Sicher? 1 Ordner wird eingekleidet. Er lässt sich exakt zurücksetzen.
+Are you sure? {0} folders will be dressed. You can put them back exactly.	Sicher? {0} Ordner werden eingekleidet. Sie lassen sich exakt zurücksetzen.
+Armchair	Sessel
+Armored Vault	Panzertresor
+Arrow keys change hue and saturation	Pfeiltasten ändern Farbton und Sättigung
+Artboard	Zeichenfläche
+As at the beginning…	Wie am Anfang…
+Atom	Atom
+Audio	Audio
+Aurora	Aurora
+Auto-covers	Auto-Cover
+Auto-expand sidebar on hover	Seitenleiste beim Überfahren automatisch ausklappen
+Auto-expand sidebar on mouse hover	Seitenleiste beim Überfahren mit der Maus automatisch ausklappen
+Available · {0}	Verfügbar · {0}
+Avocado	Avocado
+Award	Auszeichnung
+Awards	Auszeichnungen
+BG: Auto	HG: Auto
+Back	Rückseite
+Back to the Windows icon	Zurück zum Windows-Symbol
+Background	Hintergrund
+Backpack	Rucksack
+Backup restored · {0} history records · {1} library items	Sicherung wiederhergestellt · {0} Verlaufseinträge · {1} Bibliothekselemente
+Badge	Abzeichen
+Ball Basketball	Basketball
+Ball Football	Fußball
+Ball Tennis	Tennisball
+Balloon	Ballon
+Bank	Bank
+Barbell	Langhantel
+Base silhouettes (10)	Grundformen (10)
+Basket	Korb
+Bat	Fledermaus
+Bath	Badewanne
+Battery	Akku
+Bed	Bett
+Beer	Bier
+Before	Vorher
+Before Cromaleta	Vor Cromaleta
+Before and after	Vorher und nachher
+Bell	Glocke
+Bell Ringing	Läutende Glocke
+Biblioteca dañada o bloqueada. Solo lectura. El historial sigue disponible.	Die Bibliothek ist beschädigt oder gesperrt. Schreibgeschützt geöffnet; der Verlauf bleibt verfügbar.
+Bike	Fahrrad
+Billing	Abrechnung
+Binary	Binär
+Binoculars	Fernglas
+Birthdays	Geburtstage
+Blocked	Blockiert
+Blocks	Blöcke
+Blue	Blau
+Blueprint	Blaupause
+Blueprint Grid	Blaupausenraster
+Bluetooth	Bluetooth
+Boarding Pass	Bordkarte
+Bold	Fett
+Bolt	Blitz
+Book	Buch
+Bookmark	Lesezeichen
+Books	Bücher
+Boreal Aurora	Nordlicht
+Boreal aurora	Nordlicht
+Botanical	Botanisch
+Botanical Press	Pflanzenpresse
+Bottle	Flasche
+Bottom left	Unten links
+Bottom right	Unten rechts
+Bounds	Grenzen
+Bow	Bogen
+Box	Karton
+Braces	Geschweifte Klammern
+Brain	Gehirn
+Branches	Zweige
+Bread	Brot
+Breaks	Pausen
+Briefcase	Aktentasche
+Bring the styled ones	Gestaltete Ordner holen
+Brush	Pinsel
+Brush Roll	Pinselrolle
+Brushed Titanium	Gebürstetes Titan
+Brushed metal	Gebürstetes Metall
+Buckle	Schnalle
+Budget	Budget
+Bug	Käfer
+Bugs	Fehler
+Building	Gebäude
+Building Bank	Bankgebäude
+Building Castle	Burg
+Building Church	Kirche
+Building Hospital	Krankenhaus
+Building Stadium	Stadion
+Building Store	Laden
+Bulb	Glühbirne
+Burgundy Leather	Burgunderleder
+Bus	Bus
+Butterfly	Schmetterling
+Cactus	Kaktus
+Cake	Kuchen
+Cake Stand	Tortenplatte
+Calculator	Rechner
+Calendar	Kalender
+Calendar Event	Kalendertermin
+Camera	Kamera
+Camera Lens	Objektiv
+Cancel	Abbrechen
+Cancelled with 1 folder dressed.	Abgebrochen mit 1 eingekleidetem Ordner.
+Cancelled with {0} folders dressed.	Abgebrochen mit {0} eingekleideten Ordnern.
+Cancelled.	Abgebrochen.
+Cancelled. Nothing has changed.	Abgebrochen. Es wurde nichts geändert.
+Candy	Bonbon
+Canvas Easel	Staffelei
+Capsule	Kapsel
+Car	Auto
+Caravan	Wohnwagen
+Carbon	Carbon
+Carbon Stealth	Carbon-Stealth
+Carbon fiber	Carbonfaser
+Card	Karte
+Card Vault	Kartentresor
+Carrot	Karotte
+Cartridge	Kassette
+Cash	Bargeld
+Cash Envelope	Geldumschlag
+Cash Register	Registrierkasse
+Cassette	Musikkassette
+Cat	Katze
+Category	Kategorie
+Center	Mitte
+Certificate	Zertifikat
+Chair Director	Regiestuhl
+Chamfer	Fase
+Change	Ändern
+Change folder	Ordner wechseln
+Change global theme	Globales Design ändern
+Change global theme…	Globales Design ändern…
+Change “{0}” for another	„{0}“ gegen ein anderes tauschen
+Changed update	Geändertes Update
+Changes made before v0.3 use the current design’s symbol.	Änderungen vor v0.3 verwenden das Symbol des aktuellen Designs.
+Changes to folders	Änderungen an Ordnern
+Charging Pile	Ladesäule
+Chart Area	Flächendiagramm
+Chart Bar	Balkendiagramm
+Chart Pie	Kreisdiagramm
+Check	Häkchen
+Check for updates automatically	Automatisch nach Updates suchen
+Check now	Jetzt prüfen
+Check one folder or use the branch button to include all descendants, even those hidden by a filter.	Markieren Sie einen Ordner oder nutzen Sie die Zweig-Schaltfläche, um alle Unterordner einzubeziehen – auch gefilterte.
+Checking folders…	Ordner werden geprüft…
+Checking folder…	Ordner wird geprüft…
+Checking for updates…	Es wird nach Updates gesucht…
+Checking history…	Verlauf wird geprüft…
+Checks GitHub on launch and every 12 hours while open. Downloads only on request.	Prüft GitHub beim Start und alle 12 Stunden im Betrieb. Lädt nur auf Anfrage herunter.
+Cheese	Käse
+Chef Hat	Kochmütze
+Cherry	Kirsche
+Chess	Schach
+Chess King	Schachkönig
+Chess Knight	Schachspringer
+Chess Queen	Schachdame
+Child {0}	Variante {0}
+Choose a folder	Ordner wählen
+Choose a folder to see its subfolders dressed.	Wählen Sie einen Ordner, um seine Unterordner eingekleidet zu sehen.
+Choose a local absolute directory	Lokales absolutes Verzeichnis wählen
+Choose a local folder with a full path (for example, C:\Photos).	Wählen Sie einen lokalen Ordner mit vollständigem Pfad (z. B. C:\Photos).
+Choose a local image; links and cloud-only files are not supported.	Wählen Sie ein lokales Bild; Verknüpfungen und reine Cloud-Dateien werden nicht unterstützt.
+Choose a photo, drop it here or paste it with Ctrl V	Foto wählen, hier ablegen oder mit Ctrl V einfügen
+Choose a tone	Farbton wählen
+Choose a unique name.	Wählen Sie einen eindeutigen Namen.
+Choose another folder	Anderen Ordner wählen
+Choose color	Farbe wählen
+Choose folder	Ordner wählen
+Choose folder to apply	Zielordner wählen
+Choose folders	Ordner wählen
+Choose photo	Foto wählen
+Choose symbol	Symbol wählen
+Choose…	Wählen…
+Cinema Clapper	Filmklappe
+Circle	Kreis
+Circuit	Schaltkreis
+Circuit Board	Platine
+Clapper	Klappe
+Classic	Klassisch
+Classics	Klassiker
+Clean single-color base	Klare einfarbige Basis
+Clear	Leeren
+Clear list	Liste leeren
+Clear search	Suche leeren
+Clear selection	Auswahl aufheben
+Clear the list	Liste leeren
+Clip	Klammer
+Clipboard	Klemmbrett
+Clock	Uhr
+Close	Schließen
+Cloud	Wolke
+Cloud Rain	Regenwolke
+Cloud Snow	Schneewolke
+Cloud Storm	Gewitterwolke
+Cloud Sync	Cloud-Synchronisierung
+Clover	Kleeblatt
+Cobalt Vault	Kobalt-Tresor
+Code	Code
+Code Heatmap	Code-Heatmap
+Coffee	Kaffee
+Coffee Maker	Kaffeemaschine
+Coin	Münze
+Coin Jar	Spardose
+Collapse	Einklappen
+Collections	Sammlungen
+Color	Farbe
+Color Swatch	Farbmuster
+Color count	Farbanzahl
+Comet	Komet
+Command	Befehl
+Commands	Befehle
+Commits	Commits
+Community	Community
+Community packs	Community-Pakete
+Compact mode	Kompaktmodus
+Compact mode (Studio Floating)	Kompaktmodus (Studio schwebend)
+Compact mode (Studio Floating) · Ctrl B	Kompaktmodus (Studio schwebend) · Ctrl B
+Compare and view sizes	Vergleichen und Größen anzeigen
+Compare before and after	Vorher und nachher vergleichen
+Compare sizes	Größen vergleichen
+Compass	Kompass
+Complementary	Komplementär
+Confirm deletion	Löschen bestätigen
+Conic	Konisch
+Contrast	Kontrast
+Cookie	Keks
+Coral	Koralle
+Coral Tray	Korallen-Ablage
+Could not activate this version. Check connectivity and free space. You can keep using Cromaleta.	Diese Version konnte nicht aktiviert werden. Prüfen Sie Verbindung und freien Speicher. Sie können Cromaleta weiter verwenden.
+Could not open the browser. Link copied to clipboard.	Der Browser konnte nicht geöffnet werden. Link in die Zwischenablage kopiert.
+Could not reach the update service. Check your connection and try again.	Der Updatedienst war nicht erreichbar. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.
+Could not read the history.	Der Verlauf konnte nicht gelesen werden.
+Covers	Cover
+Cpu	Prozessor
+Craft	Handwerk
+Craft physical models (8)	Physische Handwerksmodelle (8)
+Create	Erstellen
+Create folder	Ordner erstellen
+Creating folder…	Ordner wird erstellt…
+Creative	Kreativ
+Credit Card	Kreditkarte
+Cricket	Kricket
+Cromaleta will download the official package, verify its SHA-256 digest and test startup before switching.	Cromaleta lädt das offizielle Paket herunter, prüft die SHA-256-Prüfsumme und testet den Start vor dem Wechsel.
+Cromaleta · Quick Paint	Cromaleta · Quick Paint
+Crop	Zuschneiden
+Crown	Krone
+Cup	Tasse
+Current design	Aktuelles Design
+Custom	Benutzerdefiniert
+Custom icon	Eigenes Symbol
+Custom icon · untouched	Eigenes Symbol · unverändert
+Cut	Ausschneiden
+Cutouts	Ausschnitte
+Cycle preview scale	Vorschaugröße wechseln
+Damaged photo	Beschädigtes Foto
+Dark	Dunkel
+Dark Exp.	Dunkler Exp.
+Database	Datenbank
+Databases	Datenbanken
+Day Calendar	Tageskalender
+Deer	Hirsch
+Del	Entf
+Delete	Löschen
+Delete palette	Palette löschen
+Delete preset	Vorlage löschen
+Delete rule	Regel löschen
+Delete {0} presets	{0} Vorlagen löschen
+Depth	Tiefe
+Depth must be a number between 0 and 255.	Die Tiefe muss eine Zahl zwischen 0 und 255 sein.
+Describe your folder	Beschreiben Sie Ihren Ordner
+Design	Design
+Design in Studio	Im Studio gestalten
+Design limits	Designgrenzen
+Design studio	Design-Studio
+Details	Details
+Details (16 px)	Details (16 px)
+Device Desktop	Desktop-PC
+Device Gamepad	Gamepad
+Device Laptop	Laptop
+Device Mobile	Smartphone
+Device Tablet	Tablet
+Device Tv	Fernseher
+Diamond	Diamant
+Dice 5	Würfel 5
+Diploma	Diplom
+Disc	Disc
+Distribute across folders…	Auf Ordner verteilen…
+Distribute colors	Farben verteilen
+Distribute colors…	Farben verteilen…
+Distribution	Verteilung
+Dna	DNA
+Documents	Dokumente
+Dog	Hund
+Done, except for one folder.	Fertig, bis auf einen Ordner.
+Done, except for {0} folders.	Fertig, bis auf {0} Ordner.
+Done.	Fertig.
+Done. 1 folder dressed.	Fertig. 1 Ordner eingekleidet.
+Done. Your folder now tells its life.	Fertig. Ihr Ordner erzählt jetzt seine Geschichte.
+Done. {0} folders dressed.	Fertig. {0} Ordner eingekleidet.
+Door	Tür
+Dots	Punkte
+Download	Herunterladen
+Downloading	Wird heruntergeladen
+Downloading…	Wird heruntergeladen…
+Downloads	Downloads
+Drag a symbol onto the folder or click to place it in a corner.	Ziehen Sie ein Symbol auf den Ordner oder klicken Sie, um es in einer Ecke zu platzieren.
+Drag the active layer	Aktive Ebene ziehen
+Drag the sticker on the canvas. Use the handles to rotate and resize it.	Ziehen Sie den Sticker auf der Zeichenfläche. Mit den Griffen lässt er sich drehen und skalieren.
+Drag the tab sideways or the front up and down.	Ziehen Sie den Reiter seitlich oder die Vorderseite nach oben und unten.
+Drag the tab sideways.	Ziehen Sie den Reiter seitlich.
+Drag to move	Zum Verschieben ziehen
+Drag to move it, use the wheel to zoom	Zum Verschieben ziehen, mit dem Mausrad zoomen
+Draw the front in a 0–256 grid with SVG path commands.	Zeichnen Sie die Vorderseite in einem 0–256-Raster mit SVG-Pfadbefehlen.
+Dress 1 folder	1 Ordner einkleiden
+Dress all	Alle einkleiden
+Dress {0} folders	{0} Ordner einkleiden
+Dressing folders…	Ordner werden eingekleidet…
+Drop a folder	Ordner ablegen
+Drop folders and select a design from the library. Pin the current design to a specific folder.	Legen Sie Ordner ab und wählen Sie ein Design aus der Bibliothek. Heften Sie das aktuelle Design an einen bestimmten Ordner.
+Drop folders here	Ordner hier ablegen
+Drop folders here or browse your computer.	Ordner hier ablegen oder Computer durchsuchen.
+Drop folders onto the window. Choose a design, then review the changes before applying them. Find each change in the Time machine.	Legen Sie Ordner im Fenster ab. Wählen Sie ein Design und prüfen Sie die Änderungen vor dem Anwenden. Jede Änderung finden Sie in der Zeitmaschine.
+Droplet	Tropfen
+Duplicate	Duplizieren
+Duplicate .ShellClassInfo	Doppeltes .ShellClassInfo
+Each ring is what has not changed since then.	Jeder Ring zeigt, was sich seitdem nicht verändert hat.
+Edit	Bearbeiten
+Edit gradient on canvas	Verlauf auf Zeichenfläche bearbeiten
+Edit layers and effects	Ebenen und Effekte bearbeiten
+Editable design	Bearbeitbares Design
+Egg	Ei
+Elemental	Elementar
+Emboss	Prägen
+Emerald	Smaragd
+Emerald Pouch	Smaragdtasche
+Empty state	Leerer Zustand
+Energy	Energie
+Engine	Motor
+Engrave	Gravieren
+Enter	Eingabe
+Enter a color like #7254FF.	Geben Sie eine Farbe wie #7254FF ein.
+Enter a unique name.	Geben Sie einen eindeutigen Namen ein.
+Entry already exists.	Der Eintrag ist bereits vorhanden.
+Envelope	Umschlag
+Essential	Grundlegend
+Evaluation order	Auswertungsreihenfolge
+Everything as it was.	Alles wieder wie zuvor.
+Exact name	Exakter Name
+Executive Case	Aktenkoffer
+Existing icon · you can go back	Vorhandenes Symbol · Rückkehr möglich
+Exit focus	Fokus beenden
+Expand	Ausklappen
+Expand or collapse	Aus- oder einklappen
+Explore tree	Baum erkunden
+Explore tree…	Ordnerbaum erkunden…
+Explorer Dark	Explorer Dunkel
+Explorer Light	Explorer Hell
+Explorer simulator	Explorer-Simulator
+Exploring branches…	Zweige werden erkundet…
+Export	Exportieren
+Export all	Alle exportieren
+Export preset	Vorlage exportieren
+Exported	Exportiert
+Express Parcel	Expresspaket
+Extension	Erweiterung
+External changes detected. Original preserved. / Cambios externos detectados. Se conserva el original.	Ein anderes Programm hat ihn seitdem geändert. Das Original bleibt erhalten.
+Extract colors	Farben extrahieren
+Eye	Auge
+Face geometry	Vorderseitengeometrie
+Family	Familie
+Favorite	Favorit
+Favorites	Favoriten
+Feather	Feder
+Featured models	Empfohlene Modelle
+Fence	Zaun
+File	Datei
+File Code	Codedatei
+File Explorer	Datei-Explorer
+File Music	Musikdatei
+File Text	Textdatei
+File Zip	ZIP-Datei
+File box	Ablagebox
+File changed	Datei geändert
+File folder	Dateiordner
+Fill	Füllen
+Film Strip	Filmstreifen
+Filter	Filtern
+Filter folders	Ordner filtern
+Finance	Finanzen
+Find a command	Befehl suchen
+Finish	Veredelung
+Firetruck	Feuerwehrwagen
+First Aid	Erste Hilfe
+First Aid Kit	Verbandskasten
+Fish	Fisch
+Fish Tank	Aquarium
+Flag	Flagge
+Flame	Flamme
+Flask	Kolben
+Floating Super Dock	Schwebendes Super-Dock
+Floating Super Dock (hides right inspector)	Schwebendes Super-Dock (blendet rechten Inspektor aus)
+Flower	Blume
+Flowers	Blumen
+Fluid	Flüssig
+Fluid animations enabled	Flüssige Animationen aktiviert
+Focus	Fokus
+Focus mode	Fokusmodus
+Folded Origami	Gefaltetes Origami
+Folder	Ordner
+Folder color	Ordnerfarbe
+Folder created · 	Ordner erstellt · 
+Folder moved · restore manually	Ordner verschoben · manuell wiederherstellen
+Folder name contains invalid characters.	Der Ordnername enthält ungültige Zeichen.
+Folder name must be 1–120 characters.	Der Ordnername muss 1–120 Zeichen lang sein.
+Folder placement	Ordnerplatzierung
+Folder preview	Ordnervorschau
+Folder styled	Ordner gestaltet
+Folio	Folio
+Forest	Wald
+Forklift	Gabelstapler
+From	Von
+From a folder	Aus einem Ordner
+From which one?	Aus welchem?
+Front	Vorderseite
+Front cover art	Titelbild
+Front edge	Vorderkante
+Front offset	Vorderseitenversatz
+Function	Funktion
+Game Cartridge	Spielmodul
+Gaming	Gaming
+Garden	Garten
+Gas Station	Tankstelle
+Gems	Edelsteine
+Generate	Erzeugen
+Generation {0}	Generation {0}
+Geometry Kit	Geometrie-Set
+Ghost	Geist
+Gift	Geschenk
+Gift Box	Geschenkbox
+Gifts	Geschenke
+Git Branch	Git-Branch
+Git Commit	Git-Commit
+Git Fork	Git-Fork
+Git Merge	Git-Merge
+Git will ignore desktop.ini and cm-*.ico via .git/info/exclude. These local rules remain after undo.	Git ignoriert desktop.ini und cm-*.ico über .git/info/exclude. Diese lokalen Regeln bleiben nach dem Rückgängigmachen bestehen.
+Git will ignore the icons, also after undo.	Git ignoriert die Symbole, auch nach dem Rückgängigmachen.
+Glass	Glas
+Glass Full	Volles Glas
+Globe	Globus
+Go back here	Hierher zurückkehren
+Goals	Ziele
+Going back…	Wird zurückgesetzt…
+Golf	Golf
+Got it	Verstanden
+Gradient	Verlauf
+Gradient end	Verlaufsende
+Gradient start	Verlaufsbeginn
+Graduation	Abschluss
+Grain	Körnung
+Grid	Raster
+Grid Dots	Punktraster
+Growth rings	Jahresringe
+HEIC extension	HEIC-Erweiterung
+HEX #RRGGBB	HEX #RRGGBB
+Halloween	Halloween
+Hammer	Hammer
+Hanger	Kleiderbügel
+Hardcover Book	Hardcover-Buch
+Has settings from the Internet that Windows ignores. Applying replaces them with a clean file. You can undo it.	Enthält Einstellungen aus dem Internet, die Windows ignoriert. Beim Anwenden werden sie durch eine saubere Datei ersetzt. Dies lässt sich rückgängig machen.
+Headphones	Kopfhörer
+Health	Gesundheit
+Heart	Herz
+Helicopter	Hubschrauber
+Help	Hilfe
+Help & feedback	Hilfe & Feedback
+Hexagon	Sechseck
+Holiday	Urlaub
+Home	Start
+Hourglass	Sanduhr
+How do you picture it?	Wie stellen Sie es sich vor?
+How it will look in Explorer	So sieht es im Explorer aus
+Hue	Farbton
+I do not know 	Unbekannt: 
+ICO	ICO
+ICO contains 16, 24, 32, 48, 64, 128 and 256 px. PNG exports at 512 px.	ICO enthält 16, 24, 32, 48, 64, 128 und 256 px. PNG wird mit 512 px exportiert.
+ICO frame	ICO-Rahmen
+ICO resolutions	ICO-Auflösungen
+ICO size	ICO-Größe
+ICO table	ICO-Tabelle
+INI too large	INI zu groß
+Ice Cream	Eiscreme
+Icon collision	Symbolkonflikt
+Icon name	Symbolname
+Icons travel with folders. If you share one in a ZIP downloaded from the Internet, Windows may hide them until the recipient trusts the file. Keep history files to restore originals. For 100% USB portable mode, place an empty «portable.flag» file next to Cromaleta.exe.	Symbole reisen mit ihren Ordnern mit. Wenn Sie einen Ordner in einer aus dem Internet geladenen ZIP-Datei teilen, blendet Windows sie eventuell aus, bis der Empfänger der Datei vertraut. Bewahren Sie Verlaufsdateien auf, um Originale wiederherzustellen. Für den 100 % portablen USB-Modus legen Sie eine leere Datei „portable.flag“ neben Cromaleta.exe ab.
+Icons travel with folders. Keep history files to restore originals. For 100% USB portable mode, place an empty «portable.flag» file next to Cromaleta.exe.	Symbole reisen mit ihren Ordnern mit. Bewahren Sie Verlaufsdateien auf, um Originale wiederherzustellen. Für den 100 % portablen USB-Modus legen Sie eine leere Datei „portable.flag“ neben Cromaleta.exe ab.
+Id	ID
+Ideas	Ideen
+Illustration	Illustration
+Image	Bild
+Image files	Bilddateien
+Imagen transparente	Das Bild ist vollständig transparent. Wählen Sie ein Bild mit sichtbaren Farben.
+Import	Importieren
+Import an image and click Save to my library in Layers.	Importieren Sie ein Bild und klicken Sie in „Ebenen“ auf „In meiner Bibliothek speichern“.
+Import image	Bild importieren
+Import pack	Paket importieren
+Import presets	Vorlagen importieren
+In 	In 
+In the Microsoft Store version, Windows does not allow the classic context menu. Create styled folders from My folders or with Ctrl+N.	In der Microsoft-Store-Version erlaubt Windows das klassische Kontextmenü nicht. Erstellen Sie gestaltete Ordner über „Meine Ordner“ oder mit Ctrl+N.
+Inbox	Posteingang
+Include subfolders	Unterordner einschließen
+Includes assigned designs	Enthält zugewiesene Designs
+Including those set by other programs. Other settings are kept, and you can undo this in the Time machine.	Auch Symbole anderer Programme. Weitere Einstellungen bleiben erhalten, und dies lässt sich in der Zeitmaschine rückgängig machen.
+Incomplete package	Unvollständiges Paket
+Individual corners	Einzelne Ecken
+Infinity	Unendlichkeit
+Info Circle	Infokreis
+Ink	Tinte
+Inspector	Inspektor
+Inspiration	Inspiration
+Install {0}	{0} installieren
+Instant Photo	Sofortbild
+Interface & workspace	Oberfläche & Arbeitsbereich
+Interrupted	Unterbrochen
+Invalid INI section	Ungültiger INI-Abschnitt
+Invalid backup	Ungültige Sicherung
+Invalid folder name.	Ungültiger Ordnername.
+Invalid history record	Ungültiger Verlaufseintrag
+Invalid icon name	Ungültiger Symbolname
+Invalid name. It cannot start or end with a dot or space.	Ungültiger Name. Er darf nicht mit einem Punkt oder Leerzeichen beginnen oder enden.
+Invoice Folder	Rechnungsordner
+Invoices	Rechnungen
+It already has a custom icon that Cromaleta did not set. Undo brings it back.	Dieser Ordner hat bereits ein Symbol, das nicht von Cromaleta stammt. Rückgängig bringt es zurück.
+It already has a picture, and the rings would cover it.	Er hat bereits ein Bild, und die Ringe würden es verdecken.
+It has an icon that cannot be made again here. You can look at it, not change it.	Es besitzt ein Symbol, das hier nicht neu erzeugt werden kann. Sie können es ansehen, aber nicht ändern.
+It is empty.	Er ist leer.
+Its files are not touched.	Seine Dateien bleiben unberührt.
+Ivory Clip	Elfenbeinklammer
+Keep my colors	Meine Farben behalten
+Keep recorded symbols	Aufgezeichnete Symbole behalten
+Keep working offline and try again later.	Arbeiten Sie offline weiter und versuchen Sie es später erneut.
+Key	Schlüssel
+Keyboard	Tastatur
+Kintsugi	Kintsugi
+Kintsugi Glass	Kintsugi-Glas
+Kitchen	Küche
+La biblioteca cambió. Vuelve a abrir la aplicación.	Die Bibliothek wurde geändert. Öffnen Sie die App erneut.
+La entrada ya existe.	Der Eintrag ist bereits vorhanden.
+Lab	Labor
+Lab Flask	Laborkolben
+Lab Glass	Reagenzglas
+Lab Graduated	Messkolben
+Lamp	Lampe
+Language	Sprache
+Language Cards	Vokabelkarten
+Languages	Sprachen
+Large	Groß
+Large gallery and vertical studio tools.	Große Galerie und vertikale Studio-Werkzeuge.
+Layer order · top first	Ebenenreihenfolge · oben zuerst
+Layers	Ebenen
+Layers Intersect	Schnittmenge der Ebenen
+Layout	Layout
+Leaf	Blatt
+Leather	Leder
+Leave as is	So belassen
+Leave it all as before…	Alles lassen wie zuvor…
+Ledger	Hauptbuch
+Left as is	Unverändert gelassen
+Left unchanged:	Unverändert geblieben:
+Lemon	Zitrone
+Library	Bibliothek
+Library changed. Reopen the app.	Die Bibliothek wurde geändert. Öffnen Sie die App erneut.
+Library damaged or locked. Read only. History is still available.	Die Bibliothek ist beschädigt oder gesperrt. Schreibgeschützt geöffnet; der Verlauf bleibt verfügbar.
+Library limits	Bibliotheksgrenzen
+Library link	Bibliotheksverknüpfung
+Library too large	Bibliothek zu groß
+Library too large. Read only.	Bibliothek zu groß. Schreibgeschützt.
+Lifebuoy	Rettungsring
+Light	Hell
+Light Exp.	Heller Exp.
+Lighting (%)	Beleuchtung (%)
+Lightness	Helligkeit
+Liked	Gefällt
+Linear	Linear
+Link	Verknüpfung
+Link, junction or offline placeholder	Verknüpfung, Abzweigung oder Offline-Platzhalter
+Linked history path	Verknüpfter Verlaufspfad
+Linked or offline installation	Verknüpfte oder Offline-Installation
+Linked, encrypted or oversized file	Verknüpfte, verschlüsselte oder zu große Datei
+Links and shortcuts are not supported. Use a regular local folder or file.	Links und Verknüpfungen werden nicht unterstützt. Verwenden Sie einen regulären lokalen Ordner oder eine Datei.
+List	Liste
+List (24 px)	Liste (24 px)
+Lit material	Beleuchtetes Material
+Living chroma	Lebendiges Chroma
+Living chroma (halo & ring tinted to active folder)	Lebendiges Chroma (Halo & Ring an aktiven Ordner angepasst)
+Living chroma in previews	Lebendiges Chroma in Vorschauen
+Load full design	Vollständiges Design laden
+Local data and backups	Lokale Daten und Sicherungen
+Local image required	Lokales Bild erforderlich
+Location	Standort
+Lock	Schloss
+Lock position	Position sperren
+Love Letter	Liebesbrief
+Luggage	Gepäck
+Lunchbox	Brotdose
+Mail	Post
+Manage	Verwalten
+Manual review required · {0}	Manuelle Prüfung erforderlich · {0}
+Map	Karte
+Map Pin	Kartenmarkierung
+Market Basket	Einkaufskorb
+Matching color	Passende Farbe
+Material	Material
+Material & texture	Material & Textur
+Matte	Matt
+Max. 100	Max. 100
+Max. 128	Max. 128
+Max. 20000 px / 120 MP	Max. 20000 px / 120 MP
+Max. 256 presets	Max. 256 Vorlagen
+Max. 4 MB	Max. 4 MB
+Max. 40 MB	Max. 40 MB
+Max. 4096 px / 12 MP	Max. 4096 px / 12 MP
+Maximize	Maximieren
+Meal Plan	Speiseplan
+Meat	Fleisch
+Medal	Medaille
+Media	Medien
+Medium	Mittel
+Mesh	Netz
+Message	Nachricht
+Metal	Metall
+Microphone	Mikrofon
+Middle color stop	Mittlerer Farbstopp
+Middle stop	Mittlerer Stopp
+Midnight Indigo	Mitternachtsindigo
+Milk	Milch
+Minimal	Minimal
+Minimize	Minimieren
+Missing package	Fehlendes Paket
+Mixtape Deck	Mixtape-Deck
+Model	Modell
+Moment	Moment
+Mono	Mono
+Monochromatic	Monochromatisch
+Monochrome	Monochrom
+Mood	Stimmung
+Mood Happy	Gute Stimmung
+Mood Sad	Traurige Stimmung
+Moon	Mond
+More	Mehr
+More designs in view with compact floating controls.	Mehr Designs im Blick mit kompakten schwebenden Steuerelementen.
+More symbols	Weitere Symbole
+Motorbike	Motorrad
+Mountain	Berg
+Mountains	Berge
+Mouse	Maus
+Move down	Nach unten
+Move the photo	Foto verschieben
+Move the slider to look back	Schieberegler bewegen, um zurückzublicken
+Move up	Nach oben
+Movie	Film
+Movies	Filme
+Mushroom	Pilz
+Music	Musik
+My folders	Meine Ordner
+My icons	Meine Symbole
+My palettes	Meine Paletten
+NUL in desktop.ini	NUL in desktop.ini
+Name	Name
+Navigation	Navigation
+Network	Netzwerk
+New folder	Neuer Ordner
+New folder name	Name des neuen Ordners
+New folder with Cromaleta	Neuer Ordner mit Cromaleta
+New folder · Cromaleta	Neuer Ordner · Cromaleta
+New folder…	Neuer Ordner…
+New rule	Neue Regel
+New styled folder	Neuer gestalteter Ordner
+Next	Weiter
+Next design	Nächstes Design
+Next generation	Nächste Generation
+Night	Nacht
+Nirela Prism	Nirela-Prisma
+Nirela Sand	Nirela-Sand
+No changes	Keine Änderungen
+No changes yet	Noch keine Änderungen
+No cover images or executables found in selected folders.	Keine Coverbilder oder ausführbaren Dateien in den ausgewählten Ordnern gefunden.
+No new suggestions or no room left.	Keine neuen Vorschläge oder kein Platz mehr.
+No results	Keine Ergebnisse
+No rings yet	Noch keine Ringe
+No sticker	Kein Sticker
+No subfolders	Keine Unterordner
+No symbol	Kein Symbol
+Not possible with 	Nicht möglich bei 
+Note	Notiz
+Notebook	Notizbuch
+Nothing is left from then	Von damals ist nichts übrig
+Nothing yet	Noch nichts
+Now	Jetzt
+OK	OK
+Oak Folio	Eichen-Folio
+Objects	Objekte
+Ocean	Ozean
+Ochre Buckle	Ocker-Schnalle
+On Windows 11 it is under Show more options or with Shift+Right-click.	Unter Windows 11 finden Sie es unter „Weitere Optionen anzeigen“ oder mit Shift+Rechtsklick.
+Opacity (%)	Deckkraft (%)
+Open	Öffnen
+Open at startup	Beim Start öffnen
+Open in Cromaleta	In Cromaleta öffnen
+Open in Cromaleta to review?	Zum Prüfen in Cromaleta öffnen?
+Open link	Link öffnen
+Open local data	Lokale Daten öffnen
+Open studio	Studio öffnen
+Open the portable or installed edition to apply updates.	Öffnen Sie die portable oder installierte Ausgabe, um Updates anzuwenden.
+Open the website to download packs or share your own.	Öffnen Sie die Website, um Pakete herunterzuladen oder eigene zu teilen.
+Operation cancelled.	Vorgang abgebrochen.
+Options	Optionen
+Origami	Origami
+Other children	Weitere Varianten
+Otra instalación controla la entrada.	Eine andere Installation verwaltet den Eintrag.
+Outline	Umriss
+PNG / ICO / CROMAPACK / ZIP	PNG / ICO / CROMAPACK / ZIP
+PNG bounds	PNG-Grenzen
+PNG, JPG, ICO, SVG	PNG, JPG, ICO, SVG
+Package	Paket
+Package size	Paketgröße
+Packages	Pakete
+Paint	Farbroller
+Paint Palette	Farbpalette
+Palette	Palette
+Palette from image	Palette aus Bild
+Palette name	Palettenname
+Palette removed	Palette entfernt
+Palette saved	Palette gespeichert
+Palette · 2–12	Palette · 2–12
+Palettes	Paletten
+Panel geometry	Feldgeometrie
+Paper insert	Papiereinlage
+Paperclip	Büroklammer
+Parachute	Fallschirm
+Parcel	Paket
+Parent folder unavailable.	Übergeordneter Ordner nicht verfügbar.
+Party Popper	Konfettikanone
+Pass	Ausweis
+Passport	Reisepass
+Password	Passwort
+Pastel	Pastell
+Paw	Pfote
+Pebbled leather	Genarbtes Leder
+Pencil	Bleistift
+Pennant	Wimpel
+Pepper	Paprika
+Personal	Persönlich
+Personal image	Eigenes Bild
+Pets	Haustiere
+Phone	Telefon
+Photo	Foto
+Photo placed	Foto platziert
+Photo removed	Foto entfernt
+Photos	Fotos
+Phrase	Satz
+Physics	Physik
+Pick a design and review the folders before confirming. You can restore the icons in the Time machine.	Wählen Sie ein Design und prüfen Sie die Ordner vor der Bestätigung. Sie können die Symbole in der Zeitmaschine wiederherstellen.
+Pick a design and select “Choose folder to apply”. You can review the change before confirming and undo it in the Time machine.	Wählen Sie ein Design und klicken Sie auf „Zielordner wählen“. Sie können die Änderung vor der Bestätigung prüfen und in der Zeitmaschine rückgängig machen.
+Piece. Arrow keys turn it	Stück. Pfeiltasten drehen es
+Pig Money	Sparschwein
+Piggy Bank	Sparschwein
+Pill Capsule	Kapsel
+Pin	Reißzwecke
+Pin current design	Aktuelles Design anheften
+Pin design	Design anheften
+Pin design: it keeps it when the current design changes	Design anheften: Es bleibt erhalten, wenn sich das aktuelle Design ändert
+Pizza	Pizza
+Plane	Flugzeug
+Planet	Planet
+Planner	Planer
+Plant	Pflanze
+Plant Pot	Blumentopf
+Play Card	Spielkarte
+Player Play	Abspielen
+Plug	Stecker
+Podcast	Podcast
+Podium	Podium
+Poker Chip	Pokerchip
+Polaroid	Polaroid
+Pool	Pool
+Pop out	Hervorstehen
+Porcelain	Porzellan
+Portable mode active (portable.flag detected). Preferences and history are stored in the data folder next to the executable.	Portabler Modus aktiv (portable.flag erkannt). Einstellungen und Verlauf werden im Datenordner neben der Programmdatei gespeichert.
+Portfolio	Portfolio
+Position	Position
+Position (%)	Position (%)
+Position locked	Position gesperrt
+Pouch	Beutel
+Power	Ein/Aus
+Preferences	Einstellungen
+Preparing files…	Dateien werden vorbereitet…
+Preset saved	Vorlage gespeichert
+Presets	Vorlagen
+Preview	Vorschau
+Preview / Explorer	Vorschau / Explorer
+Preview on dark or light Explorer	Vorschau im dunklen oder hellen Explorer
+Preview rules	Regeln prüfen
+Previous	Zurück
+Previous color	Vorherige Farbe
+Previous design	Vorheriges Design
+Printer	Drucker
+Prism	Prisma
+Private	Privat
+Project / Proyecto · 	Projekt · 
+Project type	Projekttyp
+Projects	Projekte
+Protected directory	Geschütztes Verzeichnis
+Protected folder name.	Geschützter Ordnername.
+Pumpkin	Kürbis
+Put back as they were.	Wiederhergestellt wie zuvor.
+Put it back	Zurücksetzen
+Put it on the folder	Auf Ordner anwenden
+Put them back	Alle zurücksetzen
+Putting back…	Wird zurückgesetzt…
+Putting folders back…	Ordner werden zurückgesetzt…
+Putting the icon…	Symbol wird gesetzt…
+Puzzle	Puzzle
+Qrcode	QR-Code
+Quick Look	Schnellansicht
+Quick Paint	Quick Paint
+Quick UI settings	Schnelle UI-Einstellungen
+Quick actions	Schnellaktionen
+Quick commands…	Schnellbefehle…
+Quick symbol	Schnellsymbol
+Radial	Radial
+Radio	Radio
+Rain	Regen
+Rainbow	Regenbogen
+Rate on Microsoft Store	Im Microsoft Store bewerten
+Read-only desktop.ini	Schreibgeschützte desktop.ini
+Reading	Lesen
+Reading folders…	Ordner werden gelesen…
+Reading the history…	Verlauf wird gelesen…
+Reading…	Wird gelesen…
+Ready to apply	Bereit zum Anwenden
+Receipt	Beleg
+Recent	Zuletzt
+Recipe Tin	Rezeptdose
+Recipes	Rezepte
+Red	Rot
+Redo	Wiederholen
+Redo edit	Bearbeitung wiederholen
+Reduced	Reduziert
+Reduced motion	Reduzierte Bewegung
+References	Referenzen
+Regular expression	Regulärer Ausdruck
+Release asset	Release-Datei
+Release length	Release-Größe
+Release redirect	Release-Weiterleitung
+Release version	Release-Version
+Releases	Versionen
+Remove	Entfernen
+Remove background	Hintergrund entfernen
+Remove from library	Aus Bibliothek entfernen
+Remove from list	Aus Liste entfernen
+Remove middle stop	Mittleren Farbstopp entfernen
+Remove shape	Form entfernen
+Remove shortcut	Verknüpfung entfernen
+Remove sticker	Sticker entfernen
+Replace designs on all active folders in history with the current one. Changed folders are skipped. You can undo the batch.	Ersetzt die Designs aller aktiven Ordner im Verlauf durch das aktuelle Design. Geänderte Ordner werden übersprungen. Der Vorgang lässt sich rückgängig machen.
+Replace folder	Ordner ersetzen
+Report a problem	Problem melden
+Reporting a problem opens a GitHub draft with the app version, distribution channel and Windows build. Review it before posting.	Beim Melden eines Problems wird ein GitHub-Entwurf mit App-Version, Vertriebskanal und Windows-Build geöffnet. Prüfen Sie ihn vor dem Absenden.
+Reports	Berichte
+Reserved Windows device name.	Reservierter Windows-Gerätename.
+Resize	Größe ändern
+Restore	Wiederherstellen
+Restore backup	Sicherung wiederherstellen
+Restore icons	Symbole wiederherstellen
+Restore window	Fenster wiederherstellen
+Restored	Wiederhergestellt
+Restored to previous state	In den vorherigen Zustand wiederhergestellt
+Restoring backup…	Sicherung wird wiederhergestellt…
+Restoring version…	Version wird wiederhergestellt…
+Restoring…	Wird wiederhergestellt…
+Resume editing	Bearbeitung fortsetzen
+Retro	Retro
+Return and restart	Zurückkehren und neu starten
+Return to previous version	Zur vorherigen Version zurückkehren
+Return to {0}	Zurück zu {0}
+Reverse gradient	Verlauf umkehren
+Review changes	Änderungen prüfen
+Review conflicts	Konflikte prüfen
+Review folders	Ordner prüfen
+Ring	Ring
+Rings	Ringe
+Robot	Roboter
+Rocket	Rakete
+Root	Stammverzeichnis
+Rotate	Drehen
+Rotation (°)	Drehung (°)
+Routes	Routen
+Rss	RSS
+Rule / Regla	Regel
+Ruler	Lineal
+Rules	Regeln
+Run	Laufen
+SHA-256	SHA-256
+SVG · static shapes, local gradients and 2D transforms only	SVG · nur statische Formen, lokale Verläufe und 2D-Transformationen
+Safe Box	Tresor
+Sailboat	Segelboot
+Salad	Salat
+Salt	Salz
+Satchel	Umhängetasche
+Satin	Satin
+Saturation	Sättigung
+Save	Speichern
+Save a preset first.	Speichern Sie zuerst eine Vorlage.
+Save as preset	Als Vorlage speichern
+Save backup	Sicherung speichern
+Save palette	Palette speichern
+Save preset	Vorlage speichern
+Save the current design to reuse it.	Speichern Sie das aktuelle Design zur Wiederverwendung.
+Save the design and reuse its image without the original file.	Speichern Sie das Design und nutzen Sie sein Bild ohne die Originaldatei wieder.
+Save to my library	In meiner Bibliothek speichern
+Saving backup…	Sicherung wird gespeichert…
+Savings	Ersparnisse
+Say what it is made of, its color, what it carries and how it feels.	Beschreiben Sie Material, Farbe, Inhalt und Haptik.
+Scale (%)	Skalierung (%)
+Scanning covers…	Cover werden gesucht…
+School	Schule
+Science	Wissenschaft
+Scissors	Schere
+Screen Crop	Bildschirmausschnitt
+Sculpt limits	Reliefgrenzen
+Search	Suchen
+Search by name, tactile model, material or color…	Nach Name, haptischem Modell, Material oder Farbe suchen…
+Search designs	Designs suchen
+Search designs, materials or colors…	Designs, Materialien oder Farben suchen…
+Search in English, Spanish or Chinese · Camera, avión, 笔记本…	Auf Englisch, Spanisch oder Chinesisch suchen · Camera, avión, 笔记本…
+Search symbols	Symbole suchen
+Seasonal	Saisonal
+Security	Sicherheit
+Select	Auswählen
+Select a swatch to edit it. Generate uses it as the base.	Wählen Sie ein Farbmuster zum Bearbeiten. „Erzeugen“ nutzt es als Basis.
+Select all	Alle auswählen
+Select at least one folder.	Wählen Sie mindestens einen Ordner aus.
+Select or clear branch	Zweig auswählen oder abwählen
+Selected	Ausgewählt
+Send	Senden
+Server	Server
+Server Rack	Server-Rack
+Settings	Einstellungen
+Shadow (%)	Schatten (%)
+Shape	Form
+Shape operations	Formoperationen
+Share	Teilen
+Shell Console	Konsole
+Shield	Schild
+Shift + click to tint all	Shift + Klick zum Färben aller
+Shine	Glanz
+Shirt	Hemd
+Shoe	Schuh
+Shopping Bag	Einkaufstasche
+Shopping Cart	Einkaufswagen
+Show in Explorer	Im Explorer anzeigen
+Show more	Mehr anzeigen
+Signature	Signatur
+Sitemap	Sitemap
+Size	Größe
+Sizes	Größen
+Skateboard	Skateboard
+Sketchpad	Skizzenblock
+Skipped	Übersprungen
+Skips this folder when applying	Überspringt diesen Ordner beim Anwenden
+Smart Dock	Smart-Dock
+Smooth	Glatt
+Snow Globe	Schneekugel
+Snowflake	Schneeflocke
+Sofa	Sofa
+Soft	Weich
+Solid	Einfarbig
+Some input is not valid. Check the values and try again.	Einige Eingaben sind ungültig. Prüfen Sie die Werte und versuchen Sie es erneut.
+Soup	Suppe
+Sparkles	Funken
+Spiral	Spirale
+Spiral Notes	Spiralblock
+Square	Quadrat
+Stable channel · Windows x64	Stabiler Kanal · Windows x64
+Stack	Stapel
+Stale release	Veraltetes Release
+Star	Stern
+Start	Start
+Startup test	Starttest
+State	Status
+Steering Wheel	Lenkrad
+Stellar Nebula	Sternennebel
+Stellar nebula	Sternennebel
+Stethoscope	Stethoskop
+Sticker	Sticker
+Sticker color	Stickerfarbe
+Sticker limits	Stickergrenzen
+Sticker placement	Stickerplatzierung
+Stickers	Sticker
+Stripes	Streifen
+Studio	Studio
+Study	Lernen
+Styled on this PC	Auf diesem PC gestaltet
+Subject.net	Subject.net
+Suggest an idea	Idee vorschlagen
+Suggested rules	Vorgeschlagene Regeln
+Suitcase	Koffer
+Summer	Sommer
+Sun	Sonne
+Sunrise	Sonnenaufgang
+Sunset	Sonnenuntergang
+Surface	Oberfläche
+Swatch Deck	Farbfächer
+Swatches	Farbmuster
+Swimming	Schwimmen
+Switches to the new style keeping shape, stickers, text and photo	Wechselt zum neuen Stil und behält Form, Sticker, Text und Foto bei
+Symbol	Symbol
+Symbol · 	Symbol · 
+Symbols	Symbole
+System	System
+Systems	Systeme
+Tab width	Reiterbreite
+Tactile	Haptisch
+Tactile storytelling models (30)	Haptische Themenmodelle (30)
+Tactile · classics (30)	Haptisch · Klassiker (30)
+Tactile · objects (61)	Haptisch · Objekte (61)
+Tag	Etikett
+Take 1 folder back to this moment?	1 Ordner zu diesem Zeitpunkt zurücksetzen?
+Take it away	Entfernen
+Take it to the Studio	Ins Studio übernehmen
+Take {0} folders back to this moment?	{0} Ordner zu diesem Zeitpunkt zurücksetzen?
+Take “{0}” back to this moment?	„{0}“ zu diesem Zeitpunkt zurücksetzen?
+Target	Zielscheibe
+Tasks	Aufgaben
+Taxes	Steuern
+Team	Team
+Tent	Zelt
+Terminal	Terminal
+Terra	Terra
+Test Pipe	Reagenzglas
+Testing startup…	Start wird getestet…
+Tetradic	Tetradisch
+Text	Text
+Text or emoji	Text oder Emoji
+That folder could not be used from the menu. Nothing was changed.	Dieser Ordner konnte nicht über das Menü verwendet werden. Es wurde nichts geändert.
+That name is protected by Windows. Choose another name.	Dieser Name ist von Windows geschützt. Wählen Sie einen anderen Namen.
+That name is reserved by Windows. Choose another name.	Dieser Name ist von Windows reserviert. Wählen Sie einen anderen Namen.
+The ICO file is not valid. Generate it again.	Die ICO-Datei ist ungültig. Erzeugen Sie sie erneut.
+The ICO icon size is not valid. Generate it again.	Die ICO-Symbolgröße ist ungültig. Erzeugen Sie sie erneut.
+The ICO icon table is not valid. Generate it again.	Die ICO-Symboltabelle ist ungültig. Erzeugen Sie sie erneut.
+The PNG data is not valid or is too large. Export the image again.	Die PNG-Daten sind ungültig oder zu groß. Exportieren Sie das Bild erneut.
+The SVG path is not valid. Check the commands (letters, numbers and signs only).	Der SVG-Pfad ist ungültig. Prüfen Sie die Befehle (nur Buchstaben, Zahlen und Zeichen).
+The Windows package is still being prepared. Try again later.	Das Windows-Paket wird noch vorbereitet. Versuchen Sie es später erneut.
+The background cannot be removed: the included model is damaged. Reinstall Cromaleta.	Der Hintergrund kann nicht entfernt werden: Das enthaltene Modell ist beschädigt. Installieren Sie Cromaleta neu.
+The color must use #RRGGBB format (for example, #7254FF).	Die Farbe muss im Format #RRGGBB vorliegen (z. B. #7254FF).
+The data is not valid or is damaged. Try again with a valid file.	Die Daten sind ungültig oder beschädigt. Versuchen Sie es mit einer gültigen Datei erneut.
+The dates of its files tell nothing.	Die Daten seiner Dateien verraten nichts.
+The design has values outside the limits. Adjust the colors, layers or sizes and try again.	Das Design enthält Werte außerhalb der Grenzwerte. Passen Sie Farben, Ebenen oder Größen an und versuchen Sie es erneut.
+The distribution file is not valid. Download the app again.	Die Vertriebsdatei ist ungültig. Laden Sie die App erneut herunter.
+The download tried to leave the official site. It was cancelled for safety.	Der Download versuchte, die offizielle Website zu verlassen. Er wurde aus Sicherheitsgründen abgebrochen.
+The drawn shape is outside the limits. Reduce the stroke or center it.	Die gezeichnete Form liegt außerhalb der Grenzen. Verringern Sie die Kontur oder zentrieren Sie sie.
+The drive is read-only or unavailable. Use a local writable folder.	Das Laufwerk ist schreibgeschützt oder nicht verfügbar. Verwenden Sie einen lokalen beschreibbaren Ordner.
+The file changed while working. Try again.	Die Datei hat sich während der Bearbeitung geändert. Versuchen Sie es erneut.
+The file is a link, encrypted or too large. Use a regular local file under 4 MB.	Die Datei ist eine Verknüpfung, verschlüsselt oder zu groß. Verwenden Sie eine normale lokale Datei unter 4 MB.
+The file is being used by another program. Close it and try again.	Die Datei wird von einem anderen Programm verwendet. Schließen Sie es und versuchen Sie es erneut.
+The file must contain between 1 and 256 presets.	Die Datei muss zwischen 1 und 256 Vorlagen enthalten.
+The first 20,000 files have been counted.	Die ersten 20.000 Dateien wurden gezählt.
+The first match sets the design. Rules run on demand on the selection in My folders.	Der erste Treffer bestimmt das Design. Regeln werden bei Bedarf auf die Auswahl in „Meine Ordner“ angewendet.
+The folder could not be read or written. Check that it is still available and try again.	Der Ordner konnte nicht gelesen oder beschrieben werden. Prüfen Sie, ob er noch verfügbar ist, und versuchen Sie es erneut.
+The folder is a link, junction or cloud-only file. Use a regular local folder.	Der Ordner ist eine Verknüpfung, Abzweigung oder reine Cloud-Datei. Verwenden Sie einen normalen lokalen Ordner.
+The folder or file was not found. Check that it is still there and try again.	Der Ordner oder die Datei wurde nicht gefunden. Prüfen Sie, ob sie noch vorhanden sind, und versuchen Sie es erneut.
+The folder was moved or is unavailable. Restore it manually.	Der Ordner wurde verschoben oder ist nicht verfügbar. Stellen Sie ihn manuell wieder her.
+The folder was moved or is unavailable. Restore it manually. / La carpeta se movió o no está disponible. Restáurala a mano.	Der Ordner wurde verschoben oder ist nicht verfügbar. Stellen Sie ihn manuell wieder her.
+The folders Cromaleta has changed, as they were then	Die von Cromaleta geänderten Ordner, wie sie damals waren
+The history folder is a link or shortcut. Use a regular local folder.	Der Verlaufsordner ist eine Verknüpfung. Verwenden Sie einen normalen lokalen Ordner.
+The history record is damaged. It cannot be used; keep a copy and continue.	Der Verlaufseintrag ist beschädigt und kann nicht verwendet werden; behalten Sie eine Kopie und fahren Sie fort.
+The icon name is not valid. Use a cm-…ico name.	Der Symbolname ist ungültig. Verwenden Sie einen Namen im Format cm-…ico.
+The image is completely transparent. Choose another image with visible colors.	Das Bild ist vollständig transparent. Wählen Sie ein anderes Bild mit sichtbaren Farben.
+The image is larger than 4 MB. Choose a smaller image.	Das Bild ist größer als 4 MB. Wählen Sie ein kleineres Bild.
+The image is too large. Use one up to 4096 px per side and 12 megapixels.	Das Bild ist zu groß. Verwenden Sie ein Bild bis 4096 px Seitenlänge und 12 Megapixel.
+The installation is a link or offline. Use a regular local installation.	Die Installation ist eine Verknüpfung oder offline. Verwenden Sie eine reguläre lokale Installation.
+The installed release is not the expected one. Try again.	Die installierte Version entspricht nicht der erwarteten. Versuchen Sie es erneut.
+The library changed elsewhere. Reopen the app.	Die Bibliothek wurde anderweitig geändert. Öffnen Sie die App erneut.
+The library exceeds the allowed limits. Remove some saved items.	Die Bibliothek überschreitet die zulässigen Grenzwerte. Entfernen Sie einige gespeicherte Elemente.
+The library file is a link or shortcut. Use a regular local file.	Die Bibliotheksdatei ist eine Verknüpfung. Verwenden Sie eine reguläre lokale Datei.
+The library is damaged or locked. It opened read-only; history is still available.	Die Bibliothek ist beschädigt oder gesperrt. Sie wurde schreibgeschützt geöffnet; der Verlauf bleibt verfügbar.
+The library is too large (over 128 MiB). It opened read-only and the file was not changed; history is still available.	Die Bibliothek ist zu groß (über 128 MiB). Sie wurde schreibgeschützt geöffnet und die Datei nicht geändert; der Verlauf bleibt verfügbar.
+The library would be larger than 128 MiB, so it was not changed. Remove some presets or icons with pictures.	Die Bibliothek wäre größer als 128 MiB und wurde daher nicht geändert. Entfernen Sie einige Vorlagen oder Symbole mit Bildern.
+The limit of {0} items was reached. Remove one before adding more.	Das Limit von {0} Elementen wurde erreicht. Entfernen Sie eines, bevor Sie weitere hinzufügen.
+The name contains invalid characters. Avoid \ / : * ? " < > |.	Der Name enthält ungültige Zeichen. Vermeiden Sie \ / : * ? " < > |.
+The name contains invalid characters. Rewrite it without special characters.	Der Name enthält ungültige Zeichen. Schreiben Sie ihn ohne Sonderzeichen.
+The name is not valid.	Der Name ist ungültig.
+The new version could not be started. The current one is kept.	Die neue Version konnte nicht gestartet werden. Die aktuelle Version bleibt bestehen.
+The new version failed its startup test. The current one is kept.	Die neue Version hat den Starttest nicht bestanden. Die aktuelle Version bleibt bestehen.
+The operation could not be completed. Check the folder and try again; look at the Time machine if needed.	Der Vorgang konnte nicht abgeschlossen werden. Prüfen Sie den Ordner und versuchen Sie es erneut; schauen Sie bei Bedarf in die Zeitmaschine.
+The operation took too long. Check your connection and try again.	Der Vorgang hat zu lange gedauert. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.
+The operation's root folder could not be determined. Add the folders again.	Der Stammordner des Vorgangs konnte nicht ermittelt werden. Fügen Sie die Ordner erneut hinzu.
+The original folder is no longer at that path or the volume does not match. Cromaleta will not touch a different folder in its place.	Der ursprüngliche Ordner befindet sich nicht mehr unter diesem Pfad oder das Volume stimmt nicht überein. Cromaleta verändert keinen anderen Ordner an seiner Stelle.
+The other photo is locked.	Das andere Foto ist gesperrt.
+The package SHA-256 digest does not match. Nothing was installed; try again.	Die SHA-256-Prüfsumme des Pakets stimmt nicht überein. Es wurde nichts installiert; versuchen Sie es erneut.
+The package changed after verification. It was not activated; try again.	Das Paket hat sich nach der Prüfung geändert. Es wurde nicht aktiviert; versuchen Sie es erneut.
+The package contains a disallowed path. Nothing was installed.	Das Paket enthält einen unzulässigen Pfad. Es wurde nichts installiert.
+The package contains a reserved device name. Nothing was installed.	Das Paket enthält einen reservierten Gerätenamen. Es wurde nichts installiert.
+The package contains too many files. Nothing was installed.	Das Paket enthält zu viele Dateien. Es wurde nichts installiert.
+The package exceeds size limits or contains links. Nothing was installed.	Das Paket überschreitet die Größenlimits oder enthält Verknüpfungen. Es wurde nichts installiert.
+The package is incomplete. Download it again.	Das Paket ist unvollständig. Laden Sie es erneut herunter.
+The package size does not match the published one. The download was cancelled.	Die Paketgröße stimmt nicht mit der veröffentlichten überein. Der Download wurde abgebrochen.
+The palette must contain between 2 and 12 colors.	Die Palette muss zwischen 2 und 12 Farben enthalten.
+The path is too long. Shorten the folder name or move it to a shorter path.	Der Pfad ist zu lang. Kürzen Sie den Ordnernamen oder verschieben Sie ihn in einen kürzeren Pfad.
+The path uses an unsupported alias. Use the folder's real local path.	Der Pfad verwendet einen nicht unterstützten Alias. Verwenden Sie den echten lokalen Pfad des Ordners.
+The photo cannot be larger than 20,000 px on a side or 120 megapixels.	Das Foto darf nicht größer als 20.000 px pro Seite oder 120 Megapixel sein.
+The photo cannot be larger than 40 MB.	Das Foto darf nicht größer als 40 MB sein.
+The previous icon is missing from the history. Nothing was changed.	Das vorherige Symbol fehlt im Verlauf. Es wurde nichts geändert.
+The previous icon is missing from the history. Nothing was changed. Restore a backup from Settings or use the standard Windows icon.	Das vorherige Symbol fehlt im Verlauf. Es wurde nichts geändert. Stellen Sie eine Sicherung in den Einstellungen wieder her oder verwenden Sie das Windows-Standardsymbol.
+The previous local version will open.	Die vorherige lokale Version wird geöffnet.
+The previous version may not show some folder changes made with this one. They are not lost and return when you update. If you want to undo them, do it first.	Die vorherige Version zeigt möglicherweise einige hiermit vorgenommene Ordneränderungen nicht an. Sie gehen nicht verloren und erscheinen nach einem Update wieder. Wenn Sie sie rückgängig machen möchten, tun Sie dies zuerst.
+The published version is not valid. Try again later.	Die veröffentlichte Version ist ungültig. Versuchen Sie es später erneut.
+The received package is larger than expected. The download was cancelled.	Das empfangene Paket ist größer als erwartet. Der Download wurde abgebrochen.
+The release has no Windows package yet. Try again later.	Für diese Version gibt es noch kein Windows-Paket. Versuchen Sie es später erneut.
+The release response was unexpected. Try again later.	Die Antwort des Versionsdienstes war unerwartet. Versuchen Sie es später erneut.
+The relief geometry is not valid. Reset the relief settings.	Die Reliefgeometrie ist ungültig. Setzen Sie die Reliefeinstellungen zurück.
+The relief settings are outside the limits. Reduce them and try again.	Die Reliefeinstellungen liegen außerhalb der Grenzwerte. Verringern Sie sie und versuchen Sie es erneut.
+The rule is not valid. Enter a value and choose a rule type.	Die Regel ist ungültig. Geben Sie einen Wert ein und wählen Sie einen Regeltyp.
+The saved preferences are not valid. Default values will be used.	Die gespeicherten Einstellungen sind ungültig. Es werden Standardwerte verwendet.
+The update asset is ambiguous. Try again later.	Die Update-Datei ist mehrdeutig. Versuchen Sie es später erneut.
+The update file is too large or not valid.	Die Update-Datei ist zu groß oder ungültig.
+The update is no longer available. Check again for a newer one.	Das Update ist nicht mehr verfügbar. Suchen Sie erneut nach einer neueren Version.
+The update package is not valid. Try again later.	Das Update-Paket ist ungültig. Versuchen Sie es später erneut.
+The update state is damaged. Try again.	Der Update-Status ist beschädigt. Versuchen Sie es erneut.
+Theme & surface	Design & Oberfläche
+There are already 256 saved presets. Remove one before adding more.	Es sind bereits 256 Vorlagen gespeichert. Entfernen Sie eine, bevor Sie weitere hinzufügen.
+There are already eight stickers.	Es sind bereits acht Sticker vorhanden.
+There are too many stickers or a locked position is invalid. Remove some stickers and try again.	Es gibt zu viele Sticker oder eine gesperrte Position ist ungültig. Entfernen Sie einige Sticker und versuchen Sie es erneut.
+There is no copied photo.	Es gibt kein kopiertes Foto.
+There is no saved previous version to restore.	Es ist keine gespeicherte vorherige Version zum Wiederherstellen vorhanden.
+There is not enough free space on the disk. Free some space and try again.	Auf dem Laufwerk ist nicht genügend freier Speicherplatz vorhanden. Geben Sie Speicherplatz frei und versuchen Sie es erneut.
+These folders already have the Windows icon.	Diese Ordner haben bereits das Windows-Symbol.
+This SVG uses something Cromaleta does not support. Save it with only shapes, gradients and rotations, without text or animation.	Diese SVG-Datei enthält Elemente, die Cromaleta nicht unterstützt. Speichern Sie sie nur mit Formen, Verläufen und Drehungen, ohne Text oder Animation.
+This changes the icon of “{0}”. The current one is kept, and you can go back.	Dadurch ändert sich das Symbol von „{0}“. Das aktuelle bleibt erhalten, und Sie können zurückkehren.
+This desktop.ini came from the Internet, so Windows ignores it. Review the change and confirm it first.	Diese desktop.ini stammt aus dem Internet und wird von Windows ignoriert. Prüfen und bestätigen Sie die Änderung zuerst.
+This file is not a valid Cromaleta backup, or it is damaged.	Diese Datei ist keine gültige Cromaleta-Sicherung oder ist beschädigt.
+This folder already has the standard Windows icon.	Dieser Ordner hat bereits das Windows-Standardsymbol.
+This folder already has the standard icon.	Dieser Ordner hat bereits das Standardsymbol.
+This folder has no subfolders.	Dieser Ordner hat keine Unterordner.
+This folder is protected by Windows. Choose another folder.	Dieser Ordner ist von Windows geschützt. Wählen Sie einen anderen Ordner.
+This folder was already restored. There is nothing else to undo.	Dieser Ordner wurde bereits wiederhergestellt. Es gibt nichts weiter rückgängig zu machen.
+This folder's settings came from the Internet, so Windows ignores them. Review the change and confirm it first.	Die Einstellungen dieses Ordners stammen aus dem Internet und werden von Windows ignoriert. Prüfen und bestätigen Sie die Änderung zuerst.
+This month	Dieser Monat
+This photo is damaged. Try another one.	Dieses Foto ist beschädigt. Versuchen Sie ein anderes.
+This session	Diese Sitzung
+This week	Diese Woche
+This year	Dieses Jahr
+Thumb Up	Daumen hoch
+Ticket	Ticket
+Tilt (°)	Neigung (°)
+Time machine	Zeitmaschine
+Tint folder from image	Ordner nach Bild einfärben
+To Studio	Zum Studio
+Today	Heute
+Today, 	Heute, 
+Toolbox	Werkzeugkasten
+Tools	Werkzeuge
+Tools Kitchen 2	Besteck
+Top left	Oben links
+Top right	Oben rechts
+Tornado	Tornado
+Touch one first.	Wählen Sie zuerst eine aus.
+Touch the ones you like.	Wählen Sie die aus, die Ihnen gefallen.
+Tractor	Traktor
+Train	Zug
+Transparent image	Transparentes Bild
+Trash	Papierkorb
+Travel	Reisen
+Tray	Ablage
+Tree	Baum
+Triadic	Triadisch
+Triangle	Dreieck
+Trident	Dreizack
+Trophy	Pokal
+Truck	Lkw
+Try another proposal for all	Anderen Vorschlag für alle testen
+Try another proposal for all folders	Anderen Vorschlag für alle Ordner testen
+Try another search or filter.	Versuchen Sie eine andere Suche oder einen anderen Filter.
+Type	Typ
+Umbrella	Regenschirm
+Unavailable	Nicht verfügbar
+Understood	Verstanden
+Undo	Rückgängig
+Undo edit	Bearbeitung rückgängig machen
+Undo the latest change per folder first. Restoration stops if the contents have changed.	Machen Sie zuerst die letzte Änderung pro Ordner rückgängig. Die Wiederherstellung stoppt, wenn sich der Inhalt geändert hat.
+Undo the latest change per folder first. Restoration stops if the contents have changed; if the folder was moved, its row appears greyed out for manual restoration.	Machen Sie zuerst die letzte Änderung pro Ordner rückgängig. Die Wiederherstellung stoppt, wenn sich der Inhalt geändert hat; wurde der Ordner verschoben, erscheint die Zeile zur manuellen Wiederherstellung ausgegraut.
+Unexpected desktop.ini	Unerwartete desktop.ini
+Unexpected release	Unerwartetes Release
+Unknown project type. Choose one from the list: {0}.	Unbekannter Projekttyp. Wählen Sie einen aus der Liste: {0}.
+Unlock position	Position entsperren
+Unmatched	Ohne Treffer
+Unpin design	Design lösen
+Unpin design: it follows the current design again	Design lösen: Folgt wieder dem aktuellen Design
+Unsupported desktop.ini encoding	Nicht unterstützte Kodierung der desktop.ini
+Unsupported extension. Save as PNG, ICO, CROMAPACK or ZIP.	Nicht unterstützte Erweiterung. Speichern Sie als PNG, ICO, CROMAPACK oder ZIP.
+Unsupported format. Use PNG, JPG, ICO or SVG.	Nicht unterstütztes Format. Verwenden Sie PNG, JPG, ICO oder SVG.
+Up to 10 characters or emoji. Press Enter to commit.	Bis zu 10 Zeichen oder Emoji. Mit Eingabe bestätigen.
+Up to date · checked at {0}	Aktuell · geprüft um {0}
+Update	Aktualisieren
+Update and restart	Aktualisieren und neu starten
+Update collision	Update-Konflikt
+Update service unavailable	Updatedienst nicht verfügbar
+Update to {0}	Auf {0} aktualisieren
+Update unavailable. Started the base version.	Update nicht verfügbar. Basisversion gestartet.
+Updates	Updates
+Upload	Hochladen
+Usb	USB
+Use a folder name between 1 and 120 characters.	Verwenden Sie einen Ordnernamen mit 1 bis 120 Zeichen.
+Use color	Farbe verwenden
+Use image only	Nur Bild verwenden
+Use selection	Auswahl verwenden
+Use shared design	Gemeinsames Design verwenden
+Use the standard Windows icon	Windows-Standardsymbol verwenden
+Use the standard Windows icon…	Windows-Standardsymbol verwenden…
+User	Benutzer
+Users	Benutzer
+Value	Wert
+Vault	Tresor
+Vault Lock	Tresorschloss
+Vector path	Vektorpfad
+Version active · 	Aktive Version · 
+Video	Video
+Vinyl	Schallplatte
+Vinyl Sleeve	Plattenhülle
+Violet	Violett
+Visibility	Sichtbarkeit
+Volcanic Magma	Vulkanmagma
+Volcanic magma	Vulkanmagma
+Volume	Lautstärke
+Volume root or unsupported drive	Laufwerksstamm oder nicht unterstütztes Laufwerk
+Wallet	Geldbörse
+Walnut Wood	Walnussholz
+Wand	Zauberstab
+Watch it grow	Wachstum ansehen
+Water	Wasser
+Web	Web
+Week of {0}	Woche vom {0}
+What’s new	Neuigkeiten
+Wheel & palettes	Farbrad & Paletten
+Wheelchair	Rollstuhl
+Where should the new folder be created?	Wo soll der neue Ordner erstellt werden?
+Wide canvas with tools below and settings on the right.	Breite Zeichenfläche mit Werkzeugen unten und Einstellungen rechts.
+Wifi	WLAN
+Will be created and kept in the Time machine.	Wird erstellt und in der Zeitmaschine festgehalten.
+Wind	Wind
+Windows 11	Windows 11
+Windows 11 Explorer simulator	Windows-11-Explorer-Simulator
+Windows color	Windows-Farbe
+Windows high contrast turns motion off.	Der hohe Kontrast von Windows schaltet Bewegungen ab.
+Windows ignores settings downloaded from the Internet for safety. Applying replaces them with a new file that contains only the icon. Undo brings the originals back.	Windows ignoriert aus Sicherheitsgründen aus dem Internet heruntergeladene Einstellungen. Beim Anwenden werden sie durch eine neue Datei ersetzt, die nur das Symbol enthält. Rückgängig stellt die Originale wieder her.
+Windows needs an extension to open this photo. Search for “HEIF” in Microsoft Store.	Windows benötigt eine Erweiterung, um dieses Foto zu öffnen. Suchen Sie im Microsoft Store nach „HEIF“.
+Winter	Winter
+Wiper	Scheibenwischer
+With a pinned design	Mit angeheftetem Design
+With background	Mit Hintergrund
+Without background	Ohne Hintergrund
+Wood	Holz
+Wood grain	Holzmaserung
+Work	Arbeit
+Workspace	Arbeitsbereich
+Workspace layout	Arbeitsbereichslayout
+World	Welt
+Write how you want it.	Beschreiben Sie, wie es aussehen soll.
+Writing	Schreiben
+Wrong release	Falsches Release
+X position	X-Position
+Y position	Y-Position
+Yes, dress	Ja, einkleiden
+Yes, go back	Ja, zurücksetzen
+Yes, put it	Ja, anwenden
+Yesterday	Gestern
+Yesterday, 	Gestern, 
+Yoga	Yoga
+You can undo your changes here.	Hier können Sie Ihre Änderungen rückgängig machen.
+You dressed it already	Bereits eingekleidet
+You reached the 10,000 folder limit. Select fewer folders.	Das Limit von 10.000 Ordnern wurde erreicht. Wählen Sie weniger Ordner aus.
+You stopped before anything changed.	Abgebrochen, bevor sich etwas änderte.
+You stopped. The rest can still be put back.	Abgebrochen. Der Rest lässt sich noch zurücksetzen.
+You stopped. What was left is still as it was.	Abgebrochen. Der Rest blieb unverändert.
+Your changes will be here.	Ihre Änderungen erscheinen hier.
+Your current design comes back with Ctrl Z.	Ihr aktuelles Design kehrt mit Ctrl Z zurück.
+Your first preset	Ihre erste Vorlage
+Your folder	Ihr Ordner
+Your icons	Ihre Symbole
+Your library	Ihre Bibliothek
+Your library and history will stay in place. Save any unfinished designs before restarting.	Bibliothek und Verlauf bleiben erhalten. Speichern Sie unfertige Designs vor dem Neustart.
+ZIP count	ZIP-Dateianzahl
+ZIP device	ZIP-Gerät
+ZIP length	ZIP-Größe
+ZIP limits	ZIP-Grenzen
+ZIP path	ZIP-Pfad
+Zeppelin	Zeppelin
+Zipper	Reißverschluss
+Zipper Archive	Reißverschluss-Archiv
+Zoom In	Vergrößern
+Zoom the photo	Foto zoomen
+[INI] A desktop.ini exists. [INI + ICO] A custom icon is present. Other settings will be preserved.	[INI] Eine desktop.ini existiert. [INI + ICO] Ein eigenes Symbol ist vorhanden. Andere Einstellungen bleiben erhalten.
+another program has changed it	ein anderes Programm hat ihn geändert
+changed by another program.	von einem anderen Programm geändert.
+desktop.ini > 1 MiB	desktop.ini > 1 MiB
+desktop.ini changed during the operation. Try again after closing other programs.	desktop.ini wurde während des Vorgangs geändert. Schließen Sie andere Programme und versuchen Sie es erneut.
+desktop.ini contains [.ShellClassInfo] twice. Keep it only once.	desktop.ini enthält [.ShellClassInfo] zweimal. Behalten Sie es nur einmal bei.
+desktop.ini contains invalid characters. Fix or remove it before continuing.	desktop.ini enthält ungültige Zeichen. Korrigieren oder entfernen Sie sie, bevor Sie fortfahren.
+desktop.ini has an invalid section. Check the [.ShellClassInfo] section.	desktop.ini enthält einen ungültigen Abschnitt. Prüfen Sie den Abschnitt [.ShellClassInfo].
+desktop.ini is larger than 1 MiB. Reduce its size or remove it before continuing.	desktop.ini ist größer als 1 MiB. Verkleinern oder entfernen Sie sie, bevor Sie fortfahren.
+desktop.ini is read-only. Clear the read-only attribute or undo the change manually.	desktop.ini ist schreibgeschützt. Heben Sie den Schreibschutz auf oder machen Sie die Änderung manuell rückgängig.
+desktop.ini is too large. Reduce its size and try again.	desktop.ini ist zu groß. Verkleinern Sie sie und versuchen Sie es erneut.
+desktop.ini uses an unsupported encoding. Save it as UTF-8 or Unicode.	desktop.ini verwendet eine nicht unterstützte Kodierung. Speichern Sie sie als UTF-8 oder Unicode.
+it already has an icon that Cromaleta did not set	er hat bereits ein Symbol, das nicht von Cromaleta gesetzt wurde
+it could not be changed	er konnte nicht geändert werden
+its icon from then is lost.	sein damaliges Symbol fehlt.
+its settings came from the Internet	seine Einstellungen stammen aus dem Internet
+no longer there.	nicht mehr vorhanden.
+subfolder	Unterordner
+that favorite is no longer in the menu	dieser Favorit ist nicht mehr im Menü
+without their icon from then.	ohne ihr damaliges Symbol.
+{0} applied · {1} errors · {2} unprocessed	{0} angewendet · {1} Fehler · {2} unbearbeitet
+{0} covers detected · click Apply to review	{0} Cover erkannt · zum Prüfen auf „Anwenden“ klicken
+{0} custom icons	{0} eigene Symbole
+{0} files	{0} Dateien
+{0} files are still as they were	{0} Dateien sind unverändert
+{0} files have changed	{0} Dateien haben sich geändert
+{0} folders	{0} Ordner
+{0} folders 	{0} Ordner 
+{0} folders change.	{0} Ordner ändern sich.
+{0} folders dressed. 	{0} Ordner eingekleidet. 
+{0} folders styled	{0} Ordner gestaltet
+{0} folders will change	Ordner werden geändert: {0}
+{0} has settings from the Internet, which are replaced.	{0} enthält Einstellungen aus dem Internet, die ersetzt werden.
+{0} have settings from the Internet, which are replaced.	Ordner mit Einstellungen aus dem Internet (werden ersetzt): {0}.
+{0} icons exported	{0} Symbole exportiert
+{0} lose an icon from another program.	Ordner verlieren ein Symbol eines anderen Programms: {0}.
+{0} loses an icon from another program.	{0} verliert ein Symbol eines anderen Programms.
+{0} of {1}	{0} von {1}
+{0} of {1} · {2} skipped	{0} von {1} · {2} übersprungen
+{0} restored	{0} wiederhergestellt
+{0} stay as they are: 	Unverändert ({0}): 
+{0} stay as they are: no rule matches them.	Unverändert ({0}): Keine passende Regel.
+{0} stays as it is: 	{0} bleibt unverändert: 
+{0} stays as it is: no rule matches it.	{0} bleibt unverändert: Keine passende Regel.
+{0} unavailable	{0} nicht verfügbar
+Treasure Chest	Schatztruhe
+Camping Tent	Campingzelt
+Hot Air Balloon	Heißluftballon
+Game Controller	Gamecontroller
+Acoustic Guitar	Akustikgitarre
+Piano Keys	Klaviertasten
+Bookshelf	Bücherregal
+Brass Compass	Messingkompass
+Watermelon	Wassermelone
+Popcorn	Popcorn
+Honey Pot	Honigtopf
+Mailbox	Briefkasten
+Ramen Bowl	Ramenschüssel
+Theater Curtain	Theatervorhang
+Road Work	Baustelle
+Retro TV	Retro-Fernseher
+Camper Van	Campingbus
+Snowy Peak	Schneegipfel

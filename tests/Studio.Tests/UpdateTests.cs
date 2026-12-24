@@ -68,7 +68,14 @@ public sealed class UpdateTests
             "release-assets.githubusercontent.com" => new(HttpStatusCode.OK) { Content = new ByteArrayContent(bytes) },
             _ => throw new InvalidOperationException()
         }));
-        var checker = new UpdateChecker(client);
+        // The shipped key is mandatory: this unsigned release must not get through.
+        await Assert.ThrowsAsync<InvalidDataException>(async () =>
+        {
+            var shipped = new UpdateChecker(client);
+            await shipped.Download(await shipped.CheckAsync(TestContext.Current.CancellationToken), Stream.Null, null, TestContext.Current.CancellationToken);
+        });
+        // Without a key, only the transport and the digest are under test here.
+        var checker = new UpdateChecker(client) { SigningKey = "" };
         var token = TestContext.Current.CancellationToken;
         var info = await checker.CheckAsync(token);
         using var output = new MemoryStream();
@@ -130,12 +137,22 @@ public sealed class UpdateTests
     }
 
     [Fact]
-    public void ShippedKeyStaysEmptyUntilTheOwnerOptsIn()
+    public void ShippedKeyIsAValidP256KeyAndSignaturesAreMandatory()
     {
-        // The repository ships without a key: releases keep working unsigned until the
-        // owner pastes one, and then the signature becomes mandatory.
-        Assert.Equal("", ReleaseSigning.PublicKeyPem);
-        Assert.False(ReleaseSigning.Required);
+        Assert.True(ReleaseSigning.Required);
+        using var key = ECDsa.Create();
+        key.ImportFromPem(ReleaseSigning.PublicKeyPem);
+        Assert.Equal("1.2.840.10045.3.1.7", key.ExportParameters(false).Curve.Oid.Value);
+        Assert.Null(key.ExportParameters(false).D);
+        // A manifest signed with any other key must be rejected by the shipped one.
+        string pem = EphemeralKey(out var other);
+        using (other)
+        {
+            byte[] sums = Sums(new string('a', 64), "Cromaleta-1.2.3-win-x64-Portable.zip");
+            byte[] signature = other.SignData(sums, HashAlgorithmName.SHA256);
+            Assert.True(ReleaseSigning.Verify(sums, signature, pem));
+            Assert.False(ReleaseSigning.Verify(sums, signature, ReleaseSigning.PublicKeyPem));
+        }
     }
 
     static string EphemeralKey(out ECDsa signer)
@@ -159,6 +176,9 @@ public sealed class UpdateTests
             byte[] signature = signer.SignData(sums, HashAlgorithmName.SHA256);
             Assert.True(ReleaseSigning.Verify(sums, signature, pem));
             Assert.True(ReleaseSigning.SumsCover(sums, "Cromaleta-1.2.3-win-x64-Portable.zip", new string('A', 64)));
+            // The signature file is r||s. Accepting DER as well would be a silent format change.
+            Assert.Equal(64, signature.Length);
+            Assert.False(ReleaseSigning.Verify(sums, signer.SignData(sums, HashAlgorithmName.SHA256, DSASignatureFormat.Rfc3279DerSequence), pem));
             byte[] broken = (byte[])signature.Clone();
             broken[0] ^= 1;
             Assert.False(ReleaseSigning.Verify(sums, broken, pem));

@@ -1,5 +1,6 @@
 using System.Collections.Concurrent;
 using System.IO.Enumeration;
+using System.Runtime.InteropServices;
 using System.Text.Json;
 using System.Security.Cryptography;
 
@@ -10,7 +11,7 @@ public sealed record Entry(Guid Id, Guid Batch, DateTimeOffset Time, string Fold
     FileAttributes Attributes, FileAttributes IniAttributes, byte[]? Before, byte[] After,
     string IconHash, string Style, Phase State = Phase.Pending, string? Symbol = null,
     byte[]? Zone = null, int CodePage = 0, string? PriorIcon = null, string? PriorHash = null, bool Cleared = false,
-    long ModifiedBefore = 0, long ModifiedAfter = 0)
+    long ModifiedBefore = 0, long ModifiedAfter = 0, DateTimeOffset? Undone = null)
 {
     // What desktop.ini must contain once the operation is complete. Null means that there is no file.
     internal byte[]? Expected => Cleared && After.Length == 0 ? null : After;
@@ -28,6 +29,9 @@ public sealed record Entry(Guid Id, Guid Batch, DateTimeOffset Time, string Fold
 public sealed class Journal
 {
     public const string PortableMarker = "portable.flag";
+    /// <summary>The most that library.json may weigh. Opening, saving, restoring a backup and the update trial share it.</summary>
+    public const int LibraryLimit = 128 * 1024 * 1024;
+    public const string LibraryTooLarge = "Library too large";
     public static bool IsPortableDirectory(string baseDir)
     {
         if (string.IsNullOrWhiteSpace(baseDir)) return false;
@@ -63,6 +67,8 @@ public sealed class Journal
     }
     public string Root { get; }
     private readonly ConcurrentDictionary<Guid, (long WriteTicks, long Length, Entry Entry)> cache = new();
+    // The list is read for every change. A damaged record is noted once and not each time.
+    private readonly ConcurrentDictionary<Guid, (long WriteTicks, long Length)> noted = new();
     public Journal(string? root = null)
     {
         Root = Path.GetFullPath(root ?? DefaultRoot);
@@ -102,12 +108,6 @@ public sealed class Journal
         var bytes = FolderLease.Read(file, 2_000_000);
         return bytes != null && Hash(bytes) == hash ? bytes : null;
     }
-    internal void Prune(string hash)
-    {
-        try { if (!List().Any(e => e.State != Phase.Restored && e.PriorHash == hash)) File.Delete(IconFile(hash)); }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { Log(ex); }
-    }
-
     /// <summary>Writes the records, the library and the replaced icons to one ZIP.</summary>
     public void Export(Stream output)
     {
@@ -126,13 +126,14 @@ public sealed class Journal
             foreach (var path in Directory.EnumerateFiles(icons, "*.ico")) Add(IconFolder + "/" + Path.GetFileName(path), path);
     }
 
-    /// <summary>Adds the records missing from this history. It never replaces one, and never touches a folder.
+    /// <summary>Adds the records missing from this history. It never replaces one that can be read, and never touches a folder.
+    /// A damaged one gives way to its copy and is kept beside it.
     /// The library is returned for a separate decision.</summary>
     public (int Added, int Skipped, byte[]? Library) Import(Stream input)
     {
         using var zip = new System.IO.Compression.ZipArchive(input, System.IO.Compression.ZipArchiveMode.Read, true);
         if (zip.Entries.Count > 200_000) throw new InvalidDataException("Invalid backup");
-        static byte[] ReadEntry(System.IO.Compression.ZipArchiveEntry item, int limit)
+        static byte[] ReadEntry(System.IO.Compression.ZipArchiveEntry item, int limit, string tooLarge = "Invalid backup")
         {
             // Count what is really decompressed. The size in the header cannot be trusted.
             using var source = item.Open();
@@ -140,7 +141,7 @@ public sealed class Journal
             var chunk = new byte[81920];
             for (int n; (n = source.Read(chunk)) > 0;)
             {
-                if (buffer.Length + n > limit) throw new InvalidDataException("Invalid backup");
+                if (buffer.Length + n > limit) throw new InvalidDataException(tooLarge);
                 buffer.Write(chunk, 0, n);
             }
             return buffer.ToArray();
@@ -151,7 +152,7 @@ public sealed class Journal
         // Icons first: a record must never arrive before the icon that its Undo needs.
         foreach (var item in zip.Entries.OrderBy(e => e.FullName.StartsWith(IconFolder + "/", StringComparison.Ordinal) ? 0 : 1))
         {
-            if (item.FullName == "library.json") { library = ReadEntry(item, 32 * 1024 * 1024); continue; }
+            if (item.FullName == "library.json") { library = ReadEntry(item, LibraryLimit, LibraryTooLarge); continue; }
             var stem = Path.GetFileNameWithoutExtension(item.Name);
             if (item.FullName == $"{IconFolder}/{stem}.ico" && IsHash(stem))
             {
@@ -160,11 +161,13 @@ public sealed class Journal
                 continue;
             }
             if (item.FullName != stem + ".json" || !Guid.TryParseExact(stem, "N", out var id)) { skipped++; continue; }
-            if (File.Exists(Name(id))) continue;
+            bool damaged = false;
+            if (File.Exists(Name(id)) && !(damaged = IsDamaged(id))) continue;
             try
             {
                 var data = ReadEntry(item, 4 * 1024 * 1024);
                 if (JsonSerializer.Deserialize<Entry>(data) is not { } record || record.Id != id || !record.IsValid) { skipped++; continue; }
+                if (damaged) File.Move(Name(id), Name(id) + ".damaged", true);
                 Atomic(Name(id), data, false);
                 added++;
             }
@@ -173,9 +176,24 @@ public sealed class Journal
         return (added, skipped, library);
     }
 
+    // Only what is wrong inside the file counts. One that is in use, or cannot be reached now, may be good.
+    private bool IsDamaged(Guid id)
+    {
+        try { Load(id); return false; }
+        catch (Exception ex) when (ex is JsonException or InvalidDataException) { return true; }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.ComponentModel.Win32Exception) { return false; }
+    }
+
+    internal const int LogLimit = 512 * 1024;
     public void Log(Exception e)
     {
-        try { File.AppendAllText(Path.Combine(Root, "errors.log"), $"{DateTimeOffset.UtcNow:O} {e.GetType().Name} {e.HResult:X8}\n"); }
+        try
+        {
+            var file = new FileInfo(Path.Combine(Root, "errors.log"));
+            // One earlier file is kept, so the two together never grow without end.
+            if (file.Exists && file.Length > LogLimit) File.Move(file.FullName, Path.Combine(Root, "errors.old.log"), true);
+            File.AppendAllText(file.FullName, $"{DateTimeOffset.UtcNow:O} {e.GetType().Name} {e.HResult:X8}\n");
+        }
         catch (IOException) { }
         catch (UnauthorizedAccessException) { }
     }
@@ -193,19 +211,63 @@ public sealed class Journal
     private string Name(Guid id) => Path.Combine(Root, $"{id:N}.json");
     internal static string Hash(ReadOnlySpan<byte> bytes) => Convert.ToHexString(SHA256.HashData(bytes));
 
-    internal static void WriteNew(string path, byte[] data)
+    internal static void WriteNew(string path, byte[] data) => WriteNew(path, stream => stream.Write(data));
+    // A full disk must not leave half a file: half an icon would look like somebody else's change and block Undo.
+    internal static void WriteNew(string path, Action<FileStream> write)
     {
-        using var stream = new FileStream(path, FileMode.CreateNew, FileAccess.Write, FileShare.None);
-        stream.Write(data);
-        stream.Flush(true);
+        var stream = new FileStream(path, FileMode.CreateNew, FileAccess.Write, FileShare.None);
+        try
+        {
+            using (stream) { write(stream); stream.Flush(true); }
+        }
+        catch
+        {
+            try { File.Delete(path); }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+            throw;
+        }
+    }
+
+    [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+    private static extern bool MoveFileExW(string from, string to, uint flags);
+    // The new name must reach the disk before anything else is done. The folder can be on another drive, and a power
+    // cut could otherwise keep its change and lose the record that takes it back.
+    private static void Rename(string from, string to, bool overwrite)
+    {
+        static string Long(string path) => path.Length > 2 && path[1] == ':' ? @"\\?\" + path : path;
+        const uint replace = 1, writeThrough = 8;
+        // Another window or an antivirus may be reading the old file for a moment.
+        for (long end = Environment.TickCount64 + 2000; !MoveFileExW(Long(from), Long(to), writeThrough | (overwrite ? replace : 0)); Thread.Sleep(15))
+        {
+            int error = Marshal.GetLastPInvokeError();
+            if (overwrite && error is 5 or 32 && Environment.TickCount64 < end && !Directory.Exists(to)) continue;
+            var message = Marshal.GetPInvokeErrorMessage(error);
+            throw error == 5 ? new UnauthorizedAccessException(message) : new IOException(message, unchecked((int)0x80070000) | error);
+        }
     }
 
     public static void Atomic(string path, byte[] data, bool overwrite)
     {
-        string tmp = Path.Combine(Path.GetDirectoryName(Path.GetFullPath(path))!, $".cm-{Guid.NewGuid():N}.tmp");
+        path = Path.GetFullPath(path);
+        string tmp = Path.Combine(Path.GetDirectoryName(path)!, $".cm-{Guid.NewGuid():N}.tmp");
         WriteNew(tmp, data);
-        try { File.Move(tmp, path, overwrite); }
+        try { Rename(tmp, path, overwrite); }
         finally { File.Delete(tmp); }
+    }
+
+    /// <summary>Now, but always after everything there is. With a clock that was set back, the last change must still be the last.
+    /// To be asked with the history locked.</summary>
+    internal DateTimeOffset NextTime()
+    {
+        var now = DateTimeOffset.UtcNow;
+        // One record with an impossible date must not stop every later change.
+        static DateTimeOffset After(DateTimeOffset time) => time.UtcTicks < DateTimeOffset.MaxValue.UtcTicks ? time.ToUniversalTime().AddTicks(1) : DateTimeOffset.MaxValue;
+        foreach (var e in List())
+        {
+            if (e.Time >= now) now = After(e.Time);
+            if (e.Undone >= now) now = After(e.Undone.Value);
+        }
+        return now;
     }
 
     internal void Save(Entry e)
@@ -269,7 +331,7 @@ public sealed class Journal
             catch (Exception ex)
             {
                 cache.TryRemove(id, out _);
-                Log(ex);
+                if (!noted.TryGetValue(id, out var before) || before != (ticks, length)) { noted[id] = (ticks, length); Log(ex); }
             }
         }
         if (cache.Count > seen.Count)

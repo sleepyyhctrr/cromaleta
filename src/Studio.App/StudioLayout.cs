@@ -9,23 +9,22 @@ namespace Studio.App;
 
 internal partial class MainWindow
 {
-    const int SizesTool = 6;
+    const int SizesTool = 6, PhotoTool = 7;
     bool Atelier => vm.Prefs.WorkspaceLayout == 1;
     bool InAtelier => Atelier && page == 3;
     bool advancedModels, editAxis;
     Action? switchCanvasTool;
-    bool Modern => vm.Prefs.WorkspaceLayout != 0;
     bool Obsidian => vm.Prefs.WorkspaceLayout == 2;
     bool Orbit => vm.Prefs.WorkspaceLayout == 3;
-    bool BlackCanvas => Modern && App.Dark && App.CurrentTheme is 0 or 1;
-    bool InGallery => Modern && page is 2 or 4;
-    bool InStudio => Modern && page == 3;
-    string[] LayoutNames => [L("Clásico", "Classic"), "Atelier", "Obsidian", "Orbit"];
+    bool BlackCanvas => App.Dark && App.CurrentTheme is 0 or 1;
+    bool InGallery => page is 2 or 4;
+    bool InStudio => page == 3;
+    static readonly string[] LayoutNames = ["Atelier", "Obsidian", "Orbit"];
     string[] ToolNames => Atelier
         ? [L("Color", "Color"), L("Sticker", "Sticker"), L("Material", "Material", "材质"),
-            L("Modelo", "Model", "模型"), L("Capas", "Layers"), L("Exportar", "Export"), L("Tamaños", "Sizes", "尺寸")]
+            L("Modelo", "Model", "模型"), L("Capas", "Layers"), L("Exportar", "Export"), L("Tamaños", "Sizes", "尺寸"), PhotoName]
         : [L("Color", "Color"), L("Sticker", "Sticker"), L("Superficie", "Surface"),
-        L("Silueta", "Shape"), L("Capas", "Layers"), L("Exportar", "Export")];
+        L("Silueta", "Shape"), L("Capas", "Layers"), L("Exportar", "Export"), "", PhotoName];
     // A common 24-unit grid for the studio tools and canvas handles.
     static readonly string[] ToolIcons =
     [
@@ -35,7 +34,8 @@ internal partial class MainWindow
         "M3 9 V7 Q3 4 6 4 H10 L13 7 H19 Q21 7 21 10 V17 Q21 20 18 20 H6 Q3 20 3 17 Z M3 9 H10 L12 11 H21",
         "M2 7 L12 2 22 7 12 12 Z M2 12 L12 17 22 12 M2 17 L12 22 22 17",
         "M12 15 V2 M7 7 L12 2 17 7 M4 12 V19 Q4 21 6 21 H18 Q20 21 20 19 V12",
-        "M3 3 H21 V21 H3 Z M3 11 H13 V21 M3 16 H8 V21"
+        "M3 3 H21 V21 H3 Z M3 11 H13 V21 M3 16 H8 V21",
+        "M8 3 H16 Q21 3 21 8 V16 Q21 21 16 21 H8 Q3 21 3 16 V8 Q3 3 8 3 Z M3 16 L8 11 Q9 10 10 11 L18 20 M13 14 L15 12 Q16 11 17 12 L21 16 M15 7.6 h.4"
     ];
     static FrameworkElement StrokeIcon(string path, double size, string color) => new System.Windows.Shapes.Path
     {
@@ -51,7 +51,7 @@ internal partial class MainWindow
     System.Windows.Media.Imaging.BitmapSource StudioPreview()
     {
         sharpen.Stop();
-        if (Mouse.Captured is not System.Windows.Controls.Primitives.Thumb) return Painter.Draw(D, StudioResolution);
+        if (!photoGliding && Mouse.Captured is not System.Windows.Controls.Primitives.Thumb) return Painter.Draw(D, StudioResolution);
         // Keep the slider live without rasterizing a full display-sized bitmap for each mouse event.
         sharpen.Start();
         return Painter.Draw(D, 384);
@@ -62,7 +62,8 @@ internal partial class MainWindow
     void SwitchLayout(int next)
     {
         int previous = vm.Prefs.WorkspaceLayout;
-        if (previous == next) return;
+        if (next is < 1 or > 3 || previous == next) return;
+        LeavePhoto();
         vm.Prefs.WorkspaceLayout = next;
         try { vm.Save(); }
         catch { vm.Prefs.WorkspaceLayout = previous; throw; }
@@ -71,15 +72,16 @@ internal partial class MainWindow
 
     FrameworkElement LayoutPicker()
     {
-        var picker = Tabs(LayoutNames, vm.Prefs.WorkspaceLayout, SwitchLayout);
+        var picker = Tabs(LayoutNames, vm.Prefs.WorkspaceLayout - 1, i => SwitchLayout(i + 1));
         foreach (var (index, item) in picker.Children.Cast<Button>().Index())
-            AutomationProperties.SetAutomationId(item, "Layout-" + index);
+            AutomationProperties.SetAutomationId(item, "Layout-" + (index + 1));
         return Box(picker, "Field", 4, false, 10);
     }
 
     Button LayoutMenu()
     {
-        var menu = Choice(LayoutNames[vm.Prefs.WorkspaceLayout], LayoutNames, SwitchLayout, vm.Prefs.WorkspaceLayout);
+        int selected = vm.Prefs.WorkspaceLayout - 1;
+        var menu = Choice(LayoutNames[selected], LayoutNames, i => SwitchLayout(i + 1), selected);
         menu.Padding = M(8, 2, 8, 2);
         menu.Height = 28;
         menu.Background = Brushes.Transparent;
@@ -95,6 +97,7 @@ internal partial class MainWindow
     {
         if (studioTool == index) return;
         cancelGesture?.Invoke();
+        HandPhoto(index);
         studioTool = index;
         if (switchCanvasTool != null)
         {
@@ -114,7 +117,7 @@ internal partial class MainWindow
         bool vertical = floating && Obsidian;
         var strip = new StackPanel { Orientation = vertical ? Orientation.Vertical : Orientation.Horizontal };
         string[] labels = ToolNames;
-        for (int i = 0; i < labels.Length; i++)
+        foreach (int i in new[] { 0, 1, PhotoTool, 2, 3, 4, 5 })
         {
             int index = i;
             bool on = i == studioTool;
@@ -135,10 +138,11 @@ internal partial class MainWindow
             var contextual = studioTool switch
             {
                 0 => Key("\uE91B", L("Extraer colores", "Extract colors"), () => Import(null, true)),
-                1 => Key("\uE8F1", L("Elegir símbolo", "Choose symbol"), () => Symbols(false)),
+                1 => Key("\uE8F1", L("Elegir símbolo", "Choose symbol"), () => Symbols()),
                 2 => Key("\uE790", L("Rueda y paletas", "Wheel & palettes"), Palettes),
                 3 => Key("\uE8F1", Pages[2], () => Navigate(2)),
                 4 => Key("\uE8B5", L("Importar imagen", "Import image"), () => Import()),
+                PhotoTool => Key("\uE8B5", ChoosePhoto, () => PickPhoto()),
                 _ => Key("\uE74E", L("Guardar preset", "Save preset"), SavePreset)
             };
             AutomationProperties.SetAutomationId(contextual, "ContextAction");
@@ -148,6 +152,32 @@ internal partial class MainWindow
         card.HorizontalAlignment = HorizontalAlignment.Center;
         AutomationProperties.SetAutomationId(card, floating ? "SmartDock" : "ToolStrip");
         return card;
+    }
+
+    /// <summary>Every tool keeps its name while there is room. The space between them goes first, and in the end only the chosen one is named.</summary>
+    static void FitDock(FrameworkElement strip, double room)
+    {
+        if (room <= 0 || strip is not Grid { Children: [Border { Child: StackPanel tools } card] }) return;
+        foreach (var (inside, before, around, named) in new[] { (6, 4, 1, true), (4, 4, 1, true), (4, 3, 0, true), (3, 3, 0, true), (10, 5, 1, false), (6, 4, 1, false), (4, 4, 0, false) })
+        {
+            foreach (var tool in tools.Children.OfType<Button>())
+            {
+                tool.Padding = M(inside, 0, inside);
+                tool.Margin = M(around, 0, around);
+                if (tool.Content is not StackPanel { Children: [_, TextBlock name] }) continue;
+                name.Margin = M(before);
+                name.Visibility = named || AutomationProperties.GetItemStatus(tool) != "" ? Visibility.Visible : Visibility.Collapsed;
+            }
+            Stale(card);
+            card.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+            if (card.DesiredSize.Width <= room) return;
+        }
+        // Without this, what was measured before is taken for good.
+        static void Stale(DependencyObject item)
+        {
+            (item as UIElement)?.InvalidateMeasure();
+            for (int i = 0; i < VisualTreeHelper.GetChildrenCount(item); i++) Stale(VisualTreeHelper.GetChild(item, i));
+        }
     }
 
     void BuildCanvas()
@@ -181,12 +211,20 @@ internal partial class MainWindow
         var art = canvasPreview = Pic(Painter.Draw(D, StudioResolution), CanvasPixels);
         AutomationProperties.SetAutomationId(art, "CanvasArtwork");
         var board = new Grid { Width = CanvasPixels, Height = CanvasPixels, Children = { art } };
+        liveLight = new LiveLight(host, art, () => cancelGesture == null && InStudio ? D : null, () => StudioResolution, vm.Engine.History.Log);
+        AutomationProperties.SetName(art, L("Pieza. Las flechas la giran", "Piece. Arrow keys turn it", "作品。用方向键转动"));
         var initialShape = D.Shape;
         Action? handles = null;
         if (!InAtelier)
         {
             if (studioTool == 3) DirectShape(art, board);
             if (studioTool is 1 or 4) handles = AttachHandles(board, art);
+            if (studioTool == PhotoTool)
+            {
+                var loose = AttachHandles(board, art);
+                var photo = AttachPhoto(board, art);
+                handles = () => { loose(); photo(); };
+            }
         }
         var zoom = new Viewbox { Child = board, MaxWidth = 704, MaxHeight = 704, Stretch = Stretch.Uniform };
         bool smart = vm.Prefs.SmartDock;
@@ -217,6 +255,7 @@ internal partial class MainWindow
             var gradient = AttachGradient(board, art, reading);
             var layers = AttachHandles(board, art);
             var plane = (Canvas)board.Children[^1];
+            var photo = AttachPhoto(board, art);
             DirectShape(art, board, () => studioTool == 3 && advancedModels);
             handles = () =>
             {
@@ -233,15 +272,17 @@ internal partial class MainWindow
                         Gap(T(label, 12, color, true), 6));
                 }
                 gradient(on);
-                if (studioTool is 1 or 4) layers(); else plane.Visibility = Visibility.Collapsed;
+                if (studioTool is 1 or 4 or PhotoTool) layers(); else plane.Visibility = Visibility.Collapsed;
+                photo();
                 bool sculpt = studioTool == 3 && advancedModels && D.Shape <= Shape.Native;
                 art.Cursor = !sculpt ? null : D.Shape >= Shape.Custom ? Cursors.SizeWE : Cursors.SizeAll;
             };
             switchCanvasTool = () =>
             {
-                if (smart) dock.Child = ToolStrip(true);
+                if (smart) FitDock((FrameworkElement)(dock.Child = ToolStrip(true)), host.ActualWidth - 16);
                 handles();
             };
+            host.SizeChanged += (_, _) => { if (dock.Child is FrameworkElement strip) FitDock(strip, host.ActualWidth - 16); };
             switchCanvasTool();
             if (smart) Motion.Enter(dock);
         }
@@ -274,16 +315,46 @@ internal partial class MainWindow
         }
         SetBackdrop();
         bg.Background = C("Field");
+        var (real, drawReal) = RealSizes();
+        real.HorizontalAlignment = HorizontalAlignment.Right; real.VerticalAlignment = VerticalAlignment.Top;
+        host.Children.Add(Gap(real, 0, 12, 52));
         host.Children.Add(Gap(bg, 0, 12, 12));
+        host.Children.Add(PhotoLanding());
         refreshCanvas = () =>
         {
             if (!InAtelier && studioTool == 3 && D.Shape != initialShape) { BuildCanvas(); return; }
             name.Text = Lang.Title(D);
             handles?.Invoke();
+            drawReal();
         };
         refreshCanvas();
         studio.Children.Add(Gap(host, Orbit ? 6 : 16, 0, Orbit ? 6 : 18, Orbit ? 6 : 16));
         center.Child = studio;
+    }
+
+    /// <summary>The folder as the Explorer shows it, point by point. Whether it can be told apart that small is seen, not explained.</summary>
+    (Button, Action) RealSizes()
+    {
+        var pictures = new[] { 32, 16 }.Select(size => new Image { Width = size, Height = size, Stretch = Stretch.Uniform, VerticalAlignment = VerticalAlignment.Center, Tag = size }).ToArray();
+        var row = H(pictures[0], Gap(pictures[1], 8));
+        var button = B(row, () => { if (InAtelier) SelectTool(SizesTool); else Compare(); }, L("Así se verá en el Explorador", "How it will look in Explorer", "在资源管理器中的样子"));
+        button.Height = 40; button.Padding = M(6, 0, 6, 0);
+        AutomationProperties.SetAutomationId(button, "RealSizes");
+        bool waiting = false;
+        Design? drawn = null;
+        return (button, () =>
+        {
+            if (waiting || D == drawn) return;
+            waiting = true;
+            // After what is being moved, which is large and goes first.
+            Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Background, () =>
+            {
+                waiting = false;
+                double dots = VisualTreeHelper.GetDpi(button).DpiScaleX;
+                foreach (var picture in pictures) picture.Source = Painter.Draw(D, (int)Math.Round((int)picture.Tag * dots));
+                drawn = D;
+            });
+        });
     }
 
     void AddStickerTools(StackPanel section)

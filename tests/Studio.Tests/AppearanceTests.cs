@@ -30,6 +30,7 @@ public sealed class AppearanceTests
                 Readable("Accent", key);
             Readable("Accent", "Track", 3);
             Readable("Muted", "Field");
+            foreach (var key in new[] { "Quiet", "Danger", "Good" }) { Readable(key, "Field"); Readable(key, "Panel"); }
         }
         return true;
     });

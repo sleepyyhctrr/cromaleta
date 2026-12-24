@@ -41,6 +41,21 @@ public sealed class MetadataTests
     }
 
     [Theory]
+    [InlineData("\u2028")]
+    [InlineData("\u2029")]
+    [InlineData("\u0085")]
+    [InlineData("\f")]
+    public void ForeignLineBreaksAreNotSplit(string separator)
+    {
+        var text = $"[.ShellClassInfo]\r\nInfoTip=one{separator}two\r\n";
+        Assert.Throws<InvalidDataException>(() => DesktopIni.CheckLines(Encoding.UTF8.GetBytes(text), 0));
+        DesktopIni.CheckLines(Encoding.UTF8.GetBytes(text.Replace(separator, " ")), 0);
+        DesktopIni.CheckLines(null, 0);
+        // An ellipsis in the Western page is the byte 0x85, not a line break.
+        DesktopIni.CheckLines([.. "InfoTip=a"u8, 0x85, 0xE9], 1252);
+    }
+
+    [Theory]
     [InlineData("[.ShellClassInfo]\n[Other]\n[.shellclassinfo]")]
     [InlineData("[.ShellClassInfo]\nKeep=one\0two")]
     public void RejectsAmbiguity(string text) =>

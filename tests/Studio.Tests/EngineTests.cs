@@ -117,6 +117,32 @@ public sealed class EngineTests : IDisposable
     }
 
     [Fact]
+    public async Task OnlyTheRecordsOfTheBatchCountAsUnfinished()
+    {
+        var token = TestContext.Current.CancellationToken;
+        string ini = Path.Combine(folder, "desktop.ini");
+        File.WriteAllText(ini, "[ViewState]\nMode=1\n");
+        Guid mine = Guid.NewGuid();
+        var guarded = new Engine(engine.History) { RefreshIcon = (_, _) =>
+        {
+            using var writer = new FileStream(ini, FileMode.Open, FileAccess.Write, FileShare.ReadWrite);
+            writer.Write("[ViewState]\nMode=2\n"u8);
+            writer.SetLength(19);
+            return true;
+        } };
+        var outcome = Assert.Single(await guarded.ApplyAsync([new(folder, "Test", icon)], null, token, mine));
+        Assert.NotNull(outcome.Error);
+        var open = Assert.Single(engine.Unfinished(mine));
+        Assert.Equal((mine, Phase.Pending), (open.Batch, open.State));
+        Assert.Empty(engine.Unfinished(Guid.NewGuid()));
+        File.SetAttributes(ini, FileAttributes.Normal);
+        File.WriteAllBytes(ini, open.After);
+        engine.Undo(open.Id);
+        Assert.Empty(engine.Unfinished(mine));
+        Assert.Equal("[ViewState]\nMode=1\n", File.ReadAllText(ini));
+    }
+
+    [Fact]
     public void ExactUndoInReverseOrder()
     {
         string ini = Path.Combine(folder, "desktop.ini");

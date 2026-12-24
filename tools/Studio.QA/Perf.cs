@@ -63,9 +63,9 @@ internal static class Perf
         for (int i = 0; i <= 5; i++)
         {
             Switch(i == 0 ? "studioFirst" : "studio", "Estudio de diseño");
-            Switch(i == 0 ? "shapesFirst" : "shapesRepeat", "Silueta");
+            Switch(i == 0 ? "shapesFirst" : "shapesRepeat", "Modelo");
             Switch(i == 0 ? "layersFirst" : "layers", "Capas");
-            Switch(i == 0 ? "surfaceFirst" : "surface", "Superficie");
+            Switch(i == 0 ? "surfaceFirst" : "surface", "Color");
             Switch(i == 0 ? "galleryFirst" : "galleryReturn", "Biblioteca");
         }
         Memory("afterEditor");

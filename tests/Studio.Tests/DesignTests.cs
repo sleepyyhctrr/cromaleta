@@ -141,6 +141,89 @@ public sealed class DesignTests : IDisposable
         Assert.Throws<InvalidDataException>(() => (new Design { Opacity = -1 }).Validate());
         Assert.Throws<InvalidDataException>(() => SafeImage.LoadPng(new byte[24]));
     }
+
+    [Fact]
+    public void PngLimitCannotBeHiddenBehindAnotherChunk()
+    {
+        EngineTests.Sta(() =>
+        {
+            byte[] png = Painter.Png(BitmapSource.Create(600, 600, 96, 96, System.Windows.Media.PixelFormats.Gray8, null, new byte[600 * 600], 600));
+            Assert.Throws<InvalidDataException>(() => SafeImage.LoadPng(png));
+            // An ancillary chunk whose data says 9 × 9 where the header was expected. The decoder skips it.
+            byte[] chunk = [0, 0, 0, 8, .. "aaAa"u8, 0, 0, 0, 9, 0, 0, 0, 9];
+            uint crc = uint.MaxValue;
+            foreach (byte b in chunk.AsSpan(4)) { crc ^= b; for (int i = 0; i < 8; i++) crc = (crc & 1) != 0 ? (crc >> 1) ^ 0xEDB88320 : crc >> 1; }
+            crc = ~crc;
+            byte[] hidden = [.. png[..8], .. chunk, (byte)(crc >> 24), (byte)(crc >> 16), (byte)(crc >> 8), (byte)crc, .. png[8..]];
+            using (var s = new MemoryStream(hidden))
+                Assert.Equal(600, new PngBitmapDecoder(s, BitmapCreateOptions.None, BitmapCacheOption.OnLoad).Frames[0].PixelWidth);
+            Assert.Throws<InvalidDataException>(() => SafeImage.LoadPng(hidden));
+            return 0;
+        });
+    }
+
+    [Theory]
+    [InlineData("Bgra32")]
+    [InlineData("Bgr24")]
+    [InlineData("Gray8")]
+    [InlineData("Indexed4")]
+    [InlineData("Rgba64")]
+    public void LoadedPictureKeepsItsPixelsOnAnyThreadAndIsReleased(string name)
+    {
+        var made = EngineTests.Sta(() =>
+        {
+            var format = (System.Windows.Media.PixelFormat)new System.Windows.Media.PixelFormatConverter().ConvertFromString(name)!;
+            var colors = name.StartsWith("Indexed", StringComparison.Ordinal) ? BitmapPalettes.Halftone8 : null;
+            int stride = (37 * format.BitsPerPixel + 7) / 8;
+            var data = new byte[stride * 21];
+            for (int i = 0; i < data.Length; i++) data[i] = (byte)(name == "Indexed4" ? (i % 8) * 17 : i * 31);
+            byte[] png = Painter.Png(BitmapSource.Create(37, 21, 120, 120, format, colors, data, stride));
+            static byte[] Pixels(BitmapSource b)
+            {
+                var flat = new FormatConvertedBitmap(b, System.Windows.Media.PixelFormats.Bgra32, null, 0);
+                var p = new byte[37 * 21 * 4]; flat.CopyPixels(p, 37 * 4, 0); return p;
+            }
+            using var s = new MemoryStream(png);
+            var frame = new PngBitmapDecoder(s, BitmapCreateOptions.IgnoreColorProfile, BitmapCacheOption.OnLoad).Frames[0];
+            var loaded = SafeImage.LoadPng(png);
+            Assert.Same(loaded, SafeImage.LoadPng(png));
+            Assert.Equal((frame.Format, frame.DpiX, frame.DpiY), (loaded.Format, loaded.DpiX, loaded.DpiY));
+            Assert.Equal(Pixels(frame), EngineTests.Sta(() => Pixels(loaded)));
+            byte[] own = [.. png];
+            SafeImage.LoadPng(own);
+            return new WeakReference(own);
+        });
+        for (int i = 0; i < 5 && made.IsAlive; i++) { GC.Collect(); GC.WaitForPendingFinalizers(); }
+        Assert.False(made.IsAlive);
+    }
+
+    [Fact]
+    public void CoverIsSkippedWhenTheCutsTakeTheWholePanel()
+    {
+        EngineTests.Sta(() =>
+        {
+            Stamp[] all = [.. Enumerable.Range(0, 8).Select(i => new Stamp(false, ToolMode.Cut, StampShape.Square, 40 + i % 4 * 60, i < 4 ? 90 : 210, 200))];
+            var cut = new Design { Image = Painter.Png(Painter.Draw(new Design(), 64)), CoverArt = true, Stamps = all }.Validate();
+            Assert.Equal(Painter.Png(Painter.Draw(cut with { CoverArt = false, Image = null }, 64)), Painter.Png(Painter.Draw(cut, 64)));
+            Assert.Equal(32, Painter.Draw(cut with { Matter = Studio.Lumen.Matter.Satin }, 32).PixelWidth);
+            return 0;
+        });
+    }
+
+    [Fact]
+    public void CoverTitleNeverSplitsAnEmoji()
+    {
+        EngineTests.Sta(() =>
+        {
+            var folder = Directory.CreateDirectory(Path.Combine(temp, new string('a', 39) + "🎵 b")).FullName;
+            File.WriteAllBytes(Path.Combine(folder, "cover.png"), Painter.Png(Painter.Draw(new Design(), 64)));
+            var style = CoverScanner.Detect(folder, new Design())!.Style;
+            Assert.Equal(new string('a', 39), style.Name);
+            Assert.Equal(style.Name, JsonSerializer.Deserialize<Design>(JsonSerializer.Serialize(style))!.Name);
+            return 0;
+        });
+    }
+
     [Theory]
     [InlineData(true)]
     [InlineData(false)]
@@ -232,7 +315,7 @@ public sealed class DesignTests : IDisposable
         EngineTests.Sta(() =>
         {
             var featured = Catalog.All.Where(d => d.Collection is "Craft" or "Elemental").ToArray();
-            Assert.Equal(7, featured.Length);
+            Assert.Equal(9, featured.Length);
             var hashes = new HashSet<string>();
             foreach (var d in featured)
             {

@@ -1,3 +1,5 @@
+using Studio.Lumen;
+using Studio.App;
 using System.IO;
 using Studio.Art;
 using System.Text.Json;
@@ -90,5 +92,93 @@ public sealed class StickerStackTests
         Assert.NotEqual(heart, Pixels());
         d.Stickers[0] = d.Stickers[0] with { Position = new Placement(Visible: false) };
         Assert.Equal(Painter.Png(Painter.Draw(d with { Stickers = [] }, 128)), Pixels());
+    }
+
+    [Fact]
+    public void CacheTellsPicturesApartWithoutKeepingThem()
+    {
+        var picture = EngineTests.Sta(() =>
+        {
+            byte[] Photo(string color) => Painter.Png(Painter.Draw(new Design { Color = color, End = color }, 64));
+            Design With(byte[] png) => new() { Stickers = [S("heart") with { Picture = png }] };
+            byte[] red = Photo("#C02020"), blue = Photo("#2020C0");
+            var d = With(red);
+            var first = Painter.Draw(d, 64);
+            Assert.Same(first, Painter.Draw(d, 64));
+            Assert.Same(first, Painter.Draw(With(red), 64));
+            Assert.NotEqual(Painter.Png(first), Painter.Png(Painter.Draw(With(blue), 64)));
+            d.Stickers[0] = d.Stickers[0] with { Picture = blue };
+            Assert.Same(Painter.Draw(With(blue), 64), Painter.Draw(d, 64));
+            return new WeakReference(red);
+        });
+        // The drawing is still in the cache. The picture of its owner must not be.
+        for (int i = 0; i < 5 && picture.IsAlive; i++) { GC.Collect(); GC.WaitForPendingFinalizers(); }
+        Assert.False(picture.IsAlive);
+    }
+
+    static readonly Sticker[] Stuck = [new("heart", "#D0304A", new(50, -30, .8, -12)), new("star", "#FFC83D", new(-52, 20, .7, 15)), new("music", "#3B6FE0", new(48, 38, .6))];
+
+    [Theory]
+    [InlineData(48)]
+    [InlineData(256)]
+    public void StickersAreTheSameOnAnyMatter(int size)
+    {
+        // Where the stickers are opaque, not one of their pixels may depend on what is behind.
+        var bare = Catalog.All.First(d => d.English == "Boarding Pass") with { Positions = [new(Visible: false), new(), new(), new()] };
+        byte[] Pixels(Design d) { var data = new byte[size * size * 4]; Painter.Draw(d, size).CopyPixels(data, size * 4, 0); return data; }
+        byte[] dark = Pixels(bare with { Color = "#000000", End = "#000000", Stickers = Stuck }), light = Pixels(bare with { Color = "#FFFFFF", End = "#FFFFFF", Stickers = Stuck });
+        int[] opaque = [.. Enumerable.Range(0, size * size).Where(i => dark[i * 4 + 3] == 255 && Enumerable.Range(0, 4).All(c => dark[i * 4 + c] == light[i * 4 + c]))];
+        byte[] plain = Pixels(bare);
+        opaque = [.. opaque.Where(i => Enumerable.Range(0, 3).Any(c => plain[i * 4 + c] != dark[i * 4 + c]))];
+        Assert.True(opaque.Length > size * size / 25, $"{opaque.Length} pixels to compare");
+        foreach (var matter in Enum.GetValues<Matter>())
+        {
+            byte[] made = Pixels(bare with { Matter = matter, Stickers = Stuck });
+            Assert.Equal(0, opaque.Count(i => Enumerable.Range(0, 3).Any(c => Math.Abs(made[i * 4 + c] - dark[i * 4 + c]) > 1)));
+        }
+    }
+
+    [Fact]
+    public void AFolderWhoseStickersAreNotKnownIsLeftAlone()
+    {
+        var root = Directory.CreateTempSubdirectory("croma-stickers-");
+        try
+        {
+            var vm = new Workspace(new Journal(Path.Combine(root.FullName, "data")));
+            string Folder(string name) => Directory.CreateDirectory(Path.Combine(root.FullName, name)).FullName;
+            var pass = Catalog.All.First(d => d.English == "Boarding Pass"); var edited = pass with { Stickers = Stuck };
+            string plain = Folder("plain"), noted = Folder("noted"), before = Folder("before");
+            // As 1.3 did it: the history only keeps the name, which is that of the design before the stickers.
+            foreach (var (folder, icon) in new[] { (plain, Painter.Ico(pass)), (before, Painter.Ico(edited)) }) vm.Engine.Apply(new(folder, vm.Language.Title(pass), icon, Symbol: pass.Symbol));
+            Assert.Equal(plain, Assert.Single(FolderLooks.Choose(vm, [plain, before])).Target.Folder);
+            // Another copy of Cromaleta, with a history of its own, does not know what was put here.
+            Assert.Empty(FolderLooks.Choose(new Workspace(new Journal(Path.Combine(root.FullName, "another"))), [before, plain]));
+            vm.Engine.Apply(new(noted, vm.Language.Title(edited), vm.Looks.Icon(edited), Symbol: edited.Symbol));
+            Assert.Equal(Stuck, Assert.Single(FolderLooks.Choose(vm, [noted])).Own.Stickers);
+        }
+        finally
+        {
+            // Windows only shows the icon of a folder that is marked as read-only.
+            foreach (var entry in root.EnumerateFileSystemInfos("*", SearchOption.AllDirectories)) entry.Attributes = FileAttributes.Normal;
+            root.Delete(true);
+        }
+    }
+
+    [Fact]
+    public void NobodyMakesAFlatSymbolAnyMore()
+    {
+        static bool Flat(Design d) => d.Positions[0].Visible && d.GlyphStyle != GlyphStyle.Sticker;
+        var saved = new Design { Symbol = "star", GlyphStyle = GlyphStyle.Outline, Effect = Embellish.Engraved };
+        Assert.True(Flat(saved));
+        // One that was saved with it still opens as it was.
+        Assert.Equal(saved, saved.Validate());
+        foreach (string text in new[] { "Cristal verde con lluvia", "Green glass with rain", "绿色玻璃，雨" })
+            foreach (var from in new[] { Catalog.All[3], saved, saved with { Effect = Embellish.Cutout } })
+            {
+                var made = Phrase.Read(text, from).Design;
+                Assert.True(made.Positions[0].Visible && !Flat(made) && made.Effect != Embellish.Cutout, text);
+            }
+        Assert.DoesNotContain(Breeding.Populate([saved, Catalog.All[5]], 24, 7), Flat);
+        Assert.DoesNotContain(Breeding.Populate([saved], 24, 7), Flat);
     }
 }

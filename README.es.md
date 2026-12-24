@@ -15,28 +15,42 @@
 
 ![Edición de stickers sobre una carpeta en Atelier](docs/images/1.2-atelier-stickers.png)
 
-Cromaleta es un editor gratuito y de código abierto de iconos de carpeta para Windows. Diseña iconos sin conexión, míralos al tamaño real y deshaz los cambios desde el **Historial**. Tus iconos siguen visibles al cerrar la aplicación. Sin cuenta, telemetría ni servicio en segundo plano.
+Cromaleta es un editor gratuito y de código abierto de iconos de carpeta para Windows. Diseña iconos sin conexión, míralos al tamaño real y deshaz los cambios desde la **Máquina del tiempo**. Tus iconos siguen visibles al cerrar la aplicación. Sin cuenta, telemetría ni servicio en segundo plano.
+
+## Novedades de la 1.4.0 · The Material Update
+
+Cromaleta sigue dedicada únicamente a iconos de carpeta, con Atelier como interfaz; los diseños y stickers de la 1.x se dibujan igual salvo que elijas una materia iluminada.
+
+- **Nueve materias iluminadas** para las carpetas (satén, cristal, acero, cuero, magma, cera, madera, porcelana y papel) en las 109 formas, calculadas en local en CPU con luz en directo y disponibles en `cromactl` como `<id>+<materia>`.
+- **Tus fotos**: suelta una imagen en el Estudio para llenar el frente de la carpeta, asomar por encima recortada o ser uno de sus ocho stickers. Todo se hace en tu equipo.
+- **Más de 4.200 stickers y todos los emojis**: busca en tu idioma y pega hasta ocho en una carpeta, sin conexión.
+- **13 idiomas sin conexión**: español, inglés, chino simplificado y tradicional, alemán, francés, italiano, portugués de Brasil, polaco, turco, japonés, coreano y ruso.
+- **Estantería «Mis carpetas» y revisión antes → después**: selecciona cientos de carpetas como en el Explorador, fija diseños propios por carpeta y revisa miniaturas antes → después con avisos claros antes de escribir nada.
+- **Vestir todo**: elige una carpeta y recibe un diseño a juego para cada una de las que contiene, en seis estilos. Lo revisas antes, cambias la que quieras y lo quitas todo de una vez.
+- **Máquina del tiempo** para carpetas: recorre en una línea temporal todos los lotes aplicados sin escribir nada, vuelve a cualquier momento o usa **Dejarlo todo como antes**, siempre con confirmación previa y respetando las carpetas cambiadas por otros programas.
+- **Ideas**: tres formas locales y sin conexión de crear un diseño de carpeta — una **Frase** en español, inglés o chino simplificado, una **Familia** de variaciones que evoluciona con lo que eliges, y **Anillos** dibujados bajo petición a partir de las fechas de modificación de los archivos de una carpeta.
+- **Sin comprobar todavía**: Windows 10 físico, lector de pantalla, contraste alto activado en Windows, varias pantallas con escalas distintas, unidades FAT/exFAT e instalación/desinstalación desde Microsoft Store. Consulta [QA.md](docs/QA.md).
 
 ## Consigue Cromaleta
 
 [![Descargar en Microsoft Store](https://get.microsoft.com/images/es-es%20dark.svg)](https://apps.microsoft.com/detail/9P7XBX272WJV)
 
-[**Versión 1.3.0**](https://github.com/sleepyyhctrr/cromaleta/releases/tag/v1.3.0) · Windows 11 x64 y Windows 10 x64 (1809 o posterior) · Español, inglés y chino simplificado
+[**Versión 1.4.0**](https://github.com/sleepyyhctrr/cromaleta/releases/tag/v1.4.0) · Windows 11 x64 y Windows 10 x64 (1809 o posterior) · 13 idiomas
 
 **The Trust Update** mantiene reversibles todos los cambios. Deshacer sigue a las carpetas que renombras o mueves en la misma unidad, se conserva el orden por fecha y puedes devolver cualquier carpeta al icono normal de Windows. También puedes restaurar una copia de tu historial.
 
 **Atelier** es donde diseñas. Abre **Inicio**, ajusta un degradado directamente sobre la carpeta y apila hasta ocho stickers. Trabaja con el lienzo AMOLED y elige entre siete acentos de interfaz. Pulsa `F` en el estudio para Enfoque o `Espacio` sobre un diseño de la biblioteca para la Vista rápida. Compara el resultado en cuatro vistas simuladas del Explorador antes de aplicarlo.
 
-¿Actualizas desde una versión anterior? Elige **Explorar Atelier** o **Mantener mi interfaz**. Puedes volver a Clásico en Ajustes. Guarda tus diseños como presets para conservarlos entre sesiones. Haz una copia de los diseños nuevos antes de volver a una versión anterior, porque los editores antiguos pueden descartar stickers adicionales al guardar. [Ver los cambios](CHANGELOG.md).
+Guarda tus diseños como presets para conservarlos entre sesiones. Haz una copia de los diseños nuevos antes de volver a una versión anterior, porque los editores antiguos pueden descartar stickers adicionales al guardar. [Ver los cambios](CHANGELOG.md).
 
 **Guías y prensa** · [Cómo cambiar el icono de una carpeta en Windows 11](https://sleepyyhctrr.github.io/cromaleta/es/guias/cambiar-icono-carpeta-windows-11/) · [Sala de prensa y kit de medios](https://sleepyyhctrr.github.io/cromaleta/es/prensa/) · [简体中文官网](https://sleepyyhctrr.github.io/cromaleta/zh/)
 
 - **[Microsoft Store](https://apps.microsoft.com/detail/9P7XBX272WJV)** · Microsoft firma y actualiza esta edición. Comprueba la versión y los requisitos en la ficha de Store antes de instalar. Usa **Mis carpetas** o `Ctrl+N` para crear una carpeta con diseño. El menú contextual clásico del Explorador no está disponible en esta edición.
-- **[Instalador](https://github.com/sleepyyhctrr/cromaleta/releases/download/v1.3.0/Cromaleta-1.3.0-win-x64-Setup.exe)** · Instala para tu cuenta de Windows sin permisos de administrador. ¿Ya usas la edición del instalador de GitHub? Actualiza desde la aplicación. Para volver a ejecutar el instalador, cierra Cromaleta y desinstala antes la versión anterior. El historial local se conserva.
-- **[ZIP portable](https://github.com/sleepyyhctrr/cromaleta/releases/download/v1.3.0/Cromaleta-1.3.0-win-x64-Portable.zip)** · Extrae en una carpeta nueva. Para guardar los ajustes y el historial en la carpeta `data` contigua, crea un archivo vacío `portable.flag` junto a `Cromaleta.exe` **antes del primer inicio**. Si no, Cromaleta usa `%LOCALAPPDATA%\Cromaleta`. Cambiar de modo no traslada los datos existentes.
+- **[Instalador](https://github.com/sleepyyhctrr/cromaleta/releases/download/v1.4.0/Cromaleta-1.4.0-win-x64-Setup.exe)** · Instala para tu cuenta de Windows sin permisos de administrador. ¿Ya usas la edición del instalador de GitHub? Actualiza desde la aplicación. Para volver a ejecutar el instalador, cierra Cromaleta y desinstala antes la versión anterior. El historial local se conserva.
+- **[ZIP portable](https://github.com/sleepyyhctrr/cromaleta/releases/download/v1.4.0/Cromaleta-1.4.0-win-x64-Portable.zip)** · Extrae en una carpeta nueva. Para guardar los ajustes y el historial en la carpeta `data` contigua, crea un archivo vacío `portable.flag` junto a `Cromaleta.exe` **antes del primer inicio**. Si no, Cromaleta usa `%LOCALAPPDATA%\Cromaleta`. Cambiar de modo no traslada los datos existentes.
 
 > [!IMPORTANT]
-> **Las dos descargas de GitHub no están firmadas.** Antes de ejecutar cualquiera, compara su hash SHA-256 obtenido con `Get-FileHash` de PowerShell con [SHA256SUMS.txt](https://github.com/sleepyyhctrr/cromaleta/releases/download/v1.3.0/SHA256SUMS.txt).
+> **Las dos descargas de GitHub no están firmadas.** Antes de ejecutar cualquiera, compara su hash SHA-256 obtenido con `Get-FileHash` de PowerShell con [SHA256SUMS.txt](https://github.com/sleepyyhctrr/cromaleta/releases/download/v1.4.0/SHA256SUMS.txt).
 
 <details>
 <summary>Actualizaciones y compatibilidad con Windows</summary>
@@ -52,7 +66,7 @@ Las pruebas se hicieron en Windows 11. Las comprobaciones de presentación de Wi
 1. Arrastra a Cromaleta una carpeta local nueva y vacía.
 2. Elige un diseño en **Biblioteca**. Pulsa `Ctrl+P` para verlo en las vistas clara y oscura del Explorador.
 3. Selecciona **Aplicar cambios**, revisa el destino y los avisos, y confirma.
-4. Abre **Historial** y elige **Restaurar** para recuperar el icono original.
+4. Abre la **Máquina del tiempo**, elige el momento anterior al cambio y pulsa **Volver aquí** para recuperar el icono original.
 
 <p align="center">
   <img src="docs/images/shell-before.png" alt="Carpeta amarilla original">
@@ -69,8 +83,8 @@ Cromaleta hace una copia de seguridad de los metadatos de la carpeta, guarda un 
 <details>
 <summary>Cancelación por lotes, copias y repositorios Git</summary>
 
-- Usa carpetas locales propias y ejecuta Cromaleta sin permisos de administrador. Pulsa `Esc` para detenerte entre carpetas. Los cambios completados permanecen en **Historial**. Restaura primero el último cambio de cada carpeta.
-- La restauración automática comprueba la identidad y la ruta originales de la carpeta. Devuelve una carpeta movida a su ubicación original. Si el icono o `desktop.ini` cambiaron desde fuera, conserva ambas versiones y compáralas en privado.
+- Usa carpetas locales propias y ejecuta Cromaleta sin permisos de administrador. Pulsa `Esc` para detenerte entre carpetas. Los cambios completados permanecen en la **Máquina del tiempo**. Restaura primero el último cambio de cada carpeta.
+- La restauración automática sigue a las carpetas renombradas o movidas en la misma unidad mediante su identidad de archivo. Si la carpeta se borró, su unidad está desconectada o el icono o `desktop.ini` cambiaron desde fuera, deshacer se detiene sin tocar otra carpeta para que puedas comparar ambas versiones en privado.
 - Las copias de seguridad contienen rutas sin cifrar. Mantenlas en privado y conserva copias independientes de tus archivos.
 - En repositorios Git, Cromaleta puede añadir `desktop.ini` y `cm-*.ico` a `.git/info/exclude`. Conserva las entradas existentes y no toca `.gitignore`. Esas reglas locales permanecen después de deshacer.
 
@@ -78,9 +92,9 @@ Cromaleta hace una copia de seguridad de los metadatos de la carpeta, guarda un 
 
 ## Crea un conjunto propio
 
-- **Empieza por una silueta.** Los 70 diseños de la biblioteca tienen una forma distinta. El editor ofrece **85 formas**, **13 materiales** y **355 símbolos buscables**.
+- **Empieza por una silueta.** Los 94 diseños de la biblioteca tienen una forma distinta. El editor ofrece **109 formas**, **13 texturas**, **9 materiales con luz** y **más de 4.200 símbolos buscables**.
 - **Combina una colección.** Toma colores de una foto, reparte una paleta entre carpetas o usa la portada de un álbum como carátula. Importa PNG, JPEG, ICO o SVG estático y exporta PNG o ICO multirresolución.
-- **Trabaja en Atelier.** Ajusta degradados sobre la carpeta y apila hasta ocho stickers con color, tamaño, giro, orden y bloqueo de posición. Comprueba el icono en varios tamaños y cuatro vistas simuladas del Explorador, o cambia entre Atelier, Obsidian, Orbit y Clásico.
+- **Trabaja en Atelier.** Ajusta degradados sobre la carpeta y apila hasta ocho stickers con color, tamaño, giro, orden y bloqueo de posición. Comprueba el icono en varios tamaños y cuatro vistas simuladas del Explorador, o cambia entre Atelier, Obsidian y Orbit.
 - **Estiliza un árbol de proyecto.** Previsualiza reglas basadas en nombres, tipos de archivo o marcadores como `package.json` y `Cargo.toml`. Revisa el lote antes de aplicarlo.
 - **Sáltate el editor completo.** Abre Quick Paint con `Ctrl+Q`, crea una carpeta con diseño con `Ctrl+N` o usa la [línea de comandos](docs/GUIDE.md#cli).
 

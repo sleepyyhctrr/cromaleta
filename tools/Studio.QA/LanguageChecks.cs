@@ -10,7 +10,7 @@ internal static class LanguageChecks
         foreach (var (locale, expected) in new[]
         {
             ("zh-CN", UiLanguage.SimplifiedChinese), ("zh-SG", UiLanguage.SimplifiedChinese),
-            ("zh-TW", UiLanguage.English), ("es-MX", UiLanguage.Spanish), ("en-US", UiLanguage.English)
+            ("zh-TW", UiLanguage.TraditionalChinese), ("es-MX", UiLanguage.Spanish), ("en-US", UiLanguage.English)
         })
             if (Localization.DefaultFor(CultureInfo.GetCultureInfo(locale)) != expected)
                 throw new InvalidOperationException($"Unexpected initial language for {locale}");

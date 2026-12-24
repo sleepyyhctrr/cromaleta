@@ -6,7 +6,7 @@ using Studio.Art;
 
 namespace Studio.App;
 
-internal enum UiLanguage { Spanish, English, SimplifiedChinese }
+internal enum UiLanguage { Spanish, English, SimplifiedChinese, German, French, Italian, Portuguese, Japanese, Korean, Russian, TraditionalChinese, Polish, Turkish }
 
 internal static class Localization
 {
@@ -16,6 +16,9 @@ internal static class Localization
         if (culture.TwoLetterISOLanguageName == "es") return UiLanguage.Spanish;
         if (culture.Name is "zh-Hans" or "zh-CN" or "zh-SG" || culture.Parent.Name == "zh-Hans")
             return UiLanguage.SimplifiedChinese;
+        if (culture.TwoLetterISOLanguageName == "zh") return UiLanguage.TraditionalChinese;
+        foreach (var (language, code, _) in Tongues.All)
+            if (language.IsFile() && code[..2] == culture.TwoLetterISOLanguageName) return language;
         return UiLanguage.English;
     }
 
@@ -23,8 +26,16 @@ internal static class Localization
     {
         UiLanguage.Spanish => es,
         UiLanguage.SimplifiedChinese => zh ?? Chinese.Text(en),
-        _ => en
+        _ => language.Say(en)
     };
+    internal static string Tr(this UiLanguage language, Told es, Told en) => language switch
+    {
+        UiLanguage.Spanish => es.ToString(),
+        UiLanguage.SimplifiedChinese => Chinese.Text(en.ToString()),
+        UiLanguage.English => en.ToString(),
+        _ => language.Say(en)
+    };
+    internal static string Tr(this UiLanguage language, Told es, Told en, Told zh) => language == UiLanguage.SimplifiedChinese ? zh.ToString() : language.Tr(es, en);
 
     internal static string Text(this UiLanguage language, string value)
     {
@@ -34,7 +45,7 @@ internal static class Localization
             var translated = Chinese.Text(value);
             return translated != value || !LooksInternal(value) ? translated : Generic(language);
         }
-        return language == UiLanguage.Spanish && LooksInternal(value) ? Generic(language) : value;
+        return language == UiLanguage.Spanish && LooksInternal(value) ? Generic(language) : language.Say(value);
     }
 
     internal static string? Error(this UiLanguage language, string? value) =>
@@ -50,7 +61,7 @@ internal static class Localization
             return Generic(language);
         }
         if (language == UiLanguage.Spanish) return Generic(language);
-        return LooksInternal(value) ? Generic(language) : value;
+        return LooksInternal(value) ? Generic(language) : language.Say(value);
     }
 
     internal static string Friendly(this UiLanguage language, Exception ex)
@@ -71,8 +82,9 @@ internal static class Localization
         if (ex is DirectoryNotFoundException or FileNotFoundException or DriveNotFoundException)
             return ByCode(3, language);
         if (ex is PathTooLongException) return ByCode(206, language);
-        if (ex is OperationCanceledException) return language.Tr("Operación cancelada.", "Operation cancelled.", "已取消操作。");
-        if (ex is TimeoutException or TaskCanceledException)
+        // HttpClient reports its timeout as a cancelled task with the reason inside.
+        if (ex is OperationCanceledException and not { InnerException: TimeoutException }) return language.Tr("Operación cancelada.", "Operation cancelled.", "已取消操作。");
+        if (ex is TimeoutException or OperationCanceledException)
             return language.Tr("La operación tardó demasiado. Comprueba la conexión e inténtalo de nuevo.",
                 "The operation took too long. Check your connection and try again.",
                 "操作超时，请检查网络连接后重试。");
@@ -180,8 +192,8 @@ internal static class Localization
     static string FriendlyFallback(this UiLanguage language) => Generic(language);
 
     static string Generic(UiLanguage language) => language.Tr(
-        "No se pudo completar la operación. Comprueba la carpeta e inténtalo de nuevo; puedes revisar Historial.",
-        "The operation could not be completed. Check the folder and try again; review History if needed.",
+        "No se pudo completar la operación. Comprueba la carpeta e inténtalo de nuevo; puedes mirar la Máquina del tiempo.",
+        "The operation could not be completed. Check the folder and try again; look at the Time machine if needed.",
         "无法完成操作。请检查文件夹后重试，必要时查看历史记录。");
 
     static bool LooksInternal(string value) =>
@@ -194,10 +206,11 @@ internal static class Localization
     {
         UiLanguage.Spanish => text.Es,
         UiLanguage.SimplifiedChinese => text.Zh,
-        _ => text.En
+        _ => language.Say(text.En)
     };
 
-    static string F(UiLanguage language, string es, string en, string zh) => new FriendlyText(es, en, zh).Pick(language);
+    // Told keeps the template: a language that is a file is asked for the text without what goes inside.
+    static string F(UiLanguage language, Told es, Told en, Told zh) => language.Tr(es, en, zh);
 
     static bool TryFriendlyMessage(string value, UiLanguage language, out string message)
     {
@@ -206,9 +219,9 @@ internal static class Localization
         {
             string details = value[review.Length..];
             message = F(language,
-                "Revisión manual necesaria · " + details,
-                "Manual review required · " + details,
-                "请在历史记录中手动检查 · " + details);
+                $"Revisión manual necesaria · {details}",
+                $"Manual review required · {details}",
+                $"请在历史记录中手动检查 · {details}");
             return true;
         }
         const string project = "Project / Proyecto · ";
@@ -216,9 +229,9 @@ internal static class Localization
         {
             string list = value[project.Length..];
             message = F(language,
-                "Tipo de proyecto no reconocido. Elige uno de la lista: " + list + ".",
-                "Unknown project type. Choose one from the list: " + list + ".",
-                "无法识别的项目类型，请从列表中选择：" + list + "。");
+                $"Tipo de proyecto no reconocido. Elige uno de la lista: {list}.",
+                $"Unknown project type. Choose one from the list: {list}.",
+                $"无法识别的项目类型，请从列表中选择：{list}。");
             return true;
         }
         if (value.StartsWith("Max. ", StringComparison.Ordinal) &&
@@ -378,7 +391,16 @@ internal static class Localization
             "Ya existe una carpeta o archivo con ese nombre. Elige otro nombre.",
             "A folder or file with that name already exists. Choose another name.",
             "同名文件或文件夹已存在，请换一个名称。"),
+        // Studio.Core: Engine
+        ["External changes detected. Original preserved. / Cambios externos detectados. Se conserva el original."] = new(
+            "Otro programa la ha cambiado después. No se ha tocado.",
+            "Another program has changed it since. It was not touched.",
+            "之后有其他程序更改过，未做任何改动。"),
         // Studio.Art: Design, Rule, Palette, SafeImage, Sculpt
+        ["SVG · static shapes, local gradients and 2D transforms only"] = new(
+            "Este SVG usa algo que Cromaleta no admite. Guárdalo solo con formas, degradados y giros, sin texto ni animación.",
+            "This SVG uses something Cromaleta does not support. Save it with only shapes, gradients and rotations, without text or animation.",
+            "此 SVG 使用了不支持的内容。请只保留形状、渐变和旋转，不要包含文字或动画。"),
         ["Design limits"] = new(
             "El diseño contiene valores fuera de los límites. Ajusta los colores, capas o tamaños e inténtalo de nuevo.",
             "The design has values outside the limits. Adjust the colors, layers or sizes and try again.",
@@ -415,6 +437,22 @@ internal static class Localization
             "Elige una imagen local; no se admiten enlaces ni archivos solo en la nube.",
             "Choose a local image; links and cloud-only files are not supported.",
             "请选择本地图片；不支持链接或仅云端文件。"),
+        ["HEIC extension"] = new(
+            "Windows necesita una extensión para abrir esta foto. Busca «HEIF» en Microsoft Store.",
+            "Windows needs an extension to open this photo. Search for “HEIF” in Microsoft Store.",
+            "Windows 需要扩展才能打开这张照片。请在 Microsoft Store 中搜索“HEIF”。"),
+        ["Damaged photo"] = new(
+            "Esta foto está dañada. Prueba con otra.",
+            "This photo is damaged. Try another one.",
+            "这张照片已损坏，请换一张。"),
+        ["Max. 40 MB"] = new(
+            "La foto no puede pasar de 40 MB.",
+            "The photo cannot be larger than 40 MB.",
+            "照片不能超过 40 MB。"),
+        ["Max. 20000 px / 120 MP"] = new(
+            "La foto no puede pasar de 20 000 px por lado ni de 120 megapíxeles.",
+            "The photo cannot be larger than 20,000 px on a side or 120 megapixels.",
+            "照片边长不能超过 20000 像素，总像素不能超过 1.2 亿。"),
         ["Max. 4 MB"] = new(
             "La imagen supera los 4 MB. Elige una imagen más pequeña.",
             "The image is larger than 4 MB. Choose a smaller image.",
@@ -448,10 +486,18 @@ internal static class Localization
             "El archivo de biblioteca es un enlace o acceso directo. Usa un archivo local normal.",
             "The library file is a link or shortcut. Use a regular local file.",
             "图标库路径是链接或快捷方式，请使用普通的本地文件。"),
-        ["32 MiB"] = new(
-            "El archivo de biblioteca es demasiado grande. Restaura una copia o empieza con una biblioteca nueva.",
-            "The library file is too large. Restore a backup or start with a new library.",
-            "图标库文件过大，请恢复备份或新建图标库。"),
+        ["Library too large"] = new(
+            "La biblioteca pasaría de 128 MiB y no se ha cambiado. Elimina algunos presets o iconos con imagen.",
+            "The library would be larger than 128 MiB, so it was not changed. Remove some presets or icons with pictures.",
+            "图标库将超过 128 MiB，因此未做更改。请删除部分带图片的预设或图标。"),
+        ["Library too large. Read only."] = new(
+            "La biblioteca es demasiado grande (más de 128 MiB). Se abrió en solo lectura y el archivo no se ha tocado; el historial sigue disponible.",
+            "The library is too large (over 128 MiB). It opened read-only and the file was not changed; history is still available.",
+            "图标库过大（超过 128 MiB），当前以只读方式打开，文件未被修改，历史记录仍可用。"),
+        ["Subject.net"] = new(
+            "No se puede quitar el fondo: el modelo incluido está dañado. Vuelve a instalar Cromaleta.",
+            "The background cannot be removed: the included model is damaged. Reinstall Cromaleta.",
+            "无法去除背景：内置模型已损坏，请重新安装 Cromaleta。"),
         ["Preferences"] = new(
             "Las preferencias guardadas no son válidas. Se usarán los valores predeterminados.",
             "The saved preferences are not valid. Default values will be used.",
@@ -558,21 +604,38 @@ internal static class Localization
     };
 
     internal static string Category(this UiLanguage language, string value) =>
-        language == UiLanguage.SimplifiedChinese ? Chinese.Name(value) : value;
+        language == UiLanguage.SimplifiedChinese ? Chinese.Name(value) : language.Say(value);
     internal static string Title(this UiLanguage language, Design design) =>
-        language == UiLanguage.SimplifiedChinese ? Chinese.Title(design) : design.Title(language == UiLanguage.English);
+        language == UiLanguage.SimplifiedChinese ? Chinese.Title(design) : language.IsFile() && !Chinese.UserNamed(design) ? language.Say(design.English) : design.Title(language != UiLanguage.Spanish);
     internal static string Symbol(this UiLanguage language, string id) =>
-        language == UiLanguage.SimplifiedChinese ? Chinese.Symbol(id) : Catalog.Title(id, language == UiLanguage.English);
+        language == UiLanguage.SimplifiedChinese ? Chinese.Symbol(id) : language.Say(Catalog.Title(id, language != UiLanguage.Spanish));
     internal static string[] Labels(this UiLanguage language, string[] es, string[] en) => language switch
     {
         UiLanguage.Spanish => es,
         UiLanguage.SimplifiedChinese => Array.ConvertAll(en, Chinese.Text),
-        _ => en
+        UiLanguage.English => en,
+        _ => Array.ConvertAll(en, text => language.Say(text))
     };
 
     // The editor and search index must agree on display names, e.g. Shape.Cut is "Chamfer".
     internal static readonly string[] Textures =
         ["Smooth", "Grain", "Stripes", "Dots", "Mesh", "Volcanic magma", "Arctic frost", "Stellar nebula", "Wood grain", "Pebbled leather", "Brushed metal", "Carbon fiber", "Boreal aurora"];
+    internal static readonly string[] ShapesEs =
+        ["Clásica", "Suave", "Biselada", "Tarjeta", "Personalizada", "Windows 11", "Archivador", "Sobre", "Cuaderno", "Mínima",
+        "Estuche", "Portafolio", "Cartera", "Archivo", "Maletín", "Pinza", "Hebilla", "Prisma",
+        "Commits", "Cremallera", "Paquete", "Espiral", "Recorte", "Kintsugi",
+        "Claqueta", "Vinilo", "Polaroid", "Muestrario", "Casete", "Boceto",
+        "Billete", "Tarjeta", "Cesta", "Calendario", "Planos", "Libro",
+        "Terminal", "Circuito", "Servidor", "Cartucho", "Bóveda", "Nube",
+        "Maletín Pro", "Postal", "Matraz", "Botánica", "Cápsula", "Origami",
+        "Calculadora", "Tablilla", "Juego de geometría", "Cristalería", "Diploma", "Cartas de idioma",
+        "Objetivo de cámara", "Paleta de pintor", "Sobre con billete", "Tira de película", "Lienzo", "Estuche de pinceles",
+        "Caja de recetas", "Caja de herramientas", "Botiquín", "Maceta", "Pecera", "Maleta", "Fiambrera", "Cafetera",
+        "Hucha", "Libro mayor", "Caja registradora", "Tarro de monedas", "Caja fuerte", "Certificado",
+        "Caja de manzanas", "Carpeta de facturas", "Bola de nieve", "Paraguas", "Calabaza", "Caja de regalo", "Carta de amor", "Tarta", "Pasaporte", "Despertador", "Cañón de confeti",
+        "Mochila", "Cofre del tesoro", "Tienda de campaña", "Globo aerostático", "Cohete", "Mando de juego", "Guitarra acústica", "Teclas de piano",
+        "Estantería", "Brújula de latón", "Sandía", "Palomitas", "Cactus", "Tarro de miel", "Buzón", "Trofeo",
+        "Gato", "Cuenco de ramen", "Telón de teatro", "En obras", "Televisor retro", "Furgoneta camper", "Velero", "Cumbre nevada"];
     internal static readonly string[] Shapes =
         ["Classic", "Soft", "Chamfer", "Card", "Custom", "Windows 11", "File box", "Envelope", "Notebook", "Minimal",
          "Vault", "Folio", "Pouch", "Tray", "Satchel", "Clip", "Buckle", "Prism",
@@ -585,5 +648,8 @@ internal static class Localization
          "Camera Lens", "Paint Palette", "Cash Envelope", "Film Strip", "Canvas Easel", "Brush Roll",
          "Recipe Tin", "Toolbox", "First Aid", "Plant Pot", "Fish Tank", "Suitcase", "Lunchbox", "Coffee Maker",
          "Piggy Bank", "Ledger", "Cash Register", "Coin Jar", "Safe Box", "Certificate",
-         "Apple Crate", "Invoice Folder", "Snow Globe", "Umbrella", "Pumpkin", "Gift Box", "Love Letter", "Cake Stand", "Passport", "Alarm Clock", "Party Popper"];
+         "Apple Crate", "Invoice Folder", "Snow Globe", "Umbrella", "Pumpkin", "Gift Box", "Love Letter", "Cake Stand", "Passport", "Alarm Clock", "Party Popper",
+         "Backpack", "Treasure Chest", "Camping Tent", "Hot Air Balloon", "Rocket", "Game Controller", "Acoustic Guitar", "Piano Keys",
+         "Bookshelf", "Brass Compass", "Watermelon", "Popcorn", "Cactus", "Honey Pot", "Mailbox", "Trophy",
+         "Cat", "Ramen Bowl", "Theater Curtain", "Road Work", "Retro TV", "Camper Van", "Sailboat", "Snowy Peak"];
 }

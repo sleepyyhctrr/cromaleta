@@ -1,5 +1,26 @@
 # Verificación local
 
+## 1.4.0 · The Material Update · 24-12-2026
+
+Windows 11 x64 26300, SDK 10.0.405 . Todas las pruebas usan carpetas temporales nuevas; no se toca ninguna carpeta personal ni ajuste de Windows.
+
+- **Compilación y pruebas:** `dotnet build -c Release -warnaserror` con 0 avisos y 0 errores; **655 pruebas automatizadas** en `Studio.Tests` (0 fallos, 0 omitidas) y **17 modos de `Studio.QA`** en verde mediante `scripts/Verify.ps1` (`--main-a`, `--main-b`, `--v03`, `--launch100`, `--atelier-a`, `--atelier-b`, `--atelier-c`, `--verify-ui`, `--design-update`, `--verify-accent`, `--zh`, `--matter`, `--time`, `--image`, `--wardrobe`, `--photo`, `--folders`).
+- **Mis carpetas y revisión antes → después:** `--folders` comprueba estado vacío, nombres duplicados con carpeta padre, selección tipo Explorador (clic, Ctrl, Shift, Ctrl+A, Supr, flechas, espacio, búsqueda por iniciales y marco), fijar/soltar diseño, menú `…` y menú contextual, revisión antes → después con icono ajeno + ajustes de Internet + bloqueo + Git, aplicación y restauración exacta, virtualización de 300 carpetas (42 baldosas materializadas), claro, oscuro, contraste alto, 960×640, inglés y chino simplificado.
+- **13 idiomas:** `TonguesTests` (12/12) valida las 1.465 claves, orden exacto y huecos `{0}`/`{1}`/`{2}` en los 10 archivos `src/Studio.App/Languages/*.txt` (`de`, `fr`, `it`, `pt-BR`, `pl`, `tr`, `ja`, `ko`, `zh-Hant`, `ru`). `Bug` quedó traducido como insecto en todos los idiomas.
+- **Paquetes 1.4.0:** `Package.ps1` y `Test-Package.ps1` correctos: instalación aislada, app, CLI, deshacer en modo portable y desinstalación. Instalador, SHA-256 `0b0a2db8021b6530ad22300e11e61c10d1e37e3470fd4c94340c2fb1754fdc9c`; ZIP, `3ea26bb07805788e58844e0281b1aba7301f1962d2afe9608b925f727cb81d1a`.
+- **Actualización:** con el instalador y el actualizador publicados de la 1.3.0, 1.3.0 → 1.4.0 → 1.3.0 → 1.4.0 con los datos intactos. `Test-Update.ps1`: 1.4.0 → 1.4.1 → 1.4.0 → 1.4.1 con firma; rechazadas una descarga alterada y otra firmada con una clave ajena.
+- **Materias e iconos:** las 9 materias iluminadas funcionan en las 109 formas con 13 tamaños ICO; sin materia iluminada el dibujado clásico y los stickers siguen idénticos a la 1.3.0. `LiveLight` comprobado en `--matter`.
+- **Foto:** `--photo` comprueba soltar, pegar, los tres modos, ocho stickers, errores, idiomas y contraste alto con fotos dibujadas por código. El recorte se probó con las imágenes de fondo de Windows: de 11 recortes propuestos quedó solo el correcto. Faltan fotos de personas, mascotas y objetos reales, y el portapapeles real.
+- **Stickers:** 128 imágenes idénticas a las de la 1.3.0. Los 4.264 símbolos se dibujan y tienen nombre.
+- **Recorte de fotos:** 36 fotos reales con licencia libre: 20 recortes correctos o útiles y ningún paisaje mordido. Sin probar con retratos.
+- **Historial entre versiones:** la 1.4.0 deshizo un icono puesto por la 1.3.0.
+- **Clic derecho:** 10 carpetas a la vez, historial íntegro. Falta probarlo en el Explorador real, que exige activarlo en el registro del usuario.
+- **Vestir todo:** `WardrobeTests`, `OutfitTests` y `--wardrobe`; 51 nombres delicados no usados al desarrollarlo quedaron todos sin dibujo.
+- **Máquina del tiempo de carpetas:** `TimeMachineTests` y `--time` comprueban recorrido sin escribir, vuelta a cualquier lote y a «Antes de Cromaleta» con doble confirmación, respeto de cambios hechos por otros programas, orden con reloj atrasado y compatibilidad con registros antiguos.
+- **Ideas (Frase, Familia y Anillos):** pruebas unitarias de `Phrase`, `Breeding`, `FolderStory`, `Rings`, `ImagePageTests` y recorrido `--image` en español, inglés, chino simplificado, tema claro, ventana estrecha y contraste alto.
+- **Compatibilidad de bibliotecas:** `WorkspacePersistenceTests.LibraryWithRetiredPointerAndWorldPreferencesOpensCleanly` comprueba que una biblioteca guardada con las preferencias retiradas (`Pointers`, `PointerGuests`, `Worlds`) se abre sin error ni pérdida del resto.
+- **Sin comprobar todavía:** ratón físico, Narrador/lector de pantalla, contraste alto real de Windows, varias pantallas con escalas distintas del 100 %, Windows 10 físico, unidades FAT/exFAT e instalación/desinstalación de MSIX firmado desde Microsoft Store.
+
 ## 1.3.0 · 21-12-2026
 
 Windows 11 x64 26300, SDK 10.0.405, carpetas temporales nuevas. Compilación Release con avisos como errores y 279 pruebas correctas, ninguna omitida.

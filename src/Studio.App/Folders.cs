@@ -1,10 +1,16 @@
+using System.IO;
 using System.Windows;
+using System.Windows.Automation;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
+using System.Windows.Documents;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Threading;
 using Microsoft.Win32;
 using Studio.Art;
 using Studio.Core;
-using System.IO;
-using System.Windows.Threading;
+using KeyCode = System.Windows.Input.Key;
 
 namespace Studio.App;
 
@@ -15,96 +21,439 @@ internal partial class MainWindow
         var dialog = new OpenFolderDialog { Multiselect = true, Title = L("Elige carpetas", "Choose folders") };
         if (dialog.ShowDialog(this) == true) AddFolders(dialog.FolderNames);
     }
-    public async void AddFolders(IEnumerable<string> paths)
+    readonly Queue<(string[] Paths, bool Stay)> pendingAdds = new();
+    bool addingFolders;
+
+    public async void AddFolders(IEnumerable<string> paths, bool stay = false)
     {
-        var chosen = paths.ToArray();
-        // Several launches from Explorer can arrive together. None of them is dropped.
-        while (busy) await Task.Delay(150);
-        IReadOnlyList<Target> list;
-        // A sleeping or slow drive must not freeze the window.
-        var checking = Task.Run(() => vm.Engine.Plan(chosen, false));
-        if (await Task.WhenAny(checking, Task.Delay(250)) != checking)
+        pendingAdds.Enqueue((paths.ToArray(), stay));
+        if (addingFolders) return;
+        addingFolders = true;
+        try
         {
-            var token = Begin(L("Revisando carpetas…", "Checking folders…"), out _);
-            try { list = await checking.WaitAsync(token); }
-            catch (OperationCanceledException) { return; }
-            finally { End(); }
+            while (pendingAdds.TryDequeue(out var next))
+            {
+                // Several launches from Explorer can arrive together. Wait until the window is idle before planning.
+                while (busy) await Task.Delay(150);
+                using var planCts = new CancellationTokenSource();
+                IReadOnlyList<Target> list;
+                bool began = false;
+                try
+                {
+                    // A sleeping or slow drive must not freeze the window.
+                    var checking = Task.Run(() => vm.Engine.Plan(next.Paths, false, planCts.Token), planCts.Token);
+                    await Task.WhenAny(checking, Task.Delay(250));
+                    // Something else may have begun or been opened meanwhile. Its card and its way to cancel are not taken from it.
+                    while (!checking.IsCompleted && (busy || overlay.IsVisible)) await Task.WhenAny(checking, Task.Delay(150));
+                    if (!checking.IsCompleted)
+                    {
+                        var token = Begin(L("Revisando carpetas…", "Checking folders…"), out _);
+                        began = true;
+                        list = await checking.WaitAsync(token);
+                    }
+                    else list = await checking;
+                }
+                catch (OperationCanceledException) { planCts.Cancel(); continue; }
+                catch (Exception ex) { vm.Engine.History.Log(ex); Alert(Lang.Friendly(ex), true); continue; }
+                finally { if (began && busy) End(); }
+                // The list is not changed under an operation that works with it.
+                while (busy) await Task.Delay(150);
+                string[] fresh = [.. list.Where(t => t.Error == null).Select(t => t.Folder).Distinct(StringComparer.OrdinalIgnoreCase).Order(ByName)];
+                if (fresh.Length > 0) emptied = false;
+                // One that was here by itself goes with those that are brought by hand.
+                vm.Folders.RemoveAll(f => brought.Contains(f) && fresh.Contains(f, StringComparer.OrdinalIgnoreCase));
+                brought.ExceptWith(fresh);
+                vm.Folders.AddRange(fresh.Except(vm.Folders, StringComparer.OrdinalIgnoreCase).ToArray());
+                vm.Checked.UnionWith(fresh);
+                if (next.Stay) refreshDestination?.Invoke();
+                else if (shelf == null) Navigate(1);
+                else
+                {
+                    ShowShelf(); FoldersChosen();
+                    if (fresh.Length > 0) { shelf.Picks.Fit(vm.Folders.FindIndex(f => f.Equals(fresh[0], StringComparison.OrdinalIgnoreCase))); shelf.Reveal(shelf.Picks.At); shelf.Refresh(); if (!overlay.IsVisible) shelf.Take(); }
+                }
+                var errors = list.Where(t => t.Error != null).ToArray();
+                if (errors.Length > 0) Alert($"{errors.Length} · {Lang.Error(errors[0].Error)}", true);
+            }
         }
-        else list = await checking;
-        var known = vm.Folders.ToHashSet(StringComparer.OrdinalIgnoreCase);
-        foreach (var item in list.Where(t => t.Error == null))
-        {
-            if (known.Add(item.Folder)) vm.Folders.Add(item.Folder);
-            vm.Checked.Add(item.Folder);
-        }
-        Navigate(1);
-        var errors = list.Where(t => t.Error != null).ToArray();
-        if (errors.Length > 0) Alert($"{errors.Length} · {Lang.Error(errors[0].Error)}", true);
+        finally { addingFolders = false; }
     }
+    // Those that wear the shared design, which follow it while it is edited.
     readonly List<(Image Icon, TextBlock Name)> sharedRows = [];
+
+    // ---- The page: a shelf with the folders and, under it, what is done with the chosen ones
+
+    FolderShelf? shelf;
+    FolderPictures? pictures;
+    FolderPictures Pictures => pictures ??= new(Dispatcher, vm.Engine.History.Root, vm.Engine.History.Log);
+    Grid foldersEmpty = new();
+    DockPanel foldersBar = new();
+    CheckBox foldersAll = new();
+    StackPanel foldersActs = new();
+    double shelfOffset;
+    // The folders that Cromaleta has already dressed on this computer. With nothing else to work with they come by themselves, and the ones
+    // that are brought by hand go before them.
+    string[] styled = [];
+    readonly HashSet<string> brought = new(StringComparer.OrdinalIgnoreCase);
+    // Somebody wants to begin with nothing.
+    bool emptied;
+    // Names that more than one of them has.
+    HashSet<string> twins = [];
+    internal FolderShelf? FolderList => shelf;
+    /// <summary>Everything that is seen of the folders is already drawn.</summary>
+    internal bool FoldersSettled => pictures is not { Settled: false };
+
     void FolderPage(StackPanel panel)
     {
-        var choose = ActionButton(L("Añadir carpetas", "Add folders"), "\uE710", PickFolders, true);
-        var create = ActionButton(L("Nueva carpeta", "New folder"), "\uE8F4", () => OpenNewStyledFolder());
-        panel.Children.Add(Gap(Body(L("Suelta carpetas y elige un diseño en la biblioteca. Usa el pin para fijar el diseño actual a una carpeta.", "Drop folders and select a design from the library. Pin the current design to a specific folder.")), 0, 0, 0, 14));
-        panel.Children.Add(Split(H(choose, Gap(create, 8)), Gap(Check(L("Incluir subcarpetas", "Include subfolders"), vm.Recursive, v => vm.Recursive = v), 14)));
-        if (vm.Folders.Count != 0)
+        Pictures.Forget();
+        var add = HeadAction(I("\uE710", 14, "Muted"), L("Añadir", "Add", "添加"), L("Añadir carpetas", "Add folders") + " · Ctrl O", "FoldersAdd", PickFolders);
+        var dress = HeadAction(I(glyphs[WardrobePage], 14, "Muted"), Pages[WardrobePage], Pages[WardrobePage], "OpenWardrobe", () => OpenWardrobe(Selected.Length == 1 ? Selected[0] : null));
+        Button more = null!;
+        more = Key("\uE712", L("Más", "More", "更多"), () => OpenMenu(more, PlacementMode.Bottom, FolderMenu()));
+        AutomationProperties.SetAutomationId(more, "FoldersMore");
+        var head = Split(T(Pages[page], !Orbit ? 30 : 26, "Text", true), H(add, Gap(dress, 4), Gap(more, 4)));
+
+        shelf = new FolderShelf(vm.Folders, vm.Checked, Pattern(), Dress)
         {
-            var all = Check(L("Todas", "All"), vm.Checked.Count == vm.Folders.Count, on =>
-            {
-                vm.Checked.Clear(); if (on) vm.Checked.UnionWith(vm.Folders); Navigate(1);
-            });
-            panel.Children.Add(Gap(Split(all, B(L("Vaciar selección", "Clear list"), () =>
-            { vm.Checked.Clear(); vm.Folders.Clear(); vm.Assigned.Clear(); folderLimit = 50; Navigate(1); })), 0, 14, 0, 7));
-            panel.Children.Add(Gap(Split(ActionButton(L("Explorar árbol", "Explore tree"), "\uE8B7", ExploreTree),
-                Gap(ActionButton(L("Repartir colores", "Distribute colors"), "\uE790", Palettes), 8)), 0, 0, 0, 10));
-            var thumbnails = new Dictionary<Design, System.Windows.Media.Imaging.BitmapSource>();
-            foreach (string path in vm.Folders.Take(folderLimit))
-            {
-                Border? rowCard = null;
-                var check = Check("", vm.Checked.Contains(path), v =>
-                {
-                    if (v) vm.Checked.Add(path); else vm.Checked.Remove(path);
-                    all.IsChecked = vm.Checked.Count == vm.Folders.Count;
-                    rowCard!.BorderBrush = C(v ? "Accent" : "Line");
-                    RefreshCount(); RefreshDestination();
-                });
-                System.Windows.Automation.AutomationProperties.SetName(check, path);
-                bool pin = vm.Assigned.TryGetValue(path, out var custom);
-                var art = custom ?? D;
-                if (!thumbnails.TryGetValue(art, out var thumb)) thumbnails[art] = thumb = Thumb(art);
-                var icon = Pic(thumb, 42);
-                var style = Key(pin ? "\uE77A" : "\uE718", pin ? L("Usar diseño general", "Use shared design") : L("Fijar el diseño actual", "Pin current design"), () =>
-                {
-                    if (!vm.Assigned.Remove(path)) vm.Assigned[path] = D;
-                    BuildPage(); RefreshDestination();
-                }, pin ? "Accent" : "Muted");
-                var remove = Key("\uE711", L("Quitar de la lista", "Remove from list"), () => { vm.Folders.Remove(path); vm.Checked.Remove(path); vm.Assigned.Remove(path); Navigate(1); });
-                var caption = T(Lang.Title(art) + (pin ? L(" · Fijado", " · Pinned") : ""), 12, "Accent");
-                if (!pin) sharedRows.Add((icon, caption));
-                var name = Stack(T(Path.GetFileName(path), 14, "Text", true), Gap(T(path, 12, "Muted"), 0, 2), caption);
-                name.ToolTip = path;
-                var row = Split(Split(H(check, Gap(icon, 0, 0, 12)), name, Dock.Left), H(style, remove));
-                rowCard = Box(row); rowCard.BorderBrush = C(vm.Checked.Contains(path) ? "Accent" : "Line");
-                panel.Children.Add(Gap(rowCard, 0, 0, 0, 8));
-            }
-            if (vm.Folders.Count > folderLimit)
-                panel.Children.Add(B(L("Mostrar más", "Show more"), () => { folderLimit += 50; RebuildEditor(); }));
-            panel.Children.Add(Gap(H(
-                ActionButton(L("Auto-carátulas", "Auto-covers"), "\uE91B", AutoCovers),
-                Gap(ActionButton(L("Comparar antes y después", "Compare before and after"), "\uE740", Compare), 8)), 0, 4));
-        }
-        if (vm.Folders.Count > 0)
-            panel.Children.Add(Gap(ActionButton(L("Volver al icono de Windows", "Use the standard Windows icon", "恢复 Windows 默认图标"), "\uE7A7", ResetIcons), 0, 8));
-        var host = Stack();
-        panel.Children.Add(host);
-        Load(() => vm.Engine.Current().Where(e => e.State == Phase.Applied && !e.Cleared).Take(101)
-            .Select(e => e with { Folder = vm.Engine.Locate(e) ?? e.Folder }).ToArray(), entries =>
+            Changed = FoldersChosen,
+            Remove = TakeAway,
+            Tip = About,
+            Menu = tile => OpenMenu(tile ?? (UIElement)shelf!, tile == null ? PlacementMode.MousePoint : PlacementMode.Bottom, ChosenMenu())
+        };
+        AutomationProperties.SetName(shelf, Pages[page]);
+
+        foldersAll = Check("", false, _ =>
         {
-            if (entries.Length == 0) return;
-            StyledFolders(host, entries);
+            if (vm.Folders.All(vm.Checked.Contains)) shelf.Picks.None(); else shelf.Picks.All();
+            shelf.Refresh(); FoldersChosen();
+        });
+        foldersAll.Style = someStyle ??= SomeStyle();
+        foldersAll.ToolTip = L("Todas", "All", "全部") + " · Ctrl A";
+        AutomationProperties.SetAutomationId(foldersAll, "FoldersAll");
+        var deep = Check(L("Incluir subcarpetas", "Include subfolders"), vm.Recursive, on => vm.Recursive = on);
+        AutomationProperties.SetAutomationId(deep, "FoldersDeep");
+        foldersActs = H();
+        foldersBar = new DockPanel { Height = 32, Children = { Docked(H(foldersAll, Gap(deep, 22)), Dock.Left), Docked(foldersActs, Dock.Right), new Border() } };
+        foldersEmpty = new Grid();
+        var landing = new Border { CornerRadius = new(Desk.Round), BorderBrush = C("Accent"), BorderThickness = new(2), IsHitTestVisible = false, Visibility = Visibility.Collapsed };
+        var stage = new Grid { Children = { shelf, foldersEmpty, landing } };
+
+        // It fills its room and scrolls inside, as the pages with a canvas do.
+        var scene = new DockPanel { Background = Brushes.Transparent, AllowDrop = true, Children = { Docked(Gap(head, 0, 0, 0, 12), Dock.Top), Docked(Gap(foldersBar, 0, 12), Dock.Bottom), stage } };
+        AutomationProperties.SetAutomationId(scene, "FolderPage");
+        var room = center;
+        void Fit() => scene.Height = Math.Max(260, room.ActualHeight - panel.Margin.Top - panel.Margin.Bottom - scene.Margin.Top - scene.Margin.Bottom);
+        void Sized(object? sender, EventArgs e) => Fit();
+        scene.Loaded += (_, _) =>
+        {
+            if (panel.Parent is ScrollViewer around) { around.VerticalScrollBarVisibility = ScrollBarVisibility.Disabled; around.Focusable = false; }
+            Fit();
+        };
+        scene.DragEnter += (_, e) => { if (!busy && e.Data.GetDataPresent(DataFormats.FileDrop)) landing.Visibility = Visibility.Visible; };
+        scene.DragLeave += (_, e) =>
+        {
+            var at = e.GetPosition(scene);
+            if (at.X <= 0 || at.Y <= 0 || at.X >= scene.ActualWidth || at.Y >= scene.ActualHeight) landing.Visibility = Visibility.Collapsed;
+        };
+        scene.PreviewDrop += (_, _) => landing.Visibility = Visibility.Collapsed;
+        panel.Children.Clear();
+        panel.Children.Add(Gap(scene, 0, -4, 0, vm.Prefs.SuperDock ? 0 : -14));
+
+        void Freshen() { shelf?.Refresh(); if (vm.Folders.Count == 0) ShowEmpty(); }
+        Pictures.Arrived += Freshen;
+        room.SizeChanged += Sized;
+        KeyDown += FolderKeys;
+        leavePage = () =>
+        {
+            room.SizeChanged -= Sized; KeyDown -= FolderKeys; Pictures.Arrived -= Freshen;
+            if (folderMenu != null) folderMenu.IsOpen = false;
+            shelfOffset = shelf?.Offset ?? 0; shelf = null;
+            // What the pictures took goes back as soon as nobody sees them.
+            Pictures.Clear();
+        };
+        double offset = shelfOffset;
+        var mine = shelf;
+        shelf.Loaded += (_, _) => { ShowShelf(); mine.Offset = offset; if (vm.Folders.Count > 0 && !overlay.IsVisible) mine.Take(); };
+        ShowShelf(quiet: true);
+        Load(() => vm.Engine.Current().Where(e => e.State == Phase.Applied && !e.Cleared).Select(vm.Engine.Locate).OfType<string>()
+            .Distinct(StringComparer.OrdinalIgnoreCase).Take(Desk.Most).Order(ByName).ToArray(), found =>
+        {
+            styled = found;
+            if (vm.Folders.Count == 0 && !emptied && found.Length > 0) BringStyled(); else ShowShelf();
         });
     }
+
+    // As the Explorer does: 2 goes before 10.
+    static readonly StringComparer names = StringComparer.Create(System.Globalization.CultureInfo.CurrentCulture, System.Globalization.CompareOptions.IgnoreCase | System.Globalization.CompareOptions.NumericOrdering);
+    static readonly Comparer<string> ByName = Comparer<string>.Create((a, b) => names.Compare(NameIn(a), NameIn(b)) is var order and not 0 ? order : names.Compare(a, b));
+    static string NameIn(string folder) => Path.GetFileName(folder) is { Length: > 0 } name ? name : folder;
+
+    /// <summary>The folders are others, or there are others.</summary>
+    void ShowShelf(bool quiet = false)
+    {
+        if (shelf == null) return;
+        // Whoever adds a folder puts it at the end. The ones that came by themselves are always the last ones.
+        brought.IntersectWith(vm.Folders);
+        if (brought.Count > 0)
+        {
+            string[] sorted = [.. vm.Folders.Where(f => !brought.Contains(f)), .. vm.Folders.Where(brought.Contains)];
+            if (!sorted.SequenceEqual(vm.Folders)) { vm.Folders.Clear(); vm.Folders.AddRange(sorted); }
+        }
+        twins = vm.Folders.GroupBy(NameIn, StringComparer.CurrentCultureIgnoreCase).Where(g => g.Count() > 1).Select(g => g.Key).ToHashSet(StringComparer.CurrentCultureIgnoreCase);
+        bool none = vm.Folders.Count == 0;
+        shelf.Tagged = twins.Count > 0;
+        Pictures.Side = vm.Folders.Count > 40 ? 128 : 256;
+        foldersBar.Visibility = none ? Visibility.Collapsed : Visibility.Visible;
+        foldersEmpty.Visibility = none && !quiet ? Visibility.Visible : Visibility.Collapsed;
+        if (none && !quiet) ShowEmpty();
+        shelf.Show();
+        RefreshBar();
+    }
+
+    void Dress(ShelfTile tile)
+    {
+        string path = tile.Path;
+        bool own = vm.Assigned.TryGetValue(path, out var design), shared = tile.Chosen && !own;
+        tile.Title.Text = NameIn(path);
+        // Two with the same name are told apart by where they are.
+        tile.Place.Text = twins.Contains(tile.Title.Text) ? NameIn(Path.GetDirectoryName(path) ?? path) : "";
+        tile.Place.Visibility = tile.Place.Text.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
+        tile.Pin.Visibility = own ? Visibility.Visible : Visibility.Collapsed;
+        tile.Look.Text = own ? Lang.Title(design!) : shared ? Lang.Title(D) : "";
+        // The chosen ones look as they will be and the others as they are: what is seen is what there will be. A design that has been fixed
+        // is also seen while its folder waits, but it steps back, because it is not its turn.
+        tile.Show(own ? Pictures.Of(design!) ?? (tile.Now.Source == null ? Pictures.Now(path) : null) : shared ? Painter.Draw(D, 256) : Pictures.Now(path));
+        tile.Art.Opacity = own && !tile.Chosen && !Appearance.IsHighContrast ? .5 : 1;
+        sharedRows.RemoveAll(r => r.Icon == tile.Now);
+        if (shared) sharedRows.Add((tile.Now, tile.Look));
+        AutomationProperties.SetName(tile, tile.Place.Text.Length > 0 ? tile.Title.Text + ", " + tile.Place.Text : tile.Title.Text);
+        AutomationProperties.SetHelpText(tile, path);
+        AutomationProperties.SetItemStatus(tile, own ? L("Con diseño fijado", "With a pinned design", "已固定设计") : "");
+    }
+
+    /// <summary>How it is now, how it will be and where it is.</summary>
+    internal FrameworkElement About(ShelfTile tile)
+    {
+        bool will = tile.Chosen || vm.Assigned.ContainsKey(tile.Path);
+        var pair = H(Pic(Pictures.Now(tile.Path), 40));
+        if (will) { pair.Children.Add(Gap(I("\uE72A", 11, "Muted"), 9, 0, 9)); pair.Children.Add(Pic(tile.Now.Source as System.Windows.Media.Imaging.BitmapSource, 40)); }
+        var where = T(tile.Path, 12.5); where.TextWrapping = TextWrapping.Wrap; where.TextTrimming = TextTrimming.None; where.MaxWidth = 380;
+        var words = Stack(where);
+        if (tile.Look.Text.Length > 0) words.Children.Add(Gap(T(tile.Look.Text, 12, "Muted"), 0, 2));
+        words.VerticalAlignment = VerticalAlignment.Center;
+        return Gap(H(pair, Gap(words, 13)), 0, 4, 2, 4);
+    }
+
+    void ShowEmpty()
+    {
+        if (foldersEmpty.Children.Count == 0)
+        {
+            // One of any folders and what it would become: what is done here, without telling it.
+            var was = Pic(null, 104); var will = Pic(Painter.Draw(D, 256), 150);
+            was.Visibility = Visibility.Hidden;
+            sharedRows.Add((will, new TextBlock()));
+            var pair = H(was, Gap(I("\uE72A", 18, "Muted"), 22, 0, 22), will);
+            pair.HorizontalAlignment = HorizontalAlignment.Center;
+            var words = T(L("Suelta carpetas aquí", "Drop folders here", "把文件夹拖到这里"), 19, "Text", true);
+            words.HorizontalAlignment = HorizontalAlignment.Center;
+            var pick = SideButton(L("Elegir carpetas", "Choose folders"), "FoldersPick", PickFolders, 38);
+            var acts = H(pick);
+            acts.HorizontalAlignment = HorizontalAlignment.Center;
+            var all = Stack(pair, Gap(words, 0, 14), Gap(acts, 0, 18));
+            all.VerticalAlignment = VerticalAlignment.Center; all.Tag = (was, acts);
+            foldersEmpty.Children.Add(all);
+        }
+        if (foldersEmpty.Children[0] is not StackPanel { Tag: (Image plain, StackPanel buttons) }) return;
+        if (Pictures.Bare is { } bare) { plain.Source = bare; plain.Visibility = Visibility.Visible; }
+        if (styled.Length > 0 && buttons.Children.Count == 1) buttons.Children.Add(Gap(SideButton(StyledWords, "FoldersStyled", BringStyled, 38), 8));
+    }
+    string StyledWords => L("Traer las personalizadas", "Bring the styled ones", "显示已个性化的文件夹");
+
+    void BringStyled()
+    {
+        emptied = false;
+        foreach (string folder in styled.Except(vm.Folders, StringComparer.OrdinalIgnoreCase)) { vm.Folders.Add(folder); brought.Add(folder); }
+        ShowShelf();
+        shelf?.Take();
+    }
+
+    void FoldersChosen() { RefreshBar(); RefreshCount(); RefreshDestination(); }
+
+    void RefreshBar()
+    {
+        int all = vm.Folders.Count, on = vm.Folders.Count(vm.Checked.Contains);
+        foldersAll.IsChecked = on == 0 ? false : on == all ? true : null;
+        string words = on > 0 && on < all ? L($"{on} de {all}", $"{on} of {all}", $"已选 {on} / {all}") : all == 1 ? L("1 carpeta", "1 folder", "1 个文件夹") : L($"{all} carpetas", $"{all} folders", $"{all} 个文件夹");
+        foldersAll.Content = words;
+        AutomationProperties.SetName(foldersAll, L("Todas", "All", "全部") + ", " + words);
+        bool loose = AllPinned, held = foldersActs.Children.OfType<Button>().FirstOrDefault(b => b.IsKeyboardFocused) != null;
+        // What is done most, only when there is with whom.
+        if (on == 0) { foldersActs.Children.Clear(); if (held) shelf?.Take(); return; }
+        if (foldersActs.Children.Count == 0 || foldersActs.Tag is not bool was || was != loose)
+        {
+            foldersActs.Children.Clear();
+            var pin = HeadAction(I(loose ? "\uE77A" : "\uE840", 14, "Muted"), PinWords(loose), PinHelp(loose), "FoldersPin", PinChosen);
+            foldersActs.Children.Add(pin);
+            foldersActs.Children.Add(Gap(HeadAction(I("\uE711", 13, "Muted"), L("Quitar", "Remove", "移除"), L("Quitar de la lista", "Remove from list") + " · " + DeleteKey, "FoldersRemove", TakeAway), 2));
+            foldersActs.Tag = loose;
+            if (held) pin.Focus();
+        }
+    }
+    string DeleteKey => L("Supr", "Del", "Delete");
+    bool AllPinned => Selected is { Length: > 0 } chosen && chosen.All(vm.Assigned.ContainsKey);
+    string PinWords(bool loose) => loose ? L("Soltar diseño", "Unpin design", "取消固定") : L("Fijar diseño", "Pin design", "固定设计");
+    string PinHelp(bool loose) => loose ? L("Soltar diseño: volverá a seguir al diseño actual", "Unpin design: it follows the current design again", "取消固定：重新跟随当前设计")
+        : L("Fijar diseño: lo conserva aunque cambies el diseño actual", "Pin design: it keeps it when the current design changes", "固定设计：更改当前设计时仍保留");
+
+    /// <summary>The chosen folders keep this design when another one is made. If all of them already keep one, they let it go.</summary>
+    void PinChosen()
+    {
+        if (busy) return;
+        bool loose = AllPinned;
+        foreach (string folder in Selected)
+            if (loose) vm.Assigned.Remove(folder); else vm.Assigned.TryAdd(folder, D);
+        shelf?.Refresh(); FoldersChosen();
+    }
+
+    void TakeAway()
+    {
+        if (busy || shelf == null || vm.Checked.Count == 0) return;
+        int at = vm.Folders.FindIndex(vm.Checked.Contains);
+        string[] removed = Selected;
+        foreach (string folder in removed) vm.Assigned.Remove(folder);
+        pictures?.Drop(removed);
+        vm.Folders.RemoveAll(vm.Checked.Contains);
+        vm.Checked.Clear();
+        emptied = vm.Folders.Count == 0;
+        shelf.Picks.Fit(at);
+        ShowShelf(); FoldersChosen(); shelf.Take();
+    }
+
+    void ClearFolders()
+    {
+        vm.Checked.Clear(); vm.Folders.Clear(); vm.Assigned.Clear(); brought.Clear();
+        pictures?.Clear();
+        emptied = true;
+        shelf?.Picks.Fit(-1);
+        ShowShelf(); FoldersChosen();
+    }
+
+    // Wherever the keyboard is in the page, these two are for the folders.
+    void FolderKeys(object sender, KeyEventArgs e)
+    {
+        if (e.Handled || busy || overlay.IsVisible || shelf == null || Keyboard.FocusedElement is TextBoxBase) return;
+        if (e.Key == KeyCode.Delete || e.Key == KeyCode.A && Keyboard.Modifiers == ModifierKeys.Control) e.Handled = shelf.Strike(e.Key, Keyboard.Modifiers);
+    }
+
+    /// <summary>Something has been written in the folders. What was known of them is looked at again.</summary>
+    void FoldersWritten()
+    {
+        pictures?.Forget();
+        if (shelf != null) ShowShelf(); else BuildPage();
+        RefreshDestination();
+    }
+
+    // ---- The rest of what can be done, where it does not bother
+
+    sealed record MenuRow(string Glyph, string Text, string Id, Action Act, string Keys = "", bool Can = true);
+    Popup? folderMenu;
+    long menuClosed;
+
+    IEnumerable<MenuRow?> FolderMenu()
+    {
+        bool any = vm.Folders.Count > 0, on = vm.Checked.Count > 0;
+        yield return new("\uE8F4", L("Nueva carpeta…", "New folder…", "新建文件夹…"), "FoldersNew", () => OpenNewStyledFolder(), "Ctrl N");
+        if (styled.Except(vm.Folders, StringComparer.OrdinalIgnoreCase).Any()) yield return new("\uE838", StyledWords, "FoldersStyled", BringStyled);
+        yield return null;
+        yield return new("\uE790", L("Repartir colores…", "Distribute colors…", "分配颜色…"), "FoldersColors", Palettes, Can: on);
+        yield return new("\uE91B", L("Auto-carátulas", "Auto-covers"), "FoldersCovers", AutoCovers, Can: on);
+        yield return new("\uE8B7", L("Explorar árbol…", "Explore tree…", "浏览目录树…"), "FoldersTree", ExploreTree, Can: any);
+        yield return new("\uE740", L("Comparar antes y después", "Compare before and after"), "FoldersCompare", Compare, "Ctrl P");
+        yield return null;
+        yield return new(glyphs[RulesPage], Pages[RulesPage], "OpenRules", () => Navigate(RulesPage));
+        if (styled.Length > 0) yield return new("\uE771", L("Cambiar tema global…", "Change global theme…", "更改全局主题…"), "FoldersTheme", GlobalTheme);
+        yield return null;
+        yield return new("\uE7A7", L("Volver al icono de Windows…", "Use the standard Windows icon…", "恢复 Windows 默认图标…"), "FoldersReset", ResetIcons, Can: on);
+        yield return new("\uE74D", L("Vaciar la lista", "Clear the list", "清空列表"), "FoldersClear", ClearFolders, Can: any);
+    }
+
+    /// <summary>With the other button of the mouse: what is done with the chosen ones or, where there are none, how to have some.</summary>
+    IEnumerable<MenuRow?> ChosenMenu()
+    {
+        if (vm.Checked.Count == 0)
+        {
+            yield return new("\uE710", L("Añadir carpetas…", "Add folders…", "添加文件夹…"), "FoldersMenuAdd", PickFolders, "Ctrl O");
+            yield return new("\uE8F4", L("Nueva carpeta…", "New folder…", "新建文件夹…"), "FoldersNew", () => OpenNewStyledFolder(), "Ctrl N");
+            yield return new("\uE8B3", L("Seleccionar todas", "Select all", "全选"), "FoldersMenuAll", () => shelf?.Strike(KeyCode.A, ModifierKeys.Control), "Ctrl A", vm.Folders.Count > 0);
+            yield break;
+        }
+        bool loose = AllPinned;
+        yield return new(loose ? "\uE77A" : "\uE840", PinWords(loose), "FoldersMenuPin", PinChosen);
+        yield return new("\uE790", L("Repartir colores…", "Distribute colors…", "分配颜色…"), "FoldersColors", Palettes);
+        yield return new("\uE91B", L("Auto-carátulas", "Auto-covers"), "FoldersCovers", AutoCovers);
+        if (Selected is [var one]) yield return new("\uE8A7", L("Ver en el Explorador", "Show in Explorer", "在资源管理器中查看"), "FoldersShow", () => ShowInExplorer(one));
+        yield return null;
+        yield return new("\uE7A7", L("Volver al icono de Windows…", "Use the standard Windows icon…", "恢复 Windows 默认图标…"), "FoldersReset", ResetIcons);
+        yield return new("\uE711", L("Quitar de la lista", "Remove from list"), "FoldersMenuRemove", TakeAway, DeleteKey);
+    }
+
+    void OpenMenu(UIElement at, PlacementMode where, IEnumerable<MenuRow?> rows)
+    {
+        // The press that closes it is not one to open it again.
+        if (busy || overlay.IsVisible || Environment.TickCount64 - menuClosed < 250) return;
+        var list = Stack();
+        KeyboardNavigation.SetDirectionalNavigation(list, KeyboardNavigationMode.Cycle);
+        KeyboardNavigation.SetTabNavigation(list, KeyboardNavigationMode.Cycle);
+        var popup = new Popup { AllowsTransparency = true, StaysOpen = false, PlacementTarget = at, Placement = where, PopupAnimation = Motion.Enabled ? PopupAnimation.Fade : PopupAnimation.None };
+        foreach (var row in rows)
+        {
+            if (row == null) { if (list.Children.Count > 0 && list.Children[^1] is Button) list.Children.Add(new Border { Background = C("Line"), Height = 1, Margin = M(9, 5, 9, 5) }); continue; }
+            var words = Split(Split(Gap(I(row.Glyph, 14, "Muted"), 0, 0, 11), T(row.Text), Dock.Left), Gap(T(row.Keys, 12, "Muted"), 26));
+            var item = B(words, () => { popup.IsOpen = false; row.Act(); }, row.Text);
+            item.ToolTip = null; item.IsEnabled = row.Can; item.Height = 34; item.Padding = M(10, 0, 12, 0);
+            item.HorizontalContentAlignment = HorizontalAlignment.Stretch;
+            AutomationProperties.SetAutomationId(item, row.Id);
+            list.Children.Add(item);
+        }
+        var card = Box(list, "Panel", 5, true, 11);
+        card.MinWidth = 236;
+        card.SetValue(TextElement.ForegroundProperty, C("Text"));
+        card.PreviewKeyDown += (_, e) => { if (e.Key == KeyCode.Escape) { popup.IsOpen = false; e.Handled = true; } };
+        popup.Child = card;
+        card.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+        // Under its button, and in line with its right side.
+        if (at is Button from) { popup.HorizontalOffset = from.ActualWidth - card.DesiredSize.Width; popup.VerticalOffset = 5; }
+        bool keys = InputManager.Current.MostRecentInputDevice is KeyboardDevice;
+        popup.Closed += (_, _) =>
+        {
+            menuClosed = Mouse.LeftButton == MouseButtonState.Pressed ? Environment.TickCount64 : 0;
+            if (folderMenu == popup) folderMenu = null;
+            if (keys && at.IsVisible && !overlay.IsVisible) { if (at is Button) at.Focus(); else shelf?.Take(); }
+        };
+        if (folderMenu != null) folderMenu.IsOpen = false;
+        folderMenu = popup;
+        popup.IsOpen = true;
+        if (keys) Dispatcher.BeginInvoke(DispatcherPriority.Input, () => list.Children.OfType<Button>().FirstOrDefault(b => b.IsEnabled)?.Focus());
+    }
+
+    static Style? someStyle;
+    // Some, but not all of them, has a mark of its own.
+    static Style SomeStyle() => (Style)System.Windows.Markup.XamlReader.Parse("""
+        <Style xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" TargetType="CheckBox">
+         <Setter Property="Foreground" Value="{DynamicResource Text}"/><Setter Property="Cursor" Value="Hand"/>
+         <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="CheckBox">
+          <StackPanel Orientation="Horizontal" Background="Transparent"><Border x:Name="box" Width="18" Height="18" Background="{DynamicResource Field}" BorderThickness="1" BorderBrush="{DynamicResource Muted}" CornerRadius="5">
+           <TextBlock x:Name="check" Text="&#xE73E;" FontFamily="{DynamicResource IconTypeface}" Foreground="{DynamicResource CtaFg}" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="11" Visibility="Hidden"/>
+          </Border><ContentPresenter Margin="9,0,0,0" VerticalAlignment="Center"/></StackPanel>
+          <ControlTemplate.Triggers>
+           <Trigger Property="IsChecked" Value="True"><Setter TargetName="box" Property="Background" Value="{DynamicResource Accent}"/><Setter TargetName="box" Property="BorderBrush" Value="{DynamicResource Accent}"/><Setter TargetName="check" Property="Visibility" Value="Visible"/></Trigger>
+           <Trigger Property="IsChecked" Value="{x:Null}"><Setter TargetName="check" Property="Text" Value="&#xE738;"/><Setter TargetName="check" Property="Foreground" Value="{DynamicResource Text}"/><Setter TargetName="check" Property="Visibility" Value="Visible"/></Trigger>
+           <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="box" Property="BorderBrush" Value="{DynamicResource Accent}"/></Trigger>
+           <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="box" Property="BorderBrush" Value="{DynamicResource Accent}"/></Trigger>
+          </ControlTemplate.Triggers>
+         </ControlTemplate></Setter.Value></Setter>
+        </Style>
+        """);
 
     // Reads the history away from the window. The result is dropped if the page has changed meanwhile.
     void Load<T>(Func<T> read, Action<T> show)
@@ -126,16 +475,6 @@ internal partial class MainWindow
         }
     }
     int pageLoad;
-
-    void StyledFolders(StackPanel panel, Entry[] entries)
-    {
-        {
-            panel.Children.Add(Heading(L("Personalizadas en este equipo", "Styled on this PC")));
-            panel.Children.Add(Gap(ActionButton(L("Cambiar tema global", "Change global theme"), "\uE790", GlobalTheme), 0, 3, 0, 8));
-            foreach (var e in entries.Take(100))
-                panel.Children.Add(Gap(Split(T(e.Folder, 13, "Muted"), B(L("Seleccionar", "Select"), () => AddFolders([e.Folder]), e.Folder, "Field")), 0, 5));
-        }
-    }
 
     async void AutoCovers()
     {
@@ -165,145 +504,14 @@ internal partial class MainWindow
                 await Dispatcher.Yield(DispatcherPriority.Background);
             }
             End();
-            BuildPage();
-            BuildInspector();
+            shelf?.Refresh(); FoldersChosen();
             if (found > 0) Alert(L($"{found} carátulas detectadas · pulsa Aplicar para revisar", $"{found} covers detected · click Apply to review", $"找到 {found} 张封面 · 点击“应用”查看修改"));
             else Alert(L("No se encontraron imágenes ni ejecutables en las carpetas seleccionadas.", "No cover images or executables found in selected folders."), true);
         }
         catch (OperationCanceledException) { }
+        catch (Exception ex) { vm.Engine.History.Log(ex); if (busy) End(); Alert(Lang.Friendly(ex), true); }
         finally { if (busy) End(); }
     }
-    async void ResetIcons()
-    {
-        if (busy) return;
-        var folders = Selected;
-        if (folders.Length == 0) { Alert(L("Marca al menos una carpeta.", "Select at least one folder.", "请至少选择一个文件夹。"), true); return; }
-        var recursive = vm.Recursive;
-        var token = Begin(L("Revisando carpetas…", "Checking folders…"), out _);
-        Target[] targets;
-        try { targets = await Task.Run(() => vm.Engine.Plan(folders, recursive, token).Where(t => t.Error == null && t.HasIcon).ToArray(), token); }
-        catch (OperationCanceledException) { return; }
-        finally { End(); }
-        if (targets.Length == 0) { Alert(L("Estas carpetas ya tienen el icono de Windows.", "These folders already have the Windows icon.", "这些文件夹已使用 Windows 默认图标。")); return; }
-        Modal(L("Volver al icono de Windows", "Use the standard Windows icon", "恢复 Windows 默认图标"), Stack(
-            Body(L("Quita el icono personalizado, aunque lo haya puesto otro programa. Los demás ajustes de la carpeta se conservan y podrás deshacerlo en Historial.",
-                "Removes the custom icon, even if another program set it. Other folder settings are kept, and you can undo this in History.",
-                "移除自定义图标（包括其他程序设置的图标）。文件夹的其他设置会保留，并可在历史记录中撤销。")),
-            Gap(Body(string.Join("\n", targets.Take(200).Select(t => t.Folder)) + (targets.Length > 200 ? "\n…" : "")), 0, 12)), async () =>
-        {
-            Dismiss();
-            var stop = Begin(L("Restaurando…", "Restoring…"), out var bar);
-            var errors = new List<string>();
-            int ok = 0;
-            var batch = Guid.NewGuid();
-            try
-            {
-                bar.IsIndeterminate = false; bar.Maximum = targets.Length;
-                foreach (var t in targets)
-                {
-                    if (stop.IsCancellationRequested) break;
-                    try { await Task.Run(() => vm.Engine.Reset(t.Folder, t.Revision, batch)); ok++; }
-                    catch (Exception ex) { vm.Engine.History.Log(ex); errors.Add(t.Folder + "\n" + Lang.Friendly(ex)); }
-                    bar.Value++;
-                }
-            }
-            finally { End(); BuildPage(); }
-            if (errors.Count > 0) Modal(L("Revisar conflictos", "Review conflicts"), Body(string.Join("\n", errors)));
-            else Alert(L($"{ok} restauradas", $"{ok} restored", $"已恢复 {ok} 个文件夹"));
-        }, L("Restaurar", "Restore"), 560);
-    }
-
-    record Proposed(Target Target, Design? Style);
-    async void Apply(bool rules, string[]? palette = null)
-    {
-        if (busy) return;
-        if (Selected.Length == 0) { PickFolders(); if (Selected.Length == 0) return; }
-        string[] folders = Selected;
-        var roots = new HashSet<string>(folders, StringComparer.OrdinalIgnoreCase);
-        int colorIndex = 0;
-        var recursive = vm.Recursive;
-        var assignments = new Dictionary<string, Design>(vm.Assigned, StringComparer.OrdinalIgnoreCase);
-        var defaultDesign = D;
-        var ruleset = vm.Prefs.Rules.ToArray();
-        var token = Begin(L("Revisando carpetas…", "Checking folders…"), out _);
-        List<Proposed> plan = [];
-        try
-        {
-            plan = await Task.Run(() =>
-            {
-                var list = vm.Engine.Plan(folders, recursive, token);
-                var candidates = new List<Proposed>();
-                foreach (var t in list)
-                {
-                    token.ThrowIfCancellationRequested();
-                    if (t.Error != null) { candidates.Add(new(t, null)); continue; }
-                    var parent = t.Folder;
-                    while (!roots.Contains(parent)) parent = Path.GetDirectoryName(parent) ?? throw new InvalidDataException("Root");
-                    int depth = t.Folder[parent.Length..].Count(c => c == '\\');
-                    try
-                    {
-                        Design? style = rules ? vm.Engine.Inspect(t, path => Rule.FirstStyle(ruleset, path, depth))
-                            : assignments.GetValueOrDefault(t.Folder) ?? assignments.GetValueOrDefault(parent, defaultDesign);
-                        if (style != null && palette != null)
-                            style = Palette.Tint(style, palette[colorIndex++ % palette.Length]);
-                        candidates.Add(new(t, style));
-                    }
-                    catch (Exception ex) { candidates.Add(new(t with { Error = ex.Message }, null)); }
-                }
-                return candidates;
-            }, token);
-        }
-        catch (OperationCanceledException) { return; }
-        finally { End(); }
-        Review(plan);
-    }
-    void Review(List<Proposed> plan)
-    {
-        var accepted = plan.Where(p => p.Style != null).ToArray();
-        var n = accepted.Length;
-        var panel = Stack(Body(L($"{n} cambios · {plan.Count - n} omitidas. Se guardará una copia de los metadatos antes de escribir.",
-            $"{n} changes · {plan.Count - n} skipped. Metadata will be backed up before writing.", $"将修改 {n} 个文件夹，跳过 {plan.Count - n} 个。写入前会备份原有的图标设置。")));
-        var list = new ListBox { Background = C("Canvas"), Foreground = C("Text"), BorderThickness = new Thickness(0), Height = Math.Clamp(plan.Count * 55 + 4, 110, 330), Margin = M(0, 12), FontSize = 13 };
-        ScrollViewer.SetHorizontalScrollBarVisibility(list, ScrollBarVisibility.Disabled);
-        VirtualizingPanel.SetIsVirtualizing(list, true);
-        VirtualizingPanel.SetVirtualizationMode(list, VirtualizationMode.Recycling);
-        list.ItemTemplate = (DataTemplate)FindResource("PlanTemplate");
-        list.ItemContainerStyle = (Style)FindResource("BranchContainer");
-        var samples = new Dictionary<Design, System.Windows.Media.Imaging.BitmapSource>();
-        list.ItemsSource = plan.Select(p => new PlanRow(p.Target, p.Style, Lang, samples)).ToArray();
-        panel.Children.Add(list);
-        if (accepted.Any(p => p.Target.HasIni)) panel.Children.Add(Body(L("[INI] Ya existe desktop.ini. [INI + ICO] Hay un icono personalizado. Se conservarán las demás opciones.", "[INI] A desktop.ini exists. [INI + ICO] A custom icon is present. Other settings will be preserved.")));
-        if (accepted.Any(p => p.Target.FromInternet))
-            panel.Children.Add(Body(L("[WEB] Esa carpeta trae ajustes descargados de Internet y Windows los ignora por seguridad. Al aplicar, Cromaleta los sustituye por un archivo nuevo solo con el icono. Los originales vuelven si deshaces.",
-                "[WEB] That folder has settings downloaded from the Internet, and Windows ignores them for safety. Applying replaces them with a new file that contains only the icon. Undo brings the originals back.",
-                "[WEB] 该文件夹带有从互联网下载的设置，Windows 出于安全考虑会忽略它们。应用时会替换为仅包含图标的新文件，撤销后可恢复原设置。")));
-        if (accepted.Any(p => p.Target.InGitRepository))
-            panel.Children.Add(Body(L("Git ignorará desktop.ini y cm-*.ico mediante .git/info/exclude. Estas reglas locales se conservan al deshacer.",
-                "Git will ignore desktop.ini and cm-*.ico via .git/info/exclude. These local rules remain after undo.")));
-        if (n == 0) { Modal(L("Sin cambios", "No changes"), panel, null, null, 620); return; }
-        Modal(L("Revisar operación", "Review changes"), panel, () => { Dismiss(); Execute(accepted); }, L($"Aplicar a {n}", $"Apply to {n}", $"应用到 {n} 个文件夹"), 640);
-    }
-    sealed class PlanRow(Target target, Design? style, UiLanguage language,
-        Dictionary<Design, System.Windows.Media.Imaging.BitmapSource> samples)
-    {
-        public string Name => Path.GetFileName(target.Folder);
-        public string Folder => target.Folder;
-        public string Label => style == null ? language.Error(target.Error) ?? language.Tr("Sin regla", "Unmatched")
-            : language.Title(style) + " · " + style.Color;
-        public string Marker => (target.HasIcon ? "[INI + ICO]" : target.HasIni ? "[INI]" : "") + (target.FromInternet ? " [WEB]" : "");
-        public string Details => Folder + "\n" + Label;
-        public System.Windows.Media.Imaging.BitmapSource? Preview
-        {
-            get
-            {
-                if (style == null) return null;
-                if (!samples.TryGetValue(style, out var sample)) samples[style] = sample = Painter.Draw(style, 48);
-                return sample;
-            }
-        }
-        public Visibility Show => style == null ? Visibility.Collapsed : Visibility.Visible;
-    }
-
     CancellationToken Begin(string message, out ProgressBar bar)
     {
         active = new CancellationTokenSource();
@@ -314,164 +522,17 @@ internal partial class MainWindow
         overlay.Child = card; overlay.Visibility = Visibility.Visible; stop.Focus(); return active.Token;
     }
     void End() { active?.Dispose(); active = null; Dismiss(); }
-    async void Execute(Proposed[] plan)
-    {
-        var token = Begin(L("Aplicando diseños…", "Applying designs…"), out var bar);
-        try
-        {
-            var shown = plan.Take(4).Select(p => (p.Target.Folder, Before: ReadShellIcon(p.Target.Folder))).ToArray();
-            var jobs = new List<Job>();
-            var rendered = new Dictionary<Design, byte[]>();
-            foreach (var p in plan)
-            {
-                if (token.IsCancellationRequested) return;
-                var d = p.Style!;
-                if (!rendered.TryGetValue(d, out var ico))
-                {
-                    rendered.Add(d, ico = Painter.Ico(d));
-                    await Dispatcher.Yield(DispatcherPriority.Background);
-                }
-                jobs.Add(new Job(p.Target.Folder, Lang.Title(d), ico, p.Target.Revision, p.Target.ManagedId, d.Positions[0].Visible ? d.Symbol : "", p.Target.FromInternet));
-            }
-            bar.IsIndeterminate = false; bar.Maximum = jobs.Count;
-            var results = await vm.Engine.ApplyAsync(jobs, new Progress<ProgressInfo>(p => bar.Value = p.Done), token);
-            var errors = results.Where(r => r.Error != null).ToArray();
-            int ok = results.Count - errors.Length;
-            End(); BuildPage(); RefreshDestination();
-            var msg = L($"{ok} aplicadas · {errors.Length} errores · {jobs.Count - results.Count} sin procesar", $"{ok} applied · {errors.Length} errors · {jobs.Count - results.Count} unprocessed", $"已应用 {ok} 项 · 失败 {errors.Length} 项 · 未处理 {jobs.Count - results.Count} 项");
-            if (errors.Length == 0 && ok == jobs.Count) msg = ok == 1 ? L("Carpeta personalizada", "Folder styled", "文件夹已个性化") : L($"{ok} carpetas personalizadas", $"{ok} folders styled", $"已个性化 {ok} 个文件夹");
-            if (errors.Length == 0) ShowResult(msg, results.Where(r => r.Record != null).Select(r => r.Folder).ToArray(), shown);
-            else Modal(msg, Body(string.Join("\n\n", errors.Select(r => r.Folder + "\n" + Lang.Error(r.Error)))), null, null, 610);
-        }
-        finally { if (busy) End(); }
-    }
-    System.Windows.Media.Imaging.BitmapSource? ReadShellIcon(string folder)
-    {
-        try { return ShellIcon.Read(folder); }
-        catch (Exception ex) when (ex is System.ComponentModel.Win32Exception or IOException or System.Runtime.InteropServices.COMException)
-        { vm.Engine.History.Log(ex); return null; }
-    }
-
-    // Show what Windows draws now, not what Cromaleta expects it to draw.
-    void ShowResult(string message, string[] folders, (string Folder, System.Windows.Media.Imaging.BitmapSource? Before)[] shown)
-    {
-        if (folders.Length == 0) { Alert(message); return; }
-        var body = Stack();
-        foreach (var (folder, before) in shown.Where(s => folders.Contains(s.Folder)))
-        {
-            var icons = H();
-            if (before != null) { icons.Children.Add(Pic(before, 38)); icons.Children.Add(Gap(I("\uE72A", 14, "Muted"), 12, 0, 12)); }
-            if (ReadShellIcon(folder) is { } after) icons.Children.Add(Pic(after, 48));
-            var name = T(Path.GetFileName(folder), 14, "Text", true);
-            name.ToolTip = folder;
-            body.Children.Add(Gap(Box(Split(name, icons)), 0, 0, 0, 8));
-        }
-        if (folders.Length > shown.Length)
-            body.Children.Add(Body(L($"Y {folders.Length - shown.Length} más.", $"And {folders.Length - shown.Length} more.", $"还有 {folders.Length - shown.Length} 个。")));
-        var history = ActionButton(Pages[6], "\uE81C", () => { Dismiss(); Navigate(6); });
-        System.Windows.Automation.AutomationProperties.SetAutomationId(history, "ResultHistory");
-        var open = ActionButton(L("Ver en el Explorador", "Show in Explorer", "在资源管理器中查看"), "\uE8B7", () => { Dismiss(); ShowInExplorer(folders[0]); }, true);
-        var buttons = H(history, Gap(open, 9));
-        buttons.HorizontalAlignment = HorizontalAlignment.Right;
-        body.Children.Add(Gap(buttons, 0, 10));
-        Modal(message, body, null, null, 520);
-        open.Focus();
-    }
-
     void ShowInExplorer(string folder)
     {
         try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("explorer.exe", $"/select,\"{folder}\"") { UseShellExecute = false })?.Dispose(); }
         catch (System.ComponentModel.Win32Exception ex) { vm.Engine.History.Log(ex); Alert(Lang.Friendly(ex), true); }
     }
-    int historyLimit = 50, folderLimit = 50;
-    void History(StackPanel panel)
+    void Restore(Entry[] entries, string? title = null)
     {
-        panel.Children.Add(Body(L("Deshaz primero el último cambio de cada carpeta. Si has movido o renombrado una carpeta, Cromaleta la busca en sus unidades locales. Si su contenido de icono ha cambiado por fuera, la restauración se detiene.",
-            "Undo the latest change per folder first. If you moved or renamed a folder, Cromaleta looks for it on its local drives. Restoration stops if something else changed its icon settings.",
-            "请先撤销每个文件夹的最近一次更改。文件夹移动或重命名后，Cromaleta 会在本地驱动器中查找。如果图标设置已被外部修改，恢复会停止。")));
-        var host = Stack();
-        panel.Children.Add(host);
-        int limit = historyLimit;
-        Load(() =>
+        if (busy) return;
+        Modal(title ?? L("Restaurar iconos", "Restore icons"), Body(string.Join("\n", entries.Select(e => e.Folder))), async () =>
         {
-            var entries = vm.Engine.History.List();
-            var latest = vm.Engine.Current();
-            var places = new Dictionary<string, string?>();
-            foreach (var e in entries.Take(limit).Concat(latest).Where(e => e.State != Phase.Restored))
-                if (places.Count < limit * 2 && !places.ContainsKey(e.Identity)) places[e.Identity] = vm.Engine.Locate(e);
-            return (entries, latest, places);
-        }, data => ShowHistory(host, data.entries, data.latest, data.places));
-    }
-
-    void ShowHistory(StackPanel panel, IReadOnlyList<Entry> entries, IReadOnlyList<Entry> current, Dictionary<string, string?> places)
-    {
-        if (entries.Count == 0)
-        {
-            panel.Children.Add(Heading(L("Sin operaciones", "No changes yet")));
-            panel.Children.Add(Body(L("Aquí podrás revertir tus cambios.", "You can undo your changes here."))); return;
-        }
-        var latest = current.ToHashSet();
-        var steps = entries.Where(e => e.State != Phase.Restored).GroupBy(e => e.Identity).ToDictionary(g => g.Key, g => g.Count());
-        if (current.FirstOrDefault() is { } last)
-        {
-            var batch = current.Where(x => x.Batch == last.Batch).ToArray();
-            if (batch.Length > 1) panel.Children.Add(Gap(ActionButton(L($"Revertir último lote ({batch.Length})", $"Undo last batch ({batch.Length})", $"撤销上一批修改（{batch.Length} 项）"), "\uE7A7", () => Restore(batch)), 0, 14));
-        }
-        foreach (var entry in entries.Take(historyLimit))
-        {
-            string? place = places.GetValueOrDefault(entry.Identity, entry.Folder);
-            bool missing = entry.State != Phase.Restored && place == null;
-            var folder = entry.State == Phase.Restored ? entry.Folder : place ?? entry.Folder;
-            bool moved = !missing && !folder.Equals(entry.Folder, StringComparison.OrdinalIgnoreCase);
-            var text = entry.State switch
-            {
-                Phase.Applied => L("Aplicado", "Applied"),
-                Phase.Restored => L("Restaurado", "Restored"),
-                _ => L("Interrumpido", "Interrupted")
-            };
-            var status = missing ? L("Carpeta no encontrada", "Folder not found", "未找到文件夹") : moved ? text + " · " + L("carpeta movida", "folder moved", "文件夹已移动") : text;
-            var style = entry.Cleared ? L("Icono de Windows", "Windows icon", "Windows 图标") : entry.Style;
-            var row = Stack(T(Path.GetFileName(folder) + "   ·   " + style, 14, missing ? "Muted" : "Text", !missing),
-                Gap(T(folder, 12, "Muted"), 0, 3),
-                Gap(T($"{entry.Time.LocalDateTime:g}   ·   {status}", 12, missing ? "Danger" : entry.State == Phase.Applied ? "Good" : "Muted"), 0, 5));
-            row.ToolTip = missing
-                ? folder + "\n" + L("La carpeta se eliminó o su unidad no está conectada. Cromaleta no tocará otra carpeta en su lugar.",
-                    "The folder was deleted or its drive is not connected. Cromaleta will not touch a different folder in its place.",
-                    "该文件夹已被删除，或其驱动器未连接。Cromaleta 不会修改其他文件夹。")
-                : moved ? folder + "\n" + L("Antes: ", "Before: ", "之前：") + entry.Folder : folder;
-            FrameworkElement el = row;
-            if (!missing && latest.Contains(entry))
-            {
-                var actions = H();
-                if (steps.GetValueOrDefault(entry.Identity) > 1)
-                    actions.Children.Add(B(L("Volver al original", "Back to original", "恢复到最初状态"), () => RestoreOriginal(entry, folder),
-                        L("Deshace todos los cambios de esta carpeta", "Undoes every change to this folder", "撤销此文件夹的所有更改"), "Field"));
-                actions.Children.Add(Gap(Key("\uE7A7", L("Restaurar", "Restore"), () => Restore([entry with { Folder = folder }]), "Accent"), 6));
-                el = Split(row, actions);
-            }
-            panel.Children.Add(Gap(Box(el), 0, 10));
-        }
-        if (entries.Count > historyLimit) panel.Children.Add(B(L("Mostrar más", "Show more"), () => { historyLimit += 50; BuildPage(); }));
-    }
-
-    void RestoreOriginal(Entry entry, string folder)
-    {
-        Modal(L("Volver al original", "Back to original", "恢复到最初状态"), Body(folder), async () =>
-        {
-            Dismiss();
-            Begin(L("Restaurando…", "Restoring…"), out _);
-            string? error = null;
-            try { await Task.Run(() => vm.Engine.UndoAll(entry.Id)); }
-            catch (Exception ex) { vm.Engine.History.Log(ex); error = Lang.Friendly(ex); }
-            finally { End(); BuildPage(); }
-            if (error != null) Modal(L("Revisar conflictos", "Review conflicts"), Body(folder + "\n" + error));
-            else Alert(L("Carpeta restaurada", "Folder restored", "文件夹已恢复"));
-        }, L("Restaurar", "Restore"));
-    }
-    void Restore(Entry[] entries)
-    {
-        Modal(L("Restaurar iconos", "Restore icons"), Body(string.Join("\n", entries.Select(e => e.Folder))), async () =>
-        {
+            if (busy) return;
             Dismiss();
             var token = Begin(L("Restaurando…", "Restoring…"), out var bar);
             var errors = new List<string>();

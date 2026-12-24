@@ -12,9 +12,12 @@ public static class Catalog
     private static readonly Dictionary<string, (string Es, string En)> LegacyNames = [];
     public static string Title(string key, bool en)
     {
-        if (!Names.TryGetValue(key, out var names)) names = LegacyNames[key];
+        if (!Names.TryGetValue(key, out var names) && !LegacyNames.TryGetValue(key, out names)) return SymbolShelf.Title(key, en ? 1 : 0);
         return en ? names.En : names.Es;
     }
+    /// <summary>It can be drawn. The large shelf is only read for what is not here.</summary>
+    public static bool Has(string key) => Glyphs.ContainsKey(key) || SymbolShelf.Has(key);
+    public static string Chinese(string key) => SymbolShelf.Title(key, 2);
     public static readonly IReadOnlyList<Design> All = Load();
     // Curated catalogue: one design per tactile model, so no two library entries share a silhouette.
     static (Shape Shape, Texture Tex, Finish Fin) Model(string key) => key switch
@@ -140,7 +143,32 @@ public static class Catalog
             Craft("Agenda · Calendario", "Day Calendar", "Tactile", Shape.Calendar, Texture.Smooth, Finish.Satin, "#FF7CA6", "#C2285F", 120),
             Craft("Planos · Blueprint", "Blueprint Grid", "Tactile", Shape.Blueprint, Texture.Mesh, Finish.Matte, "#2B78E4", "#12429A", 120),
             Craft("Ciencia · Matraz", "Lab Graduated", "Tactile", Shape.LabFlask, Texture.Smooth, Finish.Glass, "#48D9A8", "#168B78", 120),
-            Craft("Personal · Botánica", "Botanical Press", "Tactile", Shape.Botanical, Texture.Grain, Finish.Matte, "#69BD8C", "#2B6E4F", 118)
+            Craft("Personal · Botánica", "Botanical Press", "Tactile", Shape.Botanical, Texture.Grain, Finish.Matte, "#69BD8C", "#2B6E4F", 118),
+            // New tactile models (v2.0)
+            Craft("Mochila", "Backpack", "Study", Shape.Backpack, Texture.Grain, Finish.Satin, "#FF9A6C", "#D9482F", 105),
+            Craft("Cofre del tesoro", "Treasure Chest", "Craft", Shape.TreasureChest, Texture.Wood, Finish.Satin, "#C98350", "#7A4122", 105),
+            Craft("Tienda de campaña", "Camping Tent", "Terra", Shape.CampTent, Texture.Smooth, Finish.Satin, "#FFB648", "#E8632C", 105),
+            Craft("Globo aerostático", "Hot Air Balloon", "Personal", Shape.HotAirBalloon, Texture.Smooth, Finish.Satin, "#9ADCFF", "#3E8FE0", 105),
+            Craft("Cohete", "Rocket", "Studio", Shape.Rocket, Texture.Smooth, Finish.Satin, "#7A6CF0", "#3A2B9C", 105),
+            Craft("Mando de juego", "Game Controller", "Media", Shape.GameController, Texture.Smooth, Finish.Satin, "#D8CCFF", "#8E70EE", 105),
+            Craft("Guitarra acústica", "Acoustic Guitar", "Media", Shape.AcousticGuitar, Texture.Smooth, Finish.Satin, "#5CCFC4", "#167C86", 105),
+            Craft("Teclas de piano", "Piano Keys", "Media", Shape.PianoKeys, Texture.Smooth, Finish.Satin, "#6E7690", "#2B3048", 105),
+            Craft("Estantería", "Bookshelf", "Study", Shape.Bookshelf, Texture.Wood, Finish.Satin, "#D9A066", "#9A6234", 105),
+            Craft("Brújula de latón", "Brass Compass", "Craft", Shape.BrassCompass, Texture.Leather, Finish.Satin, "#3FA98C", "#155F55", 105),
+            Craft("Sandía", "Watermelon", "Home", Shape.Watermelon, Texture.Smooth, Finish.Satin, "#6CCB6A", "#1F8A4C", 105),
+            Craft("Palomitas", "Popcorn", "Media", Shape.Popcorn, Texture.Smooth, Finish.Satin, "#FF6B62", "#CC2840", 105),
+            Craft("Cactus", "Cactus", "Terra", Shape.Cactus, Texture.Smooth, Finish.Matte, "#F29A6A", "#C05A38", 105),
+            Craft("Tarro de miel", "Honey Pot", "Home", Shape.HoneyPot, Texture.Smooth, Finish.Satin, "#5FA8E8", "#2A62B4", 105),
+            Craft("Buzón", "Mailbox", "Work", Shape.Mailbox, Texture.Smooth, Finish.Satin, "#5AA4F2", "#2456B8", 105),
+            Craft("Trofeo", "Trophy", "Personal", Shape.Trophy, Texture.Smooth, Finish.Satin, "#3D6FD8", "#1B2F80", 105),
+            Craft("Gato", "Cat", "Personal", Shape.Cat, Texture.Smooth, Finish.Satin, "#FFB765", "#E67E2E", 105),
+            Craft("Cuenco de ramen", "Ramen Bowl", "Home", Shape.RamenBowl, Texture.Smooth, Finish.Satin, "#F0605A", "#B22238", 105),
+            Craft("Telón de teatro", "Theater Curtain", "Creative", Shape.TheaterCurtain, Texture.Smooth, Finish.Satin, "#E8475A", "#8E1532", 105),
+            Craft("En obras", "Road Work", "Work", Shape.RoadWork, Texture.Smooth, Finish.Satin, "#FFD84E", "#F0A21C", 105),
+            Craft("Televisor retro", "Retro TV", "Retro", Shape.RetroTv, Texture.Smooth, Finish.Satin, "#F2A65A", "#B85C2C", 105),
+            Craft("Furgoneta camper", "Camper Van", "Personal", Shape.CamperVan, Texture.Smooth, Finish.Satin, "#4CCDBB", "#188A8C", 105),
+            Craft("Velero", "Sailboat", "Terra", Shape.Sailboat, Texture.Smooth, Finish.Satin, "#5CC6F2", "#1C74C4", 105),
+            Craft("Cumbre nevada", "Snowy Peak", "Terra", Shape.SnowyPeak, Texture.Smooth, Finish.Satin, "#8AA6D8", "#465C9C", 105)
         ]);
         using var stream = typeof(Catalog).Assembly.GetManifestResourceStream("Tabler.txt")!;
         using var reader = new System.IO.StreamReader(stream);

@@ -1,0 +1,1465 @@
+ (first 400)	 (처음 400개)
+ Other settings of each folder are kept.	 각 폴더의 다른 설정은 유지됩니다.
+ or 	 또는 
+ · Pinned	 · 고정됨
+ · {0} invalid	 · 잘못된 항목 {0}개
+, put back later	, 나중에 복원
+1 custom icon	사용자 지정 아이콘 1개
+1 file	파일 1개
+1 file has changed	파일 1개 변경됨
+1 file is still as it was	파일 1개 변경 없음
+1 folder	폴더 1개
+1 folder changes.	폴더 1개가 변경됩니다.
+1 folder dressed. 	폴더 1개를 꾸몄습니다. 
+1 folder will change	폴더 1개가 변경됩니다
+1 unavailable	사용 불가 1개
+1-256 presets	프리셋 1~256개
+10,000 folder limit	최대 10,000개 폴더 제한
+1–256 presets	프리셋 1~256개
+A Cromaleta context-menu entry already exists. Remove it before adding it again.	Cromaleta 마우스 오른쪽 버튼 메뉴 항목이 이미 있습니다. 제거한 다음 다시 추가해 주세요.
+A backup is kept first.	변경 전에 백업을 저장합니다.
+A change was cut short	변경 작업이 중단되었습니다
+A drive root or this drive type cannot be used. Choose a folder on a local drive.	드라이브 루트나 이 유형의 드라이브는 사용할 수 없습니다. 로컬 드라이브의 폴더를 선택해 주세요.
+A file in the package is incomplete or damaged. Nothing was installed.	패키지의 파일이 불완전하거나 손상되었습니다. 아무것도 설치하지 않았습니다.
+A folder grows in rings, like a tree. Only the dates of its files are looked at.	폴더는 나무처럼 나이테가 생깁니다. 파일의 날짜만 확인합니다.
+A folder or file with that name already exists.	같은 이름의 폴더나 파일이 이미 있습니다.
+A folder or file with that name already exists. Choose another name.	같은 이름의 폴더나 파일이 이미 있습니다. 다른 이름을 선택해 주세요.
+A part could not be read.	일부를 읽을 수 없습니다.
+A saved image in My icons is not valid. Remove it and import it again.	내 아이콘에 저장된 이미지가 올바르지 않습니다. 제거한 다음 다시 가져오세요.
+A sticker's position or color is not valid. Adjust the sticker and try again.	스티커의 위치나 색상이 올바르지 않습니다. 조정한 후 다시 시도해 주세요.
+A version folder with that name already exists. Try again.	같은 이름의 버전 폴더가 이미 있습니다. 다시 시도해 주세요.
+A workspace of your own	나만의 작업 공간
+AMOLED	AMOLED
+Absolute path	절대 경로
+Accent color	강조 색
+Access denied. Cromaleta does not have permission for this folder or file. Use a folder you own or check its permissions.	액세스가 거부되었습니다. Cromaleta에 이 폴더나 파일에 대한 권한이 없습니다. 본인 소유의 폴더를 사용하거나 권한을 확인해 주세요.
+Adaptive living chroma	폴더 연동 색
+Add	추가
+Add another design	다른 디자인 추가
+Add another photo	사진 추가
+Add folders	폴더 추가
+Add folders…	폴더 추가…
+Add middle stop	중간 지점 추가
+Add rules	규칙 추가
+Add shape to panel	패널에 도형 추가
+Add shortcut	바로 가기 추가
+Add sticker	스티커 추가
+Add suggested rules	추천 규칙 추가
+Add with current design	현재 디자인으로 추가
+Added at the end. You can reorder them later.	맨 끝에 추가했습니다. 나중에 순서를 바꿀 수 있습니다.
+Adds a «Cromaleta» submenu to the right-click menu of folders for the current user, with up to eight favorites and presets that apply without opening the app, «Back to the Windows icon», «Open in Cromaleta» and Quick Paint. It also adds «New folder with Cromaleta» on empty space. It follows your favorites. Remove it here before moving the executable.	현재 사용자의 폴더 마우스 오른쪽 버튼 메뉴에 「Cromaleta」 하위 메뉴를 추가합니다. 앱을 열지 않고 적용할 수 있는 즐겨찾기 및 프리셋(최대 8개), 「Windows 아이콘으로 돌아가기」, 「Cromaleta에서 열기」, Quick Paint가 포함됩니다. 빈 공간에는 「Cromaleta로 새 폴더」도 추가합니다. 내용은 즐겨찾기에 따라 업데이트됩니다. 실행 파일을 이동하기 전에 여기에서 제거해 주세요.
+Adds missing history, presets, palettes, rules and icons. It does not replace anything you have or change any folder. Only use your own backups.	누락된 기록, 프리셋, 팔레트, 규칙 및 아이콘을 추가합니다. 기존 항목을 덮어쓰거나 폴더를 변경하지 않습니다. 직접 만든 백업만 사용해 주세요.
+Adds «Cromaleta», «Cromaleta · Quick Paint», and «New folder with Cromaleta» (right-click empty space inside any folder or Desktop under Show more options / Shift+Right-click) for the current user. Remove it here before moving the executable.	현재 사용자에게 「Cromaleta」, 「Cromaleta · Quick Paint」, 「Cromaleta로 새 폴더」(폴더 내부나 바탕 화면의 빈 공간을 마우스 오른쪽 버튼으로 클릭 후 [추가 옵션 표시] 또는 Shift+오른쪽 클릭)를 추가합니다. 실행 파일을 이동하기 전에 여기에서 제거해 주세요.
+Airmail	항공 우편
+Airmail Pouch	항공 우편 파우치
+Alabaster	앨라배스터
+Alarm	알람
+Alarm Clock	알람 시계
+Albums	앨범
+Alert Triangle	경고 삼각형
+Alerts	알림
+Aliased path	별칭 경로
+All	모두
+All shapes	모든 도형
+Already dressed	꾸며짐
+Already restored	복원됨
+Also includes a second level of folders	2단계 하위 폴더도 포함
+Also the ones I dressed	이미 꾸민 폴더도 포함
+Amber	호박색
+Amber Satchel	호박색 사첼 백
+Ambiguous asset	모호한 에셋
+An ICO image frame is not valid. Generate it again.	ICO 이미지 프레임이 올바르지 않습니다. 다시 생성해 주세요.
+An icon with that name already exists. Remove it or move the folder and try again.	같은 이름의 아이콘이 이미 있습니다. 제거하거나 폴더를 이동한 후 다시 시도해 주세요.
+Analogous	유사색
+Anchor	닻
+And {0} more.	외 {0}개.
+Angle (°)	각도 (°)
+Animations	애니메이션
+Another	다른 것
+Another install owns the entry.	다른 설치 버전이 이 항목을 관리하고 있습니다.
+Another installation controls the context menu. Remove it or use that installation.	다른 설치 버전이 마우스 오른쪽 버튼 메뉴를 관리하고 있습니다. 제거하거나 해당 설치 버전을 사용해 주세요.
+Another program has changed it since. It was not touched.	그사이 다른 프로그램이 변경했습니다. 건드리지 않았습니다.
+Another set	다른 조합
+Appearance & themes	외관 및 테마
+Apple	사과
+Apple Crate	사과 상자
+Applied	적용됨
+Applies this style to the shown folders	표시된 폴더에 이 스타일을 적용합니다
+Apply	적용
+Apply changes	변경 내용 적용
+Apply to folder	폴더에 적용
+Apply to {0}	폴더 {0}개에 적용
+Applying designs…	디자인 적용 중…
+Applying…	적용 중…
+Aquarium	수족관
+Arcade	아케이드
+Archive	아카이브
+Arctic Frost	북극의 서리
+Arctic frost	북극의 서리
+Are you sure? 1 folder will be dressed. You can put it back exactly.	정말 진행할까요? 폴더 1개를 꾸밉니다. 정확히 원래대로 되돌릴 수 있습니다.
+Are you sure? {0} folders will be dressed. You can put them back exactly.	정말 진행할까요? 폴더 {0}개를 꾸밉니다. 정확히 원래대로 되돌릴 수 있습니다.
+Armchair	안락의자
+Armored Vault	강철 금고
+Arrow keys change hue and saturation	화살표 키로 색조와 채도 조정
+Artboard	아트보드
+As at the beginning…	처음 상태로…
+Atom	원자
+Audio	오디오
+Aurora	오로라
+Auto-covers	자동 표지
+Auto-expand sidebar on hover	마우스를 올리면 사이드바 자동 확장
+Auto-expand sidebar on mouse hover	마우스를 올리면 사이드바 자동 확장
+Available · {0}	사용 가능 · {0}
+Avocado	아보카도
+Award	훈장
+Awards	수상
+BG: Auto	배경: 자동
+Back	뒷면
+Back to the Windows icon	Windows 아이콘으로 돌아가기
+Background	배경
+Backpack	배낭
+Backup restored · {0} history records · {1} library items	백업 복원됨 · 기록 {0}개 · 라이브러리 항목 {1}개
+Badge	배지
+Ball Basketball	농구공
+Ball Football	축구공
+Ball Tennis	테니스공
+Balloon	풍선
+Bank	은행
+Barbell	바벨
+Base silhouettes (10)	기본 실루엣 (10)
+Basket	바구니
+Bat	박쥐
+Bath	욕조
+Battery	배터리
+Bed	침대
+Beer	맥주
+Before	변경 전
+Before Cromaleta	Cromaleta 이전
+Before and after	변경 전후
+Bell	종
+Bell Ringing	울리는 종
+Biblioteca dañada o bloqueada. Solo lectura. El historial sigue disponible.	라이브러리가 손상되었거나 잠겨 있습니다. 읽기 전용입니다. 기록은 계속 사용할 수 있습니다.
+Bike	자전거
+Billing	청구
+Binary	이진수
+Binoculars	쌍안경
+Birthdays	생일
+Blocked	차단됨
+Blocks	블록
+Blue	파란색
+Blueprint	청사진
+Blueprint Grid	청사진 격자
+Bluetooth	Bluetooth
+Boarding Pass	탑승권
+Bold	굵게
+Bolt	번개
+Book	책
+Bookmark	책갈피
+Books	도서
+Boreal Aurora	북극 오로라
+Boreal aurora	북극 오로라
+Botanical	식물
+Botanical Press	식물 압화첩
+Bottle	병
+Bottom left	왼쪽 아래
+Bottom right	오른쪽 아래
+Bounds	범위
+Bow	활
+Box	상자
+Braces	중괄호
+Brain	뇌
+Branches	분기
+Bread	빵
+Breaks	휴식
+Briefcase	서류 가방
+Bring the styled ones	꾸민 폴더 가져오기
+Brush	브러시
+Brush Roll	붓 롤 파우치
+Brushed Titanium	브러시드 티타늄
+Brushed metal	브러시드 금속
+Buckle	버클
+Budget	예산
+Bug	벌레
+Bugs	버그
+Building	건물
+Building Bank	은행 건물
+Building Castle	성
+Building Church	교회
+Building Hospital	병원
+Building Stadium	경기장
+Building Store	상점
+Bulb	전구
+Burgundy Leather	버건디 가죽
+Bus	버스
+Butterfly	나비
+Cactus	선인장
+Cake	케이크
+Cake Stand	케이크 스탠드
+Calculator	계산기
+Calendar	달력
+Calendar Event	일정
+Camera	카메라
+Camera Lens	카메라 렌즈
+Cancel	취소
+Cancelled with 1 folder dressed.	취소되었습니다. 폴더 1개를 꾸몄습니다.
+Cancelled with {0} folders dressed.	취소되었습니다. 폴더 {0}개를 꾸몄습니다.
+Cancelled.	취소되었습니다.
+Cancelled. Nothing has changed.	취소되었습니다. 아무것도 변경되지 않았습니다.
+Candy	사탕
+Canvas Easel	이젤
+Capsule	캡슐
+Car	자동차
+Caravan	캠핑카
+Carbon	카본
+Carbon Stealth	카본 스텔스
+Carbon fiber	탄소 섬유
+Card	카드
+Card Vault	카드 케이스
+Carrot	당근
+Cartridge	카트리지
+Cash	현금
+Cash Envelope	현금 봉투
+Cash Register	금전 등록기
+Cassette	카세트테이프
+Cat	고양이
+Category	범주
+Center	가운데
+Certificate	인증서
+Chair Director	감독 의자
+Chamfer	모따기
+Change	변경
+Change folder	폴더 변경
+Change global theme	전체 테마 변경
+Change global theme…	전체 테마 변경…
+Change “{0}” for another	「{0}」을(를) 다른 것으로 변경
+Changed update	변경된 업데이트
+Changes made before v0.3 use the current design’s symbol.	v0.3 이전의 변경 사항에는 현재 디자인의 기호를 사용합니다.
+Changes to folders	폴더 변경 사항
+Charging Pile	충전소
+Chart Area	영역 차트
+Chart Bar	막대 차트
+Chart Pie	원형 차트
+Check	체크 표시
+Check for updates automatically	자동으로 업데이트 확인
+Check now	지금 확인
+Check one folder or use the branch button to include all descendants, even those hidden by a filter.	폴더를 하나 선택하거나 분기 버튼으로 필터에 숨겨진 폴더까지 모든 하위 폴더를 포함하세요.
+Checking folders…	폴더 확인 중…
+Checking folder…	폴더 확인 중…
+Checking for updates…	업데이트 확인 중…
+Checking history…	기록 확인 중…
+Checks GitHub on launch and every 12 hours while open. Downloads only on request.	실행 시와 열려 있는 동안 12시간마다 GitHub를 확인합니다. 다운로드는 요청 시에만 진행합니다.
+Cheese	치즈
+Chef Hat	요리사 모자
+Cherry	체리
+Chess	체스
+Chess King	체스 킹
+Chess Knight	체스 나이트
+Chess Queen	체스 퀸
+Child {0}	후손 {0}
+Choose a folder	폴더 선택
+Choose a folder to see its subfolders dressed.	하위 폴더가 꾸며진 모습을 보려면 폴더를 선택하세요.
+Choose a local absolute directory	로컬 절대 경로를 지정하세요
+Choose a local folder with a full path (for example, C:\Photos).	전체 경로가 있는 로컬 폴더를 선택하세요(예: C:\Photos).
+Choose a local image; links and cloud-only files are not supported.	로컬 이미지를 선택하세요. 링크나 클라우드 전용 파일은 지원하지 않습니다.
+Choose a photo, drop it here or paste it with Ctrl V	사진을 선택하거나 여기에 놓거나 Ctrl V로 붙여넣으세요
+Choose a tone	색조 선택
+Choose a unique name.	고유한 이름을 선택하세요.
+Choose another folder	다른 폴더 선택
+Choose color	색상 선택
+Choose folder	폴더 선택
+Choose folder to apply	적용할 폴더 선택
+Choose folders	폴더 선택
+Choose photo	사진 선택
+Choose symbol	기호 선택
+Choose…	선택…
+Cinema Clapper	영화 클래퍼보드
+Circle	원
+Circuit	회로
+Circuit Board	회로 기판
+Clapper	클래퍼보드
+Classic	클래식
+Classics	클래식
+Clean single-color base	깔끔한 단색 기본
+Clear	지우기
+Clear list	목록 지우기
+Clear search	검색 지우기
+Clear selection	선택 해제
+Clear the list	목록 비우기
+Clip	클립
+Clipboard	클립보드
+Clock	시계
+Close	닫기
+Cloud	구름
+Cloud Rain	비구름
+Cloud Snow	눈구름
+Cloud Storm	뇌우
+Cloud Sync	클라우드 동기화
+Clover	네잎클로버
+Cobalt Vault	코발트 금고
+Code	코드
+Code Heatmap	코드 히트맵
+Coffee	커피
+Coffee Maker	커피 머신
+Coin	동전
+Coin Jar	동전 유리병
+Collapse	접기
+Collections	컬렉션
+Color	색상
+Color Swatch	색상 견본
+Color count	색상 수
+Comet	혜성
+Command	명령
+Commands	명령
+Commits	커밋
+Community	커뮤니티
+Community packs	커뮤니티 팩
+Compact mode	콤팩트 모드
+Compact mode (Studio Floating)	콤팩트 모드 (플로팅 스튜디오)
+Compact mode (Studio Floating) · Ctrl B	콤팩트 모드 (플로팅 스튜디오) · Ctrl B
+Compare and view sizes	크기 비교 및 보기
+Compare before and after	전후 비교
+Compare sizes	크기 비교
+Compass	나침반
+Complementary	보색
+Confirm deletion	삭제 확인
+Conic	원뿔형
+Contrast	대비
+Cookie	쿠키
+Coral	코랄
+Coral Tray	코랄 트레이
+Could not activate this version. Check connectivity and free space. You can keep using Cromaleta.	이 버전을 활성화할 수 없습니다. 연결 상태와 여유 공간을 확인해 주세요. Cromaleta는 계속 사용할 수 있습니다.
+Could not open the browser. Link copied to clipboard.	브라우저를 열 수 없습니다. 링크를 클립보드에 복사했습니다.
+Could not reach the update service. Check your connection and try again.	업데이트 서비스에 연결할 수 없습니다. 연결을 확인하고 다시 시도해 주세요.
+Could not read the history.	기록을 읽을 수 없습니다.
+Covers	표지
+Cpu	CPU
+Craft	크래프트
+Craft physical models (8)	크래프트 입체 모델 (8)
+Create	만들기
+Create folder	폴더 만들기
+Creating folder…	폴더 만드는 중…
+Creative	크리에이티브
+Credit Card	신용카드
+Cricket	크리켓
+Cromaleta will download the official package, verify its SHA-256 digest and test startup before switching.	Cromaleta는 공식 패키지를 다운로드한 뒤 SHA-256 해시를 확인하고 시작 테스트를 거쳐 전환합니다.
+Cromaleta · Quick Paint	Cromaleta · Quick Paint
+Crop	자르기
+Crown	왕관
+Cup	컵
+Current design	현재 디자인
+Custom	사용자 지정
+Custom icon	사용자 지정 아이콘
+Custom icon · untouched	사용자 지정 아이콘 · 변경 안 함
+Cut	자르기
+Cutouts	컷아웃
+Cycle preview scale	미리 보기 배율 전환
+Damaged photo	손상된 사진
+Dark	다크
+Dark Exp.	어두운 탐색기
+Database	데이터베이스
+Databases	데이터베이스
+Day Calendar	일력
+Deer	사슴
+Del	Delete
+Delete	삭제
+Delete palette	팔레트 삭제
+Delete preset	프리셋 삭제
+Delete rule	규칙 삭제
+Delete {0} presets	프리셋 {0}개 삭제
+Depth	깊이
+Depth must be a number between 0 and 255.	깊이는 0에서 255 사이의 숫자여야 합니다.
+Describe your folder	폴더를 말로 설명해 보세요
+Design	디자인
+Design in Studio	스튜디오에서 디자인
+Design limits	디자인 제한
+Design studio	디자인 스튜디오
+Details	자세히
+Details (16 px)	자세히 (16 px)
+Device Desktop	데스크톱 PC
+Device Gamepad	게임패드
+Device Laptop	노트북
+Device Mobile	스마트폰
+Device Tablet	태블릿
+Device Tv	TV
+Diamond	다이아몬드
+Dice 5	주사위 5
+Diploma	졸업장
+Disc	디스크
+Distribute across folders…	폴더에 배분…
+Distribute colors	색상 배분
+Distribute colors…	색상 분배…
+Distribution	배포 정보
+Dna	DNA
+Documents	문서
+Dog	개
+Done, except for one folder.	완료되었습니다(폴더 1개 제외).
+Done, except for {0} folders.	완료되었습니다(폴더 {0}개 제외).
+Done.	완료되었습니다.
+Done. 1 folder dressed.	완료되었습니다. 폴더 1개를 꾸몄습니다.
+Done. Your folder now tells its life.	완료되었습니다. 이제 폴더가 자신의 이야기를 들려줍니다.
+Done. {0} folders dressed.	완료되었습니다. 폴더 {0}개를 꾸몄습니다.
+Door	문
+Dots	점무늬
+Download	다운로드
+Downloading	다운로드 중
+Downloading…	다운로드 중…
+Downloads	다운로드
+Drag a symbol onto the folder or click to place it in a corner.	기호를 폴더로 드래그하거나 클릭해서 모서리에 배치하세요.
+Drag the active layer	선택한 레이어 드래그
+Drag the sticker on the canvas. Use the handles to rotate and resize it.	캔버스에서 스티커를 드래그하세요. 핸들로 회전하고 크기를 조절할 수 있습니다.
+Drag the tab sideways or the front up and down.	탭은 좌우로, 앞면은 위아래로 드래그하세요.
+Drag the tab sideways.	탭을 좌우로 드래그하세요.
+Drag to move	드래그하여 이동
+Drag to move it, use the wheel to zoom	드래그하여 이동, 휠로 확대/축소
+Draw the front in a 0–256 grid with SVG path commands.	SVG 경로 명령으로 0~256 격자에 앞면을 그리세요.
+Dress 1 folder	폴더 1개 꾸미기
+Dress all	모두 꾸미기
+Dress {0} folders	폴더 {0}개 꾸미기
+Dressing folders…	폴더 꾸미는 중…
+Drop a folder	폴더 놓기
+Drop folders and select a design from the library. Pin the current design to a specific folder.	폴더를 끌어다 놓고 라이브러리에서 디자인을 선택하세요. 현재 디자인을 특정 폴더에 고정할 수 있습니다.
+Drop folders here	여기에 폴더를 놓으세요
+Drop folders here or browse your computer.	여기에 폴더를 놓거나 PC에서 찾아보세요.
+Drop folders onto the window. Choose a design, then review the changes before applying them. Find each change in the Time machine.	폴더를 창에 끌어다 놓으세요. 디자인을 고르고 변경 사항을 확인한 뒤 적용하면 됩니다. 모든 변경 사항은 타임머신에서 찾을 수 있습니다.
+Droplet	물방울
+Duplicate	복제
+Duplicate .ShellClassInfo	.ShellClassInfo 중복
+Each ring is what has not changed since then.	각 나이테는 그때 이후 바뀌지 않은 시간입니다.
+Edit	편집
+Edit gradient on canvas	캔버스에서 그라데이션 편집
+Edit layers and effects	레이어 및 효과 편집
+Editable design	편집 가능한 디자인
+Egg	달걀
+Elemental	원소
+Emboss	양각
+Emerald	에메랄드
+Emerald Pouch	에메랄드 파우치
+Empty state	빈 상태
+Energy	에너지
+Engine	엔진
+Engrave	음각
+Enter	Enter
+Enter a color like #7254FF.	#7254FF 같은 색상을 입력하세요.
+Enter a unique name.	고유한 이름을 입력하세요.
+Entry already exists.	항목이 이미 있습니다.
+Envelope	봉투
+Essential	에센셜
+Evaluation order	평가 순서
+Everything as it was.	모든 것이 원래대로 돌아왔습니다.
+Exact name	정확한 이름 일치
+Executive Case	이그제큐티브 케이스
+Existing icon · you can go back	기존 아이콘 · 되돌릴 수 있음
+Exit focus	집중 모드 종료
+Expand	펼치기
+Expand or collapse	펼치기 또는 접기
+Explore tree	트리 탐색
+Explore tree…	트리 탐색…
+Explorer Dark	파일 탐색기 (다크)
+Explorer Light	파일 탐색기 (라이트)
+Explorer simulator	파일 탐색기 시뮬레이터
+Exploring branches…	하위 폴더 탐색 중…
+Export	내보내기
+Export all	모두 내보내기
+Export preset	프리셋 내보내기
+Exported	내보냄
+Express Parcel	특급 소포
+Extension	확장자
+External changes detected. Original preserved. / Cambios externos detectados. Se conserva el original.	외부 변경이 감지되어 원본을 보존했습니다.
+Extract colors	색상 추출
+Eye	눈
+Face geometry	면 도형
+Family	가족
+Favorite	즐겨찾기
+Favorites	즐겨찾기
+Feather	깃털
+Featured models	추천 모델
+Fence	울타리
+File	파일
+File Code	코드 파일
+File Explorer	파일 탐색기
+File Music	음악 파일
+File Text	텍스트 파일
+File Zip	ZIP 파일
+File box	파일 박스
+File changed	파일이 변경되었습니다
+File folder	파일 폴더
+Fill	채우기
+Film Strip	필름 스트립
+Filter	필터
+Filter folders	폴더 필터링
+Finance	금융
+Find a command	명령 찾기
+Finish	마감
+Firetruck	소방차
+First Aid	구급상자
+First Aid Kit	구급상자
+Fish	물고기
+Fish Tank	어항
+Flag	깃발
+Flame	불꽃
+Flask	플라스크
+Floating Super Dock	플로팅 슈퍼 독
+Floating Super Dock (hides right inspector)	플로팅 슈퍼 독 (오른쪽 속성 패널 숨기기)
+Flower	꽃
+Flowers	꽃
+Fluid	부드러움
+Fluid animations enabled	부드러운 애니메이션 사용됨
+Focus	집중
+Focus mode	집중 모드
+Folded Origami	종이접기
+Folder	폴더
+Folder color	폴더 색상
+Folder created · 	폴더 생성됨 · 
+Folder moved · restore manually	폴더가 이동됨 · 수동으로 복원하세요
+Folder name contains invalid characters.	폴더 이름에 사용할 수 없는 문자가 포함되어 있습니다.
+Folder name must be 1–120 characters.	폴더 이름은 1~120자여야 합니다.
+Folder placement	폴더 배치
+Folder preview	폴더 미리 보기
+Folder styled	꾸며진 폴더
+Folio	폴리오
+Forest	숲
+Forklift	지게차
+From	원본:
+From a folder	폴더에서
+From which one?	어느 디자인을 기준으로 할까요?
+Front	앞면
+Front cover art	앞면 표지 아트
+Front edge	앞면 테두리
+Front offset	앞면 오프셋
+Function	함수
+Game Cartridge	게임 카트리지
+Gaming	게임
+Garden	정원
+Gas Station	주유소
+Gems	보석
+Generate	생성
+Generation {0}	{0}세대
+Geometry Kit	도형 도구 세트
+Ghost	유령
+Gift	선물
+Gift Box	선물 상자
+Gifts	선물
+Git Branch	Git 브랜치
+Git Commit	Git 커밋
+Git Fork	Git 포크
+Git Merge	Git 병합
+Git will ignore desktop.ini and cm-*.ico via .git/info/exclude. These local rules remain after undo.	Git은 .git/info/exclude를 통해 desktop.ini 및 cm-*.ico를 무시합니다. 이 로컬 규칙은 실행 취소 후에도 유지됩니다.
+Git will ignore the icons, also after undo.	Git이 아이콘을 무시하며, 실행 취소 후에도 유지됩니다.
+Glass	유리
+Glass Full	가득 찬 유리잔
+Globe	지구본
+Go back here	여기로 돌아가기
+Goals	목표
+Going back…	돌아가는 중…
+Golf	골프
+Got it	알겠습니다
+Gradient	그라데이션
+Gradient end	그라데이션 끝
+Gradient start	그라데이션 시작
+Graduation	졸업
+Grain	그레인
+Grid	격자
+Grid Dots	도트 격자
+Growth rings	나이테
+HEIC extension	HEIC 확장
+HEX #RRGGBB	HEX #RRGGBB
+Halloween	할로윈
+Hammer	망치
+Hanger	옷걸이
+Hardcover Book	하드커버 책
+Has settings from the Internet that Windows ignores. Applying replaces them with a clean file. You can undo it.	Windows가 무시하는 인터넷 출처 설정이 있습니다. 적용하면 깔끔한 파일로 바뀝니다. 실행 취소할 수 있습니다.
+Headphones	헤드폰
+Health	건강
+Heart	하트
+Helicopter	헬리콥터
+Help	도움말
+Help & feedback	도움말 및 피드백
+Hexagon	육각형
+Holiday	휴일
+Home	홈
+Hourglass	모래시계
+How do you picture it?	어떤 모습을 떠올리시나요?
+How it will look in Explorer	파일 탐색기에서 보이는 모습
+Hue	색조
+I do not know 	알 수 없는 단어: 
+ICO	ICO
+ICO contains 16, 24, 32, 48, 64, 128 and 256 px. PNG exports at 512 px.	ICO에는 16, 24, 32, 48, 64, 128, 256 px가 포함됩니다. PNG는 512 px로 내보냅니다.
+ICO frame	ICO 프레임
+ICO resolutions	ICO 해상도
+ICO size	ICO 크기
+ICO table	ICO 테이블
+INI too large	INI가 너무 큽니다
+Ice Cream	아이스크림
+Icon collision	아이콘 이름 충돌
+Icon name	아이콘 이름
+Icons travel with folders. If you share one in a ZIP downloaded from the Internet, Windows may hide them until the recipient trusts the file. Keep history files to restore originals. For 100% USB portable mode, place an empty «portable.flag» file next to Cromaleta.exe.	아이콘은 폴더와 함께 이동합니다. 인터넷에서 다운로드한 ZIP으로 공유하면 받는 사람이 파일을 신뢰할 때까지 Windows가 아이콘을 표시하지 않을 수 있습니다. 원본 복원을 위해 기록 파일을 보관하세요. 100% USB 포터블 모드로 사용하려면 Cromaleta.exe 옆에 빈 「portable.flag」 파일을 두세요.
+Icons travel with folders. Keep history files to restore originals. For 100% USB portable mode, place an empty «portable.flag» file next to Cromaleta.exe.	아이콘은 폴더와 함께 이동합니다. 원본 복원을 위해 기록 파일을 보관하세요. 100% USB 포터블 모드로 사용하려면 Cromaleta.exe 옆에 빈 「portable.flag」 파일을 두세요.
+Id	ID
+Ideas	아이디어
+Illustration	일러스트
+Image	이미지
+Image files	이미지 파일
+Imagen transparente	투명한 이미지
+Import	가져오기
+Import an image and click Save to my library in Layers.	이미지를 가져온 뒤 [레이어]에서 [라이브러리에 저장]을 클릭하세요.
+Import image	이미지 가져오기
+Import pack	팩 가져오기
+Import presets	프리셋 가져오기
+In 	위치: 
+In the Microsoft Store version, Windows does not allow the classic context menu. Create styled folders from My folders or with Ctrl+N.	Microsoft Store 버전에서는 Windows 정책상 기존 마우스 오른쪽 버튼 메뉴를 사용할 수 없습니다. [내 폴더]나 Ctrl+N으로 꾸민 폴더를 만드세요.
+Inbox	받은 편지함
+Include subfolders	하위 폴더 포함
+Includes assigned designs	할당된 디자인 포함
+Including those set by other programs. Other settings are kept, and you can undo this in the Time machine.	다른 프로그램이 설정한 아이콘도 포함됩니다. 다른 설정은 유지되며 타임머신에서 되돌릴 수 있습니다.
+Incomplete package	불완전한 패키지
+Individual corners	개별 모서리
+Infinity	무한대
+Info Circle	정보 아이콘
+Ink	잉크
+Inspector	속성
+Inspiration	영감
+Install {0}	{0} 설치
+Instant Photo	즉석 사진
+Interface & workspace	인터페이스 및 작업 공간
+Interrupted	중단됨
+Invalid INI section	잘못된 INI 섹션
+Invalid backup	잘못된 백업
+Invalid folder name.	잘못된 폴더 이름입니다.
+Invalid history record	잘못된 기록 항목
+Invalid icon name	잘못된 아이콘 이름
+Invalid name. It cannot start or end with a dot or space.	잘못된 이름입니다. 마침표나 공백으로 시작하거나 끝날 수 없습니다.
+Invoice Folder	청구서 폴더
+Invoices	청구서
+It already has a custom icon that Cromaleta did not set. Undo brings it back.	Cromaleta가 설정하지 않은 사용자 지정 아이콘이 이미 있습니다. 실행 취소하면 복원됩니다.
+It already has a picture, and the rings would cover it.	이미 사진이 있어 나이테가 가리게 됩니다.
+It has an icon that cannot be made again here. You can look at it, not change it.	여기서 다시 만들 수 없는 아이콘입니다. 볼 수는 있지만 변경할 수는 없습니다.
+It is empty.	비어 있습니다.
+Its files are not touched.	내부 파일은 건드리지 않습니다.
+Ivory Clip	아이보리 클립
+Keep my colors	내 색상 유지
+Keep recorded symbols	기록된 기호 유지
+Keep working offline and try again later.	오프라인으로 계속 작업하고 나중에 다시 시도해 주세요.
+Key	열쇠
+Keyboard	키보드
+Kintsugi	긴쓰기
+Kintsugi Glass	긴쓰기 유리
+Kitchen	주방
+La biblioteca cambió. Vuelve a abrir la aplicación.	라이브러리가 변경되었습니다. 앱을 다시 열어 주세요.
+La entrada ya existe.	항목이 이미 있습니다.
+Lab	실험실
+Lab Flask	실험용 플라스크
+Lab Glass	실험용 유리 기구
+Lab Graduated	눈금 플라스크
+Lamp	스탠드 조명
+Language	언어
+Language Cards	단어 카드
+Languages	언어
+Large	크게
+Large gallery and vertical studio tools.	넓은 갤러리와 세로 스튜디오 도구.
+Layer order · top first	레이어 순서 · 맨 위가 앞
+Layers	레이어
+Layers Intersect	레이어 교차
+Layout	레이아웃
+Leaf	나뭇잎
+Leather	가죽
+Leave as is	그대로 두기
+Leave it all as before…	모두 이전 상태로…
+Ledger	장부
+Left as is	그대로 두었습니다
+Left unchanged:	변경하지 않음:
+Lemon	레몬
+Library	라이브러리
+Library changed. Reopen the app.	라이브러리가 변경되었습니다. 앱을 다시 열어 주세요.
+Library damaged or locked. Read only. History is still available.	라이브러리가 손상되었거나 잠겨 있습니다. 읽기 전용입니다. 기록은 계속 사용할 수 있습니다.
+Library limits	라이브러리 제한
+Library link	라이브러리 링크
+Library too large	라이브러리가 너무 큽니다
+Library too large. Read only.	라이브러리가 너무 큽니다. 읽기 전용입니다.
+Lifebuoy	구명 튜브
+Light	라이트
+Light Exp.	밝은 탐색기
+Lighting (%)	조명 (%)
+Lightness	명도
+Liked	좋아요
+Linear	선형
+Link	링크
+Link, junction or offline placeholder	링크, 정션 또는 오프라인 자리 표시자
+Linked history path	기록 경로가 링크입니다
+Linked or offline installation	링크 또는 오프라인 설치
+Linked, encrypted or oversized file	링크, 암호화 또는 용량 초과 파일
+Links and shortcuts are not supported. Use a regular local folder or file.	링크와 바로 가기는 지원하지 않습니다. 일반 로컬 폴더나 파일을 사용해 주세요.
+List	목록
+List (24 px)	목록 (24 px)
+Lit material	빛 받는 재질
+Living chroma	연동 색
+Living chroma (halo & ring tinted to active folder)	연동 색 (선택한 폴더 색상의 광채와 테두리)
+Living chroma in previews	미리 보기에서 연동 색 사용
+Load full design	전체 디자인 불러오기
+Local data and backups	로컬 데이터 및 백업
+Local image required	로컬 이미지 필요
+Location	위치
+Lock	자물쇠
+Lock position	위치 잠금
+Love Letter	러브레터
+Luggage	여행 가방
+Lunchbox	도시락
+Mail	메일
+Manage	관리
+Manual review required · {0}	수동 검토 필요 · {0}
+Map	지도
+Map Pin	지도 핀
+Market Basket	장바구니
+Matching color	어울리는 색
+Material	재질
+Material & texture	재질 및 질감
+Matte	무광
+Max. 100	최대 100
+Max. 128	최대 128
+Max. 20000 px / 120 MP	최대 20000 px / 120 MP
+Max. 256 presets	최대 256개 프리셋
+Max. 4 MB	최대 4 MB
+Max. 40 MB	최대 40 MB
+Max. 4096 px / 12 MP	최대 4096 px / 12 MP
+Maximize	최대화
+Meal Plan	식단표
+Meat	고기
+Medal	메달
+Media	미디어
+Medium	보통
+Mesh	메시
+Message	메시지
+Metal	금속
+Microphone	마이크
+Middle color stop	중간 색상 지점
+Middle stop	중간 지점
+Midnight Indigo	미드나잇 인디고
+Milk	우유
+Minimal	미니멀
+Minimize	최소화
+Missing package	누락된 패키지
+Mixtape Deck	믹스테이프 데크
+Model	모델
+Moment	시점
+Mono	모노
+Monochromatic	단색 조화
+Monochrome	단색
+Mood	분위기
+Mood Happy	웃는 얼굴
+Mood Sad	슬픈 얼굴
+Moon	달
+More	더 보기
+More designs in view with compact floating controls.	간결한 플로팅 컨트롤로 더 많은 디자인을 표시합니다.
+More symbols	추가 기호
+Motorbike	오토바이
+Mountain	산
+Mountains	산맥
+Mouse	마우스
+Move down	아래로 이동
+Move the photo	사진 이동
+Move the slider to look back	슬라이더를 움직여 과거 보기
+Move up	위로 이동
+Movie	영화
+Movies	영화
+Mushroom	버섯
+Music	음악
+My folders	내 폴더
+My icons	내 아이콘
+My palettes	내 팔레트
+NUL in desktop.ini	desktop.ini에 NUL 문자가 있습니다
+Name	이름
+Navigation	탐색
+Network	네트워크
+New folder	새 폴더
+New folder name	새 폴더 이름
+New folder with Cromaleta	Cromaleta로 새 폴더
+New folder · Cromaleta	새 폴더 · Cromaleta
+New folder…	새 폴더…
+New rule	새 규칙
+New styled folder	꾸민 새 폴더
+Next	다음
+Next design	다음 디자인
+Next generation	다음 세대
+Night	밤
+Nirela Prism	Nirela 프리즘
+Nirela Sand	Nirela 샌드
+No changes	변경 사항 없음
+No changes yet	아직 변경 사항 없음
+No cover images or executables found in selected folders.	선택한 폴더에서 표지 이미지나 실행 파일을 찾지 못했습니다.
+No new suggestions or no room left.	새 추천 항목이 없거나 공간이 부족합니다.
+No results	검색 결과 없음
+No rings yet	아직 나이테 없음
+No sticker	스티커 없음
+No subfolders	하위 폴더 없음
+No symbol	기호 없음
+Not possible with 	처리할 수 없음: 
+Note	메모
+Notebook	노트
+Nothing is left from then	그때의 기록이 남아 있지 않습니다
+Nothing yet	아직 아무것도 없습니다
+Now	현재
+OK	확인
+Oak Folio	오크 폴리오
+Objects	사물
+Ocean	바다
+Ochre Buckle	오커 버클
+On Windows 11 it is under Show more options or with Shift+Right-click.	Windows 11에서는 [추가 옵션 표시] 또는 Shift+오른쪽 클릭 메뉴에 있습니다.
+Opacity (%)	불투명도 (%)
+Open	열기
+Open at startup	시작 시 열기
+Open in Cromaleta	Cromaleta에서 열기
+Open in Cromaleta to review?	Cromaleta에서 열어 확인하시겠습니까?
+Open link	링크 열기
+Open local data	로컬 데이터 열기
+Open studio	스튜디오 열기
+Open the portable or installed edition to apply updates.	업데이트를 적용하려면 포터블 버전이나 설치 버전을 열어 주세요.
+Open the website to download packs or share your own.	웹사이트에서 팩을 다운로드하거나 직접 공유할 수 있습니다.
+Operation cancelled.	작업이 취소되었습니다.
+Options	옵션
+Origami	종이접기
+Other children	다른 후손
+Otra instalación controla la entrada.	다른 설치 버전이 이 항목을 관리하고 있습니다.
+Outline	윤곽선
+PNG / ICO / CROMAPACK / ZIP	PNG / ICO / CROMAPACK / ZIP
+PNG bounds	PNG 범위
+PNG, JPG, ICO, SVG	PNG, JPG, ICO, SVG
+Package	패키지
+Package size	패키지 크기
+Packages	패키지
+Paint	페인트
+Paint Palette	물감 팔레트
+Palette	팔레트
+Palette from image	이미지에서 팔레트 추출
+Palette name	팔레트 이름
+Palette removed	팔레트 삭제됨
+Palette saved	팔레트 저장됨
+Palette · 2–12	팔레트 · 2~12
+Palettes	팔레트
+Panel geometry	패널 도형
+Paper insert	속지
+Paperclip	종이 클립
+Parachute	낙하산
+Parcel	소포
+Parent folder unavailable.	상위 폴더를 사용할 수 없습니다.
+Party Popper	파티 폭죽
+Pass	티켓
+Passport	여권
+Password	비밀번호
+Pastel	파스텔
+Paw	발자국
+Pebbled leather	페블 가죽
+Pencil	연필
+Pennant	페넌트 깃발
+Pepper	고추
+Personal	개인
+Personal image	개인 이미지
+Pets	반려동물
+Phone	전화
+Photo	사진
+Photo placed	사진 배치됨
+Photo removed	사진 제거됨
+Photos	사진
+Phrase	문장
+Physics	물리
+Pick a design and review the folders before confirming. You can restore the icons in the Time machine.	디자인을 고른 뒤 확인하기 전에 폴더를 검토하세요. 아이콘은 타임머신에서 복원할 수 있습니다.
+Pick a design and select “Choose folder to apply”. You can review the change before confirming and undo it in the Time machine.	디자인을 고르고 [적용할 폴더 선택]을 누르세요. 확인 전에 변경 내용을 검토하고 타임머신에서 실행 취소할 수 있습니다.
+Piece. Arrow keys turn it	조각. 화살표 키로 회전
+Pig Money	돼지 저금통
+Piggy Bank	돼지 저금통
+Pill Capsule	알약 캡슐
+Pin	핀
+Pin current design	현재 디자인 고정
+Pin design	디자인 고정
+Pin design: it keeps it when the current design changes	디자인 고정: 현재 디자인을 바꿔도 유지합니다
+Pizza	피자
+Plane	비행기
+Planet	행성
+Planner	플래너
+Plant	식물
+Plant Pot	화분
+Play Card	트럼프 카드
+Player Play	재생
+Plug	플러그
+Podcast	팟캐스트
+Podium	연단
+Poker Chip	포커 칩
+Polaroid	폴라로이드
+Pool	수영장
+Pop out	튀어나오기
+Porcelain	도자기
+Portable mode active (portable.flag detected). Preferences and history are stored in the data folder next to the executable.	포터블 모드가 활성화되었습니다(portable.flag 감지됨). 환경설정과 기록은 실행 파일 옆의 data 폴더에 저장됩니다.
+Portfolio	포트폴리오
+Position	위치
+Position (%)	위치 (%)
+Position locked	위치 잠김
+Pouch	파우치
+Power	전원
+Preferences	환경설정
+Preparing files…	파일 준비 중…
+Preset saved	프리셋 저장됨
+Presets	프리셋
+Preview	미리 보기
+Preview / Explorer	미리 보기 / 파일 탐색기
+Preview on dark or light Explorer	어두운/밝은 파일 탐색기에서 미리 보기
+Preview rules	규칙 미리 보기
+Previous	이전
+Previous color	이전 색상
+Previous design	이전 디자인
+Printer	프린터
+Prism	프리즘
+Private	개인 전용
+Project / Proyecto · 	프로젝트 · 
+Project type	프로젝트 유형
+Projects	프로젝트
+Protected directory	보호된 디렉터리
+Protected folder name.	보호된 폴더 이름입니다.
+Pumpkin	호박
+Put back as they were.	원래대로 되돌렸습니다.
+Put it back	되돌리기
+Put it on the folder	폴더에 적용
+Put them back	모두 되돌리기
+Putting back…	되돌리는 중…
+Putting folders back…	폴더 되돌리는 중…
+Putting the icon…	아이콘 적용 중…
+Puzzle	퍼즐
+Qrcode	QR 코드
+Quick Look	빠른 미리 보기
+Quick Paint	Quick Paint
+Quick UI settings	빠른 UI 설정
+Quick actions	빠른 작업
+Quick commands…	빠른 명령…
+Quick symbol	빠른 기호
+Radial	방사형
+Radio	라디오
+Rain	비
+Rainbow	무지개
+Rate on Microsoft Store	Microsoft Store에서 평가
+Read-only desktop.ini	읽기 전용 desktop.ini
+Reading	읽기
+Reading folders…	폴더 읽는 중…
+Reading the history…	기록 읽는 중…
+Reading…	읽는 중…
+Ready to apply	적용 준비됨
+Receipt	영수증
+Recent	최근 항목
+Recipe Tin	레시피 통
+Recipes	레시피
+Red	빨간색
+Redo	다시 실행
+Redo edit	편집 다시 실행
+Reduced	줄임
+Reduced motion	애니메이션 줄임
+References	참고 자료
+Regular expression	정규식
+Release asset	릴리스 에셋
+Release length	릴리스 길이
+Release redirect	릴리스 리디렉션
+Release version	릴리스 버전
+Releases	릴리스
+Remove	제거
+Remove background	배경 제거
+Remove from library	라이브러리에서 제거
+Remove from list	목록에서 제거
+Remove middle stop	중간 지점 제거
+Remove shape	도형 제거
+Remove shortcut	바로 가기 제거
+Remove sticker	스티커 제거
+Replace designs on all active folders in history with the current one. Changed folders are skipped. You can undo the batch.	기록에 있는 모든 활성 폴더의 디자인을 현재 디자인으로 바꿉니다. 외부에서 변경된 폴더는 건너뜁니다. 일괄 실행 취소할 수 있습니다.
+Replace folder	폴더 아이콘 교체
+Report a problem	문제 보고
+Reporting a problem opens a GitHub draft with the app version, distribution channel and Windows build. Review it before posting.	문제 보고를 누르면 앱 버전, 배포 채널, Windows 빌드가 포함된 GitHub 초안이 열립니다. 게시하기 전에 내용을 확인해 주세요.
+Reports	보고서
+Reserved Windows device name.	Windows에서 예약된 장치 이름입니다.
+Resize	크기 조정
+Restore	복원
+Restore backup	백업 복원
+Restore icons	아이콘 복원
+Restore window	이전 크기로 복원
+Restored	복원됨
+Restored to previous state	이전 상태로 복원됨
+Restoring backup…	백업 복원 중…
+Restoring version…	버전 복원 중…
+Restoring…	복원 중…
+Resume editing	편집 계속하기
+Retro	레트로
+Return and restart	돌아가서 다시 시작
+Return to previous version	이전 버전으로 돌아가기
+Return to {0}	{0}(으)로 돌아가기
+Reverse gradient	그라데이션 반전
+Review changes	변경 내용 검토
+Review conflicts	충돌 검토
+Review folders	폴더 검토
+Ring	나이테
+Rings	나이테
+Robot	로봇
+Rocket	로켓
+Root	루트
+Rotate	회전
+Rotation (°)	회전 (°)
+Routes	경로
+Rss	RSS
+Rule / Regla	규칙
+Ruler	자
+Rules	규칙
+Run	달리기
+SHA-256	SHA-256
+SVG · static shapes, local gradients and 2D transforms only	SVG · 정적 도형, 로컬 그라데이션, 2D 변환만 지원
+Safe Box	금고 상자
+Sailboat	요트
+Salad	샐러드
+Salt	소금
+Satchel	사첼 백
+Satin	새틴
+Saturation	채도
+Save	저장
+Save a preset first.	먼저 프리셋을 저장해 주세요.
+Save as preset	프리셋으로 저장
+Save backup	백업 저장
+Save palette	팔레트 저장
+Save preset	프리셋 저장
+Save the current design to reuse it.	현재 디자인을 저장해 다시 사용하세요.
+Save the design and reuse its image without the original file.	디자인을 저장하면 원본 파일 없이도 이미지를 다시 사용할 수 있습니다.
+Save to my library	라이브러리에 저장
+Saving backup…	백업 저장 중…
+Savings	저축
+Say what it is made of, its color, what it carries and how it feels.	재질, 색상, 장식, 분위기를 설명해 보세요.
+Scale (%)	크기 (%)
+Scanning covers…	표지 검색 중…
+School	학교
+Science	과학
+Scissors	가위
+Screen Crop	화면 자르기
+Sculpt limits	입체 효과 제한
+Search	검색
+Search by name, tactile model, material or color…	이름, 입체 모델, 재질 또는 색상 검색…
+Search designs	디자인 검색
+Search designs, materials or colors…	디자인, 재질 또는 색상 검색…
+Search in English, Spanish or Chinese · Camera, avión, 笔记本…	영어, 스페인어 또는 중국어로 검색 · Camera, avión, 笔记本…
+Search symbols	기호 검색
+Seasonal	계절
+Security	보안
+Select	선택
+Select a swatch to edit it. Generate uses it as the base.	견본을 선택해 편집하세요. [생성]은 선택한 색상을 기준으로 합니다.
+Select all	모두 선택
+Select at least one folder.	폴더를 하나 이상 선택해 주세요.
+Select or clear branch	하위 항목 일괄 선택/해제
+Selected	선택됨
+Send	보내기
+Server	서버
+Server Rack	서버 랙
+Settings	설정
+Shadow (%)	그림자 (%)
+Shape	도형
+Shape operations	도형 작업
+Share	공유
+Shell Console	셸 콘솔
+Shield	방패
+Shift + click to tint all	Shift + 클릭으로 모두 색칠
+Shine	광택
+Shirt	셔츠
+Shoe	신발
+Shopping Bag	쇼핑백
+Shopping Cart	쇼핑 카트
+Show in Explorer	파일 탐색기에서 표시
+Show more	더 보기
+Signature	서명
+Sitemap	사이트맵
+Size	크기
+Sizes	크기
+Skateboard	스케이트보드
+Sketchpad	스케치북
+Skipped	건너뜀
+Skips this folder when applying	적용 시 이 폴더 건너뛰기
+Smart Dock	스마트 독
+Smooth	매끈함
+Snow Globe	스노우볼
+Snowflake	눈송이
+Sofa	소파
+Soft	부드러움
+Solid	단색
+Some input is not valid. Check the values and try again.	입력값이 올바르지 않습니다. 값을 확인한 후 다시 시도해 주세요.
+Soup	수프
+Sparkles	반짝임
+Spiral	스프링 제본
+Spiral Notes	스프링 노트
+Square	정사각형
+Stable channel · Windows x64	안정 채널 · Windows x64
+Stack	쌓기
+Stale release	만료된 릴리스
+Star	별
+Start	시작
+Startup test	시작 테스트
+State	상태
+Steering Wheel	핸들
+Stellar Nebula	성운
+Stellar nebula	성운
+Stethoscope	청진기
+Sticker	스티커
+Sticker color	스티커 색상
+Sticker limits	스티커 제한
+Sticker placement	스티커 배치
+Stickers	스티커
+Stripes	줄무늬
+Studio	스튜디오
+Study	공부
+Styled on this PC	이 PC에서 꾸민 폴더
+Subject.net	Subject.net
+Suggest an idea	아이디어 제안
+Suggested rules	추천 규칙
+Suitcase	여행 가방
+Summer	여름
+Sun	태양
+Sunrise	일출
+Sunset	일몰
+Surface	표면
+Swatch Deck	색상 견본첩
+Swatches	견본
+Swimming	수영
+Switches to the new style keeping shape, stickers, text and photo	도형, 스티커, 텍스트 및 사진을 유지한 채 새 스타일로 전환합니다
+Symbol	기호
+Symbol · 	기호 · 
+Symbols	기호
+System	시스템
+Systems	시스템
+Tab width	탭 너비
+Tactile	입체
+Tactile storytelling models (30)	스토리텔링 입체 모델 (30)
+Tactile · classics (30)	입체 · 클래식 (30)
+Tactile · objects (61)	입체 · 사물 (61)
+Tag	태그
+Take 1 folder back to this moment?	폴더 1개를 이 시점으로 되돌릴까요?
+Take it away	빼기
+Take it to the Studio	스튜디오로 가져오기
+Take {0} folders back to this moment?	폴더 {0}개를 이 시점으로 되돌릴까요?
+Take “{0}” back to this moment?	「{0}」을(를) 이 시점으로 되돌릴까요?
+Target	과녁
+Tasks	작업
+Taxes	세금
+Team	팀
+Tent	텐트
+Terminal	터미널
+Terra	테라
+Test Pipe	시험관
+Testing startup…	시작 테스트 중…
+Tetradic	사색 조화
+Text	텍스트
+Text or emoji	텍스트 또는 이모지
+That folder could not be used from the menu. Nothing was changed.	메뉴에서 이 폴더를 사용할 수 없습니다. 아무것도 변경하지 않았습니다.
+That name is protected by Windows. Choose another name.	Windows에서 보호하는 이름입니다. 다른 이름을 선택해 주세요.
+That name is reserved by Windows. Choose another name.	Windows에서 예약된 이름입니다. 다른 이름을 선택해 주세요.
+The ICO file is not valid. Generate it again.	ICO 파일이 올바르지 않습니다. 다시 생성해 주세요.
+The ICO icon size is not valid. Generate it again.	ICO 아이콘 크기가 올바르지 않습니다. 다시 생성해 주세요.
+The ICO icon table is not valid. Generate it again.	ICO 아이콘 테이블이 올바르지 않습니다. 다시 생성해 주세요.
+The PNG data is not valid or is too large. Export the image again.	PNG 데이터가 올바르지 않거나 너무 큽니다. 이미지를 다시 내보내 주세요.
+The SVG path is not valid. Check the commands (letters, numbers and signs only).	SVG 경로가 올바르지 않습니다. 명령어를 확인해 주세요(영문자, 숫자, 기호만 허용).
+The Windows package is still being prepared. Try again later.	Windows 패키지를 아직 준비 중입니다. 나중에 다시 시도해 주세요.
+The background cannot be removed: the included model is damaged. Reinstall Cromaleta.	배경을 제거할 수 없습니다. 포함된 모델이 손상되었습니다. Cromaleta를 다시 설치해 주세요.
+The color must use #RRGGBB format (for example, #7254FF).	색상은 #RRGGBB 형식이어야 합니다(예: #7254FF).
+The data is not valid or is damaged. Try again with a valid file.	데이터가 올바르지 않거나 손상되었습니다. 올바른 파일로 다시 시도해 주세요.
+The dates of its files tell nothing.	파일 날짜에서 알 수 있는 정보가 없습니다.
+The design has values outside the limits. Adjust the colors, layers or sizes and try again.	디자인에 제한을 벗어난 값이 있습니다. 색상, 레이어 또는 크기를 조정한 후 다시 시도해 주세요.
+The distribution file is not valid. Download the app again.	배포 파일이 올바르지 않습니다. 앱을 다시 다운로드해 주세요.
+The download tried to leave the official site. It was cancelled for safety.	다운로드가 공식 사이트 외부로 이동하려 해 안전을 위해 취소했습니다.
+The drawn shape is outside the limits. Reduce the stroke or center it.	그린 도형이 제한을 벗어났습니다. 선 굵기를 줄이거나 가운데로 맞추세요.
+The drive is read-only or unavailable. Use a local writable folder.	드라이브가 읽기 전용이거나 사용할 수 없습니다. 쓰기 가능한 로컬 폴더를 사용해 주세요.
+The file changed while working. Try again.	작업 중 파일이 변경되었습니다. 다시 시도해 주세요.
+The file is a link, encrypted or too large. Use a regular local file under 4 MB.	파일이 링크이거나 암호화되었거나 너무 큽니다. 4 MB 미만의 일반 로컬 파일을 사용해 주세요.
+The file is being used by another program. Close it and try again.	다른 프로그램이 파일을 사용 중입니다. 닫고 다시 시도해 주세요.
+The file must contain between 1 and 256 presets.	파일에는 프리셋 1~256개가 포함되어야 합니다.
+The first 20,000 files have been counted.	처음 20,000개 파일까지 집계했습니다.
+The first match sets the design. Rules run on demand on the selection in My folders.	가장 먼저 일치하는 규칙으로 디자인을 정합니다. 규칙은 [내 폴더]에서 선택한 항목에 직접 실행할 때만 적용됩니다.
+The folder could not be read or written. Check that it is still available and try again.	폴더를 읽거나 쓸 수 없습니다. 폴더가 사용 가능한 상태인지 확인하고 다시 시도해 주세요.
+The folder is a link, junction or cloud-only file. Use a regular local folder.	이 폴더는 링크, 정션 또는 클라우드 전용 파일입니다. 일반 로컬 폴더를 사용해 주세요.
+The folder or file was not found. Check that it is still there and try again.	폴더나 파일을 찾을 수 없습니다. 해당 위치에 있는지 확인하고 다시 시도해 주세요.
+The folder was moved or is unavailable. Restore it manually.	폴더가 이동되었거나 사용할 수 없습니다. 수동으로 복원해 주세요.
+The folder was moved or is unavailable. Restore it manually. / La carpeta se movió o no está disponible. Restáurala a mano.	폴더가 이동되었거나 사용할 수 없습니다. 수동으로 복원해 주세요.
+The folders Cromaleta has changed, as they were then	Cromaleta가 변경한 폴더의 당시 모습
+The history folder is a link or shortcut. Use a regular local folder.	기록 폴더가 링크이거나 바로 가기입니다. 일반 로컬 폴더를 사용해 주세요.
+The history record is damaged. It cannot be used; keep a copy and continue.	기록 항목이 손상되어 사용할 수 없습니다. 사본을 보관하고 계속 진행해 주세요.
+The icon name is not valid. Use a cm-…ico name.	아이콘 이름이 올바르지 않습니다. cm-…ico 형식을 사용해 주세요.
+The image is completely transparent. Choose another image with visible colors.	이미지가 완전히 투명합니다. 색상이 보이는 다른 이미지를 선택해 주세요.
+The image is larger than 4 MB. Choose a smaller image.	이미지가 4 MB보다 큽니다. 더 작은 이미지를 선택해 주세요.
+The image is too large. Use one up to 4096 px per side and 12 megapixels.	이미지가 너무 큽니다. 한 변 4096 px, 1200만 픽셀 이하를 사용해 주세요.
+The installation is a link or offline. Use a regular local installation.	설치 경로가 링크이거나 오프라인입니다. 일반 로컬 설치를 사용해 주세요.
+The installed release is not the expected one. Try again.	설치된 릴리스가 예상과 다릅니다. 다시 시도해 주세요.
+The library changed elsewhere. Reopen the app.	라이브러리가 다른 곳에서 변경되었습니다. 앱을 다시 열어 주세요.
+The library exceeds the allowed limits. Remove some saved items.	라이브러리가 허용 제한을 초과했습니다. 저장된 항목을 일부 제거해 주세요.
+The library file is a link or shortcut. Use a regular local file.	라이브러리 파일이 링크이거나 바로 가기입니다. 일반 로컬 파일을 사용해 주세요.
+The library is damaged or locked. It opened read-only; history is still available.	라이브러리가 손상되었거나 잠겨 있습니다. 읽기 전용으로 열었습니다. 기록은 계속 사용할 수 있습니다.
+The library is too large (over 128 MiB). It opened read-only and the file was not changed; history is still available.	라이브러리가 너무 큽니다(128 MiB 초과). 읽기 전용으로 열었으며 파일은 변경하지 않았습니다. 기록은 계속 사용할 수 있습니다.
+The library would be larger than 128 MiB, so it was not changed. Remove some presets or icons with pictures.	라이브러리가 128 MiB를 넘게 되어 변경하지 않았습니다. 이미지가 있는 프리셋이나 아이콘을 일부 제거해 주세요.
+The limit of {0} items was reached. Remove one before adding more.	항목 수 제한({0}개)에 도달했습니다. 더 추가하려면 하나 제거해 주세요.
+The name contains invalid characters. Avoid \ / : * ? " < > |.	이름에 사용할 수 없는 문자가 있습니다. \ / : * ? " < > | 는 피하세요.
+The name contains invalid characters. Rewrite it without special characters.	이름에 사용할 수 없는 문자가 있습니다. 특수 문자 없이 다시 입력해 주세요.
+The name is not valid.	올바르지 않은 이름입니다.
+The new version could not be started. The current one is kept.	새 버전을 시작할 수 없습니다. 현재 버전을 유지합니다.
+The new version failed its startup test. The current one is kept.	새 버전이 시작 테스트에 실패했습니다. 현재 버전을 유지합니다.
+The operation could not be completed. Check the folder and try again; look at the Time machine if needed.	작업을 완료할 수 없습니다. 폴더를 확인하고 다시 시도해 주세요. 필요하면 타임머신을 확인하세요.
+The operation took too long. Check your connection and try again.	작업 시간이 초과되었습니다. 연결을 확인하고 다시 시도해 주세요.
+The operation's root folder could not be determined. Add the folders again.	작업의 루트 폴더를 확인할 수 없습니다. 폴더를 다시 추가해 주세요.
+The original folder is no longer at that path or the volume does not match. Cromaleta will not touch a different folder in its place.	원래 폴더가 해당 경로에 없거나 볼륨이 일치하지 않습니다. Cromaleta는 그 자리에 있는 다른 폴더를 건드리지 않습니다.
+The other photo is locked.	다른 사진이 잠겨 있습니다.
+The package SHA-256 digest does not match. Nothing was installed; try again.	패키지의 SHA-256 해시가 일치하지 않습니다. 아무것도 설치하지 않았습니다. 다시 시도해 주세요.
+The package changed after verification. It was not activated; try again.	검증 후 패키지가 변경되어 활성화하지 않았습니다. 다시 시도해 주세요.
+The package contains a disallowed path. Nothing was installed.	패키지에 허용되지 않은 경로가 포함되어 있습니다. 아무것도 설치하지 않았습니다.
+The package contains a reserved device name. Nothing was installed.	패키지에 예약된 장치 이름이 포함되어 있습니다. 아무것도 설치하지 않았습니다.
+The package contains too many files. Nothing was installed.	패키지에 파일이 너무 많습니다. 아무것도 설치하지 않았습니다.
+The package exceeds size limits or contains links. Nothing was installed.	패키지가 크기 제한을 초과했거나 링크가 포함되어 있습니다. 아무것도 설치하지 않았습니다.
+The package is incomplete. Download it again.	패키지가 불완전합니다. 다시 다운로드해 주세요.
+The package size does not match the published one. The download was cancelled.	패키지 크기가 공개된 크기와 일치하지 않아 다운로드를 취소했습니다.
+The palette must contain between 2 and 12 colors.	팔레트는 2~12가지 색상이어야 합니다.
+The path is too long. Shorten the folder name or move it to a shorter path.	경로가 너무 깁니다. 폴더 이름을 줄이거나 더 짧은 경로로 이동해 주세요.
+The path uses an unsupported alias. Use the folder's real local path.	지원하지 않는 별칭 경로입니다. 폴더의 실제 로컬 경로를 사용해 주세요.
+The photo cannot be larger than 20,000 px on a side or 120 megapixels.	사진은 한 변 20,000 px, 1억 2천만 픽셀 이하여야 합니다.
+The photo cannot be larger than 40 MB.	사진은 40 MB 이하여야 합니다.
+The previous icon is missing from the history. Nothing was changed.	기록에 이전 아이콘이 없습니다. 아무것도 변경하지 않았습니다.
+The previous icon is missing from the history. Nothing was changed. Restore a backup from Settings or use the standard Windows icon.	기록에 이전 아이콘이 없습니다. 아무것도 변경하지 않았습니다. [설정]에서 백업을 복원하거나 Windows 표준 아이콘을 사용해 주세요.
+The previous local version will open.	이전 로컬 버전이 열립니다.
+The previous version may not show some folder changes made with this one. They are not lost and return when you update. If you want to undo them, do it first.	이전 버전에서는 이 버전으로 변경한 일부 폴더 변경 사항이 보이지 않을 수 있습니다. 사라지는 것은 아니며 업데이트하면 다시 나타납니다. 실행 취소하려면 먼저 진행해 주세요.
+The published version is not valid. Try again later.	게시된 버전이 올바르지 않습니다. 나중에 다시 시도해 주세요.
+The received package is larger than expected. The download was cancelled.	수신한 패키지가 예상보다 커서 다운로드를 취소했습니다.
+The release has no Windows package yet. Try again later.	이 릴리스에는 아직 Windows 패키지가 없습니다. 나중에 다시 시도해 주세요.
+The release response was unexpected. Try again later.	릴리스 응답이 예상과 다릅니다. 나중에 다시 시도해 주세요.
+The relief geometry is not valid. Reset the relief settings.	입체 도형이 올바르지 않습니다. 입체 설정을 초기화해 주세요.
+The relief settings are outside the limits. Reduce them and try again.	입체 설정이 제한을 벗어났습니다. 값을 줄이고 다시 시도해 주세요.
+The rule is not valid. Enter a value and choose a rule type.	규칙이 올바르지 않습니다. 값을 입력하고 규칙 유형을 선택해 주세요.
+The saved preferences are not valid. Default values will be used.	저장된 환경설정이 올바르지 않습니다. 기본값을 사용합니다.
+The update asset is ambiguous. Try again later.	업데이트 에셋이 모호합니다. 나중에 다시 시도해 주세요.
+The update file is too large or not valid.	업데이트 파일이 너무 크거나 올바르지 않습니다.
+The update is no longer available. Check again for a newer one.	이 업데이트는 더 이상 제공되지 않습니다. 최신 업데이트를 다시 확인해 주세요.
+The update package is not valid. Try again later.	업데이트 패키지가 올바르지 않습니다. 나중에 다시 시도해 주세요.
+The update state is damaged. Try again.	업데이트 상태가 손상되었습니다. 다시 시도해 주세요.
+Theme & surface	테마 및 표면
+There are already 256 saved presets. Remove one before adding more.	이미 프리셋 256개가 저장되어 있습니다. 더 추가하려면 하나 제거해 주세요.
+There are already eight stickers.	스티커가 이미 8개 있습니다.
+There are too many stickers or a locked position is invalid. Remove some stickers and try again.	스티커가 너무 많거나 잠긴 위치가 올바르지 않습니다. 일부를 제거하고 다시 시도해 주세요.
+There is no copied photo.	복사된 사진이 없습니다.
+There is no saved previous version to restore.	복원할 이전 버전이 없습니다.
+There is not enough free space on the disk. Free some space and try again.	디스크 공간이 부족합니다. 공간을 확보한 뒤 다시 시도해 주세요.
+These folders already have the Windows icon.	이 폴더들은 이미 Windows 아이콘입니다.
+This SVG uses something Cromaleta does not support. Save it with only shapes, gradients and rotations, without text or animation.	이 SVG에는 Cromaleta가 지원하지 않는 요소가 포함되어 있습니다. 텍스트나 애니메이션 없이 도형, 그라데이션, 회전만 사용하여 저장해 주세요.
+This changes the icon of “{0}”. The current one is kept, and you can go back.	「{0}」의 아이콘을 변경합니다. 현재 아이콘은 보관되며 되돌릴 수 있습니다.
+This desktop.ini came from the Internet, so Windows ignores it. Review the change and confirm it first.	이 desktop.ini는 인터넷 출처이므로 Windows가 무시합니다. 변경 내용을 검토하고 먼저 확인해 주세요.
+This file is not a valid Cromaleta backup, or it is damaged.	이 파일은 올바른 Cromaleta 백업이 아니거나 손상되었습니다.
+This folder already has the standard Windows icon.	이 폴더는 이미 Windows 표준 아이콘입니다.
+This folder already has the standard icon.	이 폴더는 이미 표준 아이콘입니다.
+This folder has no subfolders.	이 폴더에는 하위 폴더가 없습니다.
+This folder is protected by Windows. Choose another folder.	이 폴더는 Windows에서 보호됩니다. 다른 폴더를 선택해 주세요.
+This folder was already restored. There is nothing else to undo.	이 폴더는 이미 복원되었습니다. 더 이상 실행 취소할 것이 없습니다.
+This folder's settings came from the Internet, so Windows ignores them. Review the change and confirm it first.	이 폴더의 설정은 인터넷 출처이므로 Windows가 무시합니다. 변경 내용을 검토하고 먼저 확인해 주세요.
+This month	이번 달
+This photo is damaged. Try another one.	이 사진은 손상되었습니다. 다른 사진을 시도해 주세요.
+This session	이번 세션
+This week	이번 주
+This year	올해
+Thumb Up	좋아요
+Ticket	티켓
+Tilt (°)	기울기 (°)
+Time machine	타임머신
+Tint folder from image	이미지에서 폴더 색상 추출
+To Studio	스튜디오로
+Today	오늘
+Today, 	오늘 
+Toolbox	공구함
+Tools	도구
+Tools Kitchen 2	식기
+Top left	왼쪽 위
+Top right	오른쪽 위
+Tornado	토네이도
+Touch one first.	먼저 하나를 눌러 보세요.
+Touch the ones you like.	마음에 드는 것을 눌러 보세요.
+Tractor	트랙터
+Train	기차
+Transparent image	투명한 이미지
+Trash	휴지통
+Travel	여행
+Tray	트레이
+Tree	나무
+Triadic	삼색 조화
+Triangle	삼각형
+Trident	삼지창
+Trophy	트로피
+Truck	트럭
+Try another proposal for all	모두 다른 조합 제안
+Try another proposal for all folders	모든 폴더에 다른 조합 제안
+Try another search or filter.	다른 검색어나 필터를 사용해 보세요.
+Type	유형
+Umbrella	우산
+Unavailable	사용할 수 없음
+Understood	이해했습니다
+Undo	실행 취소
+Undo edit	편집 실행 취소
+Undo the latest change per folder first. Restoration stops if the contents have changed.	먼저 폴더별 최신 변경 사항을 실행 취소하세요. 내용이 변경된 경우 복원이 중단됩니다.
+Undo the latest change per folder first. Restoration stops if the contents have changed; if the folder was moved, its row appears greyed out for manual restoration.	먼저 폴더별 최신 변경 사항을 실행 취소하세요. 내용이 변경된 경우 복원이 중단됩니다. 이동된 폴더는 회색으로 표시되며 수동으로 복원해야 합니다.
+Unexpected desktop.ini	예상치 못한 desktop.ini
+Unexpected release	예상치 못한 릴리스
+Unknown project type. Choose one from the list: {0}.	알 수 없는 프로젝트 유형입니다. 목록에서 선택해 주세요: {0}.
+Unlock position	위치 잠금 해제
+Unmatched	일치 없음
+Unpin design	고정 해제
+Unpin design: it follows the current design again	고정 해제: 다시 현재 디자인을 따릅니다
+Unsupported desktop.ini encoding	지원되지 않는 desktop.ini 인코딩
+Unsupported extension. Save as PNG, ICO, CROMAPACK or ZIP.	지원하지 않는 확장자입니다. PNG, ICO, CROMAPACK 또는 ZIP으로 저장해 주세요.
+Unsupported format. Use PNG, JPG, ICO or SVG.	지원하지 않는 형식입니다. PNG, JPG, ICO 또는 SVG를 사용해 주세요.
+Up to 10 characters or emoji. Press Enter to commit.	최대 10자 또는 이모지. Enter로 확정합니다.
+Up to date · checked at {0}	최신 버전 · {0} 확인
+Update	업데이트
+Update and restart	업데이트 및 다시 시작
+Update collision	업데이트 폴더 충돌
+Update service unavailable	업데이트 서비스를 사용할 수 없음
+Update to {0}	{0}(으)로 업데이트
+Update unavailable. Started the base version.	업데이트를 사용할 수 없어 기본 버전을 시작했습니다.
+Updates	업데이트
+Upload	업로드
+Usb	USB
+Use a folder name between 1 and 120 characters.	폴더 이름은 1~120자여야 합니다.
+Use color	색상 사용
+Use image only	이미지만 사용
+Use selection	선택 항목 사용
+Use shared design	공유 디자인 사용
+Use the standard Windows icon	Windows 표준 아이콘 사용
+Use the standard Windows icon…	표준 Windows 아이콘 사용…
+User	사용자
+Users	사용자
+Value	값
+Vault	금고
+Vault Lock	금고 잠금
+Vector path	벡터 경로
+Version active · 	활성 버전 · 
+Video	비디오
+Vinyl	바이닐 레코드
+Vinyl Sleeve	바이닐 레코드 커버
+Violet	바이올렛
+Visibility	표시 여부
+Volcanic Magma	화산 마그마
+Volcanic magma	화산 마그마
+Volume	볼륨
+Volume root or unsupported drive	볼륨 루트 또는 지원하지 않는 드라이브
+Wallet	지갑
+Walnut Wood	호두나무
+Wand	요술봉
+Watch it grow	자라는 모습 보기
+Water	물
+Web	Web
+Week of {0}	{0} 주
+What’s new	새로운 기능
+Wheel & palettes	색상환 및 팔레트
+Wheelchair	휠체어
+Where should the new folder be created?	새 폴더를 어디에 만들까요?
+Wide canvas with tools below and settings on the right.	아래쪽 도구와 오른쪽 설정이 있는 넓은 캔버스.
+Wifi	Wi-Fi
+Will be created and kept in the Time machine.	생성되어 타임머신에 기록됩니다.
+Wind	바람
+Windows 11	Windows 11
+Windows 11 Explorer simulator	Windows 11 파일 탐색기 시뮬레이터
+Windows color	Windows 색상
+Windows high contrast turns motion off.	Windows 고대비 모드에서는 애니메이션이 꺼집니다.
+Windows ignores settings downloaded from the Internet for safety. Applying replaces them with a new file that contains only the icon. Undo brings the originals back.	Windows는 보안을 위해 인터넷에서 다운로드한 설정을 무시합니다. 적용하면 아이콘만 포함된 새 파일로 교체됩니다. 실행 취소하면 원본이 복원됩니다.
+Windows needs an extension to open this photo. Search for “HEIF” in Microsoft Store.	이 사진을 열려면 Windows 확장 기능이 필요합니다. Microsoft Store에서 「HEIF」를 검색해 주세요.
+Winter	겨울
+Wiper	와이퍼
+With a pinned design	디자인 고정됨
+With background	배경 있음
+Without background	배경 없음
+Wood	나무
+Wood grain	나뭇결
+Work	업무
+Workspace	작업 공간
+Workspace layout	작업 공간 레이아웃
+World	세계
+Write how you want it.	원하는 모습을 적어 보세요.
+Writing	글쓰기
+Wrong release	잘못된 릴리스
+X position	X 위치
+Y position	Y 위치
+Yes, dress	네, 꾸미기
+Yes, go back	네, 돌아가기
+Yes, put it	네, 적용하기
+Yesterday	어제
+Yesterday, 	어제 
+Yoga	요가
+You can undo your changes here.	여기서 변경 사항을 실행 취소할 수 있습니다.
+You dressed it already	이미 꾸민 폴더입니다
+You reached the 10,000 folder limit. Select fewer folders.	폴더 10,000개 제한에 도달했습니다. 폴더 수를 줄여 주세요.
+You stopped before anything changed.	아무것도 변경되기 전에 중지했습니다.
+You stopped. The rest can still be put back.	중지했습니다. 나머지는 여전히 되돌릴 수 있습니다.
+You stopped. What was left is still as it was.	중지했습니다. 나머지는 그대로 유지됩니다.
+Your changes will be here.	변경 사항이 여기에 표시됩니다.
+Your current design comes back with Ctrl Z.	현재 디자인은 Ctrl Z로 되돌릴 수 있습니다.
+Your first preset	첫 번째 프리셋
+Your folder	내 폴더
+Your icons	내 아이콘
+Your library	내 라이브러리
+Your library and history will stay in place. Save any unfinished designs before restarting.	라이브러리와 기록은 그대로 유지됩니다. 다시 시작하기 전에 완료되지 않은 디자인을 저장해 주세요.
+ZIP count	ZIP 파일 수
+ZIP device	ZIP 장치 이름
+ZIP length	ZIP 길이
+ZIP limits	ZIP 제한
+ZIP path	ZIP 경로
+Zeppelin	비행선
+Zipper	지퍼
+Zipper Archive	지퍼 아카이브
+Zoom In	확대
+Zoom the photo	사진 확대
+[INI] A desktop.ini exists. [INI + ICO] A custom icon is present. Other settings will be preserved.	[INI] desktop.ini가 있습니다. [INI + ICO] 사용자 지정 아이콘이 있습니다. 다른 설정은 유지됩니다.
+another program has changed it	다른 프로그램이 변경함
+changed by another program.	다른 프로그램이 변경했습니다.
+desktop.ini > 1 MiB	desktop.ini > 1 MiB
+desktop.ini changed during the operation. Try again after closing other programs.	작업 중 desktop.ini가 변경되었습니다. 다른 프로그램을 닫고 다시 시도해 주세요.
+desktop.ini contains [.ShellClassInfo] twice. Keep it only once.	desktop.ini에 [.ShellClassInfo]가 두 번 있습니다. 하나만 남기세요.
+desktop.ini contains invalid characters. Fix or remove it before continuing.	desktop.ini에 잘못된 문자가 있습니다. 계속하기 전에 수정하거나 제거해 주세요.
+desktop.ini has an invalid section. Check the [.ShellClassInfo] section.	desktop.ini에 잘못된 섹션이 있습니다. [.ShellClassInfo] 섹션을 확인해 주세요.
+desktop.ini is larger than 1 MiB. Reduce its size or remove it before continuing.	desktop.ini가 1 MiB보다 큽니다. 크기를 줄이거나 제거한 다음 다시 시도해 주세요.
+desktop.ini is read-only. Clear the read-only attribute or undo the change manually.	desktop.ini가 읽기 전용입니다. 읽기 전용 속성을 해제하거나 수동으로 실행 취소하세요.
+desktop.ini is too large. Reduce its size and try again.	desktop.ini가 너무 큽니다. 크기를 줄이고 다시 시도해 주세요.
+desktop.ini uses an unsupported encoding. Save it as UTF-8 or Unicode.	desktop.ini의 인코딩이 지원되지 않습니다. UTF-8 또는 Unicode로 저장해 주세요.
+it already has an icon that Cromaleta did not set	Cromaleta가 설정하지 않은 아이콘이 이미 있습니다
+it could not be changed	변경할 수 없습니다
+its icon from then is lost.	당시 아이콘이 유실되었습니다.
+its settings came from the Internet	인터넷에서 가져온 설정입니다
+no longer there.	더 이상 존재하지 않습니다.
+subfolder	하위 폴더
+that favorite is no longer in the menu	해당 즐겨찾기가 더 이상 메뉴에 없습니다
+without their icon from then.	당시 아이콘이 없습니다.
+{0} applied · {1} errors · {2} unprocessed	적용 {0} · 오류 {1} · 미처리 {2}
+{0} covers detected · click Apply to review	표지 {0}개 감지됨 · 적용을 눌러 검토
+{0} custom icons	사용자 지정 아이콘 {0}개
+{0} files	파일 {0}개
+{0} files are still as they were	파일 {0}개 변경 없음
+{0} files have changed	파일 {0}개 변경됨
+{0} folders	폴더 {0}개
+{0} folders 	폴더 {0}개: 
+{0} folders change.	폴더 {0}개가 변경됩니다.
+{0} folders dressed. 	폴더 {0}개를 꾸몄습니다. 
+{0} folders styled	꾸며진 폴더 {0}개
+{0} folders will change	폴더 {0}개가 변경됩니다
+{0} has settings from the Internet, which are replaced.	{0}에 인터넷에서 가져온 설정이 있으며 교체됩니다.
+{0} have settings from the Internet, which are replaced.	{0}개 폴더에 인터넷에서 가져온 설정이 있으며 교체됩니다.
+{0} icons exported	아이콘 {0}개 내보냄
+{0} lose an icon from another program.	{0}개 폴더의 다른 프로그램 아이콘이 바뀝니다.
+{0} loses an icon from another program.	{0}의 다른 프로그램 아이콘이 바뀝니다.
+{0} of {1}	{0} / {1}
+{0} of {1} · {2} skipped	{0} / {1} · 건너뜀 {2}
+{0} restored	{0}개 복원됨
+{0} stay as they are: 	{0}개 변경 없음: 
+{0} stay as they are: no rule matches them.	{0}개 변경 없음: 일치하는 규칙이 없습니다.
+{0} stays as it is: 	{0} 변경 없음: 
+{0} stays as it is: no rule matches it.	{0} 변경 없음: 일치하는 규칙이 없습니다.
+{0} unavailable	사용 불가 {0}개
+Treasure Chest	보물 상자
+Camping Tent	캠핑 텐트
+Hot Air Balloon	열기구
+Game Controller	게임 컨트롤러
+Acoustic Guitar	통기타
+Piano Keys	피아노 건반
+Bookshelf	책장
+Brass Compass	황동 나침반
+Watermelon	수박
+Popcorn	팝콘
+Honey Pot	꿀단지
+Mailbox	우편함
+Ramen Bowl	라멘 그릇
+Theater Curtain	극장 커튼
+Road Work	공사 중
+Retro TV	레트로 TV
+Camper Van	캠핑카
+Snowy Peak	눈 덮인 봉우리

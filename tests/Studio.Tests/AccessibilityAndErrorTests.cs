@@ -37,14 +37,32 @@ public sealed class AccessibilityAndErrorTests
     });
 
     static readonly Regex ThrownLiteral = new(
-        "throw new\\s+[A-Za-z0-9_.<>]+\\s*\\(\\s*\\$?\"((?:[^\"\\\\]|\\\\.)*)\"",
+        "(?:throw new\\s+[A-Za-z0-9_.<>]+|Exception \\w+\\(\\) => new)\\s*\\(\\s*\\$?\"((?:[^\"\\\\]|\\\\.)*)\"",
         RegexOptions.Compiled | RegexOptions.CultureInvariant);
 
-    static string RepositoryRoot()
+    internal static string RepositoryRoot()
     {
         var dir = new DirectoryInfo(AppContext.BaseDirectory);
         while (dir != null && !Directory.Exists(Path.Combine(dir.FullName, "src", "Studio.Core"))) dir = dir.Parent;
         return dir?.FullName ?? throw new DirectoryNotFoundException("Repository root");
+    }
+
+    [Fact]
+    public void EveryIconOfTheWindowsExistsInTheFontOfWindows10()
+    {
+        var used = new SortedSet<int>();
+        foreach (string file in Directory.EnumerateFiles(Path.Combine(RepositoryRoot(), "src", "Studio.App"), "*.cs", SearchOption.AllDirectories))
+        {
+            if (file.Contains(Path.DirectorySeparatorChar + "obj" + Path.DirectorySeparatorChar)) continue;
+            string code = File.ReadAllText(file);
+            foreach (Match match in Regex.Matches(code, @"\\u([Ee][0-9A-Fa-f]{3})")) used.Add(Convert.ToInt32(match.Groups[1].Value, 16));
+            foreach (char c in code) if (c is >= '\uE000' and <= '\uF8FF') used.Add(c);
+        }
+        Assert.True(used.Count >= 12, $"Only {used.Count} icons found");
+        var face = new System.Windows.Media.Typeface("Segoe MDL2 Assets");
+        Assert.True(face.TryGetGlyphTypeface(out var glyphs), "Segoe MDL2 Assets is not installed");
+        Assert.Contains("MDL2", string.Join(" ", glyphs.FamilyNames.Values));
+        Assert.Empty(used.Where(code => !glyphs.CharacterToGlyphMap.ContainsKey(code)).Select(code => code.ToString("X4")));
     }
 
     [Fact]
@@ -131,4 +149,36 @@ public sealed class AccessibilityAndErrorTests
         Assert.Equal(preset, withPreset[0]);
         Assert.Equal(classic, withPreset[1]);
     }
+
+    [Fact]
+    public void ANetworkTimeoutIsNotToldAsACancellation()
+    {
+        var timeout = new TaskCanceledException("The request was canceled", new TimeoutException());
+        Assert.Equal(UiLanguage.English.Friendly(new TimeoutException()), UiLanguage.English.Friendly(timeout));
+        Assert.Equal("Operation cancelled.", UiLanguage.English.Friendly(new TaskCanceledException()));
+    }
+
+    [Fact]
+    public void TheColorWheelIsSeenByAScreenReader() => EngineTests.Sta(() =>
+    {
+        var peer = System.Windows.Automation.Peers.UIElementAutomationPeer.CreatePeerForElement(new HueWheel("Hue"));
+        Assert.Equal("Hue", peer?.GetName());
+        return true;
+    });
+
+    [Fact]
+    public void TabsAreEqualWhileTheirWordsFitAndShareTheRoomIfNot() => EngineTests.Sta(() =>
+    {
+        static double[] Widths(double room, params double[] words)
+        {
+            var row = new MainWindow.TabRow { Rows = 1 };
+            foreach (double w in words) row.Children.Add(new System.Windows.Controls.Border { Child = new System.Windows.Controls.Border { Width = w } });
+            row.Measure(new Size(room, 40)); row.Arrange(new Rect(0, 0, room, 40));
+            return [.. row.Children.Cast<FrameworkElement>().Select(c => Math.Round(c.RenderSize.Width, 3))];
+        }
+        Assert.Equal([60, 60, 60, 60], Widths(240, 20, 30, 40, 60));
+        Assert.Equal([85, 45, 45, 65], Widths(240, 80, 40, 40, 60));
+        Assert.Equal([80, 40], Widths(120, 160, 80));
+        return true;
+    });
 }

@@ -22,6 +22,17 @@ internal partial class MainWindow
         if (recentDesigns.Count > 6) recentDesigns.RemoveAt(6);
     }
 
+    static Design[] CompanionsOf(Design current) => [.. OrderedCatalog.Where(d => d.Shape != current.Shape && d.Shape is Shape.Pass or Shape.Vinyl or Shape.Calendar).Take(2)];
+
+    /// <summary>Draws the pieces of the first page on other cores while the window is being put together. They wait in the cache of the painter,
+    /// and one that is not there yet is simply drawn again.</summary>
+    void WarmHome()
+    {
+        var current = D;
+        (Design, int)[] pieces = [(current, 512), .. CompanionsOf(current).Select(d => (d, 256)), .. OrderedCatalog.Where(d => d != current).Take(6).Select(d => (d, 256))];
+        _ = Task.Run(() => Parallel.ForEach(pieces, piece => { try { Painter.Draw(piece.Item1, piece.Item2); } catch (Exception) { /* The page draws it again and tells what happens. */ } }));
+    }
+
     void BuildHome()
     {
         var current = D;
@@ -73,7 +84,7 @@ internal partial class MainWindow
         var art = new Grid { Width = 564, Height = 316, Background = Pattern() };
         art.OpacityMask = new RadialGradientBrush(Colors.Black, Colors.Transparent) { RadiusX = .64, RadiusY = .57 };
         var artwork = new Grid { Width = 564, Height = 316, Children = { art } };
-        var companions = OrderedCatalog.Where(d => d.Shape != current.Shape && d.Shape is Shape.Pass or Shape.Vinyl or Shape.Calendar).Take(2).ToArray();
+        var companions = CompanionsOf(current);
         void Fan(Design d, int size, int x, int y, double angle)
         {
             var pic = Pic(Painter.Draw(d, size == 256 ? 512 : 256), size);
@@ -98,8 +109,10 @@ internal partial class MainWindow
         body.Children.Add(Gap(hero, 0, 8, 0, 12));
 
         var shelf = Stack();
-        void RefreshShelf()
+        // The shelf is built again, and the button that was pressed with it. The new one takes its keyboard focus: -1 and 1 are the arrows, 2 is the tab.
+        void RefreshShelf(int pressed = 0)
         {
+            Button? focus = null;
             shelf.Children.Clear();
             var favorites = OrderedCatalog.Where(d => vm.Prefs.Favorites.Contains(FavKey(d))).ToArray();
             var shelves = new List<(string Title, Design[] Items)>();
@@ -112,8 +125,9 @@ internal partial class MainWindow
             var (heading, designs) = shelves[homeShelf];
             if (inspirationPage * 6 >= designs.Length) inspirationPage = 0;
             FrameworkElement tabs = shelves.Count > 1
-                ? Tabs(shelves.Select(s => s.Title).ToArray(), homeShelf, i => { homeShelf = i; inspirationPage = 0; RefreshShelf(); })
+                ? Tabs(shelves.Select(s => s.Title).ToArray(), homeShelf, i => { homeShelf = i; inspirationPage = 0; RefreshShelf(2); })
                 : T(heading, 20, "Text", true);
+            if (pressed == 2 && tabs is UniformGrid row) focus = row.Children[homeShelf] as Button;
             tabs.HorizontalAlignment = HorizontalAlignment.Left;
             var arrows = H();
             if (designs.Length > 6)
@@ -122,7 +136,8 @@ internal partial class MainWindow
                 foreach (int dir in new[] { -1, 1 })
                 {
                     var arrow = Key(dir < 0 ? "\uE76B" : "\uE76C", dir < 0 ? L("Anterior", "Previous") : L("Siguiente", "Next"),
-                        () => { inspirationPage = (inspirationPage + dir + count) % count; RefreshShelf(); });
+                        () => { inspirationPage = (inspirationPage + dir + count) % count; RefreshShelf(dir); });
+                    if (dir == pressed) focus = arrow;
                     AutomationProperties.SetAutomationId(arrow, dir < 0 ? "ShelfPrevious" : "ShelfNext");
                     arrows.Children.Add(arrow);
                 }
@@ -146,6 +161,7 @@ internal partial class MainWindow
             AutomationProperties.SetAutomationId(strip, "HomeShelf");
             shelf.Children.Add(Gap(strip, 0, 10));
             Motion.Enter(strip, 5);
+            focus?.Focus();
         }
         RefreshShelf();
         body.Children.Add(shelf);

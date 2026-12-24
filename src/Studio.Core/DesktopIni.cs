@@ -61,6 +61,14 @@ public static partial class DesktopIni
         }
     }
 
+    // Only CR and LF end a line for Windows. .NET also splits at these, which would cut somebody else's value in two.
+    // Checked before a change and not when rewriting, so that the records of earlier versions stay valid.
+    internal static void CheckLines(byte[]? input, int codePage)
+    {
+        if (Decode(input, codePage).AsSpan().IndexOfAny("\f\u0085\u2028\u2029") >= 0)
+            throw new InvalidDataException("Unsupported desktop.ini encoding");
+    }
+
     private static readonly byte[] SimplePrefix = [0xFF, 0xFE, .. Utf16.GetBytes("[.ShellClassInfo]\r\nIconResource=") ];
     private static readonly byte[] SimpleSuffix = Utf16.GetBytes(",0\r\n");
 

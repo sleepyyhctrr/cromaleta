@@ -12,7 +12,14 @@ namespace Studio.App;
 
 public partial class App : Application
 {
-    public App() => Motion.Register();
+    public App()
+    {
+        // The Explorer menu works without a window: it is answered before WPF loads any resource.
+        var args = Environment.GetCommandLineArgs()[1..];
+        if (System.Reflection.Assembly.GetEntryAssembly() == typeof(App).Assembly && MenuCommand.Handles(args))
+            Environment.Exit(MenuCommand.Start(args));
+        Motion.Register();
+    }
 
     // Studio.QA can exercise older presentation policies without spoofing the OS or
     // changing the build reported to the updater, file engine or feedback tools.
@@ -40,6 +47,14 @@ public partial class App : Application
             var store = VersionStore.Local;
             if (e.Args is ["--remove-updates"] && File.Exists(Path.Combine(Installation.Root, "Uninstall.exe")))
             {
+                // Before the program goes, so does its menu. A failure here must not stop the uninstall.
+                try
+                {
+                    var history = new Journal();
+                    try { MenuStore.Uninstall(Registry.CurrentUser, history, Path.Combine(Installation.Root, "Cromaleta.exe")); }
+                    catch (Exception ex) { history.Log(ex); }
+                }
+                catch { }
                 try { store.RemoveUpdates(); Shutdown(0); }
                 catch { Shutdown(1); }
                 return;
@@ -57,7 +72,7 @@ public partial class App : Application
             var studio = new Workspace(smoke ? new Journal(smokeJournal ?? Directory.CreateTempSubdirectory("Cromaleta-package-").FullName) : new Journal());
             Motion.Mode = studio.Prefs.MotionMode;
             Theme(studio.Prefs.Theme, studio.Prefs.Accent);
-            if (!smoke) SingleInstance.MarkRunning();
+            if (!smoke) { SingleInstance.MarkRunning(); MenuSync.Attach(this, studio); }
             if (!smoke && e.Args is ["--new", var newParent])
             {
                 var creator = new NewFolderWindow(studio, newParent, null, (parent, design) =>
@@ -143,7 +158,6 @@ public partial class App : Application
             if (fallback) view.Alert(studio.Tr("No se pudo abrir la actualización. Se inició la versión base.", "Update unavailable. Started the base version."), true);
             if (e.Args is ["--updated"]) view.Alert(studio.Tr("Versión activa · ", "Version active · ") + UpdateChecker.CurrentVersion);
             else if (e.Args.Length > 0) view.AddFolders(e.Args);
-            if (!fallback && e.Args is [] or ["--updated"]) view.ShowDesignUpdate();
             view.StartUpdates();
             SystemEvents.UserPreferenceChanged += (_, _) => Dispatcher.BeginInvoke(() =>
             {

@@ -14,32 +14,47 @@
 </p>
 
 <picture>
-  <source media="(prefers-color-scheme: light)" srcset="docs/images/1.2-atelier-light-en.png">
-  <img src="docs/images/1.2-design-library-en.png" alt="The Atelier library in Cromaleta 1.2 with tactile folder designs">
+  <source media="(prefers-color-scheme: light)" srcset="docs/images/1.4-studio-light-en.png">
+  <img src="docs/images/1.4-studio-dark-en.png" alt="A folder made of glass in the Cromaleta Studio">
 </picture>
 
-Cromaleta is a free, open-source folder icon editor for Windows. Design icons offline, preview them at actual size and undo changes from **History**. Your icons stay visible after you close the app. No account, telemetry or background service.
+Cromaleta is a free, open-source folder icon editor for Windows. Design icons offline, preview them at actual size and undo changes from the **Time machine**. Your icons stay visible after you close the app. No account, telemetry or background service.
+
+## New in 1.4.0 · The Material Update
+
+Cromaleta remains focused strictly on folder icons, with Atelier as the interface; 1.x designs and stickers keep rendering as before unless you choose an illuminated matter.
+
+- **Nine illuminated matters** for folders (`Satin`, `Glass`, `Steel`, `Leather`, `Magma`, `Wax`, `Wood`, `Porcelain`, `Paper`) across all 109 shapes, rendered locally on CPU with live lighting and available in `cromactl` as `<id>+<matter>`.
+- **Your own photos**: drop an image in the Studio to fill the front of a folder, rise above it as a cut-out, or become one of its eight stickers. Everything runs on your computer.
+- **4,200+ stickers and every emoji**: search in your language, stick up to eight on a folder. They all work offline.
+- **24 new folder designs**: a treasure chest, a cat, a camper van, a guitar, a hot air balloon and more.
+- **13 offline languages**: Spanish, English, Simplified and Traditional Chinese, German, French, Italian, Brazilian Portuguese, Polish, Turkish, Japanese, Korean and Russian.
+- **My folders shelf & before-and-after review**: manage hundreds of folders smoothly with Explorer-style selection, pinned designs, and miniature before → after previews with clear safety notices before writing anything.
+- **Dress all**: choose one folder and get a matching design for each folder inside it, in any of six styles. Review it first, change any folder and take it all off at once.
+- **Time Machine** for folders: browse every past batch on a timeline without writing anything, return to any point or **Leave it all as before**, always asking for confirmation first and respecting folders changed by other programs.
+- **Ideas**: three local, offline ways to start a folder design — a **Phrase** in Spanish, English or Simplified Chinese, a **Family** of evolving folder variations, and **Rings** drawn from the last modification dates of a folder's files on demand.
+- **Not yet verified**: physical Windows 10, screen readers, Windows high contrast enabled on a live desktop, multiple monitors with different scaling factors, FAT/exFAT drives, and Microsoft Store installation/uninstallation. See [QA.md](docs/QA.md).
 
 ## Get Cromaleta
 
 [![Get it from Microsoft Store](https://get.microsoft.com/images/en-us%20dark.svg)](https://apps.microsoft.com/detail/9P7XBX272WJV)
 
-[**Version 1.3.0**](https://github.com/sleepyyhctrr/cromaleta/releases/tag/v1.3.0) · Windows 11 x64 and Windows 10 x64 (1809 or later) · English, Spanish and Simplified Chinese
+[**Version 1.4.0**](https://github.com/sleepyyhctrr/cromaleta/releases/tag/v1.4.0) · Windows 11 x64 and Windows 10 x64 (1809 or later) · 13 languages
 
 **The Trust Update** keeps every change reversible. Undo follows folders you rename or move on the same drive, folder dates stay in order, and you can return any folder to the standard Windows icon. You can also restore a backup of your history.
 
 **Atelier** is where you design. Start from Home, adjust a gradient directly on the folder and layer up to eight stickers. Press `F` in the studio to focus or `Space` on a library design for Quick Look. Compare the result in four simulated Explorer views before applying it.
 
-Upgrading? Choose **Explore Atelier** or **Keep my layout**. You can switch back to Classic in Settings. Save presets to retain work across sessions. Back up new designs before downgrading, as older editors can drop extra stickers when saving. [See the changes](CHANGELOG.md).
+Save presets to retain work across sessions. Back up new designs before downgrading, as older editors can drop extra stickers when saving. [See the changes](CHANGELOG.md).
 
 **Guides & press** · [How to change a folder icon in Windows 11 safely](https://sleepyyhctrr.github.io/cromaleta/guides/change-folder-icon-windows-11/) · [Press room & media kit](https://sleepyyhctrr.github.io/cromaleta/press/) · [简体中文官网](https://sleepyyhctrr.github.io/cromaleta/zh/)
 
 - **[Microsoft Store](https://apps.microsoft.com/detail/9P7XBX272WJV)** · Microsoft signs and updates this edition. Check the version and system requirements on the Store listing before installing. Use **My folders** or `Ctrl+N` to create a styled folder. The classic Explorer context menu is unavailable in this edition.
-- **[Installer](https://github.com/sleepyyhctrr/cromaleta/releases/download/v1.3.0/Cromaleta-1.3.0-win-x64-Setup.exe)** · Install for your Windows account without administrator rights. Already using the GitHub installer edition? Update from the app. To run Setup again, close Cromaleta and uninstall the previous version first. Local history is retained.
-- **[Portable ZIP](https://github.com/sleepyyhctrr/cromaleta/releases/download/v1.3.0/Cromaleta-1.3.0-win-x64-Portable.zip)** · Extract to a new folder. To keep settings and history in the adjacent `data` folder, create an empty `portable.flag` next to `Cromaleta.exe` **before the first launch**. Otherwise Cromaleta uses `%LOCALAPPDATA%\Cromaleta`. Switching modes does not migrate existing data.
+- **[Installer](https://github.com/sleepyyhctrr/cromaleta/releases/download/v1.4.0/Cromaleta-1.4.0-win-x64-Setup.exe)** · Install for your Windows account without administrator rights. Already using the GitHub installer edition? Update from the app. To run Setup again, close Cromaleta and uninstall the previous version first. Local history is retained.
+- **[Portable ZIP](https://github.com/sleepyyhctrr/cromaleta/releases/download/v1.4.0/Cromaleta-1.4.0-win-x64-Portable.zip)** · Extract to a new folder. To keep settings and history in the adjacent `data` folder, create an empty `portable.flag` next to `Cromaleta.exe` **before the first launch**. Otherwise Cromaleta uses `%LOCALAPPDATA%\Cromaleta`. Switching modes does not migrate existing data.
 
 > [!IMPORTANT]
-> **Both GitHub downloads are unsigned.** Before running either, compare its SHA-256 hash from PowerShell’s `Get-FileHash` with [SHA256SUMS.txt](https://github.com/sleepyyhctrr/cromaleta/releases/download/v1.3.0/SHA256SUMS.txt).
+> **Both GitHub downloads are unsigned.** Before running either, compare its SHA-256 hash from PowerShell’s `Get-FileHash` with [SHA256SUMS.txt](https://github.com/sleepyyhctrr/cromaleta/releases/download/v1.4.0/SHA256SUMS.txt).
 
 <details>
 <summary>Updates and Windows compatibility</summary>
@@ -55,7 +70,7 @@ Testing took place on Windows 11. Windows 10 presentation checks ran on that sam
 1. Drag a new, empty local folder into Cromaleta.
 2. Pick a design in **Library**. Press `Ctrl+P` to preview it in light and dark Explorer views.
 3. Select **Apply changes**, review the destination and any warnings, then confirm.
-4. Open **History** and choose **Restore** to bring back the original icon.
+4. Open **Time machine**, choose the moment before the change and press **Go back here** to bring back the original icon.
 
 <p align="center">
   <img src="docs/images/shell-before.png" alt="Original yellow folder">
@@ -72,8 +87,8 @@ Cromaleta backs up the folder’s metadata, saves a hidden ICO file and updates 
 <details>
 <summary>Batch cancellation, backups and Git repositories</summary>
 
-- Use local folders you own and run Cromaleta without administrator rights. Press `Esc` to stop between folders. Completed changes remain in **History**. Restore the latest change to each folder first.
-- Automatic restore checks the original folder’s identity and path. Return a moved folder to its original location. If the icon or `desktop.ini` changed externally, keep both versions and compare them privately.
+- Use local folders you own and run Cromaleta without administrator rights. Press `Esc` to stop between folders. Completed changes remain in the **Time machine**. Restore the latest change to each folder first.
+- Automatic restore follows a folder renamed or moved on the same drive using its file identity. If the folder was deleted, its drive is disconnected, or another app changed the icon or `desktop.ini`, undo stops without touching another folder so you can compare both versions privately.
 - Backups contain unencrypted paths. Keep them private and maintain independent backups of your files.
 - In Git repositories, Cromaleta may add `desktop.ini` and `cm-*.ico` to `.git/info/exclude`. It preserves existing entries and leaves `.gitignore` untouched. These local rules remain after undo.
 
@@ -81,7 +96,7 @@ Cromaleta backs up the folder’s metadata, saves a hidden ICO file and updates 
 
 ## Make a set of your own
 
-- **Start with a silhouette.** Each of the 70 library designs has a distinct shape. The editor offers **85 shapes**, **13 materials** and **355 searchable symbols**.
+- **Start with a silhouette.** Each of the 94 library designs has a distinct shape. The editor offers **109 shapes**, **13 textures**, **9 lit materials** and **more than 4,200 searchable symbols**.
 - **Match a collection.** Pull colors from a photo, spread a palette across folders or use album artwork as the front cover. Import PNG, JPEG, ICO or static SVG and export PNG or multi-size ICO.
 - **Style a project tree.** Preview rules based on names, file types or project markers such as `package.json` and `Cargo.toml`. Review the batch before applying it.
 - **Skip the full editor.** Open Quick Paint with `Ctrl+Q`, create a styled folder with `Ctrl+N` or use the [command line](docs/GUIDE.md#cli).

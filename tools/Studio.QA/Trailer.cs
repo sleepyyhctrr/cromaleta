@@ -164,8 +164,8 @@ internal sealed class MediaSession
         2 => en ? "Library" : "Biblioteca",
         3 => en ? "Design studio" : "Estudio de diseño",
         4 => "Presets",
-        5 => en ? "Smart rules" : "Reglas inteligentes",
-        6 => en ? "History" : "Historial",
+        5 => en ? "Rules" : "Reglas",
+        6 => en ? "Time machine" : "Máquina del tiempo",
         7 => en ? "Settings" : "Ajustes",
         _ => throw new ArgumentOutOfRangeException(nameof(index))
     };
@@ -349,7 +349,7 @@ internal sealed class MediaSession
         string Ls(string es, string enText) => en ? enText : es;
 
         var vm = new Workspace(new Journal(Path.Combine(stateRoot, "state")));
-        vm.Prefs.WorkspaceLayout = 0; vm.Prefs.StartAtHome = vm.Prefs.StudioFloating = false; vm.Prefs.Accent = 0;
+        vm.Prefs.WorkspaceLayout = 1; vm.Prefs.StartAtHome = vm.Prefs.StudioFloating = false; vm.Prefs.Accent = 0;
         vm.Prefs.Language = en ? UiLanguage.English : UiLanguage.Spanish; vm.Prefs.Theme = 1; vm.Prefs.Welcomed = true;
         App.Theme(1);
         var window = new MainWindow(vm)

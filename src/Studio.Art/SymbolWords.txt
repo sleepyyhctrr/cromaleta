@@ -1,0 +1,1603 @@
+2fa|2fa doble factor|双重验证 2FA
+3x3|3x3|3x3
+4wd|4x4 tracción|四驱 4WD
+4x4|4x4|4x4
+abacus|ábaco|算盘
+abc|abc abecedario|字母表 ABC
+access|acceso|访问 入口
+accessible|accesible accesibilidad|无障碍
+acorn|bellota|橡果
+acrobatic|acrobacia acrobático|杂技
+activity|actividad pulso|活动 动态
+ad|anuncio publicidad|广告
+add|añadir agregar|添加 新增
+address|dirección|地址
+adjustments|ajustes configuración|调整 设置
+aerial|aéreo teleférico|空中 缆车
+affiliate|afiliado red|联盟 关联
+afghani|afgani|阿富汗尼
+agender|agénero|无性别
+agent|agente|代理 智能体
+agents|agentes|代理 智能体
+ai|ia|人工智能
+air|aire|空气 气
+airpods|airpods auriculares|耳机 AirPods
+airport|aeropuerto|机场
+airtag|airtag localizador|追踪器 AirTag
+al||
+alarm|alarma despertador|闹钟 警报
+album|álbum|相册 专辑
+alert|alerta aviso|警告 提醒
+alias|alias apodo|别名
+alien|alienígena extraterrestre|外星人
+align|alinear alineación|对齐
+all|todo todos|全部 所有
+alphabet|alfabeto abecedario|字母表
+alt|alt alternativo|替代 Alt
+ambulance|ambulancia|救护车
+american|americano estadounidense|美式 美国
+ammeter|amperímetro|电流表
+ampersand|et ampersand|和号
+analytics|analítica análisis|分析 统计
+analyze|analizar análisis|分析
+and||
+androgyne|andrógino|双性
+angle|ángulo|角度 角
+angry|enfadado enojado|生气 愤怒
+ankh|anj|安卡
+annoyed|molesto irritado|烦恼 无奈
+antenna|antena|天线
+aperture|apertura diafragma|光圈
+api|api|接口 API
+app|aplicación app|应用
+apps|aplicaciones apps|应用
+aquarius|acuario|水瓶座
+ar|ra ar|增强现实 AR
+arab|árabe|阿拉伯
+arabic|árabe|阿拉伯语 阿拉伯
+arc|arco|弧线 圆弧
+arch|arco|拱门
+archery|arquería arco|射箭
+archive|archivo archivar|归档 存档
+arcs|arcos|弧线
+area|área zona|区域 面积
+aries|aries|白羊座
+armchair|sillón butaca|扶手椅 沙发椅
+arrival|llegada aterrizaje|到达 降落
+arrow|flecha|箭头
+arrows|flechas|箭头
+article|artículo|文章
+ascending|ascendente|升序
+aspect|aspecto proporción|比例 纵横比
+assembly|ensamblador montaje|汇编 装配
+asset|activo recurso|资产 资源
+asterisk|asterisco|星号
+at|arroba|艾特
+atom|átomo|原子
+audio|audio sonido|音频 声音
+augmented|aumentada|增强
+australian|australiano|澳式 澳大利亚
+auth|autenticación|认证 验证
+auto|automático auto|自动
+autofit|autoajuste ajustar|自适应 自动适配
+automatic|automático|自动
+automation|automatización|自动化
+automotive|automoción automóvil|汽车
+average|media promedio|平均
+avg|media promedio|平均
+award|premio galardón|奖章 奖励
+axe|hacha|斧头
+axis|eje|坐标轴 轴
+baby|bebé|婴儿 宝宝
+back|atrás volver|返回 后退
+background|fondo|背景
+backhoe|retroexcavadora excavadora|挖掘机
+backslash|barra invertida|反斜杠
+backspace|retroceso borrar|退格 删除
+backward|atrás retroceder|后退 倒退
+badge|insignia etiqueta|徽章 标识
+badges|insignias etiquetas|徽章 标识
+bag|bolsa bolso|袋子 包
+baguette|baguette barra|法棍 面包
+bahraini|bareiní|巴林第纳尔
+baht|baht|泰铢
+balanced|equilibrado balanceado|平衡 均衡
+balancer|balanceador equilibrador|均衡器
+ball|pelota balón bola|球
+balloon|globo|气球
+ballpen|bolígrafo boli|圆珠笔
+ban|prohibir prohibido|禁止 禁用
+banana|plátano banana|香蕉
+bandage|tirita venda|创可贴 绷带
+bangla|bengalí|孟加拉语
+banknote|billete|钞票 纸币
+bar|barra|栏 条
+barcode|código barras|条形码
+barrel|barril tonel|桶 木桶
+barrier|barrera valla|路障 护栏
+bars|barras|条形 柱状
+baseball|béisbol|棒球
+baseline|línea base|基线
+basket|cesta canasta|篮子 购物篮
+basketball|baloncesto básquet|篮球
+battery|batería pila|电池 电量
+beach|playa|海滩 沙滩
+beam|radiante|灿烂
+bear|oso|熊
+bed|cama|床
+bell|campana notificación|铃铛 通知
+bevel|bisel biselado|斜角 倒角
+bezier|bézier curva|贝塞尔 曲线
+bib|babero bib|必比登 围兜
+bible|biblia|圣经
+big|grande|大 粗
+bigender|bigénero|双性别
+bike|bicicleta bici|自行车 单车
+billiard|billar|台球 桌球
+binary|binario|二进制
+biohazard|biopeligro biológico|生物危害
+bishop|alfil|象
+bitcoin|bitcoin|比特币
+blade|hoja cuchilla|刀片 叶片
+bleach|lejía blanqueador|漂白
+blend|mezclar fusión|混合 融合
+blender|batidora licuadora|搅拌机
+blind|ciego invidente|盲人 失明
+blob|mancha forma|斑点 形状
+block|bloque bloquear|块 区块
+blockquote|cita|引用
+bluetooth|bluetooth|蓝牙
+blur|desenfoque difuminar|模糊
+bmp|bmp|BMP
+board|tablero pizarra|板 看板
+body|cuerpo|身体 主体
+bold|negrita|粗体 加粗
+bolt|rayo relámpago|闪电 雷电
+bomb|bomba|炸弹
+bone|hueso|骨头
+bong|bong pipa|水烟斗
+book|libro|书 书籍
+bookmark|marcador favorito|书签 收藏
+bookmarks|marcadores favoritos|书签 收藏
+boom|explosión boom|爆炸 轰
+border|borde contorno|边框 边界
+bot|bot robot|机器人
+both|ambos|双向 两者
+bottle|botella|瓶子
+bottom|abajo inferior|底部 下方
+bottombar|barra inferior|底栏
+bounce|rebote rebotar|弹跳 反弹
+bowl|cuenco bol|碗
+bowling|bolos|保龄球
+box|caja cuadro|盒子 方框
+boy|niño chico|男孩
+braces|llaves|花括号 大括号
+brackets|corchetes|方括号 括号
+braille|braille|盲文
+brain|cerebro mente|大脑 脑
+break|salto corte|断开 换行
+bridge|puente|桥 桥梁
+briefcase|maletín cartera|公文包
+brightness|brillo luminosidad|亮度
+broadcast|emisión transmitir|广播 直播
+broken|roto quebrado|损坏 断裂
+browser|navegador|浏览器
+brunei|brunéi|文莱元
+bubble|burbuja globo|气泡 对话框
+bucket|cubo balde|水桶 桶
+buffer|búfer memoria|缓冲 缓存
+bug|error bicho fallo|漏洞 虫子
+bugs|errores bichos fallos|漏洞 虫子
+building|edificio construcción|建筑 大楼
+buildings|edificios construcciones|建筑 大楼
+bulb|bombilla idea|灯泡 灵感
+bulk|masivo lote|批量
+bulldozer|excavadora buldócer|推土机
+burger|hamburguesa|汉堡
+burj|burj torre|哈利法塔
+bus|autobús bus|公交车 巴士
+businessplan|plan negocio|商业计划 理财
+by||
+cake|tarta pastel|蛋糕
+calendar|calendario agenda|日历 日程
+call|llamada llamar|通话 电话
+calling|llamando|呼叫 来电
+camera|cámara|相机 摄像头
+camper|autocaravana caravana|房车 露营车
+campfire|hoguera fogata|篝火 营火
+canadian|canadiense|加拿大
+canary|canario|金丝雀
+cancel|cancelar anular|取消
+cancer|cáncer|巨蟹座
+candle|vela|蜡烛
+cane|bastón|拐杖 手杖
+cannabis|cannabis marihuana|大麻
+cap|remate extremo|端头 端点
+capacitor|condensador|电容
+capricorn|capricornio|摩羯座
+capsule|cápsula pastilla|胶囊
+caption|subtítulo leyenda|字幕 标题
+capture|captura capturar|捕获 截屏
+car|coche auto automóvil|汽车 轿车
+carambola|carambola|杨桃
+card|tarjeta carta|卡片 卡
+cardboards|cartón gafas|纸盒 虚拟现实
+cards|tarjetas cartas|卡片 扑克
+caret|intercalación flecha|脱字符 尖角
+carousel|carrusel|轮播 旋转木马
+carriage|carro carruaje|马车 车厢
+cart|carrito cesta|购物车
+case|mayúsculas funda caja|大小写 盒
+cash|dinero efectivo|现金 钱
+cast|transmitir emitir|投屏 广播
+category|categoría|分类 类别
+cc|subtítulos cc|字幕 CC
+cctv|cámara vigilancia|监控 摄像头
+ce|ce|CE
+cell|celda célula|单元格 细胞
+celsius|celsius centígrados|摄氏度
+cent|centavo céntimo|分 美分
+center|centro centrar|居中 中心
+centered|centrado|居中
+certificate|certificado diploma|证书
+chair|silla|椅子
+chalkboard|pizarra encerado|黑板
+champagne|champán cava|香槟
+change|cambio cambiar|更改 切换
+changeover|cambio conmutación|切换 转换
+charging|cargando carga|充电
+chart|gráfico gráfica|图表
+chatbot|chatbot asistente|聊天机器人
+check|marca comprobar visto|勾选 检查 对勾
+checkbox|casilla verificación|复选框
+checkered|ajedrezado cuadros|方格 棋盘格
+checklist|lista tareas|清单 检查表
+checks|doble visto marcas|双勾 已读
+checkup|revisión chequeo|体检 检查单
+chess|ajedrez|国际象棋
+chest|cofre baúl|宝箱 箱子
+chevron|chevrón flecha|尖括号 箭头
+chevrons|chevrones flechas|双箭头
+chinese|chino|中文 汉语
+chisel|cincel formón|凿子
+chlorine|cloro|氯
+chocolate|chocolate|巧克力
+chopsticks|palillos|筷子
+christianity|cristianismo cruz|基督教
+christmas|navidad navideño|圣诞 圣诞节
+circle|círculo redondo|圆形 圆
+circles|círculos|圆形 圆圈
+circuit|circuito|电路
+circus|circo|马戏团
+cleaner|limpiador|清洁工 清理
+clear|limpiar borrar|清除 清空
+clef|clave sol|谱号
+click|clic pulsar|点击 单击
+cliff|acantilado barranco|悬崖 峭壁
+clipboard|portapapeles|剪贴板
+clock|reloj hora|时钟 时间
+clockwise|horario sentido|顺时针
+clone|clonar duplicar|克隆 复制
+close|cerrar|关闭
+closed|cerrado|已关闭 关闭
+clothes|ropa prendas|衣服 服装
+cloud|nube|云 云端
+clover|trébol|三叶草 四叶草
+clubs|tréboles|梅花
+cocktail|cóctel copa|鸡尾酒
+code|código programación|代码 编程
+codeblock|bloque código|代码块
+coffee|café taza|咖啡
+coffin|ataúd féretro|棺材
+cog|engranaje ajustes|齿轮 设置
+cohort|cohorte|队列 同期群
+coin|moneda|硬币 钱币
+coins|monedas|硬币 钱币
+collaboration|colaboración|协作 合作
+collage|collage mosaico|拼贴 拼图
+collapse|contraer plegar|折叠 收起
+color|color|颜色 色彩
+column|columna|列 栏
+columns|columnas|多列 分栏
+commons|commons común|共享 知识共享
+community|comunidad|社区 社群
+compact|compacto|紧凑
+compare|comparar|对比 比较
+complex|complejo|复杂 复数
+components|componentes piezas|组件 元件
+computer|ordenador computadora|电脑 计算机
+computing|informática computación|计算
+concave|cóncavo|凹面 凹
+conditioning|acondicionado clima|空调
+cone|cono|圆锥 锥体
+conference|conferencia reunión|会议
+confetti|confeti fiesta|彩纸 礼花
+config|configuración ajustes|配置 设置
+confucius|confucio|孔子
+confused|confundido confuso|困惑 疑惑
+congruent|congruente|全等
+conjunction|conjunción|合相 合取
+connect|conectar|连接
+connected|conectado|已连接
+connection|conexión|连接
+contain|contener|包含
+container|contenedor|容器 集装箱
+content|contenido|内容
+contract|contrato contraer|合同 收缩
+contrast|contraste|对比度
+control|control mando|控制
+convex|convexo|凸面 凸
+cooker|olla cocina|锅 电饭煲
+cookie|galleta cookie|饼干
+copy|copiar copia|复制
+copyleft|copyleft|著佐权
+copyright|copyright derechos|版权
+corner|esquina rincón|角 角落
+corners|esquinas|四角 角落
+cos|coseno cos|余弦
+cottage|cabaña casita|小屋 农舍
+covariate|covariable|协变量
+cpu|cpu procesador|处理器 CPU
+cracked|roto agrietado|破裂 裂开
+crane|grúa|起重机 吊车
+crash|choque accidente|碰撞 车祸
+crazy|loco chiflado|疯狂 搞怪
+cream|helado crema|冰淇淋 奶油
+creative|creativo|创意 创作
+credit|crédito|信用 信用卡
+credits|créditos|积分 信用点
+crop|recortar recorte|裁剪
+cross|cruz tachar|叉 十字
+crosshair|mira retícula|准星 十字线
+crutches|muletas|拐杖
+cry|llorar llanto|哭 哭泣
+crystal|cristal gema|水晶 晶体
+css|css|CSS
+csv|csv|CSV
+ctg|cotangente ctg|余切
+cube|cubo|立方体 方块
+curling|curling|冰壶
+curly|llaves rizado|花括号 卷曲
+currency|moneda divisa|货币 币种
+current|actual corriente|当前 电流
+cursor|cursor puntero|光标 指针
+curve|curva|曲线
+curved|curvo curvado|弯曲 弧形
+cut|cortar|剪切 剪裁
+cv|currículum cv|简历 CV
+cylinder|cilindro|圆柱 圆柱体
+cyrillic|cirílico|西里尔字母
+czech|checo|捷克
+danish|danés|丹麦
+dashboard|panel tablero|仪表盘 面板
+dashed|discontinuo punteado|虚线
+data|datos|数据
+database|base datos|数据库
+deaf|sordo sordera|失聪 听障
+decagram|decagrama estrella|十角星
+decimal|decimal|小数
+decrease|reducir disminuir|减少 缩小
+deep|profundo|深度 深
+delete|eliminar borrar|删除
+delivery|entrega reparto|配送 快递
+delta|delta|德尔塔 增量
+demiboy|demichico|半男孩
+demigirl|demichica|半女孩
+density|densidad|密度
+dental|dental diente|牙科 牙齿
+departure|salida despegue|出发 起飞
+derivatives|derivadas|衍生 派生
+descending|descendente|降序
+description|descripción|描述 说明
+deselect|deseleccionar|取消选择
+desk|escritorio mesa|书桌 办公桌
+desktop|escritorio ordenador|桌面 台式机
+details|detalles|详情 细节
+devanagari|devanagari|天城文
+device|dispositivo|设备
+devices|dispositivos|设备
+diabolo|diábolo|空竹 扯铃
+diagonal|diagonal|对角线 斜线
+dialpad|teclado numérico|拨号盘
+diamonds|diamantes rombos|方块 菱形
+diaper|pañal|尿布 纸尿裤
+dice|dado dados|骰子
+diff|diferencia diff|差异 对比
+difference|diferencia|差集 差异
+digit|dígito cifra|数字 位数
+digital|digital|数字 数码
+dimensions|dimensiones medidas|尺寸 维度
+dinar|dinar|第纳尔
+diode|diodo|二极管
+dip|escurrir|滴干
+direction|dirección rumbo|方向
+directions|direcciones indicaciones|路线 导航
+dirham|dírham|迪拉姆
+disabled|desactivado deshabilitado|禁用 关闭
+disc|disco|光盘 磁盘
+discount|descuento oferta|折扣 优惠
+dislike|no me gusta|踩 不喜欢
+distribute|distribuir|分布 对齐
+distribution|distribución|分布
+divide|dividir división|除 除法
+diving|buceo submarinismo|潜水
+dizzy|mareado aturdido|晕 头晕
+dna|adn|DNA 基因
+doc|doc documento|DOC 文档
+docx|docx documento|DOCX 文档
+dog|perro|狗 小狗
+dogecoin|dogecoin|狗狗币
+dollar|dólar|美元
+done|hecho listo|完成
+dong|dong|越南盾
+donut|dónut rosquilla|甜甜圈
+door|puerta|门
+dot|punto|点 圆点
+dots|puntos|点 多点
+dotted|punteado|点线 虚线
+double|doble|双 双重
+down|abajo bajar|向下 下
+download|descargar descarga|下载
+drag|arrastrar|拖动 拖拽
+dragon|dragón|龙
+dram|dram|德拉姆
+drawbar|barra remolque|牵引杆
+drill|taladro|电钻 钻头
+drone|dron|无人机
+drop|gota soltar|水滴 拖放
+droplet|gota gotita|水滴 液滴
+droplets|gotas|水滴
+dry|seco secar|干燥 烘干
+dryclean|limpieza seco|干洗
+dual|dual doble|双 双向
+due|vencimiento pendiente|到期 截止
+dumbbell|mancuerna pesa|哑铃
+dumpling|empanadilla dumpling|饺子 包子
+duplicate|duplicar|复制 副本
+duration|duración|时长 持续时间
+dynamic|dinámico|动态
+ear|oreja oído|耳朵 听觉
+earphone|auricular|耳机
+ease|suavizado curva|缓动
+east|este|东
+eco|eco ecológico|环保 节能
+edit|editar modificar|编辑 修改
+egg|huevo|鸡蛋 蛋
+eggs|huevos|鸡蛋 蛋
+eiffel|eiffel torre|埃菲尔铁塔
+eject|expulsar extraer|弹出
+elbow|codo|弯头 折线
+electric|eléctrico|电动 电
+electricity|electricidad energía|电力 电
+elevator|ascensor elevador|电梯
+email|correo email|邮件 邮箱
+emergency|emergencia urgencia|紧急 急救
+empathize|empatizar empatía|共情 关爱
+emphasis|énfasis resaltar|强调
+empty|vacío|空 空白
+end|fin final|结束 末端
+enter|entrar introducir|进入 回车
+epicene|epiceno|中性
+equal|igual|等于 相等
+eraser|borrador goma|橡皮擦 擦除
+error|error fallo|错误 故障
+escalator|escalera mecánica|扶梯 自动扶梯
+estate|inmobiliaria propiedad|房产 地产
+ethereum|ethereum|以太坊
+ethiopic|etíope|埃塞俄比亚文
+euro|euro|欧元
+event|evento cita|事件 活动
+excel|excel hoja|Excel 表格
+exchange|intercambio cambio|交换 兑换
+exclamation|exclamación admiración|感叹号 警告
+exercise|ejercicio|锻炼 运动
+exit|salir salida|退出 出口
+expand|expandir ampliar|展开 放大
+explicit|explícito|限制级 露骨
+export|exportar|导出
+exposure|exposición|曝光
+external|externo|外部 外链
+extinguisher|extintor|灭火器
+eye|ojo ver|眼睛 查看
+eyeglass|gafas lentes|眼镜
+f0|f0|F0
+f1|f1|F1
+f2|f2|F2
+f3|f3|F3
+f4|f4|F4
+f5|f5|F5
+f6|f6|F6
+f7|f7|F7
+f8|f8|F8
+f9|f9|F9
+face|cara rostro|脸 面部
+factory|fábrica industria|工厂
+fahrenheit|fahrenheit|华氏度
+fall|caída caer|跌倒 下降
+fan|ventilador|风扇
+fast|rápido|快 快速
+faucet|grifo|水龙头
+favicon|favicon icono|网站图标
+female|mujer femenino|女性 女
+femme|femme femenino|阴柔 女性气质
+ferry|ferri transbordador|渡轮 轮渡
+fidget|spinner|指尖陀螺
+field|campo terreno|字段 场地
+file|archivo fichero|文件
+files|archivos ficheros|文件
+filter|filtro filtrar|筛选 过滤
+filters|filtros|滤镜 筛选
+finger|dedo|手指
+fingerprint|huella dactilar|指纹
+fingers|dedos|手指
+fire|fuego incendio|火 火焰
+firewall|cortafuegos firewall|防火墙
+first|primero inicio|第一 首个
+fish|pez pescado|鱼
+flag|bandera|旗帜 标记
+flame|llama fuego|火焰
+flare|destello bengala|耀斑 闪光
+flask|matraz frasco|烧瓶 实验瓶
+flat|plano horizontal|平放 平面
+flip|voltear invertir|翻转
+float|flotante flotar|浮动
+flood|inundación|洪水 洪涝
+floor|suelo planta|地板 楼层
+floppy|disquete|软盘
+flops|chanclas|拖鞋
+florin|florín|弗罗林
+focus|enfoque foco|聚焦 对焦
+fog|niebla|雾
+fold|plegar doblar|折叠
+folder|carpeta directorio|文件夹 目录
+folders|carpetas directorios|文件夹 目录
+football|fútbol balón|足球 橄榄球
+footsteps|pasos huellas|脚印 足迹
+forbid|prohibir prohibido|禁止
+forint|forinto|福林
+fork|tenedor bifurcación|叉子 分支
+formatting|formato|格式 排版
+forms|formularios|表单
+fortress|fortaleza castillo|堡垒 城堡
+forward|adelante avanzar|前进 转发
+fountain|fuente|喷泉
+frame|marco fotograma|框架 画框
+frank|franco|法郎
+free|gratis libre|免费 自由
+freeze|congelar inmovilizar|冻结 固定
+fridge|nevera frigorífico|冰箱
+fried|frito|煎 炸
+friends|amigos|好友 朋友
+from||
+front|frente delante|前面 正面
+frustum|tronco cono|棱台 圆台
+full|lleno completo|满 完整
+function|función|函数 功能
+funnel|embudo|漏斗
+galaxy|galaxia|星系 银河
+game|juego videojuego|游戏
+gamepad|mando controlador|游戏手柄
+gantt|gantt|甘特图
+garage|garaje|车库
+garden|jardín|花园 园艺
+gas|gasolina gas|汽油 加油
+gateway|puerta enlace|网关
+gauge|indicador medidor|仪表 刻度盘
+gaussian|gaussiana campana|高斯 正态
+gavel|mazo martillo|法槌
+gearbox|caja cambios|变速箱 档位
+gemini|géminis|双子座
+gender|género|性别
+genderfluid|género fluido|流动性别
+genderless|sin género|无性别
+genderqueer|genderqueer|酷儿性别
+generation|generación|生成 代
+gentle|delicado suave|轻柔
+geometry|geometría|几何
+georgian|georgiano|格鲁吉亚文
+get|obtener get|获取 GET
+ghost|fantasma|幽灵 鬼魂
+gift|regalo obsequio|礼物 礼品
+gin|ginebra|金酒 杜松子酒
+gizmo|eje gizmo|坐标轴 控件
+glass|vaso copa cristal|玻璃杯 杯子
+glasses|gafas lentes|眼镜
+go|go|围棋
+goldenratio|proporción áurea|黄金比例
+golf|golf|高尔夫
+gourmand|gourmand|美食家
+gps|gps localización|定位 GPS
+gpu|gpu gráfica|显卡 GPU
+grab|agarrar mover|抓取 抓手
+gradienter|nivel inclinómetro|水平仪
+grain|grano textura|颗粒 噪点
+grammar|gramática|语法
+grape|uva uvas|葡萄
+graph|grafo gráfico|图表 关系图
+grave|tumba lápida|墓碑 坟墓
+greater|mayor|大于
+greek|griego|希腊文 希腊
+green|verde|绿色 环保
+grid|cuadrícula rejilla|网格 宫格
+grill|parrilla barbacoa|烧烤 烤架
+grip|agarre tirador|握柄 拖拽点
+ground|tierra masa|接地 地面
+group|grupo agrupar|分组 群组
+growth|crecimiento|增长 成长
+guarani|guaraní|瓜拉尼
+guide|guía|指南 引导
+guitar|guitarra|吉他
+guyanese|guyanés|圭亚那元
+gymnastics|gimnasia|体操
+half|mitad medio|一半 半
+hammer|martillo|锤子
+hand|mano|手
+handball|balonmano|手球
+handshake|apretón manos|握手 合作
+hang|colgar tender|悬挂 晾晒
+hanger|percha|衣架
+happy|feliz contento|开心 高兴
+hash|almohadilla hashtag|井号 哈希
+haze|bruma calima|雾霾 薄雾
+hd|hd alta definición|高清 HD
+hdr|hdr|高动态范围 HDR
+head|cabeza cabecera|头 头部
+heading|encabezado título|标题
+headset|auriculares casco|头戴耳机 耳麦
+health|salud|健康 医疗
+heart|corazón amor|爱心 心形
+heartbeat|latido pulso|心跳 心率
+hearts|corazones|红桃 爱心
+hebrew|hebreo|希伯来文
+height|altura alto|高度
+helicopter|helicóptero|直升机
+helmet|casco|头盔 安全帽
+help|ayuda|帮助
+hemisphere|hemisferio|半球
+hermaphrodite|hermafrodita|双性
+hexagon|hexágono|六边形
+hexagonal|hexagonal|六边形
+hexagons|hexágonos|六边形
+hide|ocultar esconder|隐藏
+hierarchy|jerarquía|层级 层次结构
+high|alto elevado|高
+highlight|resaltar destacar|高亮 突出显示
+hiragana|hiragana|平假名
+histogram|histograma|直方图
+history|historial historia|历史 记录
+home|inicio casa hogar|首页 家 主页
+hook|gancho|钩子 挂钩
+hoop|aro|呼啦圈 圈
+horizontal|horizontal|水平 横向
+horse|caballo|马
+horseshoe|herradura|马蹄铁
+hospital|hospital|医院
+hosting|alojamiento servidor|托管 主机
+hotel|hotel|酒店 宾馆
+hour|hora|小时 时
+hourglass|reloj arena|沙漏
+hours|horas|小时
+hryvnia|grivna|格里夫纳
+html|html|HTML
+http|http|HTTP
+hula|hula|呼啦
+husd|husd|HUSD
+hydrant|boca incendios|消防栓
+ice|hielo|冰 冰块
+iceberg|iceberg|冰山
+icons|iconos|图标
+icosahedron|icosaedro|二十面体
+id|identificación id|身份 证件 ID
+iec|iec|IEC
+if|si condicional|条件
+imac|imac ordenador|一体机 iMac
+image|imagen foto|图片 图像
+import|importar|导入
+important|importante|重要
+in||
+inactive|inactivo|未激活 停用
+incoming|entrante|呼入 传入
+increase|aumentar incrementar|增加 增大
+indent|sangría|缩进
+index|índice|索引 指数
+inductor|inductor bobina|电感
+infinity|infinito|无穷 无限
+inflight|vuelo|飞行中
+info|información info|信息 详情
+infographic|infografía|信息图
+inner|interior interno|内部 内
+input|entrada introducir|输入
+insert|insertar|插入
+integral|integral|积分
+integrals|integrales|积分
+intergender|intergénero|跨性别
+intersect|intersección|交集 相交
+into||
+inverted|invertido|反转 倒置
+invoice|factura|发票 账单
+invoke|invocar llamar|调用
+ios|ios|iOS
+ipad|ipad tableta|平板 iPad
+iranian|iraní|伊朗
+ironing|planchado plancha|熨烫 熨斗
+irregular|irregular|不规则
+isr|isr|ISR
+italic|cursiva|斜体
+iteration|iteración|迭代 循环
+jacket|chaqueta cazadora|夹克 外套
+japanese|japonés|日语 日本
+jar|tarro bote frasco|罐子 瓶子
+jetpack|mochila propulsora|喷气背包
+jetski|moto agua|摩托艇
+jewish|judío judaísmo|犹太
+join|unir unión|连接 合并
+joker|comodín bufón|小丑 王牌
+jpg|jpg|JPG
+js|js|JS
+jsx|jsx|JSX
+jump|salto saltar|跳跃 跳转
+jumping|salto saltando|跳跃 跳台
+jupiter|júpiter|木星
+justified|justificado|两端对齐
+kanban|kanban tablero|看板
+karate|kárate|空手道
+katakana|katakana|片假名
+kayak|kayak piragua|皮划艇
+kerning|interletraje kerning|字距
+key|llave clave tecla|钥匙 密钥 按键
+keyboard|teclado|键盘
+keyframe|fotograma clave|关键帧
+keyframes|fotogramas clave|关键帧
+kid|niño infantil|儿童 小孩
+kip|kip|基普
+kitchen|cocina|厨房 厨具
+korean|coreano|韩语 韩国
+krone|corona|克朗
+label|etiqueta|标签
+ladder|escalera|梯子
+ladle|cucharón cazo|汤勺 勺子
+lambda|lambda|拉姆达
+lamp|lámpara|灯 台灯
+landing|aterrizaje|降落 着陆
+landline|teléfono fijo|座机 固话
+landscape|paisaje horizontal|风景 横屏
+lane|carril vía|车道
+language|idioma lenguaje|语言
+large|grande|大
+lari|lari|拉里
+lasso|lazo selección|套索
+last|último final|最后 末位
+latin|latín latino|拉丁 拉丁字母
+latitude|latitud|纬度
+laurel|laurel|月桂
+lawn|césped|草坪
+layers|capas|图层
+layout|diseño disposición|布局 排版
+leaf|hoja|叶子 树叶
+leak|fuga escape|泄漏 漏水
+left|izquierda|左 向左
+lego|lego bloque|乐高 积木
+lemon|limón|柠檬
+lens|lente objetivo|镜头 镜片
+leo|leo|狮子座
+letters|letras|字母
+leu|leu|列伊
+libra|libra|天秤座
+library|biblioteca librería|图书馆 库
+license|licencia|许可证 执照
+lift|teleférico elevador|缆车 升降
+lifter|elevador|升降机
+light|luz claro ligero|光 浅色 亮
+lighter|mechero encendedor|打火机
+lighthouse|faro|灯塔
+lights|luces|灯光 车灯
+like|me gusta|点赞 喜欢
+line|línea|线 线条
+lines|líneas|线条 多行
+link|enlace vínculo|链接
+linked|enlazado vinculado|已链接 关联
+lira|lira|里拉
+list|lista listado|列表 清单
+litecoin|litecoin|莱特币
+little|pequeño poco|小 少量
+live|directo vivo|直播 实况
+load|carga cargar|负载 加载
+loader|cargador carga|加载中 加载器
+loading|cargando|加载中
+location|ubicación lugar|位置 定位
+lock|candado bloquear|锁 锁定
+logic|lógica puerta|逻辑 逻辑门
+login|iniciar sesión acceso|登录
+logout|cerrar sesión salir|退出 登出
+logs|registros historial|日志
+lollipop|piruleta chupa chups|棒棒糖
+longitude|longitud|经度
+look|mirar mirada|看 望
+loop|bucle repetir|循环
+love|amor querer|爱 爱心
+low|bajo|低
+lower|inferior bajar|较低 下方
+lte|lte|LTE
+ltr|izquierda derecha|从左到右 LTR
+lunar|lunar luna|农历 月球
+lungs|pulmones|肺 肺部
+lyd|dinar libio lyd|利比亚第纳尔 LYD
+machine|máquina|机器
+macro|macro|微距 宏
+magnet|imán|磁铁 吸附
+magnetic|magnético|磁性
+mail|correo carta|邮件 邮箱
+mailbox|buzón|邮箱 信箱
+male|hombre masculino|男性 男
+man|hombre señor|男人 男子
+manat|manat|马纳特
+manual|manual|手动 手册
+many|muchos varios|多 多个
+map|mapa|地图
+maple|arce|枫叶
+margin|margen|边距 外边距
+mark|marca marcar|标记 记号
+markdown|markdown|Markdown
+marquee|selección marquesina|选框 框选
+mars|marte|火星
+mask|máscara mascarilla|面具 口罩 遮罩
+masks|máscaras teatro|面具 戏剧
+massage|masaje|按摩
+matchstick|cerilla fósforo|火柴
+math|matemáticas|数学
+matrix|matriz|矩阵
+max|máximo|最大
+maximize|maximizar|最大化
+mcp|mcp|MCP
+measure|medir medida|测量 度量
+medal|medalla|奖牌 勋章
+medical|médico medicina|医疗 医学
+medicine|medicina medicamento|药物 医药
+medium|medio mediano|中 中等
+meeple|meeple ficha|米宝 棋子
+melon|melón|甜瓜 瓜
+memory|memoria|内存 存储
+menorah|menorá candelabro|七烛台 烛台
+menu|menú|菜单
+mercury|mercurio|水星
+merge|fusionar combinar|合并
+mesh|malla red|网格 网状
+message|mensaje|消息 信息
+messages|mensajes|消息 对话
+meteor|meteoro meteorito|流星 陨石
+meter|medidor contador|仪表 计数器
+metronome|metrónomo|节拍器
+michelin|michelin|米其林
+mickey|mickey|米奇
+microfrontends|microfrontends|微前端
+microphone|micrófono micro|麦克风 话筒
+microscope|microscopio|显微镜
+microwave|microondas|微波炉
+middle|medio centro|中间 居中
+middleware|middleware|中间件
+military|militar ejército|军事 军衔
+milkshake|batido malteada|奶昔
+min|mínimo|最小
+minimize|minimizar|最小化
+minus|menos restar|减 减号
+mist|neblina bruma|薄雾 雾气
+mobile|móvil teléfono|手机 移动
+mobiledata|datos móviles|移动数据 流量
+mode|modo|模式
+model|modelo|模型
+monero|monero|门罗币
+money|dinero|钱 金钱
+moneybag|bolsa dinero|钱袋
+monitor|monitor pantalla|显示器 屏幕
+monkeybar|barras parque|攀爬架 单杠
+month|mes mensual|月 月份
+monument|monumento|纪念碑
+mood|cara expresión|表情
+moon|luna noche|月亮 夜间
+moped|ciclomotor moto|轻便摩托车 助动车
+mosque|mezquita|清真寺
+motion|movimiento|运动 动态
+motor|motor|电机 马达
+mouse|ratón|鼠标
+moustache|bigote|胡子 小胡子
+move|mover desplazar|移动
+mower|cortacésped|割草机
+mug|taza jarra|马克杯 杯子
+multiple|múltiple varios|多个 多重
+multiplier|multiplicador velocidad|倍率 倍数
+music|música|音乐
+naira|naira|奈拉
+nand|nand|与非
+nano|nano|纳米
+narrow|estrecho angosto|窄
+navbar|barra navegación|导航栏
+navigation|navegación rumbo|导航
+nc|nc|非商业 NC
+nd|nd|禁止演绎 ND
+ne|noreste ne|东北
+needle|aguja|针
+nepalese|nepalí|尼泊尔
+neptune|neptuno|海王星
+nerd|empollón friki|书呆子 极客
+nervous|nervioso|紧张
+network|red|网络
+neutral|neutral indiferente|中性 面无表情
+neutrois|neutrois|中性性别
+new|nuevo|新建 新
+news|noticias prensa|新闻 资讯
+next|siguiente|下一个 下一首
+nfc|nfc|近场通信 NFC
+nintendo|nintendo|任天堂
+no|no sin prohibido|无 禁止
+node|nodo|节点
+noise|ruido|噪点 噪声
+none|ninguno nada|无
+nor|nor|或非
+north|norte|北
+not|no negación|非 不
+notdef|no definido|缺字 未知字符
+notes|notas apuntes|笔记 备忘录
+notification|notificación aviso|通知 提醒
+number|número|数字 编号
+numbers|números|数字
+nurse|enfermera enfermero|护士
+nut|tuerca|螺母
+nw|noroeste nw|西北
+object|objeto|对象 物体
+octagon|octógono octágono|八边形
+octahedron|octaedro|八面体
+old|antiguo viejo|旧 老年
+olympic|olímpico|奥运 奥林匹克
+olympics|olimpiadas juegos|奥运会
+om|om|唵
+omega|omega|欧米茄
+on|encendido activo|开启 打开
+once|una vez|单次 一次
+one|uno|一 单
+opacity|opacidad transparencia|不透明度 透明
+open|abrir abierto|打开 开放
+opened|abierto|已打开
+opposition|oposición|冲相 对立
+option|opción|选项
+options|opciones|选项 设置
+or|o or|或
+orbit|órbita|轨道
+orbits|órbitas|轨道
+order|orden pedido|顺序 订单
+orientation|orientación|方向
+out|fuera salir|出 向外
+outbound|saliente|呼出 出站
+outer|exterior externo|外部 外
+outgoing|saliente|呼出 发出
+outlet|enchufe toma|插座
+outline|contorno borde|轮廓 描边
+oval|óvalo ovalado|椭圆 椭圆形
+overline|línea superior|上划线
+paanga|paanga|潘加
+package|paquete caja|包裹 软件包
+packages|paquetes cajas|包裹 软件包
+pacman|pacman comecocos|吃豆人
+padding|relleno margen|内边距 填充
+page|página|页面 页
+pan|desplazar panorámica|平移
+panel|panel|面板
+panorama|panorámica panorama|全景
+paper|papel hoja|纸 纸张
+parentheses|paréntesis|圆括号 括号
+parking|aparcamiento parking|停车 停车场
+passport|pasaporte|护照
+password|contraseña clave|密码
+patch|parche patch|补丁 PATCH
+pattern|patrón trama|图案 纹理
+pause|pausa pausar|暂停
+pavilion|pabellón|亭子 展馆
+pay|pagar pago|支付 付款
+paywall|muro pago|付费墙
+pc|pc ordenador|电脑 PC
+pdf|pdf|PDF
+peace|paz|和平
+pencil|lápiz editar|铅笔 编辑
+pendulum|péndulo|摆 钟摆
+pennant|banderín|三角旗 锦旗
+pentagon|pentágono|五边形
+pentagram|pentagrama estrella|五角星
+percent|porcentaje tanto|百分比 百分号
+percentage|porcentaje|百分比
+perfume|perfume colonia|香水
+perspective|perspectiva|透视
+peso|peso|比索
+phone|teléfono|电话 手机
+photo|foto fotografía|照片 图片
+php|php|PHP
+phrases|frases|短语 词组
+physiotherapist|fisioterapeuta|理疗师 康复
+pi|pi|圆周率
+piano|piano teclado|钢琴
+pick|pico púa|镐 拨片
+picker|selector cuentagotas|选择器 取色器
+picnic|picnic merienda|野餐
+picture|imagen foto cuadro|图片 画面
+pie|tarta circular|饼图
+pig|cerdo hucha|猪 存钱罐
+pilcrow|calderón párrafo|段落符号
+pill|pastilla píldora|药丸 药片
+pillow|almohada cojín|枕头
+pills|pastillas píldoras|药丸 药片
+pin|chincheta pin marcador|图钉 标记
+ping|ping|乒乓
+pinned|fijado anclado|已固定 置顶
+pins|chinchetas marcadores|图钉 标记
+pipe|tubería tubo|管道
+pipeline|tubería flujo|流水线 管道
+pisces|piscis|双鱼座
+pitchforks|horcas|干草叉
+placeholder|marcador posición|占位符
+plane|avión|飞机
+plant|planta|植物
+play|reproducir jugar|播放 玩
+player|reproductor|播放器
+playlist|lista reproducción|播放列表 歌单
+playstation|playstation|PlayStation 游戏机
+plug|enchufe conectar|插头 插件
+plunger|desatascador|马桶搋子 疏通器
+plus|más añadir suma|加 加号
+pluto|plutón|冥王星
+png|png|PNG
+point|punto|点 节点
+pointer|puntero cursor|指针 光标
+points|puntos|点 积分
+pokeball|pokéball pokebola|精灵球
+polarized|polarizado|偏光
+polaroid|polaroid instantánea|拍立得
+polish|polaco|波兰
+polygon|polígono|多边形
+polyhedron|poliedro|多面体
+pong|pong|乒乓
+poo|caca|便便
+pop|sacar extraer|弹出 出栈
+popular|popular tendencia|热门 流行
+portrait|retrato vertical|竖屏 人像
+position|posición|位置
+post|publicar post|发布 POST
+pound|libra|英镑
+power|encendido energía|电源 开关
+ppf|ppf frontera|生产可能性边界 PPF
+ppt|ppt presentación|PPT 演示文稿
+pray|rezar oración|祈祷
+premium|prémium exclusivo|高级 会员
+prescription|receta médica|处方
+presentation|presentación diapositiva|演示 幻灯片
+press|planchar prensar|免烫 压
+prev|anterior|上一个 上一首
+prism|prisma|棱镜 棱柱
+prison|prisión cárcel|监狱
+pro|pro profesional|专业 Pro
+progress|progreso avance|进度
+projecting|saliente proyectado|突出 延伸
+projector|proyector|投影仪
+prompt|consola indicación|提示符 提示词
+prong|clavija púa|插脚 叉
+propeller|hélice|螺旋桨
+protocol|protocolo|协议
+pumpkin|calabaza|南瓜
+push|empujar insertar|推 入栈
+pushbutton|pulsador botón|按钮 开关
+put|poner put|放置 PUT
+puzzle|puzle rompecabezas|拼图 插件
+puzzled|perplejo confuso|困惑 疑惑
+pyramid|pirámide|金字塔 棱锥
+quarter|cuarto|四分之一
+que|cola que|队列
+question|pregunta duda|问号 问题
+quetzal|quetzal|格查尔
+queue|cola fila|队列 排队
+quote|cita comilla|引用 引号
+quotes|comillas citas|引号 引用
+rack|perchero estante|衣架 机架
+radar|radar|雷达
+radioactive|radiactivo|放射性 核辐射
+radius|radio|半径 圆角
+ramp|rampa|坡道 斜坡
+random|aleatorio azar|随机
+rank|rango posición|排名 等级
+rate|valorar tarifa|评分 速率
+rating|valoración calificación|评分 星级
+ratio|proporción relación|比例
+razor|maquinilla navaja|剃须刀 刮胡刀
+real|real|雷亚尔 真实
+reality|realidad|现实
+receipt|recibo ticket|收据 小票
+recharging|recargando|充电中
+recognition|reconocimiento|识别
+record|grabar disco|录制 录音
+rectangle|rectángulo|矩形 长方形
+rectangular|rectangular|矩形
+recycle|reciclar reciclaje|回收 循环
+reduce|reducir disminuir|减少 缩小
+reduction|reducción|减少 缩减
+reference|referencia|参考 引用
+refresh|actualizar recargar|刷新
+refund|reembolso devolución|退款
+regex|regex expresión|正则 正则表达式
+register|registrar caja|注册 收银机
+registered|registrado|注册商标
+relation|relación|关系
+reload|recargar actualizar|重新加载 刷新
+remote|remoto mando|远程 遥控器
+remove|quitar eliminar|移除 删除
+renminbi|renminbi yuan|人民币
+reorder|reordenar|重新排序
+repeat|repetir|重复 循环
+replace|reemplazar sustituir|替换
+reply|responder respuesta|回复
+report|informe reporte|报告 报表
+reserved|reservado|保留 预订
+reset|restablecer reiniciar|重置
+resistor|resistencia resistor|电阻
+resize|redimensionar|调整大小 缩放
+restore|restaurar recuperar|恢复 还原
+return|volver retorno|返回 回车
+rewind|rebobinar retroceder|快退 倒带
+rhombus|rombo|菱形
+rial|rial|里亚尔
+ribbon|lazo cinta|丝带 绶带
+right|derecha|右 向右
+rights|derechos|权利 版权
+ring|anillo|环形 环
+ringing|sonando llamada|响铃 来电
+rings|anillos aros|环 圆环
+ripple|onda ondulación|波纹 涟漪
+riyal|riyal|里亚尔
+road|carretera camino|道路 公路
+robot|robot|机器人
+rocking|mecedora|摇椅 摇
+roll|rollo|卷
+roller|patines rodillo|轮滑 滚轮
+rollercoaster|montaña rusa|过山车
+rook|torre|车
+root|raíz|根 平方根
+rope|cuerda soga|绳子
+rosette|insignia roseta|徽章 花结
+rotary|rotonda giratorio|环岛 旋转
+rotate|rotar girar|旋转
+rotated|rotado girado|已旋转
+roulette|ruleta|轮盘
+round|redondo circular|圆形 圆角
+roundabout|rotonda glorieta|环岛 转盘
+rounded|redondeado|圆角 圆润
+route|ruta recorrido|路线 路径
+router|rúter router|路由器
+row|fila|行
+rows|filas|多行 行
+rs|rs rust|RS
+rss|rss fuente|订阅 RSS
+rtl|derecha izquierda|从右到左 RTL
+rubber|goma sello|橡胶 印章
+ruble|rublo|卢布
+rufiyaa|rufiyaa|拉菲亚
+rugby|rugby|橄榄球
+ruler|regla medir|尺子 标尺
+run|correr ejecutar|跑步 运行
+runes|runas|卢恩符文 符文
+rupee|rupia|卢比
+rv|autocaravana|房车
+sa|sa compartir|相同方式共享 SA
+sad|triste|难过 悲伤
+sagittarius|sagitario|射手座
+sailboat|velero barco|帆船
+sandbox|entorno pruebas caja|沙盒 沙箱
+sanitizer|desinfectante gel|洗手液 消毒液
+sankey|sankey|桑基图
+satellite|satélite|卫星
+saturn|saturno|土星
+sausage|salchicha chorizo|香肠
+saw|sierra|锯齿
+scale|escala balanza|缩放 秤
+scan|escanear escáner|扫描
+scary|miedo susto|害怕 恐怖
+scatter|dispersión|散点
+schema|esquema|架构 模式
+school|escuela colegio|学校
+scissors|tijeras cortar|剪刀 剪切
+scooter|patinete escúter|滑板车 踏板车
+scoreboard|marcador tanteador|记分牌
+scorpio|escorpio|天蝎座
+screen|pantalla|屏幕
+screenshot|captura pantalla|截图 截屏
+scribble|garabato|涂鸦 随手画
+script|guion script|脚本
+scuba|buceo escafandra|潜水 水肺
+sd|sd tarjeta|存储卡 SD
+sdk|sdk|开发包 SDK
+se|sureste se|东南
+search|buscar búsqueda|搜索 查找
+sec|secante sec|正割
+secret|secreto oculto|秘密 机密
+section|sección apartado|章节 分区
+seedling|brote plántula|幼苗 发芽
+segway|segway|平衡车
+select|seleccionar elegir|选择 选中
+selected|seleccionado|已选中
+selector|selector|选择器
+self|propio auto|自托管 自身
+selfie|selfi autofoto|自拍
+semi|semirremolque semi|半挂 半
+send|enviar|发送
+sensor|sensor|传感器
+seo|seo posicionamiento|搜索引擎优化 SEO
+separator|separador divisor|分隔符 分割线
+server|servidor|服务器
+serverless|sin servidor|无服务器
+service|servicio|服务
+servicemark|marca servicio|服务标志
+settings|ajustes configuración|设置 配置
+shade|sombra|阴干 阴影
+shadow|sombra|阴影
+shape|forma figura|形状 图形
+shapes|formas figuras|形状 图形
+share|compartir|分享 共享
+shareplay|shareplay|同播共享 SharePlay
+sharp|cerrado brusco|急转 锐
+shekel|séquel|谢克尔
+shield|escudo protección|盾牌 安全
+shift|desplazamiento cambio|移轴 移位
+ship|barco buque|轮船 船
+shirt|camiseta camisa|衬衫 T恤
+shopping|compras compra|购物
+short|corto bajo|短 矮
+shortcut|atajo acceso directo|快捷方式 快捷键
+shovel|pala|铁锹 铲子
+show|mostrar ver|显示 展示
+shredder|destructora trituradora|碎纸机
+shuffle|aleatorio mezclar|随机播放 打乱
+sick|enfermo|生病 恶心
+sidebar|barra lateral|侧边栏
+sides|lados|边 侧面
+sign|señal letrero firma|标志 招牌 签名
+signal|señal cobertura|信号
+silence|silencio callar|静音 安静
+sim|sim tarjeta|SIM卡 手机卡
+simple|simple sencillo|简单 简洁
+sin|seno sin|正弦
+sine|seno senoidal|正弦
+sing|cantar canto|唱歌 歌唱
+singapore|singapur|新加坡
+sitemap|mapa sitio|网站地图
+size|tamaño|大小 尺寸
+skateboarding|monopatín skate|滑板
+skating|patinaje patinar|滑冰 轮滑
+sketching|boceto dibujar|素描 草图
+skew|sesgar inclinar|倾斜 斜切
+ski|esquí esquiar|滑雪
+skip|saltar omitir|跳过
+skull|calavera cráneo|骷髅 头骨
+skyscraper|rascacielos|摩天大楼
+slash|barra inclinada|斜杠 禁用
+slashes|barras inclinadas|双斜杠
+sleigh|trineo|雪橇
+slice|rebanada corte|切片 切割
+slideshow|presentación diapositivas|幻灯片 放映
+small|pequeño|小
+smart|inteligente|智能
+smile|sonrisa sonreír|微笑 笑脸
+smoke|humo fumar|烟雾 吸烟
+smoking|fumar tabaco|吸烟 抽烟
+snail|caracol|蜗牛
+snooze|posponer aplazar|贪睡 稍后提醒
+snow|nieve|雪 下雪
+snowboarding|snowboard|单板滑雪
+snowflake|copo nieve|雪花
+snowman|muñeco nieve|雪人
+soccer|fútbol|足球
+social|social|社交
+sock|calcetín|袜子
+solana|solana|索拉纳
+solar|solar|太阳能 太阳
+solid|sólido continuo|实线 实心
+som|som|索姆
+sort|ordenar clasificar|排序
+sos|sos socorro|求救 SOS
+source|fuente código|源码 来源
+south|sur|南
+space|espacio|空格 空间
+spaces|espacios|空格 空白
+spacing|espaciado|间距 字距
+spade|pica|黑桃
+spark|chispa destello|火花 闪光
+sparkle|destello brillo|闪光 星光
+sparkles|destellos brillos|闪光 星光
+spatula|espátula|锅铲 刮刀
+speaker|altavoz|扬声器 音箱
+speakerphone|megáfono altavoz|扩音器 喇叭
+speedboat|lancha motora|快艇
+spellcheck|ortografía corrector|拼写检查
+sphere|esfera|球体 球
+spider|araña|蜘蛛
+spinner|cargador giro|旋转器 加载
+spiral|espiral|螺旋
+spline|spline curva|样条曲线
+split|dividir separar|拆分 分割
+spoon|cuchara|勺子 汤匙
+sport|deporte|运动 体育
+spray|espray aerosol|喷雾 喷漆
+spreadsheet|hoja cálculo|电子表格 表格
+sprint|esprint carrera|冲刺 迭代
+spy|espía incógnito|间谍 隐身
+sql|sql|SQL
+square|cuadrado casilla|正方形 方框
+squares|cuadrados|正方形 方块
+squint|entrecerrar ojos|眯眼
+stack|pila apilar|堆叠 栈
+staff|pentagrama|五线谱
+stairs|escaleras|楼梯 台阶
+stamp|sello estampa|印章 邮票
+star|estrella favorito|星星 收藏
+starred|destacado favorito|已收藏 星标
+stars|estrellas|星星 星空
+start|inicio empezar|开始 起点
+station|estación gasolinera|站 加油站
+stats|estadísticas|统计 数据
+status|estado|状态
+steam|vapor|蒸汽
+step|paso|步进 步骤
+stereo|estéreo|立体声
+sticker|pegatina adhesivo|贴纸 贴图
+stop|detener parar|停止 站点
+stopwatch|cronómetro|秒表 计时器
+store|tienda|商店 商城
+storm|tormenta|暴风雨 雷暴
+straight|recto derecho|直 直线
+stretch|estirar|拉伸 伸展
+stretching|estiramiento estirar|拉伸 伸展
+strikethrough|tachado|删除线
+stroke|trazo|描边 笔画
+style|estilo|样式 风格
+submarine|submarino|潜艇 潜水艇
+subscript|subíndice|下标
+subtask|subtarea|子任务
+subtitles|subtítulos|字幕
+subtract|restar diferencia|减去 差集
+sum|suma sumatorio|求和 总和
+sun|sol|太阳 晴天
+sunglasses|gafas sol|太阳镜 墨镜
+sunset|atardecer ocaso|日落 夕阳
+superscript|superíndice|上标
+surprised|sorprendido asombrado|惊讶 吃惊
+suspension|suspensión|悬挂 悬架
+suv|todoterreno suv|越野车 SUV
+svg|svg|SVG
+sw|suroeste sw|西南
+swedish|sueco|瑞典
+swipe|deslizar|滑动
+switch|interruptor cambiar|开关 切换
+sword|espada|剑 宝剑
+swords|espadas|双剑 对战
+symbols|símbolos|符号
+symlink|enlace simbólico|符号链接 软链接
+syrup|jarabe sirope|糖浆
+tab|pestaña tabulador|标签页 制表符
+table|tabla mesa|表格 表
+tablet|tableta tablet|平板 平板电脑
+tabs|pestañas|标签页
+tac|raya|叉
+tag|etiqueta|标签
+tags|etiquetas|标签
+tail|cola|尾巴 尾部
+taiwan|taiwán|台湾
+taka|taka|塔卡
+tall|alto largo|高 长
+tallymark|marca conteo|计数 划痕
+tallymarks|marcas conteo|计数
+tank|tanque botella|坦克 气瓶
+tape|cinta casete|磁带 胶带
+target|objetivo diana|目标 靶心
+taurus|tauro|金牛座
+tax|impuesto tasa|税 税务
+tea|té|茶 奶茶
+teacher|profesor docente|老师 教师
+teapot|tetera|茶壶
+telescope|telescopio|望远镜
+temperature|temperatura|温度 气温
+template|plantilla|模板
+tenge|tenge|坚戈
+tent|tienda campaña|帐篷 露营
+terminal|terminal consola|终端 命令行
+test|prueba ensayo|测试 实验
+tether|tether|泰达币
+tex|tex|TeX
+text|texto|文本 文字
+texture|textura|纹理 材质
+tg|tangente tg|正切
+thai|tailandés|泰语 泰国
+theater|teatro cine|剧院 剧场
+thermometer|termómetro|温度计
+thinking|pensando pensativo|思考 沉思
+third|tercero|第三
+thread|hilo|线 线程
+three|tres|三
+thumb|pulgar|大拇指 拇指
+tic|tic tres|井字棋
+tie|corbata|领带
+tilde|virgulilla tilde|波浪号
+tilt|inclinación inclinar|倾斜 移轴
+time|tiempo hora|时间
+timeline|línea tiempo|时间轴 时间线
+timezone|zona horaria huso|时区
+tip|propina|小费
+tir|camión tir|货车 卡车
+tm|tm marca|商标 TM
+to||
+toggle|interruptor alternar|开关 切换
+toilet|inodoro váter|马桶 卫生间
+tongue|lengua|舌头 吐舌
+tool|herramienta|工具
+tools|herramientas|工具
+tooltip|información emergente|提示框 工具提示
+top|arriba superior|顶部 上方
+topology|topología red|拓扑 网络拓扑
+torch|antorcha linterna|火炬 手电筒
+torii|torii arco|鸟居
+tournament|torneo campeonato|锦标赛 赛程
+tower|torre|塔 信号塔
+toy|juguete|玩具
+trace|traza trace|跟踪 TRACE
+traces|trazas huellas|追踪 轨迹
+track|pista rastro|轨道 音轨
+trademark|marca registrada|商标
+traffic|tráfico semáforo|交通 流量
+trailer|remolque tráiler|拖车 挂车
+transaction|transacción operación|交易 转账
+transfer|transferir transferencia|传输 转账
+transform|transformar|变换 转换
+transgender|transgénero|跨性别
+transition|transición|过渡 动画
+trash|papelera basura|垃圾桶 删除
+travesti|travesti|易装
+treadmill|cinta correr|跑步机
+treasure|tesoro|宝藏 宝箱
+tree|árbol|树 树形
+treemap|mapa árbol|矩形树图
+trees|árboles bosque|树木 森林
+trekking|senderismo excursión|徒步 登山
+trending|tendencia|趋势 走势
+triangle|triángulo|三角形
+triangles|triángulos|三角形
+triangular|triangular|三角形
+triple|triple|三重 三倍
+trolley|carro carretilla|手推车 推车
+trowel|paleta llana|泥刀 抹刀
+truck|camión|卡车 货车
+ts|ts|TS
+tsx|tsx|TSX
+tugrik|tugrik|图格里克
+tumble|secadora tambor|烘干 滚筒
+tunnel|túnel|隧道
+turbine|turbina aerogenerador|涡轮 风力发电
+turn|giro curva|转弯 转向
+tv|televisión tele tv|电视 电视机
+twig|ramita|树枝 小枝
+two|dos|二 两
+txt|txt texto|TXT 文本
+type|tipo escribir|类型 打字
+typeface|tipografía fuente|字体 字形
+typography|tipografía|排版 字体
+ufo|ovni|飞碟 UFO
+uhd|uhd ultra hd|超高清 UHD
+umbrella|paraguas sombrilla|雨伞 伞
+unamused|serio aburrido|无语 不悦
+unbalanced|desequilibrado|不平衡
+underline|subrayado subrayar|下划线
+unfolded|desplegado abierto|展开
+unicycle|monociclo|独轮车
+uniform|uniforme|制服 均匀
+union|unión|并集 联合
+universe|universo|宇宙
+unknown|desconocido|未知
+unlink|desenlazar desvincular|取消链接 断开
+up|arriba subir|向上 上
+upload|subir cargar|上传
+uranus|urano|天王星
+urgent|urgente|紧急
+usb|usb|USB
+user|usuario persona|用户 个人
+users|usuarios personas|用户 群组
+utility|utilidad servicio|工具 实用
+uv|uv ultravioleta|紫外线 UV
+ux|ux experiencia|用户体验 UX
+vaccine|vacuna jeringa|疫苗 注射器
+vacuum|aspiradora|吸尘器
+variable|variable|变量
+vault|bóveda caja fuerte|金库 保险库
+vector|vector|矢量 向量
+venus|venus|金星
+versions|versiones|版本
+vertical|vertical|垂直 竖向
+vibration|vibración vibrar|震动 振动
+video|vídeo video|视频 录像
+view|vista ver|视图 查看
+viewfinder|visor|取景器
+viewport|ventana vista|视口
+vignette|viñeta|暗角 晕影
+vinyl|vinilo disco|黑胶 唱片
+vip|vip|贵宾 VIP
+virgo|virgo|处女座
+virtual|virtual|虚拟
+virus|virus|病毒
+vision|visión vista|视觉 视力
+vo|vo versión original|原声 VO
+vocabulary|vocabulario|词汇 词表
+voice|voz|语音 声音
+volcano|volcán|火山
+volleyball|voleibol vóley|排球
+voltmeter|voltímetro|电压表
+volume|volumen sonido|音量 声音
+vr|rv realidad virtual|虚拟现实 VR
+vs|contra vs|对战 VS
+vue|vue|Vue
+walk|caminar andar|步行 行走
+wall|pared muro|墙 墙壁
+wallpaper|fondo pantalla|壁纸 墙纸
+warehouse|almacén depósito|仓库
+wash|lavado lavar|洗涤 清洗
+watch|reloj|手表
+waterpolo|waterpolo|水球
+wave|onda ola|波浪 波形
+waveform|forma onda|波形 音频波
+waves|ondas olas|波浪 水波
+wc|wc aseo baño|卫生间 厕所 WC
+webhook|webhook|网络钩子 Webhook
+week|semana semanal|周 星期
+weight|peso pesa|重量 体重
+west|oeste|西
+wheat|trigo espiga|小麦 麦穗
+wheel|rueda volante|车轮 方向盘
+whirl|remolino espiral|漩涡 旋转
+whisk|batidor varillas|打蛋器 搅拌器
+wide|ancho amplio|宽 宽屏
+width|anchura ancho|宽度
+wifi|wifi inalámbrico|无线网络 WiFi
+wind|viento|风
+windmill|molino viento|风车
+window|ventana|窗口 窗户
+windsock|manga viento|风向袋
+wink|guiño guiñar|眨眼
+wiper|limpiaparabrisas|雨刷 雨刮器
+woman|mujer|女人 女性
+won|won|韩元
+wood|madera tronco|木头 木材
+word|palabra word|单词 文档 Word
+workstation|estación trabajo|工作站
+world|mundo planeta|世界 全球
+wrap|ajustar envolver|换行 包裹
+wreath|corona guirnalda|花环 花圈
+wrecking|demolición bola|拆迁 破碎球
+writing|escritura escribir|写作 书写
+wrrr|gruñido enfado|愤怒 怒
+www|www web|网址 WWW
+xbox|xbox|Xbox 游戏机
+xd|xd risa|大笑 XD
+xls|xls|XLS
+xml|xml|XML
+xnor|xnor|同或
+xor|xor|异或
+xrp|xrp ripple|瑞波币 XRP
+xxx|xxx adultos|成人 XXX
+xy|xy ejes|坐标 XY
+yang|yang|阳
+yarn|ovillo lana hilo|毛线 纱线
+yen|yen|日元
+yin|yin|阴
+you|tú|你
+yuan|yuan|元 人民币
+zag|zag zigzag|折线
+zcash|zcash|大零币
+zener|zener|齐纳 稳压
+zero|cero|零
+zig|zig zigzag|折线
+zimbabwean|zimbabuense|津巴布韦
+zip|zip comprimido|压缩包 ZIP
+zloty|esloti zloty|兹罗提
+zodiac|zodiaco horóscopo|星座 黄道
+zoom|zoom ampliar|缩放 放大
+zsh|zsh|Zsh
+zzz|zzz dormir sueño|睡觉 休眠 Zzz

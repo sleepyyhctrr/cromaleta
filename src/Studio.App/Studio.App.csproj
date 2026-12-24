@@ -6,7 +6,7 @@
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>Brand.ico</ApplicationIcon>
   </PropertyGroup>
-  <ItemGroup><Resource Include="Brand.ico" /></ItemGroup>
+  <ItemGroup><Resource Include="Brand.ico" /><EmbeddedResource Include="Languages/*.txt" LogicalName="Language.%(Filename)" WithCulture="false" /></ItemGroup>
   <ItemGroup><ProjectReference Include="../Studio.Art/Studio.Art.csproj" /></ItemGroup>
   <ItemGroup><InternalsVisibleTo Include="Studio.QA" /></ItemGroup>
   <ItemGroup><InternalsVisibleTo Include="Studio.Tests" /></ItemGroup>

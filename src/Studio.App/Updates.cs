@@ -136,7 +136,7 @@ internal partial class MainWindow
         catch (Exception ex) { vm.Engine.History.Log(ex); }
     }
 
-    async void CheckUpdates(bool automatic)
+    internal async void CheckUpdates(bool automatic)
     {
         if (checking != null || !IsLoaded || (automatic && !vm.Prefs.AutoUpdates)) return;
         using var request = new CancellationTokenSource();

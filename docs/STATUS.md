@@ -1,4 +1,28 @@
-# Estado · 2026-12-21
+# Estado · 2026-12-24
+
+## 1.4.0 · The Material Update (versión publicada actual)
+
+Por decisión del propietario (24-12-2026), Cromaleta es solo de carpetas: se retiraron Punteros, Mundos y todo lo que cambiaba ajustes de Windows (conservado en la rama local `genesis-con-mundos`). Atelier se mantiene como interfaz. Detalle en [decisiones](DECISIONS.md) y comprobaciones en [QA](QA.md).
+
+Hecho y verificado en local (**655 pruebas** en `Studio.Tests`, compilación Release con `-warnaserror` sin avisos, **17 recorridos** de `Studio.QA` en `scripts/Verify.ps1`, instalador y ZIP portable probados con `Test-Package.ps1`):
+
+- **13 idiomas sin conexión (`Tongues.cs`, `Languages/*.txt`):** español, inglés y chino simplificado más alemán, francés, italiano, portugués de Brasil, polaco, turco, japonés, coreano, chino tradicional y ruso (1.465 textos sincronizados con `tools/languages/texts.txt`).
+- **Mis carpetas y revisión antes → después (`Folders.cs`, `FolderShelf.cs`, `FolderPictures.cs`, `FolderReview.cs`):** estantería virtualizada con selección tipo Explorador, marca neutra `Field`, fijar/soltar diseño por carpeta, subtítulo de carpeta padre en nombres duplicados, ayuda emergente antes → después, y revisión/resultado/restauración con miniaturas y glifos diferenciados (`⚠`, `🌐`, candado y Git).
+- **Materias iluminadas (`Studio.Lumen`, `Relief.cs`):** 9 materias en las 109 formas, luz en directo (`LiveLight.cs`) y CLI (`<id>+<materia>`). Los diseños 1.x sin materia y los stickers se dibujan igual que en la 1.3.0.
+- **Foto (`PhotoTool.cs`, `Photo*.cs`):** llenar el frente, asomar o sticker. Recorte local propio sin telemetría ni conexión, lectura HEIC y vista previa a tamaño real de Explorador (32 y 16 px).
+- **Vestir todo (`Wardrobe.cs`, `WardrobePage.cs`, `Outfit.cs`):** propuesta por nombre en seis estilos, cambio suelto y vuelta atrás conjunta. Prefiere dejar una carpeta sin dibujo antes que equivocarse.
+- **Máquina del tiempo de carpetas (`TimeMachine.cs`, `TimePage.cs`):** sustituye a Historial; línea de momentos de carpetas, volver con confirmación previa y botón **Dejarlo todo como antes…** respetando cambios externos.
+- **Ideas (`ImagePage.cs`, `RingPage.cs`):** tres formas locales y sin conexión — **Frase** (`Phrase`), **Familia** (`Breeding`) y **Anillos** (`FolderStory`, `Rings`).
+- **Compatibilidad:** las bibliotecas guardadas con las preferencias retiradas (`Pointers`, `PointerGuests`, `Worlds`) se abren sin error ni pérdida del resto.
+
+Tras las comprobaciones anteriores:
+
+- **Tope de la biblioteca (issue #16):** 128 MiB (`Journal.LibraryLimit`) con mensaje propio al abrir y al guardar. Medido con 256 presets de 352 KiB por PNG: 118 MiB, unos 0,45-0,48 s por guardado y 1-1,2 s al abrir. Sin probar en la interfaz real; con esa biblioteca, cada guardado bloquea la ventana mientras dura.
+
+Pendiente:
+
+- `Trailer.cs` y `LaunchTrailerCapture.cs` aún buscan botones del Historial retirado; para capturas, `--trailer-stills`.
+- Comprobaciones en entorno real (a cargo del propietario): Windows 10 físico, lector de pantalla, contraste alto real en Windows, varias pantallas con escalas distintas, unidades FAT/exFAT, menú contextual en el Explorador real e instalación/desinstalación desde Microsoft Store.
 
 ## 1.3.0 · The Trust Update
 

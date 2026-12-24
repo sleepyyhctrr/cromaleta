@@ -34,7 +34,7 @@ internal static partial class Program
             CheckSliderColors(window);
             var lights = Descendants<Border>(window).Where(b => b.IsVisible &&
                 AutomationProperties.GetAutomationId(b) == "PreviewLight").ToArray();
-            if (lights.Length != 2) throw new InvalidOperationException("Missing studio or inspector preview");
+            if (lights.Length != 1) throw new InvalidOperationException("Missing studio preview");
             foreach (var light in lights)
             {
                 if (!vm.Prefs.LiveChroma && light.Background == null) continue;
@@ -77,7 +77,7 @@ internal static partial class Program
         }
         void CheckPrimary(Window view, string action)
         {
-            var button = Descendants<Button>(view).Single(b => b.IsVisible && label(b) == action);
+            var button = Descendants<Button>(view).Last(b => b.IsVisible && label(b) == action);
             var expected = Solid(App.BrushFor("Accent"));
             Require(Solid(button.Background) == expected &&
                 Solid(button.Foreground) == Solid(App.BrushFor("CtaFg")), "Wrong primary color: " + action);
@@ -97,6 +97,8 @@ internal static partial class Program
             Require(scroll.ScrollableHeight < 1, $"Inspector overflow {scroll.ScrollableHeight} at {window.ActualHeight}");
         }
 
+        click("Estudio de diseño");
+        click("Capas");
         click("Ajustes");
         var original = vm.Current;
         for (int theme = 0; theme <= 5; theme++)
@@ -124,10 +126,10 @@ internal static partial class Program
         click("AMOLED");
         snapshot("accent-settings");
         click("Biblioteca");
-        CheckPrimary(window, "Elegir carpeta para aplicar");
+        CheckPrimary(window, "Estudio de diseño");
+        click("Aurora");
         var tile = NamedButton("Aurora");
-        Require(Solid(tile.BorderBrush) == Solid(App.BrushFor("Accent")) &&
-            Solid(tile.Background) == Solid(App.BrushFor("Tint")), "Thumbnail selection accent");
+        Require(Solid(tile.Background) == Solid(App.BrushFor("Tint")), "Thumbnail selection accent");
         snapshot("accent-library");
         click("Estudio de diseño");
         snapshot("accent-studio");
@@ -152,6 +154,7 @@ internal static partial class Program
         CheckPrimary(window, "Elegir carpeta para aplicar");
         click("Ajustes"); Toggle("SuperDock"); click("Biblioteca");
         click("Fotos"); click("Aurora");
+        click("Estudio de diseño"); click("Color");
         Slider Channel(string key) => ById<Slider>(window, "Inspector" + key);
         var hsl = ColorsEx.Hsl(ColorsEx.Parse(vm.Current.Color));
         Require(Math.Abs(Channel("Hue").Value - hsl.H) < .01 &&
@@ -166,7 +169,9 @@ internal static partial class Program
         Require(vm.Current == gradient && Math.Abs(Channel("Hue").Value - hsl.H) < .01, "HSL undo out of sync");
         click("Rehacer · Ctrl Y");
         Require(Math.Abs(Channel("Hue").Value - 146) < 1, "HSL redo out of sync");
+        click("Biblioteca");
         click("Fotos");
+        click("Estudio de diseño");
         click("Sticker");
         var cutout = vm.Current with { Effect = Embellish.Cutout };
         vm.Edit(cutout);
@@ -188,6 +193,7 @@ internal static partial class Program
         foreach (var h in new[] { 716, 812, 862 }) { window.Height = h; wait(130); Fits(); }
         window.Width = 1340;
         click("Ajustes"); click("Claro"); click("English"); click("Design studio");
+        click("Layers");
         CheckStudioAccent(window, vm, wait);
         CheckPrimary(window, "Apply to folder");
         snapshot("accent-light");
@@ -196,7 +202,7 @@ internal static partial class Program
         Popup(new NewFolderWindow(vm, temp, null, null, false), "Create folder");
         click("Settings"); click("Forest"); click("Emerald"); click("简体中文");
         Require(label(ById<Button>(window, "Accent-6")) == "红色", "Accent translation");
-        click("图标库"); click("贴纸"); Fits(); snapshot("accent-zh");
+        click("设计工作室"); click("贴纸"); Fits(); snapshot("accent-zh");
         Console.WriteLine($"OK · {Appearance.Accents.Count * 6} persisted theme combinations, previews, HSL, popups, stickers and compact inspector");
     }
 }

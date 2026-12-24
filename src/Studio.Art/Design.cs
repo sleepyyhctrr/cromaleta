@@ -6,7 +6,7 @@ using System.Text.RegularExpressions;
 namespace Studio.Art;
 
 public enum Finish { Satin, Matte, Glass, Metal }
-public enum Fill { Solid, Linear, Radial }
+public enum Fill { Solid, Linear, Radial, Conic }
 public enum Texture { Smooth, Grain, Stripes, Dots, Mesh, Magma, Arctic, Nebula, Wood, Leather, Brushed, Carbon, Aurora }
 public enum Shape
 {
@@ -23,13 +23,22 @@ public enum Shape
     CameraLens, PaintPalette, MoneyEnvelope, FilmStrip, CanvasEasel, BrushRoll,
     RecipeTin, Toolbox, FirstAid, PlantPot, FishTank, Suitcase, Lunchbox, CoffeeMaker,
     PiggyBank, Ledger, CashRegister, CoinJar, SafeBox, Certificate,
-    AppleCrate, InvoiceFolder, SnowGlobe, Umbrella, Pumpkin, GiftBox, LoveLetter, CakeStand, Passport, AlarmClock, PartyPopper
+    AppleCrate, InvoiceFolder, SnowGlobe, Umbrella, Pumpkin, GiftBox, LoveLetter, CakeStand, Passport, AlarmClock, PartyPopper,
+    // 24 tactile physical models of 2.0 (NewModels.cs)
+    Backpack, TreasureChest, CampTent, HotAirBalloon, Rocket, GameController, AcousticGuitar, PianoKeys,
+    Bookshelf, BrassCompass, Watermelon, Popcorn, Cactus, HoneyPot, Mailbox, Trophy,
+    Cat, RamenBowl, TheaterCurtain, RoadWork, RetroTv, CamperVan, Sailboat, SnowyPeak
 }
 public enum GlyphStyle { Adaptive, Outline, Bold, Sticker }
 public enum Layer { Symbol, Text, Image, Badge }
 public enum Embellish { Ink, Cutout, Raised, Engraved }
 
 public record Placement(double X = 0, double Y = 0, double Scale = 1, double Angle = 0, double Opacity = 1, bool Visible = true);
+/// <summary>From -1 to 1 on each axis, seen from the piece. Y points down.</summary>
+public sealed record Lamp(double X, double Y)
+{
+    public static Lamp Usual { get; } = new(-.46, -.66);
+}
 public record Design
 {
     public GlyphStyle GlyphStyle { get; init; }
@@ -49,6 +58,12 @@ public record Design
     public Shape Shape { get; init; }
     public string Outline { get; init; } = "M 16,83 L 240,83 240,189 Q240,228 201,228 H55 Q16,228 16,189 Z";
     public Finish Finish { get; init; }
+    /// <summary>What the folder is made of. Null keeps the drawing of Cromaleta 1.x.</summary>
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public Studio.Lumen.Matter? Matter { get; init; }
+    /// <summary>Where the lamp hangs. Null is its usual place, up and to the left.</summary>
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public Lamp? Lamp { get; init; }
     public Embellish Effect { get; init; } = Embellish.Raised;
     public double Shadow { get; init; } = .42;
     public double Light { get; init; } = .6;
@@ -100,9 +115,9 @@ public record Design
     public Design Validate()
     {
         if (Name is not { Length: > 0 and <= 80 } || English is not { Length: > 0 and <= 80 } || Collection is not { Length: <= 48 }
-            || Symbol == null || Badge == null || Outline == null || !Catalog.Glyphs.ContainsKey(Symbol) || (Badge != "" && !Catalog.Glyphs.ContainsKey(Badge))
+            || Symbol == null || Badge == null || Outline == null || !Catalog.Has(Symbol) || (Badge != "" && !Catalog.Glyphs.ContainsKey(Badge))
             || Label is not { Length: <= 10 } || Image?.Length > 4_000_000 ||
-            !Enum.IsDefined(GlyphStyle) || !Enum.IsDefined(Shape) || !Enum.IsDefined(Fill) || !Enum.IsDefined(Texture) || !Enum.IsDefined(Finish) || !Enum.IsDefined(Effect)
+            !Enum.IsDefined(GlyphStyle) || !Enum.IsDefined(Shape) || !Enum.IsDefined(Fill) || !Enum.IsDefined(Texture) || !Enum.IsDefined(Finish) || !Enum.IsDefined(Effect) || Matter is { } matter && !Enum.IsDefined(matter)
             || Order is not { Length: 4 } || Order.Distinct().Count() != 4 || !Order.All(Enum.IsDefined)
             || Positions is not { Length: 4 } || Positions.Any(InvalidPlacement)
             || Stop is < 0 or > 1 || Shadow is < 0 or > 1 || Light is < 0 or > 1 || Opacity is < 0 or > 1 || Math.Abs(Angle) > 360 ||
@@ -113,15 +128,19 @@ public record Design
         if (SymbolInk != null) ColorsEx.Parse(SymbolInk);
         foreach (var sticker in Stickers)
         {
-            if (sticker?.Symbol == null || !Catalog.Glyphs.ContainsKey(sticker.Symbol) || InvalidPlacement(sticker.Position))
+            if (sticker?.Symbol == null || !Catalog.Has(sticker.Symbol) || InvalidPlacement(sticker.Position))
                 throw new InvalidDataException("Sticker placement");
             ColorsEx.Parse(sticker.Ink);
+            if (sticker.Picture is not { } picture) continue;
+            if (picture.Length > StickerStack.MaxPicture) throw new InvalidDataException("Sticker limits");
+            SafeImage.LoadPng(picture);
         }
         foreach (var color in new[] { Color, End, Middle ?? Color, Ink }) ColorsEx.Parse(color);
         if (Stamps is not { Length: <= 8 } || Front == null || Rear == null || Edge is < 0 or > 12 ||
             Stamps.Any(s => s == null || !Enum.IsDefined(s.Mode) || !Enum.IsDefined(s.Shape) || s.Size is < 8 or > 200 ||
                 s.X is < 0 or > 256 || s.Y is < 0 or > 256 || Math.Abs(s.Rotation) > 180))
             throw new InvalidDataException("Sculpt limits");
+        if (Lamp is { } lamp && !(Math.Abs(lamp.X) <= 1 && Math.Abs(lamp.Y) <= 1)) throw new InvalidDataException("Design limits");
         Front.Validate(); Rear.Validate();
         SafeImage.PathGeometry(Outline);
         if (Image != null) SafeImage.LoadPng(Image);

@@ -97,7 +97,7 @@ internal partial class MainWindow
         var plane = new Canvas();
         board.Children.Add(plane);
         const double factor = CanvasPixels / 256d;
-        Layer Target() => studioTool == 1 ? Layer.Symbol : layer;
+        Layer Target() => studioTool == PhotoTool ? PhotoIn(D) < 0 ? Layer.Image : Layer.Symbol : studioTool == 1 ? Layer.Symbol : layer;
         art.PreviewMouseLeftButtonDown += (_, e) =>
         {
             if (!InAtelier || studioTool != 1 || D.Stickers.Length == 0) return;
@@ -136,14 +136,16 @@ internal partial class MainWindow
             double radius = Math.Clamp(p.Scale * (target == Layer.Badge ? 39 : target == Layer.Image ? 64 : 56), 17, 91);
             double x = Math.Clamp(center.X, 18, 238);
             double y = Math.Clamp(center.Y, 18, 238);
-            move.Width = move.Height = 2 * radius * factor;
-            Canvas.SetLeft(move, (x - radius) * factor);
-            Canvas.SetTop(move, (y - radius) * factor);
-            double right = Math.Min(x + radius, 253);
+            var (wide, tall) = studioTool == PhotoTool && target == Layer.Image ? PhotoReach(design, p) : (radius, radius);
+            move.Width = 2 * wide * factor;
+            move.Height = 2 * tall * factor;
+            Canvas.SetLeft(move, (x - wide) * factor);
+            Canvas.SetTop(move, (y - tall) * factor);
+            double right = Math.Min(x + wide, 253);
             Canvas.SetLeft(rotate, right * factor - 16);
-            Canvas.SetTop(rotate, Math.Max(0, y - radius) * factor - 16);
+            Canvas.SetTop(rotate, Math.Max(0, y - tall) * factor - 16);
             Canvas.SetLeft(resize, right * factor - 16);
-            Canvas.SetTop(resize, Math.Min(y + radius, 256) * factor - 16);
+            Canvas.SetTop(resize, Math.Min(y + tall, 256) * factor - 16);
         };
 
         Thumb Grip(Handle handle, string label, Cursor cursor, string? symbol = null)
@@ -205,6 +207,7 @@ internal partial class MainWindow
                 sync!(preview);
             };
             thumb.DragCompleted += (_, e) => End(e.Canceled);
+            var gesture = EditGesture.Of(thumb);
             thumb.KeyDown += (_, e) =>
             {
                 int dx = e.Key == KeyCode.Left ? -1 : e.Key == KeyCode.Right ? 1 : 0;
@@ -218,7 +221,13 @@ internal partial class MainWindow
                     Handle.Rotate => p with { Angle = Math.IEEERemainder(p.Angle + dx - dy, 360) },
                     _ => p with { Scale = Math.Clamp(p.Scale + (dx - dy) * .01, .1, 3) }
                 };
-                if (next != p) Place(key, next, true);
+                if (next != p)
+                {
+                    continueSliderEdit = gesture.Continues;
+                    try { Place(key, next, true); }
+                    finally { continueSliderEdit = false; }
+                    gesture.Record();
+                }
                 e.Handled = true;
             };
             return thumb;

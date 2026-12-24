@@ -9,8 +9,11 @@ internal partial class MainWindow
 {
     // -1 is the original symbol, so the first edit also works with a legacy design.
     int stickerIndex = -1;
-    int ExtraIndex(Design d) => InAtelier && studioTool == 1 && (uint)stickerIndex < d.Stickers.Length ? stickerIndex : -1;
-    string ActiveSymbol => ExtraIndex(D) >= 0 ? D.Stickers[stickerIndex].Symbol : D.Symbol;
+    int ExtraIndex(Design d) => InStudio && studioTool == PhotoTool ? PhotoIn(d) :
+        InAtelier && studioTool == 1 && (uint)stickerIndex < d.Stickers.Length ? stickerIndex : -1;
+    // A picture has neither symbol nor ink.
+    bool StickerIsPhoto => ExtraIndex(D) is >= 0 and var i && D.Stickers[i].Picture != null;
+    string ActiveSymbol => ExtraIndex(D) is >= 0 and var i ? D.Stickers[i].Symbol : D.Symbol;
     Placement StickerPosition => PositionOf(D, Layer.Symbol);
 
     Placement PositionOf(Design d, Layer target)
@@ -54,8 +57,8 @@ internal partial class MainWindow
     FrameworkElement StickerLayers()
     {
         int selected = stickerIndex = ExtraIndex(D);
-        var names = new[] { D.Symbol }.Concat(D.Stickers.Select(s => s.Symbol))
-            .Select((s, i) => $"{i + 1}   {Lang.Symbol(s)}").ToArray();
+        var names = new[] { Lang.Symbol(D.Symbol) }.Concat(D.Stickers.Select(s => s.IsEmoji ? "Emoji" : s.Picture != null ? L("Foto", "Photo", "照片") : Lang.Symbol(s.Symbol)))
+            .Select((s, i) => $"{i + 1}   {s}").ToArray();
         var caption = InspectorDensity == 0 && names.Length > 1 ? $"{selected + 2} / {names.Length}" : names[selected + 1];
         var pick = Choice(caption, names, i => { stickerIndex = i - 1; RebuildEditor(); }, selected + 1);
         pick.ToolTip = names[selected + 1];
@@ -102,7 +105,8 @@ internal partial class MainWindow
                 });
                 arrow.IsEnabled = next >= -1 && next < D.Stickers.Length && !Pinned(D, Layer.Symbol) &&
                     (next < 0 ? !D.IsPinned(Layer.Symbol) : !D.Stickers[next].Locked) &&
-                    (Math.Min(next, selected) >= 0 || D.GlyphStyle == GlyphStyle.Sticker && D.Effect != Embellish.Cutout);
+                    // The first one is a symbol: a picture stays above it.
+                    (Math.Min(next, selected) >= 0 || D.Stickers[0].Picture == null && D.GlyphStyle == GlyphStyle.Sticker && D.Effect != Embellish.Cutout);
                 AutomationProperties.SetAutomationId(arrow, dir > 0 ? "StickerUp" : "StickerDown");
                 actions.Children.Add(arrow);
             }

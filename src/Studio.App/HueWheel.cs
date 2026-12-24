@@ -1,5 +1,6 @@
 using System.Windows;
 using System.Windows.Automation;
+using System.Windows.Automation.Peers;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
@@ -23,6 +24,9 @@ internal sealed class HueWheel : FrameworkElement
         AutomationProperties.SetName(this, label);
         ToolTip = label;
     }
+
+    // Without a peer of its own, a drawn element does not exist for a screen reader, nor does its name.
+    protected override AutomationPeer OnCreateAutomationPeer() => new FrameworkElementAutomationPeer(this);
 
     static BitmapSource Build()
     {

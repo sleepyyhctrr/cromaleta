@@ -130,12 +130,12 @@ internal static class Motion
             element.Width = target;
             return;
         }
-        var anim = new DoubleAnimation(from, target, TimeSpan.FromMilliseconds(milliseconds))
+        // The final width stays underneath. An animation that was replaced still completes, and must not undo the new one.
+        element.Width = target;
+        element.BeginAnimation(FrameworkElement.WidthProperty, new DoubleAnimation(from, target, TimeSpan.FromMilliseconds(milliseconds))
         {
             DecelerationRatio = .85,
-            FillBehavior = FillBehavior.HoldEnd
-        };
-        anim.Completed += (_, _) => { element.BeginAnimation(FrameworkElement.WidthProperty, null); element.Width = target; };
-        element.BeginAnimation(FrameworkElement.WidthProperty, anim);
+            FillBehavior = FillBehavior.Stop
+        });
     }
 }

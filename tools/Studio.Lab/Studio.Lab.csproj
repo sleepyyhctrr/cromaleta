@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><IsPackable>false</IsPackable><UseWPF>true</UseWPF></PropertyGroup>
+  <ItemGroup><ProjectReference Include="../../src/Studio.Art/Studio.Art.csproj" /></ItemGroup>
+  <ItemGroup><ProjectReference Include="../../src/Studio.Core/Studio.Core.csproj" /></ItemGroup>
+</Project>

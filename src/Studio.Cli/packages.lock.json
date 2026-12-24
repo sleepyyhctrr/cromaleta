@@ -5,16 +5,20 @@
       "studio.art": {
         "type": "Project",
         "dependencies": {
-          "Studio.Core": "[1.3.0, )"
+          "Studio.Core": "[1.4.0, )",
+          "Studio.Lumen": "[1.4.0, )"
         }
       },
       "studio.core": {
         "type": "Project"
       },
+      "studio.lumen": {
+        "type": "Project"
+      },
       "studio.updates": {
         "type": "Project",
         "dependencies": {
-          "Studio.Core": "[1.3.0, )"
+          "Studio.Core": "[1.4.0, )"
         }
       }
     }

@@ -107,6 +107,9 @@ internal static class Program
         cromactl undo <operation-guid> [--yes]
         cromactl --version | -h | help | --help | /?
 
+        An <id> can be followed by what the folder is made of, as in camera+leather:
+        satin, glass, steel, leather, magma, wax, wood, porcelain or paper.
+
         Options:
           --json      one stable JSON document on stdout for list, symbols, history,
                       plan, apply and cover: the plan, or the results with --yes
@@ -142,7 +145,8 @@ internal static class Program
             Console.WriteLine("Preview only. Run again with --yes to undo this operation.");
             return 0;
         }
-        engine.Undo(id);
+        try { engine.Undo(id); }
+        catch (Exception ex) when (ex is not OperationCanceledException) { Console.Error.WriteLine(ex.Message); return 2; }
         Console.WriteLine($"Undone {entry.Id} {entry.Folder}");
         return 0;
     }
@@ -156,6 +160,8 @@ internal static class Program
         string[] folders = args.Skip(1).Where(a => !a.StartsWith("--", StringComparison.Ordinal)).ToArray();
         if (folders.Length == 0) { Usage(args[0] + " needs at least one absolute folder."); return 1; }
         if (apply && folders.Length < 2) { Usage("apply <id> <absolute-folder>..."); return 1; }
+        // A wrong id is a usage error, also in a preview.
+        var designToApply = apply ? Find(folders[0]) : null;
         var engine = Engine();
         var targets = engine.Plan(apply ? folders.Skip(1) : folders, recursive, token);
         // One JSON document per run: the plan, or the results when something is applied.
@@ -187,14 +193,13 @@ internal static class Program
         }
         if (!json) foreach (var t in targets) Console.WriteLine($"{t.Error ?? (t.FromInternet ? "WEB" : t.HasIni ? "INI" : "OK")}  {t.Folder}");
         if (targets.Count == 0 || targets.Any(t => t.Error != null)) return 2;
-        if (!apply || !yes)
+        if (designToApply == null || !yes)
         {
             if (!json) Console.WriteLine(apply
                 ? (dry ? "Dry run. Re-run with --yes to apply." : "Preview only")
                 : (dry ? "Dry run." : "Preview only"));
             return 0;
         }
-        var designToApply = Find(folders[0]);
         var icon = Painter.Ico(designToApply);
         var results = engine.ApplyAsync(targets.Select(t => new Job(t.Folder, designToApply.Symbol, icon, t.Revision, Symbol: designToApply.Symbol, ReplaceUntrusted: replace)).ToList(), null, token).GetAwaiter().GetResult();
         if (json) Console.WriteLine(Outcomes(results));
@@ -225,9 +230,20 @@ internal static class Program
         return builder.Append('"').ToString();
     }
 
-    private static Design Find(string key) => Catalog.All.FirstOrDefault(d => d.Symbol == key)
+    // "camera+leather" is the camera design made of leather.
+    internal static Design Find(string key)
+    {
+        int plus = key.LastIndexOf('+');
+        if (plus < 0) return FindDesign(key);
+        var name = key[(plus + 1)..];
+        return Enum.TryParse<Studio.Lumen.Matter>(name, true, out var matter) && Enum.IsDefined(matter) && !char.IsAsciiDigit(name[0])
+            ? FindDesign(key[..plus]) with { Matter = matter }
+            : throw new ArgumentException("Unknown matter / Materia desconocida: " + string.Join(", ", Enum.GetNames<Studio.Lumen.Matter>()).ToLowerInvariant());
+    }
+
+    private static Design FindDesign(string key) => Catalog.All.FirstOrDefault(d => d.Symbol == key)
         ?? (Catalog.Names.TryGetValue(key, out var names)
-            ? new Design { Symbol = key, Name = names.Es, English = names.En, Shape = Shape.Native, Paper = false }
+            ? StickerStack.Stuck(new Design { Symbol = key, Name = names.Es, English = names.En, Shape = Shape.Native, Paper = false })
             : throw new ArgumentException("Unknown symbol / Símbolo desconocido"));
 
     private static int Verify()

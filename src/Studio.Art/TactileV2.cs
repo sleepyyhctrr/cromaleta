@@ -171,6 +171,7 @@ internal static class TactileV2
 
     public static (Geometry Back, Geometry Front) GetGeometries(Shape shape) => shape switch
     {
+        _ when NewModels.Has(shape) => NewModels.GetGeometries(shape),
         Shape.CalculatorDesk => (StdBack, CalcFront),
         Shape.Clipboard => (StdBack, ClipFront),
         Shape.GeometryKit => (StdBack, GeoFront),
@@ -280,6 +281,7 @@ internal static class TactileV2
     // =====================================================================
     public static void DrawBackDetails(DrawingContext dc, Design d, Color a, Color b, Color dark, Color light, int size)
     {
+        if (NewModels.Has(d.Shape)) { NewModels.DrawBackDetails(dc, d, a, b, dark, light, size); return; }
         bool hi = size >= 48;
         switch (d.Shape)
         {
@@ -581,6 +583,7 @@ internal static class TactileV2
     // =====================================================================
     public static void DrawFrontInterior(DrawingContext dc, Design d, Color a, Color b, Color dark, Color light, int size)
     {
+        if (NewModels.Has(d.Shape)) { NewModels.DrawFrontInterior(dc, d, a, b, dark, light, size); return; }
         bool hi = size >= 48;
         switch (d.Shape)
         {
@@ -1394,6 +1397,7 @@ internal static class TactileV2
     // =====================================================================
     public static void DrawFrontOverlay(DrawingContext dc, Design d, Color a, Color b, Color dark, Color light, int size)
     {
+        if (NewModels.Has(d.Shape)) { NewModels.DrawFrontOverlay(dc, d, a, b, dark, light, size); return; }
         bool hi = size >= 48;
         switch (d.Shape)
         {

@@ -15,25 +15,26 @@ internal class Preferences
     public bool English { get; set; } = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName != "es";
     // Older libraries only have English. Keep that flag as the fallback for older app versions.
     public bool SimplifiedChinese { get; set; }
+    public string? Tongue { get; set; }
     internal UiLanguage Language
     {
-        get => SimplifiedChinese ? UiLanguage.SimplifiedChinese : English ? UiLanguage.English : UiLanguage.Spanish;
-        set { SimplifiedChinese = value == UiLanguage.SimplifiedChinese; English = value != UiLanguage.Spanish; }
+        get => Tongues.Of(Tongue) ?? (SimplifiedChinese ? UiLanguage.SimplifiedChinese : English ? UiLanguage.English : UiLanguage.Spanish);
+        // An earlier version, which does not know the others, says them in English.
+        set { SimplifiedChinese = value == UiLanguage.SimplifiedChinese; English = value != UiLanguage.Spanish; Tongue = value.IsFile() ? value.Code() : null; }
     }
     internal static Preferences CreateDefault() => new()
     {
         Language = Localization.DefaultFor(System.Globalization.CultureInfo.CurrentUICulture),
         WorkspaceLayout = 1, StartAtHome = true, StudioFloating = true, HoverSidebar = false,
-        Theme = 1, Accent = 6, DesignUpdateSeen = true
+        Theme = 1, Accent = 6
     };
-    public bool DesignUpdateSeen { get; set; }
     public bool List { get; set; }
     public bool StartAtHome { get; set; }
     public bool Welcomed { get; set; }
     public bool StudioFloating { get; set; }
     public bool HoverSidebar { get; set; } = true;
-    // A missing layout keeps older libraries on their original interface.
-    public int WorkspaceLayout { get; set; }
+    // Atelier (1), Obsidian (2), Orbit (3). Earlier or out-of-range values open in Atelier.
+    public int WorkspaceLayout { get; set; } = 1;
     public bool SmartDock { get; set; } = true;
     public bool SuperDock { get; set; }
     public bool LiveChroma { get; set; } = true;
@@ -55,6 +56,8 @@ internal sealed class Workspace : INotifyPropertyChanged
     public Engine Engine { get; }
     public Preferences Prefs { get; }
     public string? RecoveryMessage { get; }
+    // The key of that message: whoever shows the error of a save translates it.
+    private readonly string recovery = "";
     public Design Current { get; private set; } = Catalog.All[0];
     public List<string> Folders { get; } = [];
     public Dictionary<string, Design> Assigned { get; } = new(StringComparer.OrdinalIgnoreCase);
@@ -78,12 +81,15 @@ internal sealed class Workspace : INotifyPropertyChanged
         if (!File.Exists(file)) return null;
         if (File.GetAttributes(file).HasFlag(FileAttributes.ReparsePoint)) throw new IOException("Library link");
         using var s = File.OpenRead(file);
-        if (s.Length > 32 * 1024 * 1024) throw new InvalidDataException("32 MiB");
+        if (s.Length > Journal.LibraryLimit) throw new InvalidDataException(Journal.LibraryTooLarge);
         return System.Security.Cryptography.SHA256.HashData(s);
     }
     public event PropertyChangedEventHandler? PropertyChanged;
     public bool CanUndo => undo.Count != 0;
     public bool CanRedo => redo.Count != 0;
+
+    internal Looks Looks => looks ??= new(Engine.History);
+    private Looks? looks;
 
     public Workspace(Journal journal)
     {
@@ -93,7 +99,7 @@ internal sealed class Workspace : INotifyPropertyChanged
         {
             revision = LastRevision();
             Prefs = revision != null ? Read<Preferences>(file) : Preferences.CreateDefault();
-            if (Prefs.WorkspaceLayout is < 0 or > 3) Prefs.WorkspaceLayout = 0;
+            if (Prefs.WorkspaceLayout is < 1 or > 3) Prefs.WorkspaceLayout = 1;
             Prefs.Accent = Appearance.NormalizeAccent(Prefs.Accent);
             if (Prefs.Rules == null || Prefs.Presets == null || Prefs.Favorites == null || Prefs.Theme is < 0 or > 5 ||
                 Prefs.MotionMode is < 0 or > 2 || Prefs.Rules.Count > 100 || Prefs.Presets.Count > 256) throw new InvalidDataException("Preferences");
@@ -103,48 +109,27 @@ internal sealed class Workspace : INotifyPropertyChanged
             foreach (var d in Prefs.Personal) if (d.Validate().Image == null) throw new InvalidDataException("Personal image");
             foreach (var d in Prefs.Presets) d.Validate();
             foreach (var r in Prefs.Rules) r.Validate();
-            if (Prefs.WorkspaceLayout != 0) Current = Catalog.All.FirstOrDefault(d => d.Collection == "Tactile") ?? Current;
+            Current = Catalog.All.FirstOrDefault(d => d.Collection == "Tactile") ?? Current;
         }
         catch (Exception ex)
         {
             journal.Log(ex);
             Prefs = Preferences.CreateDefault();
-            RecoveryMessage = Tr("Biblioteca dañada o bloqueada. Solo lectura. El historial sigue disponible.",
-                "Library damaged or locked. Read only. History is still available.");
-        }
-    }
-
-    internal bool OfferDesignUpdate => RecoveryMessage == null && !Prefs.DesignUpdateSeen;
-
-    internal void CompleteDesignUpdate(bool useAtelier)
-    {
-        if (!OfferDesignUpdate) return;
-        var old = (Prefs.WorkspaceLayout, Prefs.StartAtHome, Prefs.StudioFloating, Prefs.HoverSidebar);
-        if (useAtelier)
-        {
-            Prefs.WorkspaceLayout = 1;
-            Prefs.StartAtHome = Prefs.StudioFloating = true;
-            Prefs.HoverSidebar = false;
-        }
-        Prefs.DesignUpdateSeen = true;
-        try { Save(); }
-        catch
-        {
-            (Prefs.WorkspaceLayout, Prefs.StartAtHome, Prefs.StudioFloating, Prefs.HoverSidebar) = old;
-            Prefs.DesignUpdateSeen = false;
-            throw;
+            recovery = ex.Message == Journal.LibraryTooLarge ? "Library too large. Read only."
+                : "Library damaged or locked. Read only. History is still available.";
+            RecoveryMessage = Language.Error(recovery);
         }
     }
 
     public static T Read<T>(string file)
     {
         using var s = File.OpenRead(file);
-        if (s.Length > 32 * 1024 * 1024) throw new InvalidDataException("32 MiB");
+        if (s.Length > Journal.LibraryLimit) throw new InvalidDataException(Journal.LibraryTooLarge);
         return JsonSerializer.Deserialize<T>(s) ?? throw new InvalidDataException();
     }
     public void Save()
     {
-        if (RecoveryMessage != null) throw new IOException(RecoveryMessage);
+        if (RecoveryMessage != null) throw new IOException(recovery);
         var writer = Prefs.SavedBy;
         Prefs.SavedBy = AppVersion;
         try { Write(writer); }
@@ -156,7 +141,7 @@ internal sealed class Workspace : INotifyPropertyChanged
     private void Write(string? previousWriter)
     {
         var data = JsonSerializer.SerializeToUtf8Bytes(Prefs);
-        if (data.Length > 32 * 1024 * 1024) throw new InvalidDataException("32 MiB");
+        if (data.Length > Journal.LibraryLimit) throw new InvalidDataException(Journal.LibraryTooLarge);
         using var gate = new FileStream(Path.Combine(Engine.History.Root, ".library-writer"), FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None);
         if (!LastRevision().AsSpan().SequenceEqual(revision)) throw new IOException(Tr("La biblioteca cambió. Vuelve a abrir la aplicación.", "Library changed. Reopen the app."));
         if (revision != null && previousWriter != AppVersion)
@@ -179,7 +164,8 @@ internal sealed class Workspace : INotifyPropertyChanged
             {
                 if (result.Count >= limit) break;
                 try { if (item == null || !valid(item)) continue; }
-                catch (Exception ex) when (ex is InvalidDataException or FormatException or ArgumentException or NotSupportedException) { continue; }
+                // Whatever is wrong with one item, the others are still worth bringing.
+                catch (Exception ex) when (ex is not OutOfMemoryException) { continue; }
                 if (!known.Add(Key(item))) continue;
                 result.Add(item);
                 added++;
@@ -249,8 +235,15 @@ internal sealed class Workspace : INotifyPropertyChanged
     public void Step(bool forward)
     {
         var src = forward ? redo : undo;
-        if (!src.TryPop(out var d)) return;
-        (forward ? undo : redo).Push(Current);
-        Edit(d, false);
+        bool dropped = false;
+        while (src.TryPop(out var d))
+        {
+            // A gesture that came back to where it began left a step with nothing to take back.
+            if (d == Current) { dropped = true; continue; }
+            (forward ? undo : redo).Push(Current);
+            Edit(d, false);
+            return;
+        }
+        if (dropped) PropertyChanged?.Invoke(this, new(nameof(Current)));
     }
 }

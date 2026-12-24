@@ -161,8 +161,8 @@ public sealed class Studio03Tests : IDisposable
     [Fact]
     public void CatalogUsesEachPhysicalModelOnce()
     {
-        Assert.Equal(85, Enum.GetValues<Shape>().Length);
-        Assert.Equal(70, Catalog.All.Count);
+        Assert.Equal(109, Enum.GetValues<Shape>().Length);
+        Assert.Equal(94, Catalog.All.Count);
         Assert.Equal(Catalog.All.Count, Catalog.All.Select(d => d.Shape).Distinct().Count());
         Assert.All(Catalog.All, d => Assert.True(d.Shape >= Shape.Vault, d.English));
     }
@@ -218,6 +218,8 @@ public sealed class Studio03Tests : IDisposable
     [InlineData("<rect fill='url(https://example.invalid/a)'/>")]
     [InlineData("<rect width='1' height='1' fill='url(#missing)'/>")]
     [InlineData("<rect onload='x'/>")]
+    [InlineData("<rect width='-5' height='5'/>")]
+    [InlineData("<rect width='5' height='-5'/>")]
     [InlineData("<g transform='translate(0) scale(9999)'><circle r='2'/></g>")]
     [InlineData("<g transform='scale(0)'><rect width='1' height='1'/></g>")]
     [InlineData("<defs><linearGradient id='x' href='javascript:x'/></defs>")]

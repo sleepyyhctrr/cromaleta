@@ -1,5 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup><UseWPF>true</UseWPF></PropertyGroup>
-  <ItemGroup><ProjectReference Include="../Studio.Core/Studio.Core.csproj" /></ItemGroup>
-  <ItemGroup><EmbeddedResource Include="Tabler.txt" LogicalName="Tabler.txt" /></ItemGroup>
+  <ItemGroup><ProjectReference Include="../Studio.Core/Studio.Core.csproj" /><ProjectReference Include="../Studio.Lumen/Studio.Lumen.csproj" /></ItemGroup>
+  <ItemGroup><EmbeddedResource Include="Tabler.txt" LogicalName="Tabler.txt" /><EmbeddedResource Include="Subject.net" LogicalName="Subject.net" /><EmbeddedResource Include="Symbols.z" LogicalName="Symbols.z" /><EmbeddedResource Include="SymbolWords.txt" LogicalName="SymbolWords.txt" /></ItemGroup>
 </Project>

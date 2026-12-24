@@ -26,10 +26,11 @@ public sealed class ContextMenuTests
 
     static string? Command(RegistryKey hive, string key) => (string?)hive.OpenSubKey(key + @"\command")?.GetValue("");
 
-    static void Own(RegistryKey hive) => ContextMenu.Apply(hive, true, Exe, "Cromaleta · Quick Paint", "New folder with Cromaleta");
+    static readonly MenuText Labels = new("Back to the Windows icon", "Open in Cromaleta", "Quick Paint", "New folder with Cromaleta");
+    static void Own(RegistryKey hive) => ContextMenu.Apply(hive, true, Exe, Labels);
 
     [Fact]
-    public void EnableWritesThreeOwnedEntries()
+    public void EnableWritesTheSubmenuAndTheNewFolderEntry()
     {
         using var hive = Hive();
         try
@@ -37,9 +38,12 @@ public sealed class ContextMenuTests
             Own(hive);
             Assert.Equal(MenuEntryState.Own, ContextMenu.State(hive, Exe));
             Assert.Equal("\"" + Exe + "\" \"%1\"", Command(hive, ContextMenu.MainKey));
-            Assert.Equal("\"" + Exe + "\" --quick \"%1\"", Command(hive, ContextMenu.QuickKey));
+            Assert.Equal("\"" + Exe + "\" --quick \"%1\"", Command(hive, ContextMenu.MainKey + @"\shell\31quick"));
+            Assert.Null(hive.OpenSubKey(ContextMenu.QuickKey));
             Assert.Equal("\"" + Exe + "\" --new \"%V\"", Command(hive, ContextMenu.NewKey));
-            Assert.Equal("Cromaleta", (string?)hive.OpenSubKey(ContextMenu.MainKey)!.GetValue(""));
+            Assert.Equal("Cromaleta", (string?)hive.OpenSubKey(ContextMenu.MainKey)!.GetValue("MUIVerb"));
+            Assert.Equal("", (string?)hive.OpenSubKey(ContextMenu.MainKey)!.GetValue("SubCommands"));
+            Assert.Null(hive.OpenSubKey(ContextMenu.MainKey)!.GetValue(""));
         }
         finally { Drop(hive); }
     }
@@ -135,7 +139,7 @@ public sealed class ContextMenuTests
         try
         {
             Own(hive);
-            ContextMenu.Apply(hive, false, Exe, "Cromaleta · Quick Paint", "New folder with Cromaleta");
+            ContextMenu.Apply(hive, false, Exe, Labels);
             // The parent keys hold values, so the whole key must go, not just the command.
             Assert.Null(hive.OpenSubKey(ContextMenu.MainKey));
             Assert.Null(hive.OpenSubKey(ContextMenu.QuickKey));
@@ -154,10 +158,10 @@ public sealed class ContextMenuTests
         try
         {
             Own(hive);
-            using (var parent = hive.OpenSubKey(ContextMenu.QuickKey, writable: true)!)
+            using (var parent = hive.CreateSubKey(ContextMenu.QuickKey))
             using (var command = parent.CreateSubKey("command"))
                 command.SetValue("", "\"" + foreign + "\" --quick \"%1\"");
-            ContextMenu.Apply(hive, false, Exe, "Cromaleta · Quick Paint", "New folder with Cromaleta");
+            ContextMenu.Apply(hive, false, Exe, Labels);
             Assert.Null(hive.OpenSubKey(ContextMenu.MainKey));
             Assert.Null(hive.OpenSubKey(ContextMenu.NewKey));
             Assert.Equal("\"" + foreign + "\" --quick \"%1\"", Command(hive, ContextMenu.QuickKey));

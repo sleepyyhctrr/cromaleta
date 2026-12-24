@@ -49,7 +49,7 @@ internal static class Appearance
     // High contrast follows the Windows theme strictly: no decorative tint from the
     // selected theme or accent, and it never touches the saved preferences.
     public static ResourceDictionary Resources(int resolved, int accentIndex) =>
-        Resources(resolved, accentIndex, SystemParameters.HighContrast);
+        Resources(resolved, accentIndex, IsHighContrast);
 
     public static ResourceDictionary Resources(int resolved, int accentIndex, bool highContrast)
     {
@@ -103,14 +103,20 @@ internal static class Appearance
         };
     }
 
-    internal static bool IsHighContrast => SystemParameters.HighContrast;
-    static bool highContrastApplied = SystemParameters.HighContrast;
+    /// <summary>Lets the walkthroughs see high contrast without changing the settings of the computer.</summary>
+    internal static bool? ForcedContrast { get; set; }
+    internal static bool IsHighContrast => ForcedContrast ?? SystemParameters.HighContrast;
+    static string highContrastApplied = ContrastColors();
+
+    // Another contrast theme may be chosen while high contrast stays on.
+    static string ContrastColors() => !SystemParameters.HighContrast ? "" : string.Join(' ', SystemColors.WindowColor, SystemColors.WindowTextColor,
+        SystemColors.HighlightColor, SystemColors.HighlightTextColor, SystemColors.GrayTextColor, SystemColors.ControlColor, SystemColors.ControlTextColor);
 
     // Re-reads the Windows contrast state at runtime. App.Theme rebuilds the merged
     // dictionary from Appearance.Resources; returns true when the palette changed.
     public static bool SyncHighContrast()
     {
-        bool active = SystemParameters.HighContrast;
+        string active = ContrastColors();
         if (active == highContrastApplied) return false;
         highContrastApplied = active;
         App.Theme(App.CurrentTheme);

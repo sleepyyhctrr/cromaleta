@@ -17,7 +17,7 @@ public static partial class SafeImage
         if ((File.GetAttributes(file) & (FileAttributes.ReparsePoint | FileAttributes.Offline)) != 0)
             throw new InvalidDataException("Local image required");
         using var s = File.OpenRead(file);
-        if (s.Length is < 8 or > Max) throw new InvalidDataException("Max. 4 MB");
+        if (s.Length is < 8 or > Max) throw new InvalidDataException(s.Length < 8 ? "PNG, JPG, ICO, SVG" : "Max. 4 MB");
         var data = new byte[s.Length];
         s.ReadExactly(data);
         using var memory = new MemoryStream(data);
@@ -39,13 +39,22 @@ public static partial class SafeImage
     }
 
     private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<byte[], BitmapSource> PngCache = new();
+    private static ReadOnlySpan<byte> PngSignature => [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A];
     public static BitmapSource LoadPng(byte[] bytes)
     {
         if (PngCache.TryGetValue(bytes, out var cached)) return cached;
-        if (bytes.Length is < 24 or > Max || System.Buffers.Binary.BinaryPrimitives.ReadUInt32BigEndian(bytes.AsSpan(16)) is 0 or > 512 ||
+        // The size is only the one that will be decoded if IHDR is the first chunk: the decoder skips the unknown ones before it.
+        if (bytes.Length is < 24 or > Max || !bytes.AsSpan(0, 8).SequenceEqual(PngSignature) || !bytes.AsSpan(12, 4).SequenceEqual("IHDR"u8) ||
+            System.Buffers.Binary.BinaryPrimitives.ReadUInt32BigEndian(bytes.AsSpan(16)) is 0 or > 512 ||
             System.Buffers.Binary.BinaryPrimitives.ReadUInt32BigEndian(bytes.AsSpan(20)) is 0 or > 512) throw new InvalidDataException("PNG bounds");
         using var s = new MemoryStream(bytes);
-        var result = new PngBitmapDecoder(s, BitmapCreateOptions.IgnoreColorProfile, BitmapCacheOption.OnLoad).Frames[0];
+        // A frame stays tied to the thread that decoded it, even frozen, and its decoder holds the stream, and so the key of the cache, for ever.
+        // Its pixels do neither.
+        var frame = new PngBitmapDecoder(s, BitmapCreateOptions.IgnoreColorProfile, BitmapCacheOption.OnLoad).Frames[0];
+        int stride = (frame.PixelWidth * frame.Format.BitsPerPixel + 7) / 8;
+        var pixels = new byte[stride * frame.PixelHeight];
+        frame.CopyPixels(pixels, stride, 0);
+        var result = BitmapSource.Create(frame.PixelWidth, frame.PixelHeight, frame.DpiX, frame.DpiY, frame.Format, frame.Palette, pixels, stride);
         result.Freeze();
         PngCache.AddOrUpdate(bytes, result);
         return result;

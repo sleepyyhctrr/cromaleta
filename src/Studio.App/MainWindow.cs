@@ -23,8 +23,10 @@ internal partial class MainWindow : Window
     Design D => vm.Current;
     UiLanguage Lang => vm.Language;
     string L(string es, string en, string? zh = null) => Lang.Tr(es, en, zh);
-    string[] Pages => Lang.Labels(["Inicio", "Mis carpetas", "Biblioteca", "Estudio de diseño", "Presets", "Reglas inteligentes", "Historial", "Ajustes"], ["Home", "My folders", "Library", "Design studio", "Presets", "Smart rules", "History", "Settings"]);
-    static readonly string[] glyphs = ["\uE80F", "\uE8B7", "\uE8F1", "\uE790", "\uE74E", "\uE945", "\uE81C", "\uE713"];
+    string L(Told es, Told en) => Lang.Tr(es, en);
+    string L(Told es, Told en, Told zh) => Lang.Tr(es, en, zh);
+    string[] Pages => Lang.Labels(["Inicio", "Mis carpetas", "Biblioteca", "Estudio de diseño", "Presets", "Reglas", "Máquina del tiempo", "Ajustes", "Máquina del tiempo", "Ideas", "Vestir todo"], ["Home", "My folders", "Library", "Design studio", "Presets", "Rules", "Time machine", "Settings", "Time machine", "Ideas", "Dress all"]);
+    static readonly string[] glyphs = ["\uE80F", "\uE8B7", "\uE8F1", "\uE790", "\uE74E", "\uE945", "\uE81C", "\uE713", "\uE81C", "\uE928", "\uE771"];
     int page = 2, collection = -1;
     bool stars = false;
     string search = "";
@@ -54,8 +56,10 @@ internal partial class MainWindow : Window
     {
         vm = model;
         if (vm.Prefs.StartAtHome) page = 0;
+        if (page == 0) WarmHome();
         Title = "Cromaleta";
-        Icon = App.Logo;
+        // The program already has this icon. Reading all its sizes can wait until there is something to see.
+        ContentRendered += (_, _) => Icon ??= App.Logo;
         FontFamily = UiFonts.Text; FontSize = 13;
         MinWidth = 980; MinHeight = 640;
         Width = Math.Min(1376, SystemParameters.WorkArea.Width * .94);
@@ -79,16 +83,22 @@ internal partial class MainWindow : Window
         UseLayoutRounding = true;
         SnapsToDevicePixels = true;
         AllowDrop = true;
-        PreviewDragOver += (_, e) => { e.Effects = !busy && e.Data.GetDataPresent(DataFormats.FileDrop) ? DragDropEffects.Copy : DragDropEffects.None; e.Handled = true; };
+        PreviewDragOver += (_, e) => { e.Effects = !busy && (e.Data.GetDataPresent(DataFormats.FileDrop) || HoldsPhoto(e.Data)) ? DragDropEffects.Copy : DragDropEffects.None; e.Handled = true; };
+        PreviewDragEnter += (_, e) => ShowLanding(!busy && !overlay.IsVisible && HoldsPhoto(e.Data));
+        PreviewDragLeave += (_, e) => { var at = e.GetPosition(this); if (at.X <= 0 || at.Y <= 0 || at.X >= ActualWidth || at.Y >= ActualHeight) ShowLanding(false); };
         Drop += (_, e) =>
         {
-            if (e.Data.GetData(DataFormats.FileDrop) is not string[] paths || busy || overlay.IsVisible) return;
+            ShowLanding(false);
+            if (busy || overlay.IsVisible || TakePhotos(e.Data)) return;
+            if (e.Data.GetData(DataFormats.FileDrop) is not string[] paths) return;
+            if (page == WardrobePage && paths.Length == 1 && Directory.Exists(paths[0])) { _ = LoadWardrobe(paths[0], resetOptions: true); return; }
             if (paths.Length == 1 && File.Exists(paths[0])) Import(paths[0]);
             else AddFolders(paths);
         };
         Closing += (_, e) => { if (busy) { active!.Cancel(); e.Cancel = true; } };
         SystemEvents.UserPreferenceChanged += SystemPreferencesChanged;
-        Closed += (_, _) => SystemEvents.UserPreferenceChanged -= SystemPreferencesChanged;
+        // Closing the window is also leaving the page: what was being edited is kept and its clocks stop.
+        Closed += (_, _) => { SystemEvents.UserPreferenceChanged -= SystemPreferencesChanged; leavePage?.Invoke(); leavePage = null; photoTurn++; };
         PreviewKeyDown += Shortcuts;
         StateChanged += (_, _) => { if (Content is Grid grid) grid.Margin = new Thickness(WindowState == WindowState.Maximized ? 7 : 0); };
         SourceInitialized += (_, _) => Frame();
@@ -111,7 +121,7 @@ internal partial class MainWindow : Window
             if (InAtelier && last.Shape != D.Shape && canvasPreview != null && cancelGesture == null)
                 Motion.Select(canvasPreview);
             if (colorChanged) RefreshPreviewLight(ColorsEx.Parse(D.Color));
-            UpdateSelection(!Modern && colorChanged);
+            UpdateSelection();
             var preview = InStudio ? StudioPreview() : Painter.Draw(D, 256);
             if (canvasPreview != null) canvasPreview.Source = preview;
             refreshCanvas?.Invoke();
@@ -123,7 +133,6 @@ internal partial class MainWindow : Window
                 icon.Source = preview;
                 label.Text = Lang.Title(D);
             }
-            if (colorChanged || last.End != D.End) refreshEditorColors?.Invoke();
             UpdateInspector(preview);
             UpdateSuperDock(preview);
             if (previous != null && ghostArt != null && (last.Color != D.Color || last.End != D.End || last.Middle != D.Middle ||
@@ -137,11 +146,9 @@ internal partial class MainWindow : Window
         Loaded += (_, _) =>
         {
             if (vm.RecoveryMessage != null) Alert(vm.RecoveryMessage, true);
-            if (vm.Engine.History.List().Any(e => e.State is Phase.Pending or Phase.Restoring))
-            {
-                Navigate(6);
-                Alert(L("Hay operaciones interrumpidas. Revisa el historial.", "Interrupted operations. Review your history."), true);
-            }
+            // A change that was cut short is offered to be taken back at once.
+            if (vm.Engine.History.List().Where(e => e.State is Phase.Pending or Phase.Restoring).ToArray() is { Length: > 0 } halfway)
+                Restore([.. halfway.Select(e => e with { Folder = vm.Engine.Locate(e) ?? e.Folder })], L("Un cambio quedó a medias", "A change was cut short", "有更改未完成"));
         };
     }
 
@@ -183,10 +190,16 @@ internal partial class MainWindow : Window
 
     void TogglePreference(bool previous, Action<bool> assign)
     {
-        assign(!previous);
+        SavePreference(previous, !previous, assign);
+        RefreshAppearance();
+    }
+
+    // What could not be saved is not left changed in memory either.
+    void SavePreference(bool previous, bool next, Action<bool> assign)
+    {
+        assign(next);
         try { vm.Save(); }
         catch { assign(previous); throw; }
-        RefreshAppearance();
     }
 
     void RefreshAppearance()
@@ -217,18 +230,13 @@ internal partial class MainWindow : Window
         if (!floating) rail.BorderThickness = new Thickness(0);
         else rail.Margin = M(0, 0, 10, 0);
 
-        center = Box(null, "Canvas", 0, true, 16);
-        inspector = Box(null, "Panel", 0, !Modern, Modern && !Orbit ? 0 : 16);
-        if (Modern)
+        center = Box(null, BlackCanvas ? "Rail" : "Canvas", 0, false, Orbit ? 16 : 0);
+        inspector = Box(null, "Panel", 0, false, Orbit ? 16 : 0);
+        rail.BorderThickness = new Thickness(0);
+        if (!Orbit)
         {
-            center.BorderThickness = rail.BorderThickness = new Thickness(0);
-            center.Background = C(BlackCanvas ? "Rail" : "Canvas");
-            if (!Orbit)
-            {
-                center.CornerRadius = new CornerRadius(0);
-                rail.Background = C("Rail");
-                layout.Margin = M(4, 0, 0, 0);
-            }
+            rail.Background = C("Rail");
+            layout.Margin = M(4, 0, 0, 0);
         }
         Grid.SetColumn(center, 1); Grid.SetColumn(inspector, 2);
         layout.Children.Add(rail); layout.Children.Add(center); layout.Children.Add(inspector);
@@ -288,7 +296,11 @@ internal partial class MainWindow : Window
         body.Children.Add(Docked(TitleBar(), Dock.Top));
         body.Children.Add(shellHost);
         root.Children.Add(body);
-        overlay = new Border { Background = new SolidColorBrush(Color.FromArgb(155, 5, 6, 14)), Visibility = Visibility.Collapsed };
+        // Windows can change its theme halfway through a job. Its progress and its Cancel button stay.
+        var working = busy ? overlay.Child : null;
+        if (working != null) overlay.Child = null;
+        overlay = new Border { Background = new SolidColorBrush(Color.FromArgb(155, 5, 6, 14)), Child = working,
+            Visibility = working != null ? Visibility.Visible : Visibility.Collapsed };
         root.Children.Add(overlay);
         toast = Box(null, "Panel", 13, true, 12);
         toast.HorizontalAlignment = HorizontalAlignment.Center;
@@ -314,8 +326,8 @@ internal partial class MainWindow : Window
 
         // Clean centered command trigger (eliminates redundant sidebar search bar)
         var cmdBtn = B(Split(H(I("\uE721", 13, "Muted"), Gap(T(L("Comandos rápidos…", "Quick commands…"), 12, "Muted"), 7)),
-            Gap(Box(T("Ctrl K", 11, "Muted"), "Canvas", 3, true, 5), 14)), Commands, L("Comandos", "Commands") + " · Ctrl K", "Field");
-        cmdBtn.Height = 30; cmdBtn.Width = 232; cmdBtn.Padding = M(10, 0, 6, 0); cmdBtn.BorderBrush = C("Line");
+            Gap(Box(T("Ctrl K", 11, "Muted"), "Canvas", 3, true, 5), 8)), Commands, L("Comandos", "Commands") + " · Ctrl K", "Field");
+        cmdBtn.Height = 30; cmdBtn.Width = 252; cmdBtn.Padding = M(10, 0, 6, 0); cmdBtn.BorderBrush = C("Line");
         cmdBtn.HorizontalContentAlignment = HorizontalAlignment.Stretch;
         cmdBtn.HorizontalAlignment = HorizontalAlignment.Center;
 
@@ -344,7 +356,6 @@ internal partial class MainWindow : Window
             L("Modo compacto (Studio Floating) · Ctrl B", "Compact mode (Studio Floating) · Ctrl B"),
             vm.Prefs.StudioFloating ? "ActivePill" : null);
         compactBtn.Width = 30; compactBtn.Height = 28; compactBtn.Padding = new Thickness(0);
-        if (!Modern && vm.Prefs.StudioFloating) compactBtn.BorderBrush = C("Accent");
 
         var dockBtn = B("", () => { if (InStudio) ToggleSmartDock(); else ToggleSuperDock(); });
         dockBtn.Width = 30; dockBtn.Height = 28; dockBtn.Padding = new Thickness(0);
@@ -354,7 +365,7 @@ internal partial class MainWindow : Window
             string label = InStudio ? L("Dock inteligente", "Smart Dock", "智能工具栏") : L("Super Dock flotante", "Floating Super Dock");
             dockBtn.Content = VecIcon("M3,4 H21 V20 H3 Z M7,16 H17", on ? "Accent" : "Muted");
             dockBtn.Background = on ? C("ActivePill") : Brushes.Transparent;
-            dockBtn.BorderBrush = on && !Modern ? C("Accent") : Brushes.Transparent;
+            dockBtn.BorderBrush = Brushes.Transparent;
             dockBtn.ToolTip = label;
             System.Windows.Automation.AutomationProperties.SetName(dockBtn, label);
         };
@@ -389,7 +400,7 @@ internal partial class MainWindow : Window
         grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
         grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
         grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
-        if (Modern) brand.Children.Add(Gap(LayoutMenu(), 12));
+        brand.Children.Add(Gap(LayoutMenu(), 12));
         var leftWrap = Gap(brand, 14); leftWrap.HorizontalAlignment = HorizontalAlignment.Left;
         var rightWrap = Gap(controls, 0, 0, 8); rightWrap.HorizontalAlignment = HorizontalAlignment.Right;
         Grid.SetColumn(leftWrap, 0); Grid.SetColumn(cmdBtn, 1); Grid.SetColumn(rightWrap, 2);
@@ -454,7 +465,7 @@ internal partial class MainWindow : Window
         bool narrowRail = !iconOnly && ActualWidth is > 0 and < 1140;
         Button Nav(int index)
         {
-            bool on = index == page;
+            bool on = index == page || index == 1 && page is WardrobePage or RulesPage;
             var iconColor = on ? "Accent" : "Muted";
             var textColor = on ? "Accent" : "Muted";
             object content;
@@ -475,9 +486,9 @@ internal partial class MainWindow : Window
             return b;
         }
         var nav = Stack();
-        for (int i = 0; i < 7; i++)
+        foreach (int i in new[] { 0, 1, 2, 3, 4, ImagePage, TimePage })
         {
-            if (!iconOnly && (i == 0 || i == 2 || i == 5))
+            if (!iconOnly && (i == 0 || i == 2 || i == TimePage))
                 nav.Children.Add(Gap(T(i == 0 ? L("Espacio", "Workspace") : i == 2 ? L("Crear", "Create") : L("Gestión", "Manage"), 11.5, "Quiet", true), 11, i == 0 ? 4 : 15, 0, 5));
             nav.Children.Add(Nav(i));
         }
@@ -565,9 +576,9 @@ internal partial class MainWindow : Window
         dockApplyBtn.ToolTip = action;
     }
 
-    void Navigate(int index)
+    internal void Navigate(int index)
     {
-        if (page == 3 && index != 3) RememberDesign();
+        if (page == 3 && index != 3) { RememberDesign(); LeavePhoto(); }
         page = index;
         search = "";
         if (index == 2) { collection = -1; stars = false; }
@@ -578,19 +589,20 @@ internal partial class MainWindow : Window
 
     void LayoutInspector()
     {
-        var show = InStudio || (!vm.Prefs.SuperDock && page is not (0 or 7) && !InGallery);
+        var show = InStudio || (!vm.Prefs.SuperDock && page is not (0 or 7 or >= TimePage) && !InGallery);
         inspector.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
         inspector.Margin = InAtelier ? M(0, 6, 12, 12) : new Thickness(0);
-        inspector.CornerRadius = new CornerRadius(InAtelier ? 19 : Modern && !Orbit ? 0 : 16);
-        inspector.BorderThickness = new Thickness(InAtelier || !Modern ? 1 : 0);
+        inspector.CornerRadius = new CornerRadius(InAtelier ? 19 : Orbit ? 16 : 0);
+        inspector.BorderThickness = new Thickness(InAtelier ? 1 : 0);
         inspectorColumn.Width = new GridLength(!show ? 0 : InStudio ? (ActualWidth is > 0 and < 1140 ? 304 : Orbit ? 314 : 346)
             : ActualWidth is > 0 and < 1140 ? 282 : 318);
-        center.Margin = M(0, 0, show && (!Modern || Orbit) ? 10 : 0);
-        superDock.Visibility = vm.Prefs.SuperDock && page is not (0 or 7) && !InStudio ? Visibility.Visible : Visibility.Collapsed;
+        center.Margin = M(0, 0, show && Orbit ? 10 : 0);
+        superDock.Visibility = vm.Prefs.SuperDock && page is not (0 or 7 or >= TimePage) && !InStudio ? Visibility.Visible : Visibility.Collapsed;
     }
 
     void BuildPage()
     {
+        leavePage?.Invoke(); leavePage = null;
         LayoutInspector();
         syncDockToggle?.Invoke();
         sharpen.Stop();
@@ -598,25 +610,26 @@ internal partial class MainWindow : Window
         refreshCanvas = refreshStrip = cancelGesture = switchCanvasTool = null;
         if (!Atelier && studioTool == SizesTool) studioTool = 0;
         editorAura = null;
-        refreshEditorColors = null;
         sharedRows.Clear();
         gallery = null; previewScroll = null; highlighted = null; total = null;
         tiles.Clear(); marks.Clear(); pending.Clear(); tileEntries.Clear();
         emptyState = null; emptyTitle = null; searchBox = null; canvasPreview = null; samples.Clear();
         if (page == 0) { BuildHome(); return; }
+        if (page == TimePage) { BuildTime(); return; }
+        if (page == ImagePage) { BuildImage(); return; }
+        if (page == WardrobePage) { BuildWardrobe(); return; }
         if (InStudio) { inspectorKey = null; BuildCanvas(); return; }
         if (page == 2 || page == 4) { BuildLibrary(); return; }
         var body = Stack();
         var heading = T(Pages[page], 26, "Text", true);
         if (page == 7) body.MaxWidth = 806;
-        FrameworkElement head = page == 7 ? heading : Split(heading, Key("\uE74E", L("Guardar preset", "Save preset"), SavePreset));
+        FrameworkElement head = page is 7 or RulesPage ? heading
+            : Split(heading, HeadAction(I(glyphs[RulesPage], 15, "Muted"), Pages[RulesPage], Pages[RulesPage], "OpenRules", () => Navigate(RulesPage)));
         body.Children.Add(Gap(head, 0, 0, 0, 12));
         switch (page)
         {
             case 1: FolderPage(body); break;
-            case 3: Editor(body); break;
-            case 5: Rules(body); break;
-            case 6: History(body); break;
+            case RulesPage: Rules(body); break;
             case 7: Settings(body); break;
         }
         var scroll = Scroll(Gap(body, 24, 20, 24, vm.Prefs.SuperDock ? 116 : 26));
@@ -660,7 +673,7 @@ internal partial class MainWindow : Window
 
     void Shortcuts(object sender, KeyEventArgs e)
     {
-        if (HandleStudioKey(e)) { e.Handled = true; return; }
+        if (HandleStudioKey(e) || ImageOpen && ImageKey(e) || PhotoKey(e)) { e.Handled = true; return; }
         if (e.Key == KeyCode.Escape)
         {
             if (busy) active!.Cancel(); else CloseModal();
@@ -695,7 +708,7 @@ internal partial class MainWindow : Window
     {
         var input = Field("", L("Buscar una acción", "Find a command"));
         var rows = Stack();
-        var items = Pages.Select((label, i) => (label, "", (Action)(() => Navigate(i)))).ToList();
+        var items = Pages.Select((label, i) => (label, "", (Action)(() => Navigate(i)))).Where((_, i) => i != 6).ToList();
         items.AddRange([(L("Nueva carpeta con diseño","New styled folder"),"Ctrl N",()=>OpenNewStyledFolder()),
             (L("Modo compacto (Studio Floating)","Compact mode (Studio Floating)"),"Ctrl B",ToggleStudioFloating),
             (L("Super Dock flotante","Floating Super Dock"),"",ToggleSuperDock),
@@ -734,7 +747,6 @@ internal partial class MainWindow : Window
         var win = new NewFolderWindow(vm, parentDir, created =>
         {
             Alert(L("Carpeta creada · ", "Folder created · ") + Path.GetFileName(created));
-            if (page == 6) BuildPage();
         }, null, false) { Owner = this };
         win.ShowDialog();
     }
@@ -743,7 +755,6 @@ internal partial class MainWindow : Window
     {
         if (Selected.Length == 0) { PickFolders(); if (Selected.Length == 0) return; }
         var quick = new QuickWindow(vm, Selected[0], null, false) { Owner = this };
-        quick.Closed += (_, _) => { if (page == 6) BuildPage(); };
         quick.ShowDialog();
     }
 }

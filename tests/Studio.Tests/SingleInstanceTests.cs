@@ -26,7 +26,7 @@ public sealed class SingleInstanceTests
                 Assert.True(arrived.WaitOne(TimeSpan.FromSeconds(10)));
                 Assert.Equal([first, second], relayed[^1]);
                 // A plain second launch signals the window without any folders.
-                SingleInstance.Forward([]);
+                Assert.True(SingleInstance.Forward([]));
                 Assert.True(arrived.WaitOne(TimeSpan.FromSeconds(10)));
                 Assert.Equal([], relayed[^1]);
             }
@@ -37,6 +37,35 @@ public sealed class SingleInstanceTests
             SingleInstance.Release();
             // Unblock the server thread so the test host can exit cleanly.
             SingleInstance.Forward([]);
+        }
+    }
+
+    [Fact]
+    public void ASilentClientDoesNotKeepLaterLaunchesOutAndALongSelectionArrivesWhole()
+    {
+        Assert.True(SingleInstance.Acquire());
+        var relayed = new System.Collections.Concurrent.BlockingCollection<string[]>();
+        var root = Directory.CreateTempSubdirectory("Cromaleta-relay-").FullName;
+        try
+        {
+            SingleInstance.Serve(relayed.Add);
+            using var silent = new System.IO.Pipes.NamedPipeClientStream(".", SingleInstance.PipeName,
+                System.IO.Pipes.PipeDirection.Out, System.IO.Pipes.PipeOptions.CurrentUserOnly);
+            silent.Connect(10_000);
+
+            // More than 64 folders, one of them ending in a space that is part of its name.
+            string[] folders = [.. Enumerable.Range(0, 99).Select(i => Directory.CreateDirectory(Path.Combine(root, "n" + i)).FullName),
+                Directory.CreateDirectory(Path.Combine(root, "wide\u3000")).FullName];
+            Assert.True(SingleInstance.Forward(folders));
+
+            Assert.True(relayed.TryTake(out var received, TimeSpan.FromSeconds(10)));
+            Assert.Equal(folders, received);
+        }
+        finally
+        {
+            SingleInstance.Release();
+            SingleInstance.Forward([]);
+            Directory.Delete(root, true);
         }
     }
 }

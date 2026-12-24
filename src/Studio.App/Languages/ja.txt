@@ -1,0 +1,1465 @@
+ (first 400)	 (先頭の 400 件)
+ Other settings of each folder are kept.	各フォルダーのその他の設定は保持されます。
+ or 	 または 
+ · Pinned	 · ピン留め
+ · {0} invalid	 · 無効: {0}
+, put back later	、後で復元
+1 custom icon	カスタム アイコン 1 個
+1 file	ファイル 1 個
+1 file has changed	ファイル 1 個が変更されました
+1 file is still as it was	ファイル 1 個はそのままです
+1 folder	フォルダー 1 個
+1 folder changes.	フォルダー 1 個が変わります。
+1 folder dressed. 	フォルダー 1 個を着せ替えました。 
+1 folder will change	1 個のフォルダーが変更されます
+1 unavailable	利用不可 1 件
+1-256 presets	プリセットは 1～256 個
+10,000 folder limit	上限はフォルダー 10,000 個
+1–256 presets	プリセットは 1～256 個
+A Cromaleta context-menu entry already exists. Remove it before adding it again.	Cromaleta の右クリック メニュー項目がすでにあります。削除してから追加し直してください。
+A backup is kept first.	事前にバックアップが保存されます。
+A change was cut short	変更が途中で止まりました
+A drive root or this drive type cannot be used. Choose a folder on a local drive.	ドライブのルートや、この種類のドライブは使えません。ローカル ドライブのフォルダーを選んでください。
+A file in the package is incomplete or damaged. Nothing was installed.	パッケージ内のファイルが不完全か破損しています。何もインストールしていません。
+A folder grows in rings, like a tree. Only the dates of its files are looked at.	フォルダーは木のように年輪を重ねます。見るのはファイルの日付だけです。
+A folder or file with that name already exists.	同じ名前のフォルダーかファイルがすでにあります。
+A folder or file with that name already exists. Choose another name.	同じ名前のフォルダーかファイルがすでにあります。別の名前を選んでください。
+A part could not be read.	一部を読み取れませんでした。
+A saved image in My icons is not valid. Remove it and import it again.	マイ アイコンに保存した画像が無効です。削除して、もう一度インポートしてください。
+A sticker's position or color is not valid. Adjust the sticker and try again.	ステッカーの位置か色が無効です。調整してもう一度お試しください。
+A version folder with that name already exists. Try again.	同じ名前のバージョン フォルダーがすでにあります。もう一度お試しください。
+A workspace of your own	自分だけの作業場
+AMOLED	AMOLED
+Absolute path	絶対パス
+Accent color	アクセント カラー
+Access denied. Cromaleta does not have permission for this folder or file. Use a folder you own or check its permissions.	アクセスが拒否されました。このフォルダーまたはファイルへの権限が Cromaleta にありません。自分のフォルダーを使うか、権限を確認してください。
+Adaptive living chroma	フォルダー連動カラー
+Add	追加
+Add another design	別のデザインを追加
+Add another photo	写真を追加
+Add folders	フォルダーを追加
+Add folders…	フォルダーを追加…
+Add middle stop	中間点を追加
+Add rules	ルールを追加
+Add shape to panel	面に図形を追加
+Add shortcut	ショートカットを追加
+Add sticker	ステッカーを追加
+Add suggested rules	おすすめのルールを追加
+Add with current design	今のデザインで追加
+Added at the end. You can reorder them later.	末尾に追加しました。順番は後で変えられます。
+Adds a «Cromaleta» submenu to the right-click menu of folders for the current user, with up to eight favorites and presets that apply without opening the app, «Back to the Windows icon», «Open in Cromaleta» and Quick Paint. It also adds «New folder with Cromaleta» on empty space. It follows your favorites. Remove it here before moving the executable.	現在のユーザーのフォルダーの右クリック メニューに「Cromaleta」サブメニューを追加します。アプリを開かずに適用できるお気に入りとプリセット (最大 8 件)、「Windows のアイコンに戻す」、「Cromaleta で開く」、Quick Paint が並びます。何もない場所には「Cromaleta で新しいフォルダー」も追加します。内容はお気に入りに合わせて更新されます。実行ファイルを移動する前にここで削除してください。
+Adds missing history, presets, palettes, rules and icons. It does not replace anything you have or change any folder. Only use your own backups.	不足している履歴、プリセット、パレット、ルール、アイコンを追加します。今あるものの置き換えや変更はせず、フォルダーも変えません。自分で作ったバックアップだけを使ってください。
+Adds «Cromaleta», «Cromaleta · Quick Paint», and «New folder with Cromaleta» (right-click empty space inside any folder or Desktop under Show more options / Shift+Right-click) for the current user. Remove it here before moving the executable.	現在のユーザーに「Cromaleta」「Cromaleta · Quick Paint」「Cromaleta で新しいフォルダー」を追加します (フォルダーやデスクトップの何もない場所を右クリックし、[その他のオプションを確認] か Shift + 右クリック)。実行ファイルを移動する前にここで削除してください。
+Airmail	エアメール
+Airmail Pouch	エアメール ポーチ
+Alabaster	アラバスター
+Alarm	アラーム
+Alarm Clock	目覚まし時計
+Albums	アルバム
+Alert Triangle	警告の三角形
+Alerts	通知
+Aliased path	別名パス
+All	すべて
+All shapes	すべての形
+Already dressed	着せ替え済み
+Already restored	復元済み
+Also includes a second level of folders	2 階層目のフォルダーも含める
+Also the ones I dressed	着せ替え済みのものも
+Amber	アンバー
+Amber Satchel	アンバーの鞄
+Ambiguous asset	特定できないアセット
+An ICO image frame is not valid. Generate it again.	ICO の画像フレームが無効です。もう一度生成してください。
+An icon with that name already exists. Remove it or move the folder and try again.	同じ名前のアイコンがすでにあります。削除するかフォルダーを移動して、もう一度お試しください。
+Analogous	類似色
+Anchor	いかり
+And {0} more.	ほか {0} 件。
+Angle (°)	角度 (°)
+Animations	アニメーション
+Another	別のにする
+Another install owns the entry.	別のインストールがこの項目を管理しています。
+Another installation controls the context menu. Remove it or use that installation.	別のインストールが右クリック メニューを管理しています。削除するか、そちらを使ってください。
+Another program has changed it since. It was not touched.	その後、別のプログラムが変更しました。手を付けていません。
+Another set	別の案
+Appearance & themes	外観とテーマ
+Apple	りんご
+Apple Crate	りんご箱
+Applied	適用済み
+Applies this style to the shown folders	表示中のフォルダーにこのスタイルを適用します
+Apply	適用
+Apply changes	変更を適用
+Apply to folder	フォルダーに適用
+Apply to {0}	{0} 個のフォルダーに適用
+Applying designs…	デザインを適用しています…
+Applying…	適用しています…
+Aquarium	水槽
+Arcade	アーケード
+Archive	アーカイブ
+Arctic Frost	アークティック フロスト
+Arctic frost	極地の霜
+Are you sure? 1 folder will be dressed. You can put it back exactly.	フォルダー 1 個を着せ替えます。そっくり元に戻せます。よろしいですか？
+Are you sure? {0} folders will be dressed. You can put them back exactly.	{0} 個のフォルダーを着せ替えます。そっくり元に戻せます。よろしいですか？
+Armchair	ひじ掛け椅子
+Armored Vault	装甲金庫
+Arrow keys change hue and saturation	矢印キーで色相と彩度を変更
+Artboard	アートボード
+As at the beginning…	最初の状態に…
+Atom	原子
+Audio	オーディオ
+Aurora	オーロラ
+Auto-covers	カバー自動設定
+Auto-expand sidebar on hover	マウスを乗せるとサイドバーを展開
+Auto-expand sidebar on mouse hover	マウス ポインターを置くとサイドバーを自動展開
+Available · {0}	利用可能 · {0}
+Avocado	アボカド
+Award	勲章
+Awards	受賞
+BG: Auto	背景: 自動
+Back	背面
+Back to the Windows icon	Windows のアイコンに戻す
+Background	背景
+Backpack	リュック
+Backup restored · {0} history records · {1} library items	バックアップを復元しました · 履歴 {0} 件 · ライブラリ {1} 件
+Badge	バッジ
+Ball Basketball	バスケットボール
+Ball Football	サッカーボール
+Ball Tennis	テニスボール
+Balloon	風船
+Bank	銀行
+Barbell	バーベル
+Base silhouettes (10)	基本の形 (10)
+Basket	かご
+Bat	コウモリ
+Bath	お風呂
+Battery	電池
+Bed	ベッド
+Beer	ビール
+Before	変更前
+Before Cromaleta	Cromaleta 以前
+Before and after	変更前後
+Bell	ベル
+Bell Ringing	鳴るベル
+Biblioteca dañada o bloqueada. Solo lectura. El historial sigue disponible.	ライブラリが破損しているかロックされています。読み取り専用です。履歴は利用できます。
+Bike	自転車
+Billing	請求
+Binary	バイナリ
+Binoculars	双眼鏡
+Birthdays	誕生日
+Blocked	ブロックされています
+Blocks	ブロック
+Blue	ブルー
+Blueprint	設計図
+Blueprint Grid	設計図グリッド
+Bluetooth	Bluetooth
+Boarding Pass	搭乗券
+Bold	太字
+Bolt	稲妻
+Book	本
+Bookmark	しおり
+Books	書籍
+Boreal Aurora	北極のオーロラ
+Boreal aurora	北極光
+Botanical	ボタニカル
+Botanical Press	押し花プレス
+Bottle	ボトル
+Bottom left	左下
+Bottom right	右下
+Bounds	範囲
+Bow	弓
+Box	箱
+Braces	波かっこ
+Brain	脳
+Branches	ブランチ
+Bread	パン
+Breaks	休憩
+Briefcase	ブリーフケース
+Bring the styled ones	カスタマイズ済みを表示
+Brush	ブラシ
+Brush Roll	筆巻き
+Brushed Titanium	ヘアライン チタン
+Brushed metal	ヘアライン金属
+Buckle	バックル
+Budget	予算
+Bug	虫
+Bugs	バグ
+Building	ビル
+Building Bank	銀行の建物
+Building Castle	お城
+Building Church	教会
+Building Hospital	病院
+Building Stadium	スタジアム
+Building Store	お店
+Bulb	電球
+Burgundy Leather	ワインレッドの革
+Bus	バス
+Butterfly	チョウ
+Cactus	サボテン
+Cake	ケーキ
+Cake Stand	ケーキ スタンド
+Calculator	電卓
+Calendar	カレンダー
+Calendar Event	予定
+Camera	カメラ
+Camera Lens	カメラ レンズ
+Cancel	キャンセル
+Cancelled with 1 folder dressed.	キャンセルしました。着せ替えたのはフォルダー 1 個です。
+Cancelled with {0} folders dressed.	キャンセルしました。着せ替えたのは {0} 個のフォルダーです。
+Cancelled.	キャンセルしました。
+Cancelled. Nothing has changed.	キャンセルしました。何も変わっていません。
+Candy	キャンディ
+Canvas Easel	イーゼル
+Capsule	カプセル
+Car	車
+Caravan	キャンピングカー
+Carbon	カーボン
+Carbon Stealth	ステルス カーボン
+Carbon fiber	カーボン繊維
+Card	カード
+Card Vault	カード ケース
+Carrot	にんじん
+Cartridge	カートリッジ
+Cash	現金
+Cash Envelope	現金封筒
+Cash Register	レジ
+Cassette	カセット
+Cat	ネコ
+Category	カテゴリ
+Center	中央
+Certificate	賞状
+Chair Director	監督いす
+Chamfer	面取り
+Change	変更
+Change folder	フォルダーを変更
+Change global theme	全体のテーマを変更
+Change global theme…	全体のテーマを変更…
+Change “{0}” for another	「{0}」を別のものに替える
+Changed update	内容が変わった更新
+Changes made before v0.3 use the current design’s symbol.	v0.3 より前の変更には、今のデザインのシンボルを使います。
+Changes to folders	フォルダーの変更
+Charging Pile	充電スタンド
+Chart Area	面グラフ
+Chart Bar	棒グラフ
+Chart Pie	円グラフ
+Check	チェック マーク
+Check for updates automatically	更新を自動的に確認する
+Check now	今すぐ確認
+Check one folder or use the branch button to include all descendants, even those hidden by a filter.	フォルダーは 1 つずつチェックできます。分岐ボタンを使うと、フィルターで隠れたものも含め、下位フォルダーをすべて選びます。
+Checking folders…	フォルダーを確認しています…
+Checking folder…	フォルダーを確認しています…
+Checking for updates…	更新を確認しています…
+Checking history…	履歴を確認しています…
+Checks GitHub on launch and every 12 hours while open. Downloads only on request.	起動時と、開いている間は 12 時間ごとに GitHub を確認します。ダウンロードは指示したときだけです。
+Cheese	チーズ
+Chef Hat	コック帽
+Cherry	さくらんぼ
+Chess	チェス
+Chess King	キング
+Chess Knight	ナイト
+Chess Queen	クイーン
+Child {0}	子 {0}
+Choose a folder	フォルダーを選択
+Choose a folder to see its subfolders dressed.	フォルダーを選ぶと、サブフォルダーを着せ替えた姿を確認できます。
+Choose a local absolute directory	ローカルの絶対パスを指定してください
+Choose a local folder with a full path (for example, C:\Photos).	ローカル フォルダーを完全なパスで指定してください (例: C:\Photos)。
+Choose a local image; links and cloud-only files are not supported.	ローカルの画像を選んでください。リンクやクラウドのみのファイルには対応していません。
+Choose a photo, drop it here or paste it with Ctrl V	写真を選ぶか、ここにドロップ、または Ctrl V で貼り付け
+Choose a tone	色合いを選択
+Choose a unique name.	重複しない名前を付けてください。
+Choose another folder	別のフォルダーを選択
+Choose color	色を選択
+Choose folder	フォルダーを選択
+Choose folder to apply	適用するフォルダーを選択
+Choose folders	フォルダーを選択
+Choose photo	写真を選択
+Choose symbol	シンボルを選択
+Choose…	選択…
+Cinema Clapper	映画のカチンコ
+Circle	円
+Circuit	回路
+Circuit Board	回路基板
+Clapper	カチンコ
+Classic	クラシック
+Classics	定番
+Clean single-color base	すっきりした単色ベース
+Clear	クリア
+Clear list	一覧を消去
+Clear search	検索をクリア
+Clear selection	選択を解除
+Clear the list	一覧をクリア
+Clip	クリップ
+Clipboard	クリップボード
+Clock	時計
+Close	閉じる
+Cloud	雲
+Cloud Rain	雨雲
+Cloud Snow	雪雲
+Cloud Storm	雷雲
+Cloud Sync	クラウド同期
+Clover	クローバー
+Cobalt Vault	コバルト金庫
+Code	コード
+Code Heatmap	コード ヒートマップ
+Coffee	コーヒー
+Coffee Maker	コーヒー メーカー
+Coin	コイン
+Coin Jar	貯金瓶
+Collapse	折りたたむ
+Collections	コレクション
+Color	色
+Color Swatch	色見本
+Color count	色の数
+Comet	彗星
+Command	コマンド
+Commands	コマンド
+Commits	コミット
+Community	コミュニティ
+Community packs	コミュニティ パック
+Compact mode	コンパクト モード
+Compact mode (Studio Floating)	コンパクト モード (フローティング スタジオ)
+Compact mode (Studio Floating) · Ctrl B	コンパクト モード (フローティング スタジオ) · Ctrl B
+Compare and view sizes	サイズを表示して比較
+Compare before and after	変更前後を比較
+Compare sizes	サイズを比較
+Compass	コンパス
+Complementary	補色
+Confirm deletion	削除の確認
+Conic	円すい
+Contrast	コントラスト
+Cookie	クッキー
+Coral	コーラル
+Coral Tray	コーラル トレイ
+Could not activate this version. Check connectivity and free space. You can keep using Cromaleta.	このバージョンを有効にできませんでした。接続と空き容量を確認してください。Cromaleta は引き続き使えます。
+Could not open the browser. Link copied to clipboard.	ブラウザーを開けませんでした。リンクをクリップボードにコピーしました。
+Could not reach the update service. Check your connection and try again.	更新サービスに接続できませんでした。接続を確認して、もう一度お試しください。
+Could not read the history.	履歴を読み取れませんでした。
+Covers	カバー
+Cpu	CPU
+Craft	クラフト
+Craft physical models (8)	クラフト立体モデル (8)
+Create	作成
+Create folder	フォルダーを作成
+Creating folder…	フォルダーを作成しています…
+Creative	クリエイティブ
+Credit Card	クレジットカード
+Cricket	クリケット
+Cromaleta will download the official package, verify its SHA-256 digest and test startup before switching.	Cromaleta は公式パッケージをダウンロードし、SHA-256 ハッシュと起動テストを確認してから切り替えます。
+Cromaleta · Quick Paint	Cromaleta · Quick Paint
+Crop	トリミング
+Crown	王冠
+Cup	カップ
+Current design	現在のデザイン
+Custom	カスタム
+Custom icon	カスタム アイコン
+Custom icon · untouched	カスタム アイコン · 変更しません
+Cut	切り抜き
+Cutouts	切り抜きステッカー
+Cycle preview scale	プレビュー倍率を切り替え
+Damaged photo	破損した写真
+Dark	ダーク
+Dark Exp.	背景: 暗
+Database	データベース
+Databases	データベース
+Day Calendar	日めくりカレンダー
+Deer	シカ
+Del	Delete
+Delete	削除
+Delete palette	パレットを削除
+Delete preset	プリセットを削除
+Delete rule	ルールを削除
+Delete {0} presets	{0} 個のプリセットを削除
+Depth	深さ
+Depth must be a number between 0 and 255.	深さは 0～255 の数値で指定してください。
+Describe your folder	フォルダーを言葉で表現
+Design	デザイン
+Design in Studio	スタジオでデザイン
+Design limits	デザインの上限
+Design studio	デザイン スタジオ
+Details	詳細
+Details (16 px)	詳細 (16 px)
+Device Desktop	デスクトップ PC
+Device Gamepad	ゲームパッド
+Device Laptop	ノート PC
+Device Mobile	スマートフォン
+Device Tablet	タブレット
+Device Tv	テレビ
+Diamond	ダイヤモンド
+Dice 5	サイコロの 5
+Diploma	卒業証書
+Disc	ディスク
+Distribute across folders…	フォルダーに振り分け…
+Distribute colors	色を振り分ける
+Distribute colors…	色を割り当て…
+Distribution	配布情報
+Dna	DNA
+Documents	ドキュメント
+Dog	イヌ
+Done, except for one folder.	完了しました (フォルダー 1 個を除く)。
+Done, except for {0} folders.	完了しました ({0} 個のフォルダーを除く)。
+Done.	完了しました。
+Done. 1 folder dressed.	完了しました。フォルダー 1 個を着せ替えました。
+Done. Your folder now tells its life.	できました。フォルダーが自分の歩みを語り始めます。
+Done. {0} folders dressed.	完了しました。{0} 個のフォルダーを着せ替えました。
+Door	ドア
+Dots	ドット
+Download	ダウンロード
+Downloading	ダウンロード中
+Downloading…	ダウンロードしています…
+Downloads	ダウンロード
+Drag a symbol onto the folder or click to place it in a corner.	シンボルをフォルダーにドラッグするか、クリックして隅に配置します。
+Drag the active layer	選択中のレイヤーをドラッグ
+Drag the sticker on the canvas. Use the handles to rotate and resize it.	キャンバス上でステッカーをドラッグします。ハンドルで回転とサイズ変更ができます。
+Drag the tab sideways or the front up and down.	タブは左右に、前面は上下にドラッグします。
+Drag the tab sideways.	タブを左右にドラッグします。
+Drag to move	ドラッグして移動
+Drag to move it, use the wheel to zoom	ドラッグで移動、ホイールで拡大
+Draw the front in a 0–256 grid with SVG path commands.	SVG パス コマンドを使い、0～256 のグリッドに前面を描きます。
+Dress 1 folder	フォルダー 1 個を着せ替え
+Dress all	すべて着せ替え
+Dress {0} folders	{0} 個のフォルダーを着せ替え
+Dressing folders…	フォルダーを着せ替えています…
+Drop a folder	フォルダーをドロップ
+Drop folders and select a design from the library. Pin the current design to a specific folder.	フォルダーをドロップして、ライブラリからデザインを選びます。今のデザインは特定のフォルダーにピン留めできます。
+Drop folders here	ここにフォルダーをドロップ
+Drop folders here or browse your computer.	ここにフォルダーをドロップするか、PC から参照します。
+Drop folders onto the window. Choose a design, then review the changes before applying them. Find each change in the Time machine.	フォルダーをウィンドウにドロップします。デザインを選び、変更内容を確認してから適用してください。変更はすべてタイムマシンで確認できます。
+Droplet	しずく
+Duplicate	複製
+Duplicate .ShellClassInfo	.ShellClassInfo が重複しています
+Each ring is what has not changed since then.	それぞれの輪は、その時から変わっていない分です。
+Edit	編集
+Edit gradient on canvas	キャンバスでグラデーションを編集
+Edit layers and effects	レイヤーと効果を編集
+Editable design	編集できるデザイン
+Egg	たまご
+Elemental	エレメント
+Emboss	浮き出し
+Emerald	エメラルド
+Emerald Pouch	エメラルド ポーチ
+Empty state	空の状態
+Energy	エネルギー
+Engine	エンジン
+Engrave	彫り込み
+Enter	Enter
+Enter a color like #7254FF.	#7254FF のような色を入力してください。
+Enter a unique name.	重複しない名前を入力してください。
+Entry already exists.	項目はすでにあります。
+Envelope	封筒
+Essential	エッセンシャル
+Evaluation order	評価する順番
+Everything as it was.	すべて元どおりです。
+Exact name	名前が完全一致
+Executive Case	エグゼクティブ ケース
+Existing icon · you can go back	既存のアイコン · 元に戻せます
+Exit focus	集中モードを終了
+Expand	展開
+Expand or collapse	展開/折りたたみ
+Explore tree	ツリーを表示
+Explore tree…	ツリーを参照…
+Explorer Dark	エクスプローラー (ダーク)
+Explorer Light	エクスプローラー (ライト)
+Explorer simulator	エクスプローラー シミュレーター
+Exploring branches…	下位フォルダーを調べています…
+Export	エクスポート
+Export all	すべてエクスポート
+Export preset	プリセットをエクスポート
+Exported	エクスポートしました
+Express Parcel	速達の小包
+Extension	拡張子
+External changes detected. Original preserved. / Cambios externos detectados. Se conserva el original.	外部での変更を検出しました。元の内容を残しています。
+Extract colors	色を抽出
+Eye	目
+Face geometry	面の形状
+Family	ファミリー
+Favorite	お気に入り
+Favorites	お気に入り
+Feather	羽根
+Featured models	注目のモデル
+Fence	柵
+File	ファイル
+File Code	コード ファイル
+File Explorer	エクスプローラー
+File Music	音楽ファイル
+File Text	テキスト ファイル
+File Zip	ZIP ファイル
+File box	ファイル ボックス
+File changed	ファイルが変更されました
+File folder	ファイル フォルダー
+Fill	全面
+Film Strip	フィルム
+Filter	フィルター
+Filter folders	フォルダーを絞り込み
+Finance	ファイナンス
+Find a command	コマンドを検索
+Finish	仕上げ
+Firetruck	消防車
+First Aid	救急箱
+First Aid Kit	救急セット
+Fish	魚
+Fish Tank	金魚鉢
+Flag	旗
+Flame	炎
+Flask	フラスコ
+Floating Super Dock	フローティング ドック
+Floating Super Dock (hides right inspector)	フローティング ドック (右のインスペクターを隠す)
+Flower	花
+Flowers	花々
+Fluid	なめらか
+Fluid animations enabled	なめらかなアニメーション: 有効
+Focus	フォーカス
+Focus mode	集中モード
+Folded Origami	折り紙
+Folder	フォルダー
+Folder color	フォルダーの色
+Folder created · 	フォルダーを作成しました · 
+Folder moved · restore manually	フォルダーが移動されています · 手動で復元してください
+Folder name contains invalid characters.	フォルダー名に使えない文字が含まれています。
+Folder name must be 1–120 characters.	フォルダー名は 1～120 文字にしてください。
+Folder placement	フォルダー上の配置
+Folder preview	フォルダーのプレビュー
+Folder styled	着せ替えたフォルダー
+Folio	フォリオ
+Forest	森
+Forklift	フォークリフト
+From	元:
+From a folder	フォルダーから
+From which one?	どれを元にしますか？
+Front	前面
+Front cover art	前面のカバー画像
+Front edge	前面の縁
+Front offset	前面のオフセット
+Function	関数
+Game Cartridge	ゲーム カセット
+Gaming	ゲーム
+Garden	庭
+Gas Station	ガソリンスタンド
+Gems	宝石
+Generate	生成
+Generation {0}	第 {0} 世代
+Geometry Kit	定規セット
+Ghost	おばけ
+Gift	プレゼント
+Gift Box	ギフト ボックス
+Gifts	ギフト
+Git Branch	Git ブランチ
+Git Commit	Git コミット
+Git Fork	Git フォーク
+Git Merge	Git マージ
+Git will ignore desktop.ini and cm-*.ico via .git/info/exclude. These local rules remain after undo.	.git/info/exclude により、Git は desktop.ini と cm-*.ico を無視します。このローカル ルールは元に戻した後も残ります。
+Git will ignore the icons, also after undo.	Git はアイコンを無視します（元に戻した後も維持されます）。
+Glass	ガラス
+Glass Full	満杯のグラス
+Globe	地球儀
+Go back here	ここまで戻す
+Goals	目標
+Going back…	戻しています…
+Golf	ゴルフ
+Got it	OK
+Gradient	グラデーション
+Gradient end	グラデーションの終点
+Gradient start	グラデーションの始点
+Graduation	卒業
+Grain	粒子
+Grid	グリッド
+Grid Dots	ドット グリッド
+Growth rings	年輪
+HEIC extension	HEIC 拡張機能
+HEX #RRGGBB	HEX #RRGGBB
+Halloween	ハロウィン
+Hammer	ハンマー
+Hanger	ハンガー
+Hardcover Book	ハードカバー本
+Has settings from the Internet that Windows ignores. Applying replaces them with a clean file. You can undo it.	Windows が無視する、インターネット由来の設定があります。適用すると新しいファイルに置き換わります。元に戻せます。
+Headphones	ヘッドホン
+Health	健康
+Heart	ハート
+Helicopter	ヘリコプター
+Help	ヘルプ
+Help & feedback	ヘルプとフィードバック
+Hexagon	六角形
+Holiday	休日
+Home	ホーム
+Hourglass	砂時計
+How do you picture it?	どんな姿を思い描きますか？
+How it will look in Explorer	エクスプローラーでの見え方
+Hue	色相
+I do not know 	わからない言葉: 
+ICO	ICO
+ICO contains 16, 24, 32, 48, 64, 128 and 256 px. PNG exports at 512 px.	ICO には 16、24、32、48、64、128、256 px が含まれます。PNG は 512 px で出力します。
+ICO frame	ICO フレーム
+ICO resolutions	ICO の解像度
+ICO size	ICO のサイズ
+ICO table	ICO テーブル
+INI too large	INI が大きすぎます
+Ice Cream	アイスクリーム
+Icon collision	アイコン名の重複
+Icon name	アイコン名
+Icons travel with folders. If you share one in a ZIP downloaded from the Internet, Windows may hide them until the recipient trusts the file. Keep history files to restore originals. For 100% USB portable mode, place an empty «portable.flag» file next to Cromaleta.exe.	アイコンはフォルダーと一緒に移動します。インターネットから取得した ZIP で共有すると、受け取った人がファイルを信頼するまで Windows がアイコンを表示しないことがあります。元に戻せるよう履歴ファイルは残してください。USB で完全にポータブル運用するには、Cromaleta.exe の隣に空の「portable.flag」ファイルを置いてください。
+Icons travel with folders. Keep history files to restore originals. For 100% USB portable mode, place an empty «portable.flag» file next to Cromaleta.exe.	アイコンはフォルダーと一緒に移動します。元に戻せるよう履歴ファイルは残してください。USB で完全にポータブル運用するには、Cromaleta.exe の隣に空の「portable.flag」ファイルを置いてください。
+Id	ID
+Ideas	アイデア
+Illustration	イラスト
+Image	画像
+Image files	画像ファイル
+Imagen transparente	透明な画像
+Import	インポート
+Import an image and click Save to my library in Layers.	画像をインポートして、[レイヤー] の [ライブラリに保存] をクリックします。
+Import image	画像をインポート
+Import pack	パックをインポート
+Import presets	プリセットをインポート
+In 	場所: 
+In the Microsoft Store version, Windows does not allow the classic context menu. Create styled folders from My folders or with Ctrl+N.	Microsoft Store 版では、Windows の仕様により従来の右クリック メニューを利用できません。[マイ フォルダー] か Ctrl+N で、着せ替えたフォルダーを作成できます。
+Inbox	受信トレイ
+Include subfolders	サブフォルダーを含める
+Includes assigned designs	割り当てたデザインを含みます
+Including those set by other programs. Other settings are kept, and you can undo this in the Time machine.	他のプログラムが設定したアイコンも含みます。その他の設定は保持され、タイムマシンで元に戻せます。
+Incomplete package	不完全なパッケージ
+Individual corners	角を個別に調整
+Infinity	無限大
+Info Circle	情報マーク
+Ink	インク
+Inspector	インスペクター
+Inspiration	インスピレーション
+Install {0}	{0} をインストール
+Instant Photo	インスタント写真
+Interface & workspace	画面とワークスペース
+Interrupted	中断しました
+Invalid INI section	無効な INI セクション
+Invalid backup	無効なバックアップ
+Invalid folder name.	フォルダー名が無効です。
+Invalid history record	無効な履歴レコード
+Invalid icon name	無効なアイコン名
+Invalid name. It cannot start or end with a dot or space.	名前が無効です。先頭と末尾にピリオドやスペースは使えません。
+Invoice Folder	請求書フォルダー
+Invoices	請求書
+It already has a custom icon that Cromaleta did not set. Undo brings it back.	Cromaleta 以外で設定されたカスタムアイコンがあります。元に戻すと復元されます。
+It already has a picture, and the rings would cover it.	すでに画像があり、年輪が隠してしまいます。
+It has an icon that cannot be made again here. You can look at it, not change it.	ここでは作り直せないアイコンです。表示はできますが、変更はできません。
+It is empty.	空です。
+Its files are not touched.	中のファイルには触れません。
+Ivory Clip	アイボリー クリップ
+Keep my colors	自分の色を保つ
+Keep recorded symbols	記録されたシンボルを保つ
+Keep working offline and try again later.	オフラインのまま使い続け、後でもう一度お試しください。
+Key	鍵
+Keyboard	キーボード
+Kintsugi	金継ぎ
+Kintsugi Glass	金継ぎガラス
+Kitchen	キッチン
+La biblioteca cambió. Vuelve a abrir la aplicación.	ライブラリが変更されました。アプリを開き直してください。
+La entrada ya existe.	項目はすでにあります。
+Lab	ラボ
+Lab Flask	実験フラスコ
+Lab Glass	実験ガラス器具
+Lab Graduated	目盛りフラスコ
+Lamp	ランプ
+Language	言語
+Language Cards	単語カード
+Languages	語学
+Large	大
+Large gallery and vertical studio tools.	大きなギャラリーと縦並びのスタジオ ツール。
+Layer order · top first	レイヤーの順番 · 上が手前
+Layers	レイヤー
+Layers Intersect	レイヤーの交差
+Layout	レイアウト
+Leaf	葉
+Leather	レザー
+Leave as is	そのままにする
+Leave it all as before…	すべて元どおりに…
+Ledger	帳簿
+Left as is	そのままにしました
+Left unchanged:	変更しなかったもの:
+Lemon	レモン
+Library	ライブラリ
+Library changed. Reopen the app.	ライブラリが変更されました。アプリを開き直してください。
+Library damaged or locked. Read only. History is still available.	ライブラリが破損しているかロックされています。読み取り専用です。履歴は利用できます。
+Library limits	ライブラリの上限
+Library link	ライブラリがリンクです
+Library too large	ライブラリが大きすぎます
+Library too large. Read only.	ライブラリが大きすぎます。読み取り専用です。
+Lifebuoy	浮き輪
+Light	ライト
+Light Exp.	背景: 明
+Lighting (%)	照明 (%)
+Lightness	明るさ
+Liked	いいね
+Linear	線形
+Link	リンク
+Link, junction or offline placeholder	リンク、ジャンクション、またはオフラインのプレースホルダー
+Linked history path	履歴のパスがリンクです
+Linked or offline installation	リンクまたはオフラインのインストール
+Linked, encrypted or oversized file	リンク、暗号化、またはサイズ超過のファイル
+Links and shortcuts are not supported. Use a regular local folder or file.	リンクとショートカットには対応していません。通常のローカル フォルダーかファイルを使ってください。
+List	一覧
+List (24 px)	一覧 (24 px)
+Lit material	光を受ける質感
+Living chroma	連動カラー
+Living chroma (halo & ring tinted to active folder)	連動カラー (光彩と枠を選択中のフォルダーの色に)
+Living chroma in previews	プレビューで連動カラー
+Load full design	デザイン全体を読み込む
+Local data and backups	ローカル データとバックアップ
+Local image required	ローカルの画像が必要です
+Location	場所
+Lock	錠前
+Lock position	位置をロック
+Love Letter	ラブレター
+Luggage	旅行かばん
+Lunchbox	弁当箱
+Mail	メール
+Manage	管理
+Manual review required · {0}	手動での確認が必要です · {0}
+Map	地図
+Map Pin	地図のピン
+Market Basket	買い物かご
+Matching color	合う色
+Material	素材
+Material & texture	素材と質感
+Matte	マット
+Max. 100	最大 100
+Max. 128	最大 128
+Max. 20000 px / 120 MP	最大 20000 px / 120 MP
+Max. 256 presets	プリセットは最大 256 個
+Max. 4 MB	最大 4 MB
+Max. 40 MB	最大 40 MB
+Max. 4096 px / 12 MP	最大 4096 px / 12 MP
+Maximize	最大化
+Meal Plan	献立
+Meat	肉
+Medal	メダル
+Media	メディア
+Medium	中
+Mesh	メッシュ
+Message	メッセージ
+Metal	メタル
+Microphone	マイク
+Middle color stop	中間の分岐点
+Middle stop	中間点
+Midnight Indigo	ミッドナイト インディゴ
+Milk	牛乳
+Minimal	ミニマル
+Minimize	最小化
+Missing package	パッケージがありません
+Mixtape Deck	ミックステープ デッキ
+Model	モデル
+Moment	時点
+Mono	モノ
+Monochromatic	単色配色
+Monochrome	モノクロ
+Mood	ムード
+Mood Happy	笑顔
+Mood Sad	悲しい顔
+Moon	月
+More	その他
+More designs in view with compact floating controls.	コンパクトな浮動コントロールで、より多くのデザインを表示。
+More symbols	その他のシンボル
+Motorbike	バイク
+Mountain	山
+Mountains	山脈
+Mouse	マウス
+Move down	下へ移動
+Move the photo	写真を移動
+Move the slider to look back	スライダーを動かして過去を見る
+Move up	上へ移動
+Movie	映画
+Movies	映画
+Mushroom	きのこ
+Music	音楽
+My folders	マイ フォルダー
+My icons	マイ アイコン
+My palettes	マイ パレット
+NUL in desktop.ini	desktop.ini に NUL 文字があります
+Name	名前
+Navigation	ナビゲーション
+Network	ネットワーク
+New folder	新しいフォルダー
+New folder name	新しいフォルダーの名前
+New folder with Cromaleta	Cromaleta で新しいフォルダー
+New folder · Cromaleta	新しいフォルダー · Cromaleta
+New folder…	新しいフォルダー…
+New rule	新しいルール
+New styled folder	着せ替えフォルダーを新規作成
+Next	次へ
+Next design	次のデザイン
+Next generation	次の世代
+Night	夜
+Nirela Prism	Nirela プリズム
+Nirela Sand	Nirela サンド
+No changes	変更はありません
+No changes yet	まだ変更はありません
+No cover images or executables found in selected folders.	選択したフォルダーに、カバー画像も実行ファイルも見つかりませんでした。
+No new suggestions or no room left.	新しい提案がないか、空きがありません。
+No results	結果がありません
+No rings yet	まだ年輪はありません
+No sticker	ステッカーなし
+No subfolders	サブフォルダーはありません
+No symbol	シンボルなし
+Not possible with 	処理できませんでした: 
+Note	付せん
+Notebook	ノート
+Nothing is left from then	当時のものは残っていません
+Nothing yet	まだ何もありません
+Now	現在
+OK	OK
+Oak Folio	オークのフォリオ
+Objects	もの
+Ocean	海
+Ochre Buckle	オークル バックル
+On Windows 11 it is under Show more options or with Shift+Right-click.	Windows 11 では [その他のオプションを確認] か Shift + 右クリックで表示されます。
+Opacity (%)	不透明度 (%)
+Open	開く
+Open at startup	起動時に開く
+Open in Cromaleta	Cromaleta で開く
+Open in Cromaleta to review?	Cromaleta で開いて確認しますか？
+Open link	リンクを開く
+Open local data	ローカル データを開く
+Open studio	スタジオを開く
+Open the portable or installed edition to apply updates.	更新を適用するには、ポータブル版かインストール版を開いてください。
+Open the website to download packs or share your own.	パックの入手や共有は Web サイトで。
+Operation cancelled.	操作をキャンセルしました。
+Options	オプション
+Origami	折り紙
+Other children	ほかの子
+Otra instalación controla la entrada.	別のインストールがこの項目を管理しています。
+Outline	アウトライン
+PNG / ICO / CROMAPACK / ZIP	PNG / ICO / CROMAPACK / ZIP
+PNG bounds	PNG の範囲
+PNG, JPG, ICO, SVG	PNG、JPG、ICO、SVG
+Package	パッケージ
+Package size	パッケージのサイズ
+Packages	パッケージ
+Paint	ペイント
+Paint Palette	絵の具パレット
+Palette	パレット
+Palette from image	画像からパレット作成
+Palette name	パレット名
+Palette removed	パレットを削除しました
+Palette saved	パレットを保存しました
+Palette · 2–12	パレット · 2～12
+Palettes	パレット
+Panel geometry	面の図形
+Paper insert	差し込み紙
+Paperclip	ペーパークリップ
+Parachute	パラシュート
+Parcel	小包
+Parent folder unavailable.	親フォルダーを利用できません。
+Party Popper	クラッカー
+Pass	パス
+Passport	パスポート
+Password	パスワード
+Pastel	パステル
+Paw	肉球
+Pebbled leather	シボ革
+Pencil	鉛筆
+Pennant	ペナント
+Pepper	唐辛子
+Personal	個人
+Personal image	自分の画像
+Pets	ペット
+Phone	電話
+Photo	写真
+Photo placed	写真を配置しました
+Photo removed	写真を削除しました
+Photos	写真
+Phrase	フレーズ
+Physics	物理
+Pick a design and review the folders before confirming. You can restore the icons in the Time machine.	デザインを選び、確定前に対象のフォルダーを確認します。アイコンはタイムマシンで元に戻せます。
+Pick a design and select “Choose folder to apply”. You can review the change before confirming and undo it in the Time machine.	デザインを選んで [適用するフォルダーを選択] をクリックします。確定前に変更内容を確認でき、タイムマシンで元に戻せます。
+Piece. Arrow keys turn it	作品。矢印キーで回転
+Pig Money	ブタの貯金箱
+Piggy Bank	豚の貯金箱
+Pill Capsule	薬のカプセル
+Pin	ピン
+Pin current design	今のデザインをピン留め
+Pin design	デザインを固定
+Pin design: it keeps it when the current design changes	デザインを固定: 現在のデザインを変更しても維持します
+Pizza	ピザ
+Plane	飛行機
+Planet	惑星
+Planner	手帳
+Plant	植物
+Plant Pot	植木鉢
+Play Card	トランプ
+Player Play	再生
+Plug	プラグ
+Podcast	ポッドキャスト
+Podium	表彰台
+Poker Chip	ポーカー チップ
+Polaroid	ポラロイド
+Pool	プール
+Pop out	飛び出し
+Porcelain	磁器
+Portable mode active (portable.flag detected). Preferences and history are stored in the data folder next to the executable.	ポータブル モードが有効です (portable.flag を検出)。設定と履歴は実行ファイルの隣の data フォルダーに保存されます。
+Portfolio	ポートフォリオ
+Position	位置
+Position (%)	位置 (%)
+Position locked	位置をロックしました
+Pouch	ポーチ
+Power	電源
+Preferences	基本設定
+Preparing files…	ファイルを準備しています…
+Preset saved	プリセットを保存しました
+Presets	プリセット
+Preview	プレビュー
+Preview / Explorer	プレビュー / エクスプローラー
+Preview on dark or light Explorer	ダーク/ライトのエクスプローラーでプレビュー
+Preview rules	ルールをプレビュー
+Previous	前へ
+Previous color	前の色
+Previous design	前のデザイン
+Printer	プリンター
+Prism	プリズム
+Private	プライベート
+Project / Proyecto · 	プロジェクト · 
+Project type	プロジェクトの種類
+Projects	プロジェクト
+Protected directory	保護されたディレクトリ
+Protected folder name.	保護されたフォルダー名です。
+Pumpkin	かぼちゃ
+Put back as they were.	元の状態に戻しました。
+Put it back	元に戻す
+Put it on the folder	フォルダーに適用
+Put them back	まとめて元に戻す
+Putting back…	元に戻しています…
+Putting folders back…	フォルダーを元に戻しています…
+Putting the icon…	アイコンを設定しています…
+Puzzle	パズル
+Qrcode	QR コード
+Quick Look	クイック ルック
+Quick Paint	Quick Paint
+Quick UI settings	画面のクイック設定
+Quick actions	クイック操作
+Quick commands…	クイックコマンド…
+Quick symbol	クイック シンボル
+Radial	放射状
+Radio	ラジオ
+Rain	雨
+Rainbow	虹
+Rate on Microsoft Store	Microsoft Store で評価
+Read-only desktop.ini	読み取り専用の desktop.ini
+Reading	読書
+Reading folders…	フォルダーを読み込んでいます…
+Reading the history…	履歴を読み込んでいます…
+Reading…	読み込んでいます…
+Ready to apply	適用できます
+Receipt	レシート
+Recent	最近
+Recipe Tin	レシピ缶
+Recipes	レシピ
+Red	レッド
+Redo	やり直し
+Redo edit	編集をやり直し
+Reduced	控えめ
+Reduced motion	アニメーションを抑制
+References	資料
+Regular expression	正規表現
+Release asset	リリース アセット
+Release length	リリースの長さ
+Release redirect	リリースのリダイレクト
+Release version	リリースのバージョン
+Releases	リリース
+Remove	削除
+Remove background	背景を削除
+Remove from library	ライブラリから削除
+Remove from list	一覧から削除
+Remove middle stop	中間点を削除
+Remove shape	図形を削除
+Remove shortcut	ショートカットを削除
+Remove sticker	ステッカーを削除
+Replace designs on all active folders in history with the current one. Changed folders are skipped. You can undo the batch.	履歴にある使用中のすべてのフォルダーのデザインを、今のデザインに置き換えます。変更されたフォルダーはスキップします。まとめて元に戻せます。
+Replace folder	フォルダーを置き換え
+Report a problem	問題を報告
+Reporting a problem opens a GitHub draft with the app version, distribution channel and Windows build. Review it before posting.	問題を報告すると、アプリのバージョン、配布チャネル、Windows のビルド番号を入力した GitHub の下書きが開きます。内容を確認してから投稿してください。
+Reports	レポート
+Reserved Windows device name.	Windows で予約されたデバイス名です。
+Resize	サイズ変更
+Restore	復元
+Restore backup	バックアップを復元
+Restore icons	アイコンを元に戻す
+Restore window	元に戻す (縮小)
+Restored	復元しました
+Restored to previous state	以前の状態に戻しました
+Restoring backup…	バックアップを復元しています…
+Restoring version…	バージョンを戻しています…
+Restoring…	復元しています…
+Resume editing	編集に戻る
+Retro	レトロ
+Return and restart	戻して再起動
+Return to previous version	前のバージョンに戻す
+Return to {0}	{0} に戻す
+Reverse gradient	グラデーションを反転
+Review changes	変更内容を確認
+Review conflicts	競合を確認
+Review folders	フォルダーを確認
+Ring	年輪
+Rings	年輪
+Robot	ロボット
+Rocket	ロケット
+Root	ルート
+Rotate	回転
+Rotation (°)	回転 (°)
+Routes	経路
+Rss	RSS
+Rule / Regla	ルール
+Ruler	定規
+Rules	ルール
+Run	ランニング
+SHA-256	SHA-256
+SVG · static shapes, local gradients and 2D transforms only	SVG · 静的な図形、ローカル グラデーション、2D 変形のみ対応
+Safe Box	手提げ金庫
+Sailboat	ヨット
+Salad	サラダ
+Salt	塩
+Satchel	肩掛け鞄
+Satin	サテン
+Saturation	彩度
+Save	保存
+Save a preset first.	先にプリセットを保存してください。
+Save as preset	プリセットとして保存
+Save backup	バックアップを保存
+Save palette	パレットを保存
+Save preset	プリセットを保存
+Save the current design to reuse it.	今のデザインを保存して再利用。
+Save the design and reuse its image without the original file.	デザインを保存すると、元のファイルがなくても画像を再利用できます。
+Save to my library	ライブラリに保存
+Saving backup…	バックアップを保存しています…
+Savings	貯金
+Say what it is made of, its color, what it carries and how it feels.	素材、色、付けるもの、雰囲気を教えてください。
+Scale (%)	拡大率 (%)
+Scanning covers…	カバーを探しています…
+School	学校
+Science	科学
+Scissors	はさみ
+Screen Crop	画面の切り取り
+Sculpt limits	レリーフの上限
+Search	検索
+Search by name, tactile model, material or color…	名前、立体モデル、素材、色で検索…
+Search designs	デザインを検索
+Search designs, materials or colors…	デザイン、素材、色を検索…
+Search in English, Spanish or Chinese · Camera, avión, 笔记本…	英語・スペイン語・中国語で検索 · Camera、avión、笔记本…
+Search symbols	シンボルを検索
+Seasonal	季節
+Security	セキュリティ
+Select	選択
+Select a swatch to edit it. Generate uses it as the base.	色見本を選んで編集します。[生成] はその色を基にします。
+Select all	すべて選択
+Select at least one folder.	フォルダーを 1 個以上選んでください。
+Select or clear branch	下位もまとめて選択/解除
+Selected	選択中
+Send	送信
+Server	サーバー
+Server Rack	サーバー ラック
+Settings	設定
+Shadow (%)	影 (%)
+Shape	形
+Shape operations	図形の操作
+Share	共有
+Shell Console	コンソール
+Shield	盾
+Shift + click to tint all	Shift + クリックですべてに着色
+Shine	光沢
+Shirt	シャツ
+Shoe	靴
+Shopping Bag	ショッピング バッグ
+Shopping Cart	ショッピング カート
+Show in Explorer	エクスプローラーで表示
+Show more	さらに表示
+Signature	署名
+Sitemap	サイトマップ
+Size	サイズ
+Sizes	サイズ
+Skateboard	スケートボード
+Sketchpad	スケッチブック
+Skipped	スキップ
+Skips this folder when applying	適用時にこのフォルダーを飛ばします
+Smart Dock	スマート ドック
+Smooth	なめらか
+Snow Globe	スノードーム
+Snowflake	雪の結晶
+Sofa	ソファ
+Soft	ソフト
+Solid	単色
+Some input is not valid. Check the values and try again.	入力に誤りがあります。値を確認して、もう一度お試しください。
+Soup	スープ
+Sparkles	きらめき
+Spiral	リングとじ
+Spiral Notes	リング ノート
+Square	正方形
+Stable channel · Windows x64	安定版チャネル · Windows x64
+Stack	積み重ね
+Stale release	古くなったリリース
+Star	星
+Start	開始
+Startup test	起動テスト
+State	状態
+Steering Wheel	ハンドル
+Stellar Nebula	星雲
+Stellar nebula	星雲
+Stethoscope	聴診器
+Sticker	ステッカー
+Sticker color	ステッカーの色
+Sticker limits	ステッカーの上限
+Sticker placement	ステッカーの配置
+Stickers	ステッカー
+Stripes	ストライプ
+Studio	スタジオ
+Study	勉強
+Styled on this PC	この PC で着せ替え済み
+Subject.net	Subject.net
+Suggest an idea	アイデアを提案
+Suggested rules	おすすめのルール
+Suitcase	スーツケース
+Summer	夏
+Sun	太陽
+Sunrise	日の出
+Sunset	夕焼け
+Surface	表面
+Swatch Deck	色見本帳
+Swatches	色見本
+Swimming	水泳
+Switches to the new style keeping shape, stickers, text and photo	形、ステッカー、文字、写真はそのままで、新しいスタイルに切り替えます
+Symbol	シンボル
+Symbol · 	シンボル · 
+Symbols	シンボル
+System	システム
+Systems	システム
+Tab width	タブの幅
+Tactile	立体質感
+Tactile storytelling models (30)	物語のある立体モデル (30)
+Tactile · classics (30)	立体質感 · 定番 (30)
+Tactile · objects (61)	立体質感 · もの (61)
+Tag	タグ
+Take 1 folder back to this moment?	フォルダー 1 個をこの時点に戻しますか？
+Take it away	外す
+Take it to the Studio	スタジオに持っていく
+Take {0} folders back to this moment?	{0} 個のフォルダーをこの時点に戻しますか？
+Take “{0}” back to this moment?	「{0}」をこの時点に戻しますか？
+Target	的
+Tasks	タスク
+Taxes	税金
+Team	チーム
+Tent	テント
+Terminal	ターミナル
+Terra	テラ
+Test Pipe	試験管
+Testing startup…	起動をテストしています…
+Tetradic	四色配色
+Text	テキスト
+Text or emoji	テキストか絵文字
+That folder could not be used from the menu. Nothing was changed.	このフォルダーはメニューから使えませんでした。何も変更していません。
+That name is protected by Windows. Choose another name.	この名前は Windows で保護されています。別の名前を選んでください。
+That name is reserved by Windows. Choose another name.	この名前は Windows で予約されています。別の名前を選んでください。
+The ICO file is not valid. Generate it again.	ICO ファイルが無効です。もう一度生成してください。
+The ICO icon size is not valid. Generate it again.	ICO のアイコン サイズが無効です。もう一度生成してください。
+The ICO icon table is not valid. Generate it again.	ICO のアイコン テーブルが無効です。もう一度生成してください。
+The PNG data is not valid or is too large. Export the image again.	PNG データが無効か大きすぎます。画像をもう一度エクスポートしてください。
+The SVG path is not valid. Check the commands (letters, numbers and signs only).	SVG パスが無効です。コマンドを確認してください (英字、数字、符号のみ)。
+The Windows package is still being prepared. Try again later.	Windows 用パッケージは準備中です。後でもう一度お試しください。
+The background cannot be removed: the included model is damaged. Reinstall Cromaleta.	背景を削除できません。付属のモデルが破損しています。Cromaleta を再インストールしてください。
+The color must use #RRGGBB format (for example, #7254FF).	色は #RRGGBB 形式で指定してください (例: #7254FF)。
+The data is not valid or is damaged. Try again with a valid file.	データが無効か破損しています。正しいファイルでもう一度お試しください。
+The dates of its files tell nothing.	ファイルの日付からは何も読み取れません。
+The design has values outside the limits. Adjust the colors, layers or sizes and try again.	デザインに上限を超える値があります。色、レイヤー、サイズを調整して、もう一度お試しください。
+The distribution file is not valid. Download the app again.	配布ファイルが無効です。アプリをダウンロードし直してください。
+The download tried to leave the official site. It was cancelled for safety.	ダウンロードが公式サイトの外へ向かおうとしたため、安全のためキャンセルしました。
+The drawn shape is outside the limits. Reduce the stroke or center it.	描いた図形が上限を超えています。線の太さを減らすか、中央に寄せてください。
+The drive is read-only or unavailable. Use a local writable folder.	ドライブが読み取り専用か利用できません。書き込めるローカル フォルダーを使ってください。
+The file changed while working. Try again.	処理中にファイルが変更されました。もう一度お試しください。
+The file is a link, encrypted or too large. Use a regular local file under 4 MB.	ファイルがリンクか暗号化されているか、大きすぎます。4 MB 未満の通常のローカル ファイルを使ってください。
+The file is being used by another program. Close it and try again.	ファイルは別のプログラムが使用中です。閉じてからもう一度お試しください。
+The file must contain between 1 and 256 presets.	ファイルには 1～256 個のプリセットが必要です。
+The first 20,000 files have been counted.	先頭の 20,000 ファイルを数えました。
+The first match sets the design. Rules run on demand on the selection in My folders.	最初に一致したルールがデザインを決めます。ルールは [マイ フォルダー] で選んだものに、実行したときだけ適用されます。
+The folder could not be read or written. Check that it is still available and try again.	フォルダーを読み書きできませんでした。利用できる状態か確認して、もう一度お試しください。
+The folder is a link, junction or cloud-only file. Use a regular local folder.	このフォルダーはリンク、ジャンクション、またはクラウドのみのファイルです。通常のローカル フォルダーを使ってください。
+The folder or file was not found. Check that it is still there and try again.	フォルダーまたはファイルが見つかりません。存在を確認して、もう一度お試しください。
+The folder was moved or is unavailable. Restore it manually.	フォルダーが移動されたか利用できません。手動で復元してください。
+The folder was moved or is unavailable. Restore it manually. / La carpeta se movió o no está disponible. Restáurala a mano.	フォルダーが移動されたか利用できません。手動で復元してください。
+The folders Cromaleta has changed, as they were then	Cromaleta が変更したフォルダーの、当時の姿
+The history folder is a link or shortcut. Use a regular local folder.	履歴フォルダーがリンクかショートカットです。通常のローカル フォルダーを使ってください。
+The history record is damaged. It cannot be used; keep a copy and continue.	履歴レコードが破損していて使えません。コピーを保管して続行してください。
+The icon name is not valid. Use a cm-…ico name.	アイコン名が無効です。cm-…ico の形式にしてください。
+The image is completely transparent. Choose another image with visible colors.	画像が完全に透明です。色のある別の画像を選んでください。
+The image is larger than 4 MB. Choose a smaller image.	画像が 4 MB を超えています。小さい画像を選んでください。
+The image is too large. Use one up to 4096 px per side and 12 megapixels.	画像が大きすぎます。各辺 4096 px 以内、1200 万画素以内にしてください。
+The installation is a link or offline. Use a regular local installation.	インストール先がリンクかオフラインです。通常のローカル インストールを使ってください。
+The installed release is not the expected one. Try again.	インストールされたリリースが想定と異なります。もう一度お試しください。
+The library changed elsewhere. Reopen the app.	ライブラリが別の場所で変更されました。アプリを開き直してください。
+The library exceeds the allowed limits. Remove some saved items.	ライブラリが上限を超えています。保存した項目をいくつか削除してください。
+The library file is a link or shortcut. Use a regular local file.	ライブラリ ファイルがリンクかショートカットです。通常のローカル ファイルを使ってください。
+The library is damaged or locked. It opened read-only; history is still available.	ライブラリが破損しているかロックされています。読み取り専用で開きました。履歴は利用できます。
+The library is too large (over 128 MiB). It opened read-only and the file was not changed; history is still available.	ライブラリが大きすぎます（128 MiB 超）。読み取り専用で開き、ファイルは変更していません。履歴は利用できます。
+The library would be larger than 128 MiB, so it was not changed. Remove some presets or icons with pictures.	ライブラリが 128 MiB を超えるため、変更していません。画像のあるプリセットやアイコンをいくつか削除してください。
+The limit of {0} items was reached. Remove one before adding more.	上限の {0} 件に達しました。追加するには 1 件削除してください。
+The name contains invalid characters. Avoid \ / : * ? " < > |.	名前に使えない文字があります。\ / : * ? " < > | は使わないでください。
+The name contains invalid characters. Rewrite it without special characters.	名前に使えない文字があります。特殊文字を除いて入力し直してください。
+The name is not valid.	名前が無効です。
+The new version could not be started. The current one is kept.	新しいバージョンを起動できませんでした。今のバージョンを維持します。
+The new version failed its startup test. The current one is kept.	新しいバージョンは起動テストに失敗しました。今のバージョンを維持します。
+The operation could not be completed. Check the folder and try again; look at the Time machine if needed.	操作を完了できませんでした。フォルダーを確認してもう一度お試しください。必要ならタイムマシンを確認してください。
+The operation took too long. Check your connection and try again.	操作に時間がかかりすぎました。接続を確認して、もう一度お試しください。
+The operation's root folder could not be determined. Add the folders again.	操作の基点フォルダーを特定できません。フォルダーを追加し直してください。
+The original folder is no longer at that path or the volume does not match. Cromaleta will not touch a different folder in its place.	元のフォルダーがそのパスにないか、ボリュームが一致しません。Cromaleta は代わりの別のフォルダーには触れません。
+The other photo is locked.	もう一方の写真はロックされています。
+The package SHA-256 digest does not match. Nothing was installed; try again.	パッケージの SHA-256 ハッシュが一致しません。何もインストールしていません。もう一度お試しください。
+The package changed after verification. It was not activated; try again.	検証後にパッケージが変更されたため、有効にしませんでした。もう一度お試しください。
+The package contains a disallowed path. Nothing was installed.	パッケージに許可されていないパスがあります。何もインストールしていません。
+The package contains a reserved device name. Nothing was installed.	パッケージに予約デバイス名があります。何もインストールしていません。
+The package contains too many files. Nothing was installed.	パッケージ内のファイルが多すぎます。何もインストールしていません。
+The package exceeds size limits or contains links. Nothing was installed.	パッケージがサイズの上限を超えているか、リンクを含んでいます。何もインストールしていません。
+The package is incomplete. Download it again.	パッケージが不完全です。もう一度ダウンロードしてください。
+The package size does not match the published one. The download was cancelled.	パッケージのサイズが公開値と一致しないため、ダウンロードをキャンセルしました。
+The palette must contain between 2 and 12 colors.	パレットは 2～12 色にしてください。
+The path is too long. Shorten the folder name or move it to a shorter path.	パスが長すぎます。フォルダー名を短くするか、短いパスに移動してください。
+The path uses an unsupported alias. Use the folder's real local path.	対応していない別名のパスです。フォルダーの実際のローカル パスを使ってください。
+The photo cannot be larger than 20,000 px on a side or 120 megapixels.	写真は 1 辺 20,000 px、1 億 2000 万画素以内にしてください。
+The photo cannot be larger than 40 MB.	写真は 40 MB 以内にしてください。
+The previous icon is missing from the history. Nothing was changed.	以前のアイコンが履歴にありません。何も変更していません。
+The previous icon is missing from the history. Nothing was changed. Restore a backup from Settings or use the standard Windows icon.	以前のアイコンが履歴にありません。何も変更していません。[設定] からバックアップを復元するか、Windows の標準アイコンを使ってください。
+The previous local version will open.	ローカルの前のバージョンが開きます。
+The previous version may not show some folder changes made with this one. They are not lost and return when you update. If you want to undo them, do it first.	前のバージョンでは、このバージョンでの一部のフォルダー変更が表示されないことがあります。失われることはなく、更新すると戻ります。取り消したい場合は、先に取り消してください。
+The published version is not valid. Try again later.	公開されたバージョンが無効です。後でもう一度お試しください。
+The received package is larger than expected. The download was cancelled.	受信したパッケージが想定より大きいため、ダウンロードをキャンセルしました。
+The release has no Windows package yet. Try again later.	このリリースにはまだ Windows 用パッケージがありません。後でもう一度お試しください。
+The release response was unexpected. Try again later.	リリースの応答が想定外でした。後でもう一度お試しください。
+The relief geometry is not valid. Reset the relief settings.	レリーフの形状が無効です。レリーフの設定をリセットしてください。
+The relief settings are outside the limits. Reduce them and try again.	レリーフの設定が上限を超えています。値を下げてもう一度お試しください。
+The rule is not valid. Enter a value and choose a rule type.	ルールが無効です。値を入力して、ルールの種類を選んでください。
+The saved preferences are not valid. Default values will be used.	保存された設定が無効です。既定値を使います。
+The update asset is ambiguous. Try again later.	更新ファイルを特定できません。後でもう一度お試しください。
+The update file is too large or not valid.	更新ファイルが大きすぎるか無効です。
+The update is no longer available. Check again for a newer one.	この更新はもう提供されていません。新しい更新を確認してください。
+The update package is not valid. Try again later.	更新パッケージが無効です。後でもう一度お試しください。
+The update state is damaged. Try again.	更新の状態が破損しています。もう一度お試しください。
+Theme & surface	テーマと表面
+There are already 256 saved presets. Remove one before adding more.	プリセットはすでに 256 個保存されています。追加するには 1 個削除してください。
+There are already eight stickers.	ステッカーはすでに 8 枚あります。
+There are too many stickers or a locked position is invalid. Remove some stickers and try again.	ステッカーが多すぎるか、ロックした位置が無効です。いくつか削除して、もう一度お試しください。
+There is no copied photo.	コピーした写真がありません。
+There is no saved previous version to restore.	復元できる以前のバージョンがありません。
+There is not enough free space on the disk. Free some space and try again.	ディスクの空き容量が足りません。空きを増やして、もう一度お試しください。
+These folders already have the Windows icon.	これらのフォルダーはすでに Windows のアイコンです。
+This SVG uses something Cromaleta does not support. Save it with only shapes, gradients and rotations, without text or animation.	この SVG には Cromaleta が対応していない要素があります。図形、グラデーション、回転だけにして、文字やアニメーションなしで保存してください。
+This changes the icon of “{0}”. The current one is kept, and you can go back.	「{0}」のアイコンを変更します。今のアイコンは保管され、元に戻せます。
+This desktop.ini came from the Internet, so Windows ignores it. Review the change and confirm it first.	この desktop.ini はインターネットから来たため、Windows は無視します。変更内容を確認してから実行してください。
+This file is not a valid Cromaleta backup, or it is damaged.	このファイルは Cromaleta の正しいバックアップではないか、破損しています。
+This folder already has the standard Windows icon.	このフォルダーはすでに Windows の標準アイコンです。
+This folder already has the standard icon.	このフォルダーはすでに標準アイコンです。
+This folder has no subfolders.	このフォルダーにはサブフォルダーがありません。
+This folder is protected by Windows. Choose another folder.	このフォルダーは Windows で保護されています。別のフォルダーを選んでください。
+This folder was already restored. There is nothing else to undo.	このフォルダーは復元済みです。元に戻すものはありません。
+This folder's settings came from the Internet, so Windows ignores them. Review the change and confirm it first.	このフォルダーの設定はインターネットから来たため、Windows は無視します。変更内容を確認してから実行してください。
+This month	今月
+This photo is damaged. Try another one.	この写真は破損しています。別の写真をお試しください。
+This session	このセッション
+This week	今週
+This year	今年
+Thumb Up	いいね
+Ticket	チケット
+Tilt (°)	傾き (°)
+Time machine	タイムマシン
+Tint folder from image	画像の色でフォルダーを着色
+To Studio	スタジオへ
+Today	今日
+Today, 	今日 
+Toolbox	道具箱
+Tools	ツール
+Tools Kitchen 2	カトラリー
+Top left	左上
+Top right	右上
+Tornado	竜巻
+Touch one first.	まず 1 つ選んでください。
+Touch the ones you like.	気に入ったものをクリックしてください。
+Tractor	トラクター
+Train	電車
+Transparent image	透明な画像
+Trash	ごみ箱
+Travel	旅行
+Tray	トレー
+Tree	木
+Triadic	三色配色
+Triangle	三角形
+Trident	三叉の矛
+Trophy	トロフィー
+Truck	トラック
+Try another proposal for all	すべて別の案にする
+Try another proposal for all folders	すべてのフォルダーで別の案にする
+Try another search or filter.	別の検索語やフィルターをお試しください。
+Type	種類
+Umbrella	傘
+Unavailable	利用できません
+Understood	OK
+Undo	元に戻す
+Undo edit	編集を元に戻す
+Undo the latest change per folder first. Restoration stops if the contents have changed.	先にフォルダーごとの最新の変更を元に戻してください。内容が変わっている場合、復元は中止されます。
+Undo the latest change per folder first. Restoration stops if the contents have changed; if the folder was moved, its row appears greyed out for manual restoration.	先にフォルダーごとの最新の変更を元に戻してください。内容が変わっている場合、復元は中止されます。フォルダーが移動されている場合、その行はグレー表示になり、手動で復元します。
+Unexpected desktop.ini	想定外の desktop.ini
+Unexpected release	想定外のリリース
+Unknown project type. Choose one from the list: {0}.	不明なプロジェクトの種類です。一覧から選んでください: {0}。
+Unlock position	位置のロックを解除
+Unmatched	一致なし
+Unpin design	固定を解除
+Unpin design: it follows the current design again	固定を解除: 再び現在のデザインに従います
+Unsupported desktop.ini encoding	対応していない desktop.ini の文字コード
+Unsupported extension. Save as PNG, ICO, CROMAPACK or ZIP.	対応していない拡張子です。PNG、ICO、CROMAPACK、ZIP のいずれかで保存してください。
+Unsupported format. Use PNG, JPG, ICO or SVG.	対応していない形式です。PNG、JPG、ICO、SVG を使ってください。
+Up to 10 characters or emoji. Press Enter to commit.	文字か絵文字を 10 文字まで。Enter で確定します。
+Up to date · checked at {0}	最新です · {0} に確認
+Update	更新
+Update and restart	更新して再起動
+Update collision	更新フォルダー名の重複
+Update service unavailable	更新サービスを利用できません
+Update to {0}	{0} に更新
+Update unavailable. Started the base version.	更新版を利用できないため、基本バージョンを起動しました。
+Updates	更新
+Upload	アップロード
+Usb	USB
+Use a folder name between 1 and 120 characters.	フォルダー名は 1～120 文字にしてください。
+Use color	この色を使う
+Use image only	画像だけを使う
+Use selection	選択したものを使う
+Use shared design	共通のデザインを使う
+Use the standard Windows icon	Windows の標準アイコンを使う
+Use the standard Windows icon…	Windows の標準アイコンに戻す…
+User	ユーザー
+Users	ユーザー
+Value	値
+Vault	金庫
+Vault Lock	金庫のロック
+Vector path	ベクター パス
+Version active · 	使用中のバージョン · 
+Video	ビデオ
+Vinyl	レコード
+Vinyl Sleeve	レコード ジャケット
+Violet	バイオレット
+Visibility	表示
+Volcanic Magma	火山のマグマ
+Volcanic magma	火山のマグマ
+Volume	音量
+Volume root or unsupported drive	ボリュームのルートまたは非対応のドライブ
+Wallet	財布
+Walnut Wood	ウォールナット
+Wand	魔法の杖
+Watch it grow	育つ様子を見る
+Water	水
+Web	Web
+Week of {0}	{0} の週
+What’s new	新機能
+Wheel & palettes	色相環とパレット
+Wheelchair	車いす
+Where should the new folder be created?	新しいフォルダーをどこに作りますか？
+Wide canvas with tools below and settings on the right.	下にツール、右に設定を置いたワイド キャンバス。
+Wifi	Wi-Fi
+Will be created and kept in the Time machine.	作成され、タイムマシンに記録されます。
+Wind	風
+Windows 11	Windows 11
+Windows 11 Explorer simulator	Windows 11 エクスプローラー シミュレーター
+Windows color	Windows の色
+Windows high contrast turns motion off.	Windows のハイ コントラスト中は動きがオフになります。
+Windows ignores settings downloaded from the Internet for safety. Applying replaces them with a new file that contains only the icon. Undo brings the originals back.	安全のため、Windows はインターネットからダウンロードされた設定を無視します。適用するとアイコンのみを含む新しいファイルに置き換えられます。元に戻すと元の設定が復元されます。
+Windows needs an extension to open this photo. Search for “HEIF” in Microsoft Store.	この写真を開くには Windows の拡張機能が必要です。Microsoft Store で「HEIF」を検索してください。
+Winter	冬
+Wiper	ワイパー
+With a pinned design	デザイン固定あり
+With background	背景あり
+Without background	背景なし
+Wood	木
+Wood grain	木目
+Work	仕事
+Workspace	ワークスペース
+Workspace layout	ワークスペースの配置
+World	世界
+Write how you want it.	理想の姿を書いてください。
+Writing	執筆
+Wrong release	異なるリリース
+X position	X 位置
+Y position	Y 位置
+Yes, dress	はい、着せ替える
+Yes, go back	はい、戻す
+Yes, put it	はい、適用する
+Yesterday	昨日
+Yesterday, 	昨日 
+Yoga	ヨガ
+You can undo your changes here.	変更はここで元に戻せます。
+You dressed it already	すでに着せ替えたもの
+You reached the 10,000 folder limit. Select fewer folders.	フォルダーの上限 10,000 個に達しました。選ぶ数を減らしてください。
+You stopped before anything changed.	何も変わる前に中止しました。
+You stopped. The rest can still be put back.	中止しました。残りはまだ元に戻せます。
+You stopped. What was left is still as it was.	中止しました。残りはそのままです。
+Your changes will be here.	ここに変更が表示されます。
+Your current design comes back with Ctrl Z.	今のデザインは Ctrl Z で戻せます。
+Your first preset	最初のプリセット
+Your folder	あなたのフォルダー
+Your icons	あなたのアイコン
+Your library	あなたのライブラリ
+Your library and history will stay in place. Save any unfinished designs before restarting.	ライブラリと履歴はそのまま残ります。作業中のデザインは、再起動の前に保存してください。
+ZIP count	ZIP の件数
+ZIP device	ZIP のデバイス名
+ZIP length	ZIP の長さ
+ZIP limits	ZIP の上限
+ZIP path	ZIP のパス
+Zeppelin	飛行船
+Zipper	ファスナー
+Zipper Archive	ファスナー付きアーカイブ
+Zoom In	拡大
+Zoom the photo	写真を拡大
+[INI] A desktop.ini exists. [INI + ICO] A custom icon is present. Other settings will be preserved.	[INI] は desktop.ini あり、[INI + ICO] はカスタム アイコンありです。ほかの設定は保持されます。
+another program has changed it	別のプログラムが変更しました
+changed by another program.	別のプログラムが変更しました。
+desktop.ini > 1 MiB	desktop.ini > 1 MiB
+desktop.ini changed during the operation. Try again after closing other programs.	処理中に desktop.ini が変更されました。ほかのプログラムを閉じて、もう一度お試しください。
+desktop.ini contains [.ShellClassInfo] twice. Keep it only once.	desktop.ini に [.ShellClassInfo] が 2 つあります。1 つにしてください。
+desktop.ini contains invalid characters. Fix or remove it before continuing.	desktop.ini に無効な文字があります。修正するか削除してから続行してください。
+desktop.ini has an invalid section. Check the [.ShellClassInfo] section.	desktop.ini に無効なセクションがあります。[.ShellClassInfo] セクションを確認してください。
+desktop.ini is larger than 1 MiB. Reduce its size or remove it before continuing.	desktop.ini が 1 MiB を超えています。小さくするか削除してから続行してください。
+desktop.ini is read-only. Clear the read-only attribute or undo the change manually.	desktop.ini は読み取り専用です。属性を解除するか、手動で元に戻してください。
+desktop.ini is too large. Reduce its size and try again.	desktop.ini が大きすぎます。小さくしてもう一度お試しください。
+desktop.ini uses an unsupported encoding. Save it as UTF-8 or Unicode.	desktop.ini の文字コードに対応していません。UTF-8 か Unicode で保存してください。
+it already has an icon that Cromaleta did not set	Cromaleta が設定したものではないアイコンがすでにあります
+it could not be changed	変更できませんでした
+its icon from then is lost.	当時のアイコンは失われています。
+its settings came from the Internet	設定がインターネット由来です
+no longer there.	もう存在しません。
+subfolder	サブフォルダー
+that favorite is no longer in the menu	そのお気に入りはメニューにもうありません
+without their icon from then.	当時のアイコンがありません。
+{0} applied · {1} errors · {2} unprocessed	適用 {0} · エラー {1} · 未処理 {2}
+{0} covers detected · click Apply to review	カバーを {0} 件検出 · [適用] を押して確認
+{0} custom icons	カスタム アイコン {0} 個
+{0} files	ファイル {0} 個
+{0} files are still as they were	ファイル {0} 個はそのままです
+{0} files have changed	ファイル {0} 個が変更されました
+{0} folders	フォルダー {0} 個
+{0} folders 	{0} 個のフォルダー: 
+{0} folders change.	{0} 個のフォルダーが変わります。
+{0} folders dressed. 	{0} 個のフォルダーを着せ替えました。 
+{0} folders styled	着せ替えたフォルダー {0} 個
+{0} folders will change	{0} 個のフォルダーが変更されます
+{0} has settings from the Internet, which are replaced.	{0} にはインターネットからの設定があり、置き換えられます。
+{0} have settings from the Internet, which are replaced.	{0} 個にインターネットからの設定があり、置き換えられます。
+{0} icons exported	アイコンを {0} 個エクスポートしました
+{0} lose an icon from another program.	{0} 個のフォルダーで他のプログラムのアイコンが置き換えられます。
+{0} loses an icon from another program.	{0} では他のプログラムのアイコンが置き換えられます。
+{0} of {1}	{0} / {1}
+{0} of {1} · {2} skipped	{0} / {1} · スキップ {2}
+{0} restored	{0} 件を復元
+{0} stay as they are: 	{0} 個は変更されません: 
+{0} stay as they are: no rule matches them.	{0} 個は変更されません: 一致するルールがありません。
+{0} stays as it is: 	{0} は変更されません: 
+{0} stays as it is: no rule matches it.	{0} は変更されません: 一致するルールがありません。
+{0} unavailable	利用不可 {0} 件
+Treasure Chest	宝箱
+Camping Tent	キャンプテント
+Hot Air Balloon	熱気球
+Game Controller	ゲームコントローラー
+Acoustic Guitar	アコースティックギター
+Piano Keys	ピアノの鍵盤
+Bookshelf	本棚
+Brass Compass	真鍮のコンパス
+Watermelon	スイカ
+Popcorn	ポップコーン
+Honey Pot	はちみつの壺
+Mailbox	郵便受け
+Ramen Bowl	ラーメンどんぶり
+Theater Curtain	劇場の幕
+Road Work	工事中
+Retro TV	レトロテレビ
+Camper Van	キャンピングカー
+Snowy Peak	雪山の頂

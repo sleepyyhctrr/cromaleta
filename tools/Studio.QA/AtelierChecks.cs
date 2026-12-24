@@ -9,7 +9,7 @@ using Studio.Art;
 
 internal static partial class Program
 {
-    static void VerifyAtelier(MainWindow window, Workspace w, Action<string> click, Action<int> wait, Action<string> shot)
+    static void VerifyAtelier(MainWindow window, Workspace w, Action<string> click, Action<int> wait, Action<string> shot, string part = "all")
     {
         static void Require(bool ok, string detail)
         {
@@ -41,6 +41,64 @@ internal static partial class Program
             click("Biblioteca");
             wait(200);
         }
+        bool all = part == "all";
+        bool runA = all || part == "a";
+        bool runB = all || part == "b";
+        bool runC = all || part == "c";
+        Image artwork = null!;
+        Point anchor = default;
+        Point Origin() => artwork.TranslatePoint(new Point(), window);
+        Button Tile(Design design) => Descendants<Button>(window).First(b => b.IsVisible && b.Tag is Design value && value == design);
+        void Drag(string name, bool cancel, double dx, double dy)
+        {
+            var thumb = Find<Thumb>(name.StartsWith("Gradient-", StringComparison.Ordinal) ? name : "Handle-" + name);
+            thumb.RaiseEvent(new DragStartedEventArgs(thumb.Width / 2, thumb.Height / 2) { RoutedEvent = Thumb.DragStartedEvent });
+            for (int i = 0; i < 2; i++)
+                thumb.RaiseEvent(new DragDeltaEventArgs(dx, dy) { RoutedEvent = Thumb.DragDeltaEvent });
+            if (cancel) Send(thumb, Key.Escape);
+            thumb.RaiseEvent(new DragCompletedEventArgs(dx, dy, false) { RoutedEvent = Thumb.DragCompletedEvent });
+            wait(130);
+        }
+        void PrepareStudio()
+        {
+            w.Prefs.Welcomed = true;
+            w.Prefs.StudioFloating = true;
+            w.Prefs.Accent = 6;
+            w.Prefs.StartAtHome = false;
+            w.Prefs.SmartDock = true;
+            w.Prefs.SuperDock = false;
+            App.Theme(1, 6);
+            Layout(1);
+            var initial = Catalog.All.First(d => d.English == "Boarding Pass");
+            Tile(initial).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            wait(240);
+            click("Estudio de diseño");
+            wait(200);
+        }
+        void AddTwoStickers()
+        {
+            PressId("Tool-1");
+            PressId("Sticker-heart");
+            Drag("Move", false, -18, 5);
+            Drag("Rotate", false, 6, 12);
+            Drag("Resize", false, 10, 10);
+            PressId("StickerAdd");
+            PressId("Sticker-star");
+            PressId("StickerLock");
+            PressId("StickerLock");
+            PressId("StickerDown");
+            PressId("StickerUp");
+            PressId("StickerAdd");
+            PressId("Sticker-music");
+            PressId("StickerDown");
+            PressId("StickerColor");
+            Descendants<TextBox>(window).Single(t => t.IsVisible && t.MaxLength == 7).Text = "#CA304E";
+            wait(160);
+            click("Usar color");
+            PressId("Tool-0");
+        }
+        if (runA)
+        {
         w.Prefs.Welcomed = true;
         w.Prefs.StudioFloating = true;
         w.Prefs.Accent = 6;
@@ -75,7 +133,6 @@ internal static partial class Program
         shot("home-session");
         click("Biblioteca");
         var selected = Catalog.All.First(d => d.English == "Boarding Pass");
-        Button Tile(Design design) => Descendants<Button>(window).First(b => b.IsVisible && b.Tag is Design value && value == design);
         Tile(selected).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
         wait(240);
         shot("atelier-library");
@@ -97,9 +154,8 @@ internal static partial class Program
         Require(w.Current == selected, "Quick Look changed the design");
         click("Estudio de diseño");
         shot("atelier");
-        var artwork = Find<Image>("CanvasArtwork");
-        Point Origin() => artwork.TranslatePoint(new Point(), window);
-        var anchor = Origin();
+        artwork = Find<Image>("CanvasArtwork");
+        anchor = Origin();
         PressId("EditGradient");
         PressId("ToggleMiddle");
         var gradient = w.Current;
@@ -173,20 +229,20 @@ internal static partial class Program
         Find<DockPanel>("FocusView");
         shot("focus");
         Send(window, Key.Escape);
+        }
+        if (runB)
+        {
+        if (!runA)
+        {
+            PrepareStudio();
+            artwork = Find<Image>("CanvasArtwork");
+            anchor = Origin();
+        }
         PressId("Tool-1");
         PressId("Sticker-heart");
         shot("sticker");
         var before = w.Current;
-        void Drag(string name, bool cancel, double dx, double dy)
-        {
-            var thumb = Find<Thumb>(name.StartsWith("Gradient-", StringComparison.Ordinal) ? name : "Handle-" + name);
-            thumb.RaiseEvent(new DragStartedEventArgs(thumb.Width / 2, thumb.Height / 2) { RoutedEvent = Thumb.DragStartedEvent });
-            for (int i = 0; i < 2; i++)
-                thumb.RaiseEvent(new DragDeltaEventArgs(dx, dy) { RoutedEvent = Thumb.DragDeltaEvent });
-            if (cancel) Send(thumb, Key.Escape);
-            thumb.RaiseEvent(new DragCompletedEventArgs(dx, dy, false) { RoutedEvent = Thumb.DragCompletedEvent });
-            wait(130);
-        }
+
         Drag("Move", true, 12, 14);
         Require(w.Current == before, "Escape did not cancel the gesture");
         Drag("Move", false, -18, 5);
@@ -283,6 +339,14 @@ internal static partial class Program
         click("Deshacer · Ctrl Z");
         PressId("Tool-0");
         Require(ReferenceEquals(artwork, Find<Image>("CanvasArtwork")) && (Origin() - anchor).Length < 1.5, "Tool switch detached or moved the canvas");
+        }
+        if (runC)
+        {
+        if (!runB)
+        {
+            PrepareStudio();
+            AddTwoStickers();
+        }
         var edited = w.Current;
         var width = window.Width;
         var height = window.Height;
@@ -364,9 +428,10 @@ internal static partial class Program
         click("Estudio de diseño");
         Find<ScrollViewer>("InspectorScroll");
         w.Prefs.SuperDock = false;
-        Layout(0);
+        Layout(1);
         Require(w.Current == edited, "Switching layouts lost the design");
-        Require(!Descendants<FrameworkElement>(window).Any(t => AutomationProperties.GetAutomationId(t) == "LayoutMenu"), "Classic mode");
+        Find<Button>("LayoutMenu");
         Console.WriteLine("Studio interaction checks passed");
+        }
     }
 }

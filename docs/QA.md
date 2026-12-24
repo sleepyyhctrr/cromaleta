@@ -1,5 +1,12 @@
 # Verificación local
 
+## 1.4.1 · 24-12-2026
+
+- **Fallo de la 1.4.0 (#18), reproducido con el ZIP publicado:** Ajustes dejaba la ventana en negro por faltar `System.Windows.Controls.Ribbon.dll`.
+- **`--page-test`:** con los archivos de la 1.4.0 falla en Mis carpetas (código 101); con los de la 1.4.1 abre las 11 páginas y las 8 herramientas del estudio.
+- **Pruebas:** 655 de 655 y 17 recorridos de ventana correctos.
+- **Paquetes:** `Test-Package.ps1` y `Test-Update.ps1` correctos (1.4.1 → 1.4.2 → 1.4.1 → 1.4.2). El instalador sustituye la 1.4.0 y la 1.3.0 publicadas conservando los archivos ajenos, y rechaza una carpeta que no sea suya. La 1.3.0 publicada, con su propio actualizador, pasa a la 1.4.1 y abre todas las páginas.
+
 ## 1.4.0 · The Material Update · 24-12-2026
 
 Windows 11 x64 26300, SDK 10.0.405 . Todas las pruebas usan carpetas temporales nuevas; no se toca ninguna carpeta personal ni ajuste de Windows.

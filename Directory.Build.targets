@@ -1,9 +1,10 @@
 <Project>
   <!-- What only serves to debug the runtime, or that Cromaleta never opens, does not travel in the packages.
+       WPF itself opens System.Windows.Controls.Ribbon to read the template of any slider or scroll bar: it must stay.
        It is taken out here, before the list of files is written: the runtime refuses to start when one of its list is missing. -->
   <Target Name="LeaveOut" AfterTargets="ResolveRuntimePackAssets" Condition="'$(SelfContained)' == 'true'">
     <ItemGroup>
-      <NotNeeded Include="mscordbi;clrgcexp;msquic;System.Windows.Controls.Ribbon" />
+      <NotNeeded Include="mscordbi;clrgcexp;msquic" />
       <NotNeeded Include="@(RuntimePackAsset->'%(Filename)')" Condition="$([System.String]::Copy('%(Filename)').StartsWith('mscordaccore')) or $([System.String]::Copy('%(Filename)').StartsWith('Microsoft.DiaSymReader.Native'))" />
       <RuntimePackAssetName Include="@(RuntimePackAsset->'%(Filename)')"><Whole>%(Identity)</Whole></RuntimePackAssetName>
       <RuntimePackAssetName Remove="@(NotNeeded)" />

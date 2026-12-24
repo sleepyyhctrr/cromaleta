@@ -15,6 +15,8 @@ function Invoke-PackageExecutable {
 [IO.Compression.ZipFile]::ExtractToDirectory("$root/Cromaleta-$ver-win-x64-Portable.zip",$portable)
 New-Item -ItemType File -Path "$portable/portable.flag" | Out-Null
 Invoke-PackageExecutable "$portable/Cromaleta.exe" '--smoke-test'
+Invoke-PackageExecutable "$portable/Cromaleta.exe" '--page-test'
+"Every page and studio tool opened from the package"
 Invoke-PackageExecutable "$portable/cromactl.exe" 'verify'
 $target = (New-Item -ItemType Directory -Path "$base/Portable test").FullName
 Invoke-PackageExecutable "$portable/cromactl.exe" ('apply camera "' + $target + '" --yes')
@@ -30,8 +32,18 @@ if (Get-ChildItem -LiteralPath $target -Force) { throw 'Portable undo left files
 Invoke-PackageExecutable "$root/Cromaleta-$ver-win-x64-Setup.exe" "/S /ISOLATED /D=$dir"
 if (!(Test-Path -LiteralPath "$dir/Uninstall.exe")) { throw "Missing uninstaller" }
 Invoke-PackageExecutable "$dir/Cromaleta.exe" '--smoke-test'
+Invoke-PackageExecutable "$dir/Cromaleta.exe" '--page-test'
 Invoke-PackageExecutable "$dir/cromactl.exe" 'verify'
 'keep' | Set-Content -LiteralPath "$dir/user-file.txt"
+# The installer replaces an earlier installation by itself and respects any other folder.
+Invoke-PackageExecutable "$root/Cromaleta-$ver-win-x64-Setup.exe" "/S /ISOLATED /D=$dir"
+Invoke-PackageExecutable "$dir/Cromaleta.exe" '--page-test'
+if ((Get-Content -LiteralPath "$dir/user-file.txt") -ne 'keep') { throw 'Replacing the installation lost a file' }
+$other = Join-Path $base 'other'
+New-Item -ItemType File -Path "$other/theirs.txt" -Force | Out-Null
+$refused = Start-Process -FilePath "$root/Cromaleta-$ver-win-x64-Setup.exe" -ArgumentList "/S /ISOLATED /D=$other" -WindowStyle Hidden -PassThru -Wait
+if ($refused.ExitCode -ne 3 -or @(Get-ChildItem -LiteralPath $other).Count -ne 1) { throw 'The installer wrote in a folder that is not its own' }
+"Installing over an earlier copy verified"
 Invoke-PackageExecutable "$dir/Uninstall.exe" "/S _?=$dir"
 $remaining=Get-ChildItem -LiteralPath $dir -Force | Where-Object Name -ne 'Uninstall.exe'
 if ($remaining.Count -ne 1 -or $remaining.Name -ne 'user-file.txt' -or (Get-Content -LiteralPath "$dir/user-file.txt") -ne 'keep') { throw "Uninstall check failed" }

@@ -1,5 +1,5 @@
 #requires -Version 7.0
-# Inspect the unsigned Store submission without extracting, registering or installing it.
+# Inspect the unsigned Store submission without registering or installing it. Its program runs from a temporary copy.
 param(
     [string]$Path,
     [string]$IdentityName = 'Nirela.Cromaleta',
@@ -44,6 +44,15 @@ try {
         if (!$logo -or $package.GetEntry($logo.Replace('\','/')).Length -le 0) { throw "Missing tile: $logo" }
     }
     "MSIX $($id.Version) x64, identity, manifest, CLI alias, resources and logos verified"
+    $lab = [IO.Directory]::CreateTempSubdirectory('Cromaleta-msix-check-').FullName
+    [IO.Compression.ZipFileExtensions]::ExtractToDirectory($package, $lab)
+    $run = Start-Process -FilePath "$lab/Cromaleta.exe" -ArgumentList '--page-test' -WindowStyle Hidden -PassThru
+    if (!$run.WaitForExit(45000)) { $run.Kill(); throw 'Timeout opening the pages of the Store package' }
+    if ($run.ExitCode -ne 0) { throw "A page of the Store package failed: $($run.ExitCode)" }
+    if ($lab.StartsWith((Join-Path ([IO.Path]::GetTempPath()) 'Cromaleta-msix-check-'), [StringComparison]::OrdinalIgnoreCase)) {
+        Remove-Item -LiteralPath $lab -Recurse -Force
+    }
+    'Every page and studio tool opened from the Store package'
 } finally {
     $package.Dispose()
 }

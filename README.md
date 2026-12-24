@@ -39,7 +39,7 @@ Cromaleta remains focused strictly on folder icons, with Atelier as the interfac
 
 [![Get it from Microsoft Store](https://get.microsoft.com/images/en-us%20dark.svg)](https://apps.microsoft.com/detail/9P7XBX272WJV)
 
-[**Version 1.4.0**](https://github.com/sleepyyhctrr/cromaleta/releases/tag/v1.4.0) · Windows 11 x64 and Windows 10 x64 (1809 or later) · 13 languages
+[**Version 1.4.1**](https://github.com/sleepyyhctrr/cromaleta/releases/tag/v1.4.1) · Windows 11 x64 and Windows 10 x64 (1809 or later) · 13 languages
 
 **The Trust Update** keeps every change reversible. Undo follows folders you rename or move on the same drive, folder dates stay in order, and you can return any folder to the standard Windows icon. You can also restore a backup of your history.
 
@@ -50,11 +50,11 @@ Save presets to retain work across sessions. Back up new designs before downgrad
 **Guides & press** · [How to change a folder icon in Windows 11 safely](https://sleepyyhctrr.github.io/cromaleta/guides/change-folder-icon-windows-11/) · [Press room & media kit](https://sleepyyhctrr.github.io/cromaleta/press/) · [简体中文官网](https://sleepyyhctrr.github.io/cromaleta/zh/)
 
 - **[Microsoft Store](https://apps.microsoft.com/detail/9P7XBX272WJV)** · Microsoft signs and updates this edition. Check the version and system requirements on the Store listing before installing. Use **My folders** or `Ctrl+N` to create a styled folder. The classic Explorer context menu is unavailable in this edition.
-- **[Installer](https://github.com/sleepyyhctrr/cromaleta/releases/download/v1.4.0/Cromaleta-1.4.0-win-x64-Setup.exe)** · Install for your Windows account without administrator rights. Already using the GitHub installer edition? Update from the app. To run Setup again, close Cromaleta and uninstall the previous version first. Local history is retained.
-- **[Portable ZIP](https://github.com/sleepyyhctrr/cromaleta/releases/download/v1.4.0/Cromaleta-1.4.0-win-x64-Portable.zip)** · Extract to a new folder. To keep settings and history in the adjacent `data` folder, create an empty `portable.flag` next to `Cromaleta.exe` **before the first launch**. Otherwise Cromaleta uses `%LOCALAPPDATA%\Cromaleta`. Switching modes does not migrate existing data.
+- **[Installer](https://github.com/sleepyyhctrr/cromaleta/releases/download/v1.4.1/Cromaleta-1.4.1-win-x64-Setup.exe)** · Install for your Windows account without administrator rights. Already using the GitHub installer edition? Update from the app. If you have 1.4.0, run this installer: close Cromaleta first and it replaces the earlier version by itself. Your library and history are kept.
+- **[Portable ZIP](https://github.com/sleepyyhctrr/cromaleta/releases/download/v1.4.1/Cromaleta-1.4.1-win-x64-Portable.zip)** · Extract to a new folder. To keep settings and history in the adjacent `data` folder, create an empty `portable.flag` next to `Cromaleta.exe` **before the first launch**. Otherwise Cromaleta uses `%LOCALAPPDATA%\Cromaleta`. Switching modes does not migrate existing data.
 
 > [!IMPORTANT]
-> **Both GitHub downloads are unsigned.** Before running either, compare its SHA-256 hash from PowerShell’s `Get-FileHash` with [SHA256SUMS.txt](https://github.com/sleepyyhctrr/cromaleta/releases/download/v1.4.0/SHA256SUMS.txt).
+> **Both GitHub downloads are unsigned.** Before running either, compare its SHA-256 hash from PowerShell’s `Get-FileHash` with [SHA256SUMS.txt](https://github.com/sleepyyhctrr/cromaleta/releases/download/v1.4.1/SHA256SUMS.txt).
 
 <details>
 <summary>Updates and Windows compatibility</summary>

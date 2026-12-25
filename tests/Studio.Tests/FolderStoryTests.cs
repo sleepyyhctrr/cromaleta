@@ -40,6 +40,30 @@ public sealed class FolderStoryTests : IDisposable
         }
     }
 
+    [Fact]
+    public void AFolderWithoutPermissionIsToldAndTheRestIsCounted()
+    {
+        string closed = Path.Combine(temp, "A closed"), open = Path.Combine(temp, "B open");
+        CreateFile(closed, "secret.txt", Now.AddDays(-2));
+        CreateFile(open, "seen.txt", Now.AddDays(-1));
+        var info = new DirectoryInfo(closed);
+        var me = System.Security.Principal.WindowsIdentity.GetCurrent().User!;
+        var rule = new System.Security.AccessControl.FileSystemAccessRule(me, System.Security.AccessControl.FileSystemRights.ListDirectory, System.Security.AccessControl.AccessControlType.Deny);
+        var rules = info.GetAccessControl();
+        rules.AddAccessRule(rule); info.SetAccessControl(rules);
+        try
+        {
+            var alone = FolderStory.Read(closed, Now, TestContext.Current.CancellationToken);
+            Assert.False(alone.Complete);
+            Assert.Equal(0, alone.Files);
+            var all = FolderStory.Read(temp, Now, TestContext.Current.CancellationToken);
+            Assert.False(all.Complete);
+            Assert.Equal(1, all.Files);
+        }
+        finally { rules.RemoveAccessRule(rule); info.SetAccessControl(rules); }
+        Assert.True(FolderStory.Read(temp, Now, TestContext.Current.CancellationToken) is { Complete: true, Files: 2 });
+    }
+
     private string CreateFile(string folder, string name, DateTimeOffset written, int bytes = 16)
     {
         Directory.CreateDirectory(folder);

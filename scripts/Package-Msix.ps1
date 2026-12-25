@@ -3,7 +3,8 @@ param(
     [string]$IdentityName = 'Nirela.Cromaleta',
     [string]$Publisher = 'CN=3FBA1171-022C-4DC1-9817-69E74947FF5B',
     [string]$PublisherDisplayName = 'Nirela',
-    [string]$MakeAppx = ''
+    [string]$MakeAppx = '',
+    [string]$MakePri = ''
 )
 $ErrorActionPreference = 'Stop'
 $env:DOTNET_CLI_TELEMETRY_OPTOUT = '1'
@@ -64,6 +65,12 @@ try {
         }
         Save-Tile (Join-Path $assets 'StoreLogo.png') 50 50 3
         Save-Tile (Join-Path $assets 'Square44x44Logo.png') 44 44 2
+        # The taskbar, Start and Alt+Tab ask for an exact size, and draw a plate behind when there is no unplated one.
+        foreach ($size in 16, 20, 24, 30, 32, 36, 40, 48, 60, 64, 72, 80, 96, 256) {
+            foreach ($form in '', '_altform-unplated', '_altform-lightunplated') {
+                Save-Tile (Join-Path $assets "Square44x44Logo.targetsize-$size$form.png") $size $size 0
+            }
+        }
         Save-Tile (Join-Path $assets 'Square150x150Logo.png') 150 150 16
         Save-Tile (Join-Path $assets 'Wide310x150Logo.png') 310 150 18
         Save-Tile (Join-Path $out 'MSStore-Logo-300x300.png') 300 300 24
@@ -80,9 +87,24 @@ try {
             Where-Object FullName -like '*\x64\*' | Sort-Object FullName -Descending | Select-Object -First 1
         if ($found) { $MakeAppx = $found.FullName }
     }
+    if (-not $MakePri -and $MakeAppx) { $MakePri = Join-Path (Split-Path $MakeAppx) 'makepri.exe' }
 
     $msixOut = Join-Path $out "Cromaleta-$ver-win-x64.msix"
     if ($MakeAppx -and (Test-Path -LiteralPath $MakeAppx)) {
+        # Windows only finds the sizes and forms of an icon through the resource index. Only the icons are indexed.
+        if (!(Test-Path -LiteralPath $MakePri)) { throw 'makepri.exe not found next to makeappx.exe' }
+        $index = Join-Path $stage 'index'
+        New-Item $index -ItemType Directory | Out-Null
+        Copy-Item $assets $index -Recurse
+        $config = Join-Path $stage 'priconfig.xml'
+        & $MakePri createconfig /cf $config /dq en-US /pv 10.0.0 /o | Out-Null
+        if ($LASTEXITCODE) { throw 'makepri createconfig failed' }
+        # One package holds everything: without this, some scales would go to files that are not packed.
+        $rules = [xml](Get-Content $config -Raw)
+        foreach ($node in @($rules.SelectNodes('//packaging'))) { [void]$node.ParentNode.RemoveChild($node) }
+        $rules.Save($config)
+        & $MakePri new /pr $index /cf $config /in $IdentityName /of (Join-Path $payload 'resources.pri') /o | Out-Null
+        if ($LASTEXITCODE) { throw 'makepri new failed' }
         & $MakeAppx pack /d $payload /p $msixOut /o
         if ($LASTEXITCODE) { throw 'makeappx pack failed' }
         & "$PSScriptRoot/Save-Checksums.ps1" -Folder $out -Version $ver -Name (Split-Path $msixOut -Leaf)

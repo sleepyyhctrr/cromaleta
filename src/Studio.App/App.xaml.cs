@@ -78,7 +78,7 @@ public partial class App : Application
             if (!smoke) { SingleInstance.MarkRunning(); MenuSync.Attach(this, studio); }
             if (!smoke && e.Args is ["--new", var newParent])
             {
-                var creator = new NewFolderWindow(studio, newParent, null, (parent, design) =>
+                var creator = new NewFolderWindow(studio, FromExplorer(newParent), null, (parent, design) =>
                 {
                     studio.Edit(design, false);
                     var full = new MainWindow(studio);
@@ -182,6 +182,9 @@ public partial class App : Application
         }
         catch (Exception ex) { if (e.Args is not (["--smoke-test"] or ["--smoke-test", _] or ["--page-test"])) MessageBox.Show(Localization.DefaultFor(System.Globalization.CultureInfo.CurrentUICulture).Friendly(ex), "Cromaleta", MessageBoxButton.OK, MessageBoxImage.Error); Shutdown(1); }
     }
+
+    /// <summary>On a drive Explorer passes "D:\", and Windows reads its last two characters as an escaped quote: it arrives as D:".</summary>
+    internal static string FromExplorer(string folder) => folder is [_, ':', '"'] ? folder[..2] + "\\" : folder;
 
     public static bool Dark { get; private set; }
     public static int CurrentTheme { get; private set; }

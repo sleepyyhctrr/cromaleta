@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.4.2 · 2026-12-25
+
+- **Chinese and Korean** now use their own Windows font. Simplified Chinese was drawn with Japanese character shapes ([#20](https://github.com/sleepyyhctrr/cromaleta/issues/20)).
+- `Delete` removes the selected sticker in the studio.
+- Right-click a sticker on the canvas to **duplicate** or remove it, or press `Ctrl D`. It works with symbols, emojis and photos stuck as stickers.
+- An emoji added from **Layers** can now be moved, turned and resized: the studio goes to the Sticker tool with it selected. Before, its handles did not appear.
+- The **Obsidian** and **Orbit** layouts can also hold and edit several stickers.
+- The Microsoft Store package now includes the icons without a background plate that Windows uses in the taskbar.
+- **New folder with Cromaleta** now works on the root of a drive.
+- **Ideas** says that a folder without permission could not be read, instead of taking it for an empty one, and goes on counting the rest.
+- **Time machine** shows the name of the style in your language for the folders dressed from now on, instead of “objetos”.
+
 ## 1.4.1 · 2026-12-24
 
 - Fixed the window going black, freezing or closing when opening **Settings**, **My folders** or any page with a slider or a scroll bar ([#18](https://github.com/sleepyyhctrr/cromaleta/issues/18)). The 1.4.0 packages lacked a Windows interface file that those controls need. Nothing in your library, history or folders was affected.

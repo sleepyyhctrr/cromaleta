@@ -104,16 +104,7 @@ internal partial class MainWindow
         Navigate(WardrobePage);
     }
 
-    string StyleName(FolderStyle style) => style.Id switch
-    {
-        "objetos" => L("Objetos", "Objects", "物件"),
-        "archivo" => L("Archivo", "Archive", "档案"),
-        "cristal" => L("Cristal", "Glass", "玻璃"),
-        "porcelana" => L("Porcelana", "Porcelain", "瓷器"),
-        "cuero" => L("Cuero", "Leather", "皮革"),
-        "madera" => L("Madera", "Wood", "木纹"),
-        _ => style.Id
-    };
+    string StyleName(FolderStyle style) => Wardrobe.StyleName(Lang, style.Id);
 
     void BuildWardrobe()
     {

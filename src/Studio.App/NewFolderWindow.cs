@@ -57,7 +57,7 @@ internal sealed class NewFolderWindow : Window
 
         Title = L("Nueva carpeta · Cromaleta", "New folder · Cromaleta");
         Icon = App.Logo;
-        FontFamily = UiFonts.Text;
+        UiFonts.Dress(this, vm.Language);
         FontSize = 13;
         Width = 448;
         SizeToContent = SizeToContent.Height;

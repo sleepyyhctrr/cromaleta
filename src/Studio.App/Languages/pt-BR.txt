@@ -963,6 +963,7 @@ Remove middle stop	Remover parada intermediária
 Remove shape	Remover forma
 Remove shortcut	Remover atalho
 Remove sticker	Remover adesivo
+Duplicate sticker	Duplicar adesivo
 Replace designs on all active folders in history with the current one. Changed folders are skipped. You can undo the batch.	Substitui os designs de todas as pastas ativas no histórico pelo atual. Pastas alteradas são ignoradas. Você pode desfazer o lote.
 Replace folder	Substituir pasta
 Report a problem	Relatar um problema

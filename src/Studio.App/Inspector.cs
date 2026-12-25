@@ -164,10 +164,10 @@ internal partial class MainWindow
         }
         else
         {
-            if (InAtelier) section.Children.Add(StickerLayers());
+            if (InStudio) section.Children.Add(StickerLayers());
             int stickerStart = section.Children.Count;
             var symbolHeading = T(L("Símbolo rápido", "Quick symbol"), 12, "Muted", true);
-            FrameworkElement symbolRow = InAtelier ? Split(symbolHeading, StickerColor()) : symbolHeading;
+            FrameworkElement symbolRow = InStudio ? Split(symbolHeading, StickerColor()) : symbolHeading;
             section.Children.Add(Gap(symbolRow, 0, gap + 5, 0, 6));
             section.Children.Add(quickSymbols = new Border { Child = QuickSymbols() });
             symbolRow.IsEnabled = !StickerIsPhoto;

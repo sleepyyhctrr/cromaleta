@@ -963,6 +963,7 @@ Remove middle stop	移除中間色標
 Remove shape	移除形狀
 Remove shortcut	移除右鍵選單
 Remove sticker	移除貼紙
+Duplicate sticker	複製貼紙
 Replace designs on all active folders in history with the current one. Changed folders are skipped. You can undo the batch.	將歷史紀錄中所有作用中資料夾的設計取代為目前設計。已變更的資料夾會略過，可整批復原。
 Replace folder	取代資料夾圖示
 Report a problem	回報問題

@@ -38,7 +38,8 @@ public sealed record FolderStory(
     private static readonly EnumerationOptions SafeEnum = new()
     {
         AttributesToSkip = FileAttributes.ReparsePoint | FileAttributes.Offline,
-        IgnoreInaccessible = true,
+        // A folder that cannot be read must be told, not taken for an empty one.
+        IgnoreInaccessible = false,
         RecurseSubdirectories = false
     };
 
@@ -68,12 +69,12 @@ public sealed record FolderStory(
         long totalBytes = 0;
         int totalFiles = 0;
         int ignoredDates = 0;
-        bool complete = true;
+        bool complete = true, limited = false;
 
         var queue = new Queue<string>();
         queue.Enqueue(full);
 
-        while (queue.Count > 0 && complete)
+        while (queue.Count > 0 && !limited)
         {
             token.ThrowIfCancellationRequested();
             var dir = queue.Dequeue();
@@ -101,6 +102,7 @@ public sealed record FolderStory(
                     if (totalFiles >= maxFiles)
                     {
                         complete = false;
+                        limited = true;
                         break;
                     }
 

@@ -10,7 +10,8 @@ internal partial class MainWindow
     // -1 is the original symbol, so the first edit also works with a legacy design.
     int stickerIndex = -1;
     int ExtraIndex(Design d) => InStudio && studioTool == PhotoTool ? PhotoIn(d) :
-        InAtelier && studioTool == 1 && (uint)stickerIndex < d.Stickers.Length ? stickerIndex : -1;
+        StickersOpen && (uint)stickerIndex < d.Stickers.Length ? stickerIndex : -1;
+    bool StickersOpen => InStudio && studioTool == 1;
     // A picture has neither symbol nor ink.
     bool StickerIsPhoto => ExtraIndex(D) is >= 0 and var i && D.Stickers[i].Picture != null;
     string ActiveSymbol => ExtraIndex(D) is >= 0 and var i ? D.Stickers[i].Symbol : D.Symbol;
@@ -67,14 +68,8 @@ internal partial class MainWindow
         var add = Key("\uE710", L("Añadir sticker", "Add sticker", "添加贴纸"), AddSticker, "Accent");
         AutomationProperties.SetAutomationId(add, "StickerAdd");
         add.IsEnabled = D.Stickers.Length < StickerStack.Limit;
-        var remove = Key("\uE74D", L("Quitar sticker", "Remove sticker", "移除贴纸"), () =>
-        {
-            if (selected < 0) { Place(Layer.Symbol, StickerPosition with { Visible = false }, true); return; }
-            var items = StickerStack.Remove(D.Stickers, selected);
-            stickerIndex = Math.Min(selected, items.Length - 1);
-            Edit(D with { Stickers = items });
-        });
-        remove.IsEnabled = !Pinned(D, Layer.Symbol) && (selected >= 0 || StickerPosition.Visible);
+        var remove = Key("\uE74D", L("Quitar sticker", "Remove sticker", "移除贴纸"), RemoveSticker);
+        remove.IsEnabled = CanRemoveSticker;
         AutomationProperties.SetAutomationId(remove, "StickerRemove");
         var actions = H();
         if (D.Stickers.Length > 0)
@@ -137,6 +132,50 @@ internal partial class MainWindow
         button.Padding = M(7, 4, 7, 4);
         AutomationProperties.SetAutomationId(button, "StickerColor");
         return button;
+    }
+
+    bool CanRemoveSticker => !Pinned(D, Layer.Symbol) && StickerPosition.Visible;
+    bool CanDuplicateSticker => StickerPosition.Visible && D.Stickers.Length < StickerStack.Limit;
+
+    void RemoveSticker()
+    {
+        if (!CanRemoveSticker) return;
+        int selected = ExtraIndex(D);
+        if (selected < 0) { Place(Layer.Symbol, StickerPosition with { Visible = false }, true); return; }
+        var items = StickerStack.Remove(D.Stickers, selected);
+        stickerIndex = Math.Min(selected, items.Length - 1);
+        Edit(D with { Stickers = items });
+    }
+
+    internal void DuplicateSticker()
+    {
+        if (!CanDuplicateSticker) { if (StickerPosition.Visible) Alert(Full, true); return; }
+        int selected = ExtraIndex(D);
+        var copy = StickerStack.Twin(selected < 0 ? new Sticker(D.Symbol, BaseStickerInk(), D.Positions[0]) : D.Stickers[selected]);
+        stickerIndex = D.Stickers.Length;
+        Edit(D with { Stickers = [.. D.Stickers, copy] });
+    }
+
+    /// <summary>The sticker under a point of the canvas, the one above first. -1 is the original symbol and null, none.</summary>
+    int? StickerAt(Point point)
+    {
+        for (int i = D.Stickers.Length - 1; i >= -1; i--)
+        {
+            var p = i < 0 ? D.Positions[0] : D.Stickers[i].Position;
+            if (p.Visible && p.Opacity > 0 && (point - Anchor(Layer.Symbol, p)).Length <= Math.Max(12, p.Scale * 60)) return i;
+        }
+        return null;
+    }
+
+    IEnumerable<MenuRow?> StickerMenu(bool any)
+    {
+        if (any)
+        {
+            yield return new("\uE8C8", L("Duplicar sticker", "Duplicate sticker", "复制贴纸"), "StickerMenuDuplicate", DuplicateSticker, "Ctrl D", CanDuplicateSticker);
+            yield return new("\uE74D", L("Quitar sticker", "Remove sticker", "移除贴纸"), "StickerMenuRemove", RemoveSticker, DeleteKey, CanRemoveSticker);
+            yield return null;
+        }
+        yield return new("\uE710", L("Añadir sticker", "Add sticker", "添加贴纸"), "StickerMenuAdd", AddSticker, Can: D.Stickers.Length < StickerStack.Limit);
     }
 
     void AddSticker()

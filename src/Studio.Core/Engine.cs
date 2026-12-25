@@ -49,7 +49,7 @@ public sealed class Engine(Journal journal)
     {
         var cleanName = ValidateNewFolderName(folderName);
         string childPath;
-        using (var parent = FolderLease.Open(parentDir, journal.Root))
+        using (var parent = FolderLease.OpenParent(parentDir, journal.Root))
         {
             childPath = Path.Combine(parent.Folder, cleanName);
             WindowsShell.CreateDirectory(childPath);

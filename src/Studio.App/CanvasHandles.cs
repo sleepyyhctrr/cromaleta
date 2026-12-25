@@ -100,20 +100,26 @@ internal partial class MainWindow
         Layer Target() => studioTool == PhotoTool ? PhotoIn(D) < 0 ? Layer.Image : Layer.Symbol : studioTool == 1 ? Layer.Symbol : layer;
         art.PreviewMouseLeftButtonDown += (_, e) =>
         {
-            if (!InAtelier || studioTool != 1 || D.Stickers.Length == 0) return;
-            Point point = e.GetPosition(board);
-            point = new Point(point.X / factor, point.Y / factor);
-            for (int i = D.Stickers.Length - 1; i >= -1; i--)
+            if (!StickersOpen || D.Stickers.Length == 0) return;
+            if (StickerAt(Spot(e)) is not { } i || stickerIndex == i) return;
+            stickerIndex = i;
+            RebuildEditor();
+            e.Handled = true;
+        };
+        Point Spot(MouseEventArgs e) { var at = e.GetPosition(board); return new Point(at.X / factor, at.Y / factor); }
+        // The handles are above the picture, so it is the board who listens.
+        board.PreviewMouseRightButtonUp += (_, e) =>
+        {
+            if (!InStudio || studioTool is not (1 or 4) || closeViewer != null || cancelGesture != null) return;
+            var under = StickerAt(Spot(e));
+            if (under == null && !StickersOpen) return;
+            e.Handled = true;
+            if (under is { } i && (i != stickerIndex || !StickersOpen))
             {
-                var p = i < 0 ? D.Positions[0] : D.Stickers[i].Position;
-                if (!p.Visible || p.Opacity <= 0 ||
-                    (point - Anchor(Layer.Symbol, p)).Length > Math.Max(12, p.Scale * 60)) continue;
-                if (stickerIndex == i) return;
                 stickerIndex = i;
-                RebuildEditor();
-                e.Handled = true;
-                return;
+                if (StickersOpen) RebuildEditor(); else SelectTool(1);
             }
+            OpenMenu(board, PlacementMode.MousePoint, StickerMenu(under != null));
         };
         Action<Design>? sync = null;
         var move = Grip(Handle.Move, L("Arrastrar para mover", "Drag to move", "拖动以移动"), Cursors.SizeAll);

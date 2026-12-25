@@ -32,6 +32,13 @@ public static class StickerStack
         return copy;
     }
 
+    /// <summary>Another one like it, free and a little aside so that both are seen. By an edge it goes to the other side.</summary>
+    public static Sticker Twin(Sticker of)
+    {
+        static double Aside(double at, double step) => at + step > 110 ? at - step : at + step;
+        return of with { Locked = false, Position = of.Position with { X = Aside(of.Position.X, 26), Y = Aside(of.Position.Y, 16) } };
+    }
+
     public static Sticker[] Remove(Sticker[] items, int index)
     {
         if ((uint)index >= items.Length || items[index].Locked) return items;

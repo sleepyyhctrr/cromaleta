@@ -963,6 +963,7 @@ Remove middle stop	中間点を削除
 Remove shape	図形を削除
 Remove shortcut	ショートカットを削除
 Remove sticker	ステッカーを削除
+Duplicate sticker	ステッカーを複製
 Replace designs on all active folders in history with the current one. Changed folders are skipped. You can undo the batch.	履歴にある使用中のすべてのフォルダーのデザインを、今のデザインに置き換えます。変更されたフォルダーはスキップします。まとめて元に戻せます。
 Replace folder	フォルダーを置き換え
 Report a problem	問題を報告

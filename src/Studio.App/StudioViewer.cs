@@ -72,6 +72,11 @@ internal partial class MainWindow
             OpenViewer(null);
             return true;
         }
+        if (StickersOpen && e.Key == KeyCode.Delete)
+        {
+            if (!e.IsRepeat) RemoveSticker();
+            return true;
+        }
         if (!InGallery || e.Key != KeyCode.Space) return false;
         if (e.OriginalSource is Button { Tag: Design d }) OpenViewer(d);
         else if (e.OriginalSource == this || e.OriginalSource == gallery) OpenViewer(D);

@@ -475,7 +475,7 @@ public sealed class OutfitTests(ITestOutputHelper output)
         };
 
         var baseSet = Outfit.DressAll(folders, style);
-        var altOne = Outfit.Alternative(folders[0], style, variant: 1);
+        var altOne = Outfit.Dress(folders[0], style, 1, true);
         Assert.False(Same(baseSet[0].Design, altOne.Design));
         AssertNoFlatSymbol(altOne.Design);
         Assert.Equal(altOne.Design, altOne.Design.Validate());
@@ -486,8 +486,8 @@ public sealed class OutfitTests(ITestOutputHelper output)
         Assert.True(Same(baseSet[1].Design, oneChanged[1].Design));
         Assert.True(Same(baseSet[2].Design, oneChanged[2].Design));
 
-        // For all folders: NextAll changes every folder deterministically while keeping NoClue sticker-free.
-        var nextAll = Outfit.NextAll(folders, style, variant: 1);
+        // For all folders: another variant changes every folder deterministically while keeping NoClue sticker-free.
+        var nextAll = Outfit.DressAll(folders, style, new OutfitOptions(Variant: 1, ReplaceExisting: false));
         for (int i = 0; i < folders.Length; i++)
         {
             Assert.False(Same(baseSet[i].Design, nextAll[i].Design));

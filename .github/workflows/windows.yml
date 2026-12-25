@@ -1,6 +1,9 @@
 name: Windows
 on:
+  # A branch with a pull request is checked once, by the pull request.
   push:
+    branches: [main]
+    tags: ['v*']
   pull_request:
   workflow_dispatch:
 permissions:

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Styling and undoing many folders is faster: the history no longer reads again from the disk what it has just written.
+
 ## 1.4.2 · 2026-12-25
 
 - **Chinese and Korean** now use their own Windows font. Simplified Chinese was drawn with Japanese character shapes ([#20](https://github.com/sleepyyhctrr/cromaleta/issues/20)).

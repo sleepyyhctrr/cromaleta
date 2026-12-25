@@ -1,3 +1,16 @@
+# Lotes de carpetas · sin publicar · 25-12-2026
+
+|Mediana de 3, por carpeta|Antes (1.4.2)|Ahora|Cambio|
+|---|---:|---:|---:|
+|Aplicar, historial vacío|46,6 ms|38,2 ms|−18 %|
+|Deshacer, historial vacío|26,3 ms|20,8 ms|−21 %|
+|Aplicar, con 2.000 registros|68,2 ms|56,9 ms|−17 %|
+|Deshacer, con 2.000 registros|43,2 ms|30,4 ms|−30 %|
+
+Pasadas alternas de 40 carpetas temporales en NTFS, con un icono sintético de 60 kB y el motor sin interfaz. `Journal.Save` guardaba el registro y lo olvidaba, y la carpeta siguiente lo volvía a abrir. Ahora lo conserva con la fecha y el tamaño del archivo que acaba de escribir: si alguien lo cambia, se lee de nuevo. Las escrituras seguras a disco no se han tocado.
+
+---
+
 # Cromaleta 1.4.0 · Arranque y memoria · 23 de diciembre de 2026
 
 ## 1.4.0 · 24-12-2026

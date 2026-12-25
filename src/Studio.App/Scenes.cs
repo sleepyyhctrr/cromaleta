@@ -103,24 +103,6 @@ internal partial class MainWindow
         }
     }
 
-    /// <summary>Samples in rows, each of them on whole pixels. What is seen of the first and of the last one is in line with the words over them.</summary>
-    internal sealed class Spread(int columns, double cell, double seen) : Panel
-    {
-        double One(double wide) => Math.Min(cell, Math.Floor((wide + cell - seen) / columns));
-        protected override Size MeasureOverride(Size available)
-        {
-            double wide = double.IsFinite(available.Width) ? available.Width : columns * cell, tall = 0;
-            foreach (UIElement child in InternalChildren) { child.Measure(new(One(wide), double.PositiveInfinity)); tall = Math.Max(tall, child.DesiredSize.Height); }
-            return new(wide, (InternalChildren.Count + columns - 1) / columns * tall);
-        }
-        protected override Size ArrangeOverride(Size size)
-        {
-            double one = One(size.Width), beyond = (one - seen) / 2, step = (size.Width + 2 * beyond - one) / (columns - 1);
-            for (int i = 0; i < InternalChildren.Count; i++) InternalChildren[i].Arrange(new(Math.Round(i % columns * step - beyond), i / columns * InternalChildren[i].DesiredSize.Height, one, InternalChildren[i].DesiredSize.Height));
-            return size;
-        }
-    }
-
     /// <summary>What is done now and then, at the head of the page: as quiet as the focus mode of the studio.</summary>
     static Button HeadAction(FrameworkElement icon, string text, string name, string id, Action act)
     {
@@ -146,15 +128,6 @@ internal partial class MainWindow
         button.Height = 42; button.ToolTip = null;
         // The question comes where the button was. The second half of a double click is not an answer.
         button.PreviewMouseLeftButtonDown += (_, e) => e.Handled = e.ClickCount > 1;
-        AutomationProperties.SetAutomationId(button, id);
-        return button;
-    }
-
-    /// <summary>A small action beside the main one, as the one that keeps a preset.</summary>
-    static Button CornerButton(string glyph, string name, string id, Action act)
-    {
-        var button = Key(glyph, name, act);
-        button.Width = button.Height = 42; button.Background = C("Field"); button.BorderBrush = C("Line");
         AutomationProperties.SetAutomationId(button, id);
         return button;
     }
@@ -186,16 +159,7 @@ internal partial class MainWindow
     // What cannot be chosen now steps back. In high contrast Windows has a colour for it.
     static void Dim(FrameworkElement row) { if (!Appearance.IsHighContrast) row.Opacity = .45; else if (row is Control control) control.Foreground = C("Muted"); }
 
-    static Style? iconPill, dockPill;
-    /// <summary>One of a few icons, as the switch between grid and list.</summary>
-    static RadioButton IconPill(string glyph, string group, string name, string id, bool on, Action chosen)
-    {
-        var item = new RadioButton { Content = glyph, GroupName = group, IsChecked = on, ToolTip = name, FontFamily = IconsFont, FontSize = 15, Style = iconPill ??= PillStyle("Width=\"32\" Height=\"31\"", 9, "ActivePill") };
-        AutomationProperties.SetName(item, name); AutomationProperties.SetAutomationId(item, id);
-        item.Checked += (_, _) => chosen();
-        return item;
-    }
-
+    static Style? dockPill;
     /// <summary>One tool of a dock, drawn as those of the studio.</summary>
     static RadioButton DockPill(string? stroke, string text, string group, string id, bool on, Action chosen)
     {

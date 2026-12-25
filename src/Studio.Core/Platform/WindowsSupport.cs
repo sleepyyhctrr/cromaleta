@@ -4,7 +4,6 @@ namespace Studio.Core.Platform;
 // Windows 10 keeps its standard frame and classic menu wording; Windows 11 opts into newer DWM features.
 public static class WindowsSupport
 {
-    public const int Windows10Fallback = 17763; // Windows 10 1809
     public const int Windows10_2004 = 19041;
     public const int Windows11 = 22000;
     public static bool IsWindows11OrLater(int build) => build >= Windows11;

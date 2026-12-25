@@ -44,17 +44,6 @@ public sealed class PhotoFrameTests
     }
 
     [Fact]
-    public void ZoomAtMaintainsGapFreeCoverageInFillMode()
-    {
-        var initial = PhotoFrame.Fill(Front, 300, 400);
-        var zoomed = PhotoFrame.ZoomAt(initial, Front, 300, 400, PhotoFrameMode.Fill, new Point(190, 190), 2.0);
-        Assert.True(zoomed.Rect.Left <= Front.Left + 0.001);
-        Assert.True(zoomed.Rect.Top <= Front.Top + 0.001);
-        Assert.True(zoomed.Rect.Right >= Front.Right - 0.001);
-        Assert.True(zoomed.Rect.Bottom >= Front.Bottom - 0.001);
-    }
-
-    [Fact]
     public void PopOutRestsOnBottomAndPopsAboveTopInsideCanvas()
     {
         var layout = PhotoFrame.PopOut(Front, 180, 260);

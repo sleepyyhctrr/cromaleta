@@ -26,9 +26,7 @@ internal partial class MainWindow
     internal int WardrobeStyleIndex => wardrobeStyleIndex;
     internal int WardrobePieceCount => wardrobePieces.Count;
     internal int WardrobeActiveCount => wardrobeFittings.Count(f => f.Design != null);
-    internal Guid? WardrobeLastBatch => wardrobeLastBatch;
     internal IReadOnlyList<Fitting> WardrobeFittings => wardrobeFittings;
-    internal string? WardrobeSelectedPath => wardrobeSelected;
     internal bool WardrobeAsking => wardrobeAsking;
 
     string? wardrobeRoot;

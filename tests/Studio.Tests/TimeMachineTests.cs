@@ -48,6 +48,25 @@ public sealed class TimeMachineTests : IDisposable
     }
 
     [Fact]
+    public void WhatWasJustSavedIsNotReadAgainUntilSomebodyChangesIt()
+    {
+        var id = folders.Apply(new(Folder("a"), "Red", Icons.Value.Red)).Id;
+        Entry kept;
+        string file = Path.Combine(folders.History.Root, $"{id:N}.json");
+        // Nobody can open it now, and nobody has listed it before, so the list can only come from what was saved.
+        using (new FileStream(file, FileMode.Open, FileAccess.ReadWrite, FileShare.None))
+            kept = Assert.Single(folders.History.List(TestContext.Current.CancellationToken));
+        Assert.Equal(id, kept.Id);
+        // Both are the same record: another window reads it from the disk.
+        var read = Assert.Single(new Journal(folders.History.Root).List(TestContext.Current.CancellationToken));
+        Assert.Equal(System.Text.Json.JsonSerializer.Serialize(read), System.Text.Json.JsonSerializer.Serialize(kept));
+        // The same length and other contents.
+        string text = File.ReadAllText(file);
+        File.WriteAllText(file, text.Replace("\"Red\"", "\"Rot\""));
+        Assert.Equal("Rot", Assert.Single(folders.History.List(TestContext.Current.CancellationToken)).Style);
+    }
+
+    [Fact]
     public async Task EveryStopCanBeVisitedInAnyOrderAndTheOriginIsExact()
     {
         string a = Folder("a"), b = Folder("b"), c = Folder("c");

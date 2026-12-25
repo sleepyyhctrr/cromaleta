@@ -465,18 +465,6 @@ public static class Outfit
         return results;
     }
 
-    /// <summary>Another deterministic proposal for a single folder.</summary>
-    public static OutfitProposal Alternative(FolderInput folder, FolderStyle style, int variant, bool replaceExisting = true) =>
-        Dress(folder, style, Math.Max(1, variant), replaceExisting);
-
-    /// <summary>Another deterministic proposal for the entire set of folders.</summary>
-    public static IReadOnlyList<OutfitProposal> NextAll(
-        IReadOnlyList<FolderInput> folders,
-        FolderStyle style,
-        int variant,
-        bool replaceExisting = false) =>
-        DressAll(folders, style, new OutfitOptions(Variant: Math.Max(1, variant), ReplaceExisting: replaceExisting));
-
     private static (double Hue, double LightnessOffset, double ChromaScale) ChooseColor(
         FolderInput folder,
         FolderStyle style,

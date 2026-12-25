@@ -80,40 +80,6 @@ public static class PhotoFrame
         return new PhotoLayout(rect, ToPlacement(rect, bounds));
     }
 
-    /// <summary>Zooms around a canvas point while keeping <see cref="PhotoFrameMode.Fill"/> gap-free.</summary>
-    public static PhotoLayout ZoomAt(
-        PhotoLayout current,
-        Rect bounds,
-        int imageWidth,
-        int imageHeight,
-        PhotoFrameMode mode,
-        Point anchor,
-        double newZoom)
-    {
-        ValidateArgs(bounds, imageWidth, imageHeight);
-        if (current.Rect.Width <= 0 || current.Rect.Height <= 0)
-            return mode == PhotoFrameMode.Fit ? Fit(bounds, imageWidth, imageHeight, newZoom) : Fill(bounds, imageWidth, imageHeight, zoom: newZoom);
-
-        double fx = Math.Clamp((anchor.X - current.Rect.X) / current.Rect.Width, 0.0, 1.0);
-        double fy = Math.Clamp((anchor.Y - current.Rect.Y) / current.Rect.Height, 0.0, 1.0);
-
-        if (mode == PhotoFrameMode.Fit)
-        {
-            double baseScale = Math.Min(bounds.Width / imageWidth, bounds.Height / imageHeight);
-            double zoom = Math.Clamp(newZoom, 0.1, 3.0);
-            double w = imageWidth * baseScale * zoom;
-            double h = imageHeight * baseScale * zoom;
-            double x = anchor.X - fx * w;
-            double y = anchor.Y - fy * h;
-            var rect = new Rect(x, y, w, h);
-            return new PhotoLayout(rect, ToPlacement(rect, bounds));
-        }
-
-        double panX = anchor.X - (bounds.X + bounds.Width / 2.0);
-        double panY = anchor.Y - (bounds.Y + bounds.Height / 2.0);
-        return Fill(bounds, imageWidth, imageHeight, fx, fy, newZoom, panX, panY);
-    }
-
     /// <summary>Rests the cut-out subject on the bottom edge of the front panel and rises above its top edge,
     /// guaranteed to stay inside the 256×256 canvas.</summary>
     public static PhotoLayout PopOut(

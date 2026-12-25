@@ -73,6 +73,7 @@ public sealed class FolderPicturesTests
     {
         string[] folders = [.. Enumerable.Range(0, 200).Select(i => Directory.CreateDirectory(Path.Combine(root, "f" + i)).FullName)];
         int before = WindowClasses();
+        Assert.True(before > 0, "The dispatcher of this test has a class, so not seeing it means that they are not being counted");
         foreach (string folder in folders) pictures.Now(folder);
         settle();
         Assert.InRange(WindowClasses() - before, int.MinValue, 5);
@@ -110,14 +111,24 @@ public sealed class FolderPicturesTests
     [DllImport("user32.dll", CharSet = CharSet.Unicode)]
     static extern int GetClipboardFormatNameW(uint format, StringBuilder name, int room);
 
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+    static extern bool GetClassInfoExW(nint module, string name, ref WindowClass found);
+    [DllImport("kernel32.dll", CharSet = CharSet.Unicode)]
+    static extern nint GetModuleHandleW(string? name);
+    [StructLayout(LayoutKind.Sequential)]
+    struct WindowClass { public int Size, Style; public nint Procedure; public int ClassExtra, WindowExtra; public nint Module, Icon, Cursor, Brush, Menu, Name, SmallIcon; }
+
     // The classes of windows share their table of names with the formats of the clipboard. Each dispatcher registers one.
+    // That table is of the whole session, and Verify.ps1 runs this program several times at once: only those of this process count.
     static int WindowClasses()
     {
         string mine = $"HwndWrapper[{AppDomain.CurrentDomain.FriendlyName}";
         var name = new StringBuilder(256);
         int found = 0;
+        nint module = GetModuleHandleW(null);
+        var info = new WindowClass { Size = Marshal.SizeOf<WindowClass>() };
         for (uint atom = 0xC000; atom <= 0xFFFF; atom++)
-            if (GetClipboardFormatNameW(atom, name.Clear(), name.Capacity) > 0 && name.ToString().StartsWith(mine, StringComparison.Ordinal)) found++;
+            if (GetClipboardFormatNameW(atom, name.Clear(), name.Capacity) > 0 && name.ToString() is var full && full.StartsWith(mine, StringComparison.Ordinal) && GetClassInfoExW(module, full, ref info)) found++;
         return found;
     }
 }

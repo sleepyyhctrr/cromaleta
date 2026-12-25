@@ -528,7 +528,6 @@ internal partial class MainWindow
         _ = Task.Run(() => familyArt.GetOrAdd(d, _ => Painter.Draw(d, 256))).ContinueWith(t => { if (t.IsCompletedSuccessfully) face.Source = t.Result; else if (t.Exception?.InnerException is { } ex) vm.Engine.History.Log(ex); }, TaskScheduler.FromCurrentSynchronizationContext());
         return face;
     }
-    internal Design? ChosenChild => broods.Count == 0 ? null : broods[broodAt].Chosen;
     internal IReadOnlyList<Design> Children => broods.Count == 0 ? [] : broods[broodAt].Young;
 
     /// <summary>What is inherited, over the design it starts from: its stickers, texts, pictures and their places are not in the genes and stay.</summary>

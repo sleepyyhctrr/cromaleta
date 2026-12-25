@@ -165,7 +165,7 @@ public sealed class Journal
             if (File.Exists(Name(id)) && !(damaged = IsDamaged(id))) continue;
             try
             {
-                var data = ReadEntry(item, 4 * 1024 * 1024);
+                var data = ReadEntry(item, RecordLimit);
                 if (JsonSerializer.Deserialize<Entry>(data) is not { } record || record.Id != id || !record.IsValid) { skipped++; continue; }
                 if (damaged) File.Move(Name(id), Name(id) + ".damaged", true);
                 Atomic(Name(id), data, false);
@@ -246,12 +246,19 @@ public sealed class Journal
         }
     }
 
-    public static void Atomic(string path, byte[] data, bool overwrite)
+    public static void Atomic(string path, byte[] data, bool overwrite) => Put(path, data, overwrite);
+    // Returns when the new file was written, asked before it has its final name: whoever changes it later leaves another date.
+    private static long Put(string path, byte[] data, bool overwrite)
     {
         path = Path.GetFullPath(path);
         string tmp = Path.Combine(Path.GetDirectoryName(path)!, $".cm-{Guid.NewGuid():N}.tmp");
         WriteNew(tmp, data);
-        try { Rename(tmp, path, overwrite); }
+        try
+        {
+            long written = File.GetLastWriteTimeUtc(tmp).Ticks;
+            Rename(tmp, path, overwrite);
+            return written;
+        }
         finally { File.Delete(tmp); }
     }
 
@@ -273,14 +280,19 @@ public sealed class Journal
     internal void Save(Entry e)
     {
         cache.TryRemove(e.Id, out _);
-        Atomic(Name(e.Id), JsonSerializer.SerializeToUtf8Bytes(e), true);
+        var data = JsonSerializer.SerializeToUtf8Bytes(e);
+        long written = Put(Name(e.Id), data, true);
+        // The list is read for the next folder of the batch. Opening again what was just written, with an antivirus looking,
+        // took more than a third of the time of each folder.
+        if (data.Length <= RecordLimit && e.IsValid) cache[e.Id] = (written, data.Length, e);
     }
 
     internal Entry Load(Guid id) => LoadFile(Name(id), id);
 
+    private const int RecordLimit = 4 * 1024 * 1024;
     private static Entry LoadFile(string file, Guid id)
     {
-        var entry = FolderLease.ReadPooled(file, 4 * 1024 * 1024, static span => JsonSerializer.Deserialize<Entry>(span) ?? throw new InvalidDataException())
+        var entry = FolderLease.ReadPooled(file, RecordLimit, static span => JsonSerializer.Deserialize<Entry>(span) ?? throw new InvalidDataException())
             ?? throw new FileNotFoundException();
         if (entry.Id != id || !entry.IsValid)
             throw new InvalidDataException("Invalid history record");

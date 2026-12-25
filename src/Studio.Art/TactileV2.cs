@@ -112,7 +112,6 @@ internal static class TactileV2
     static readonly Brush PaperWarm = MultiGrad(115, (Color.FromRgb(250, 245, 234), 0), (Color.FromRgb(233, 224, 207), 1));
     static readonly Brush PaperShade = Painter.Solid(Color.FromRgb(204, 194, 174));
     static readonly Brush InkDark = MultiGrad(120, (Color.FromRgb(36, 38, 52), 0), (Color.FromRgb(18, 20, 30), 1));
-    static readonly Brush GlassDark = Painter.Solid(Color.FromRgb(16, 20, 30), .82);
     static readonly Brush Metal = MultiGrad(115,
         (Color.FromRgb(255, 255, 255), 0),
         (Color.FromRgb(226, 232, 242), .36),
@@ -165,7 +164,6 @@ internal static class TactileV2
     static readonly Pen STITCH_WARM = F(new Pen(Painter.Solid(Color.FromRgb(255, 234, 194), .56), 1.5) { DashStyle = F(new DashStyle([3.2, 3.0], 0)), DashCap = PenLineCap.Round });
     static readonly Pen GOLD_PEN = RoundPen(Color.FromRgb(255, 226, 138), .88, 2.0);
     static readonly Pen GLASS_PEN = RoundPen(Colors.White, .66, 1.8);
-    static readonly Pen STEAM_PEN = RoundPen(Colors.White, .38, 4.2);
 
     public static bool IsV2(Shape shape) => shape >= Shape.CalculatorDesk;
 

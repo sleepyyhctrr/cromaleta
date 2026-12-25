@@ -266,7 +266,7 @@ internal sealed class QuickWindow : Window
         if (closed) return;
         var plan = Task.Run(() => vm.Engine.Plan([folder], false).FirstOrDefault());
         // Shell icons and cover decoding need STA; both results are frozen or plain data.
-        var visual = RunSta<QuickInfo>(() =>
+        var visual = StaWork.Run<QuickInfo>(() =>
         {
             BitmapSource? before = null;
             try { if (Directory.Exists(folder)) before = ShellIcon.Read(folder); } catch { }
@@ -309,20 +309,6 @@ internal sealed class QuickWindow : Window
         var arrow = new TextBlock { Text = "\uE72A", FontFamily = UiFonts.Icons, FontSize = 13, Foreground = C("Muted"), Margin = new Thickness(10, 0, 10, 0), VerticalAlignment = VerticalAlignment.Center };
         iconsPanel.Children.Insert(0, arrow);
         iconsPanel.Children.Insert(0, icon);
-    }
-
-    private static Task<T> RunSta<T>(Func<T> work)
-    {
-        var completion = new TaskCompletionSource<T>(TaskCreationOptions.RunContinuationsAsynchronously);
-        var thread = new Thread(() =>
-        {
-            try { completion.SetResult(work()); }
-            catch (Exception ex) { completion.SetException(ex); }
-        });
-        thread.SetApartmentState(ApartmentState.STA);
-        thread.IsBackground = true;
-        thread.Start();
-        return completion.Task;
     }
 
     private void SetStatus(string text, string color)

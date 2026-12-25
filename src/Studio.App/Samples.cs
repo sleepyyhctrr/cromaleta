@@ -46,19 +46,6 @@ internal static class Samples
         ("#4F9BE8", "#2461B8"), ("#4F62D8", "#2A3596"), ("#9A6BD0", "#653A9E"), ("#E57FA6", "#B9416F"), ("#F3F1EC", "#DCD9D2"), ("#8C949C", "#5C646D"), ("#33383D", "#1B1E22")
     ];
 
-    /// <summary>One name for each of the colours above, in the same order.</summary>
-    static readonly (string Es, string En, string Zh)[] ColourNames =
-    [
-        ("Cuero", "Tan", "皮革棕"), ("Coral", "Coral", "珊瑚红"), ("Ámbar", "Amber", "琥珀"), ("Limón", "Lemon", "柠檬黄"), ("Hierba", "Grass", "草绿"), ("Turquesa", "Teal", "青绿"),
-        ("Cielo", "Sky", "天蓝"), ("Índigo", "Indigo", "靛蓝"), ("Violeta", "Violet", "紫罗兰"), ("Rosa", "Pink", "粉红"), ("Marfil", "Ivory", "象牙白"), ("Gris", "Gray", "灰色"), ("Grafito", "Graphite", "石墨")
-    ];
-
-    internal static string ColourName(string top, Func<string, string, string, string> l)
-    {
-        var (es, en, zh) = ColourNames[Array.FindIndex(Colours, c => c.Top == top)];
-        return l(es, en, zh);
-    }
-
     /// <summary>The first thing anyone sees: a small case, which is what the name of the app means.</summary>
     internal static Design Welcome => Remake(Catalog.All.First(d => d.English == "Projects"), Matter.Leather);
 

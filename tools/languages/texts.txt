@@ -963,6 +963,7 @@ Remove middle stop
 Remove shape
 Remove shortcut
 Remove sticker
+Duplicate sticker
 Replace designs on all active folders in history with the current one. Changed folders are skipped. You can undo the batch.
 Replace folder
 Report a problem

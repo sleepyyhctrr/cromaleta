@@ -963,6 +963,7 @@ Remove middle stop	Orta durağı kaldır
 Remove shape	Şekli kaldır
 Remove shortcut	Kısayolu kaldır
 Remove sticker	Çıkartmayı kaldır
+Duplicate sticker	Çıkartmayı çoğalt
 Replace designs on all active folders in history with the current one. Changed folders are skipped. You can undo the batch.	Geçmişteki tüm etkin klasörlerin tasarımlarını mevcut tasarımla değiştirir. Değiştirilmiş klasörler atlanır. Toplu işlemi geri alabilirsiniz.
 Replace folder	Klasörü değiştir
 Report a problem	Sorun bildir

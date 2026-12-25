@@ -1,6 +1,6 @@
 # Cromaleta 快速入门
 
-[GitHub v1.4.1](https://github.com/sleepyyhctrr/cromaleta/releases/tag/v1.4.1) 提供安装包和便携版，均支持简体中文，且均未进行数字签名。请在运行前核对 SHA-256 校验值。打开 **Settings → Language**（设置 → 语言），选择**简体中文**即可切换界面。
+[GitHub v1.4.2](https://github.com/sleepyyhctrr/cromaleta/releases/tag/v1.4.2) 提供安装包和便携版，均支持简体中文，且均未进行数字签名。请在运行前核对 SHA-256 校验值。打开 **Settings → Language**（设置 → 语言），选择**简体中文**即可切换界面。
 
 如果已安装 GitHub 版，请在应用内更新。如果您使用的是 1.4.0，请先关闭 Cromaleta，然后运行此安装程序，它会自动替换旧版。资源库和历史记录会保留。
 

@@ -963,6 +963,7 @@ Remove middle stop	Supprimer l’étape intermédiaire
 Remove shape	Supprimer la forme
 Remove shortcut	Supprimer le raccourci
 Remove sticker	Supprimer l’autocollant
+Duplicate sticker	Dupliquer l’autocollant
 Replace designs on all active folders in history with the current one. Changed folders are skipped. You can undo the batch.	Remplace les designs de tous les dossiers actifs de l’historique par le design actuel. Les dossiers modifiés sont ignorés. Vous pouvez annuler le lot.
 Replace folder	Remplacer le dossier
 Report a problem	Signaler un problème

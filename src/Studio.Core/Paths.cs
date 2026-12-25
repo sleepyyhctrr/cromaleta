@@ -183,7 +183,10 @@ internal sealed class FolderLease : IDisposable
     internal static FolderLease OpenGitMetadata(string directory, string history, string gitRoot)
         => OpenCore(directory, history, gitRoot);
 
-    private static FolderLease OpenCore(string folder, string history, string? gitRoot)
+    /// <summary>The place where a new folder is made. A drive itself is allowed here and only here: it never gets an icon.</summary>
+    internal static FolderLease OpenParent(string directory, string history) => OpenCore(directory, history, null, true);
+
+    private static FolderLease OpenCore(string folder, string history, string? gitRoot, bool parent = false)
     {
         if (string.IsNullOrWhiteSpace(folder) || !Path.IsPathFullyQualified(folder) ||
             folder[0] is '\\' or '/' || folder[1] != ':' ||
@@ -191,8 +194,9 @@ internal sealed class FolderLease : IDisposable
             throw new ArgumentException("Choose a local absolute directory");
         var full = Path.TrimEndingDirectorySeparator(Path.GetFullPath(folder));
         var root = Path.GetPathRoot(full)!;
-        if (full == root || GetDriveTypeW(root) is not (2 or 3))
+        if ((full == root && !parent) || GetDriveTypeW(root) is not (2 or 3))
             throw new UnauthorizedAccessException("Volume root or unsupported drive");
+        if (full == root) return OpenRoot(root);
         if (string.Equals(full, TempDir, StringComparison.OrdinalIgnoreCase)
             || (Inside(full, LocalAppData) && !Inside(full, TempDir)))
             throw new UnauthorizedAccessException("Protected directory");
@@ -245,6 +249,25 @@ internal sealed class FolderLease : IDisposable
         }
         catch { lease.Dispose(); throw; }
         finally { ArrayPool<char>.Shared.Return(buf); }
+    }
+
+    private static FolderLease OpenRoot(string root)
+    {
+        var lease = new FolderLease { Folder = root };
+        try
+        {
+            var h = CreateFileW(@"\\?\" + root, 129u, FileShare.ReadWrite, 0, 3, 0x02200000, 0);
+            lease.handles.Add(h);
+            lease.Identity = Inspect(h).Identity;
+            // A letter made with subst leads to a folder, which has rules of its own.
+            var buf = new char[1024];
+            uint size = GetFinalPathNameByHandleW(h, buf, (uint)buf.Length, 0);
+            if (size == 0 || size >= buf.Length) throw new Win32Exception();
+            if (!buf.AsSpan(0, (int)size).Equals(@"\\?\" + root, StringComparison.OrdinalIgnoreCase))
+                throw new UnauthorizedAccessException("Aliased path");
+            return lease;
+        }
+        catch { lease.Dispose(); throw; }
     }
 
     public void Dispose()

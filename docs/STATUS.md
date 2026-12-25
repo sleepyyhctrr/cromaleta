@@ -1,4 +1,8 @@
-# Estado · 2026-12-24
+# Estado · 2026-12-25
+
+## 1.4.2 · Correcciones pequeñas
+
+Fuente propia para chino y coreano (#20), `Supr`, `Ctrl D` y clic derecho en los stickers, emojis que se pueden mover desde Capas, varios stickers en Obsidian y Orbit, carpeta nueva en la raíz de un disco y aviso en Ideas cuando una carpeta no se puede leer. El MSIX lleva los iconos `altform-unplated` y su `resources.pri` (posible causa del recuadro de la #4, sin confirmar en un equipo con la edición de la Store).
 
 ## 1.4.1 · Corrección de los paquetes de la 1.4.0
 

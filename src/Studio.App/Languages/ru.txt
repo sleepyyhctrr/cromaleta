@@ -963,6 +963,7 @@ Remove middle stop	Удалить среднюю точку
 Remove shape	Удалить фигуру
 Remove shortcut	Удалить из меню
 Remove sticker	Удалить стикер
+Duplicate sticker	Дублировать стикер
 Replace designs on all active folders in history with the current one. Changed folders are skipped. You can undo the batch.	Заменяет дизайны во всех активных папках из истории на текущий. Изменённые папки пропускаются. Пакет можно отменить целиком.
 Replace folder	Заменить иконку папки
 Report a problem	Сообщить о проблеме

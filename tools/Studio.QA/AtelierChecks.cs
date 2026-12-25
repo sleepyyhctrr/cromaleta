@@ -3,6 +3,7 @@ using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Input;
+using System.Windows.Interop;
 using System.Windows.Media;
 using Studio.App;
 using Studio.Art;
@@ -59,6 +60,40 @@ internal static partial class Program
             thumb.RaiseEvent(new DragCompletedEventArgs(dx, dy, false) { RoutedEvent = Thumb.DragCompletedEvent });
             wait(130);
         }
+        // Delete, the menu of the other button and an emoji stuck from the layers, in whatever layout.
+        void VerifyStickerKeys()
+        {
+            var start = w.Current;
+            int count = start.Stickers.Length;
+            Send(window, Key.Delete);
+            Require(w.Current.Stickers.Length == count - 1, "Delete takes the sticker in hand");
+            click("Deshacer · Ctrl Z");
+            Require(w.Current == start, "One undo for Delete");
+            var box = Descendants<TextBox>(window).FirstOrDefault(t => t.IsVisible);
+            if (box != null) { Send(box, Key.Delete); Require(w.Current == start, "Delete in a text box is of the text"); }
+            var board = (Grid)Find<Image>("CanvasArtwork").Parent;
+            board.RaiseEvent(new MouseButtonEventArgs(Mouse.PrimaryDevice, 0, MouseButton.Right) { RoutedEvent = UIElement.PreviewMouseRightButtonUpEvent });
+            wait(200);
+            Require(Popups().Any(b => AutomationProperties.GetAutomationId(b) == "StickerMenuAdd"), "Menu of the canvas");
+            foreach (var popup in PresentationSource.CurrentSources.OfType<HwndSource>().Select(s => s.RootVisual).OfType<FrameworkElement>().Select(f => f.Parent).OfType<Popup>().ToArray()) popup.IsOpen = false;
+            wait(400);
+            PressId("Tool-4");
+            click("Símbolo"); click("Emojis"); PressId("Symbol-" + Emoji.Common[0]);
+            Require(w.Current.Stickers.Length == count + 1 && w.Current.Stickers[^1].IsEmoji, "Emoji stuck from the layers");
+            var stuck = w.Current;
+            Drag("Move", false, -7, 4);
+            Require(w.Current.Stickers[^1].Position.X == stuck.Stickers[^1].Position.X - 7 && w.Current.Positions[0] == stuck.Positions[0], "The emoji itself is moved");
+            Drag("Resize", false, 8, 8);
+            Require(w.Current.Stickers[^1].Position.Scale > stuck.Stickers[^1].Position.Scale, "The emoji itself is resized");
+            shot("sticker-emoji-" + w.Prefs.WorkspaceLayout);
+            var one = w.Current;
+            window.DuplicateSticker(); wait(200);
+            Require(w.Current.Stickers.Length == count + 2 && w.Current.Stickers[^1].IsEmoji && w.Current.Stickers[^1].Position != one.Stickers[^1].Position, "Duplicate the one in hand");
+            Send(window, Key.Delete);
+            Require(w.Current.Stickers.SequenceEqual(one.Stickers), "The copy was the one in hand");
+            while (w.Current != start) click("Deshacer · Ctrl Z");
+        }
+        IEnumerable<Button> Popups() => PresentationSource.CurrentSources.OfType<HwndSource>().Select(s => s.RootVisual).OfType<DependencyObject>().Where(r => r != window).SelectMany(Descendants<Button>);
         void PrepareStudio()
         {
             w.Prefs.Welcomed = true;
@@ -303,6 +338,7 @@ internal static partial class Program
         Require(w.Current.Stickers.Length == 1, "Remove sticker");
         click("Deshacer · Ctrl Z");
         Require(w.Current.Stickers.Length == 2, "Undo remove");
+        VerifyStickerKeys();
         for (int i = 2; i < 6; i++)
         {
             PressId("Tool-" + i);
@@ -394,6 +430,9 @@ internal static partial class Program
         shot("orbit");
         click("Estudio de diseño");
         shot("orbit-studio");
+        PressId("Tool-1"); PressId("StickerAdd"); PressId("StickerAdd");
+        VerifyStickerKeys();
+        while (w.Current != edited) click("Deshacer · Ctrl Z");
         click("Ajustes");
         shot("atelier-settings");
         click("Estudio de diseño");

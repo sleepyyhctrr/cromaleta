@@ -963,6 +963,7 @@ Remove middle stop	중간 지점 제거
 Remove shape	도형 제거
 Remove shortcut	바로 가기 제거
 Remove sticker	스티커 제거
+Duplicate sticker	스티커 복제
 Replace designs on all active folders in history with the current one. Changed folders are skipped. You can undo the batch.	기록에 있는 모든 활성 폴더의 디자인을 현재 디자인으로 바꿉니다. 외부에서 변경된 폴더는 건너뜁니다. 일괄 실행 취소할 수 있습니다.
 Replace folder	폴더 아이콘 교체
 Report a problem	문제 보고

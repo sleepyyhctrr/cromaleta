@@ -30,6 +30,29 @@ public sealed class StickerStackTests
     }
 
     [Fact]
+    public void ATwinIsFreeAsideAndInsideTheCanvas()
+    {
+        var picture = new byte[] { 1, 2, 3 };
+        var of = S("heart", true) with { Picture = picture, Position = new Placement(76, 51, .4, 7) };
+        var twin = StickerStack.Twin(of);
+        Assert.False(twin.Locked);
+        Assert.Same(picture, twin.Picture);
+        Assert.Equal(of.Position with { X = 102, Y = 67 }, twin.Position);
+        Assert.Equal(of.Position with { X = 102, Y = 94 }, StickerStack.Twin(of with { Position = of.Position with { X = 128, Y = 110 } }).Position);
+    }
+
+    [Theory]
+    [InlineData((int)UiLanguage.SimplifiedChinese, "Microsoft YaHei UI")]
+    [InlineData((int)UiLanguage.TraditionalChinese, "Microsoft JhengHei UI")]
+    [InlineData((int)UiLanguage.Korean, "Malgun Gothic")]
+    public void EachLanguageAsksForItsOwnCharactersAfterTheLatinOnes(int language, string family)
+    {
+        string source = Studio.App.Platform.UiFonts.For((UiLanguage)language).Source;
+        Assert.StartsWith(Studio.App.Platform.UiFonts.Text.Source + ", " + family, source);
+        Assert.Equal(Studio.App.Platform.UiFonts.Text.Source, Studio.App.Platform.UiFonts.For(UiLanguage.Spanish).Source);
+    }
+
+    [Fact]
     public void RemovePreservesOriginalAndRejectsLocksAndInvalidIndices()
     {
         Sticker[] items = [S("heart"), S("spark")];

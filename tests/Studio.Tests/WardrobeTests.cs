@@ -43,6 +43,10 @@ public sealed class WardrobeTests : IDisposable
         Assert.Equal(before, State());
         var (batch, done) = await Wardrobe.Put(vm, plan, null, TestContext.Current.CancellationToken);
         Assert.Equal(4, done.Count(o => o.Error == null));
+        // The history says the name people see, never our identifier.
+        Assert.All(vm.Engine.History.List(TestContext.Current.CancellationToken).Where(e => e.Batch == batch), e => Assert.Equal(Wardrobe.StyleName(vm.Language, "objetos"), e.Style));
+        Assert.Equal(("Objetos", "Objects", "物件"), (Wardrobe.StyleName(UiLanguage.Spanish, "objetos"), Wardrobe.StyleName(UiLanguage.English, "objetos"), Wardrobe.StyleName(UiLanguage.SimplifiedChinese, "objetos")));
+        Assert.All(FolderStyle.All, s => Assert.NotEqual(s.Id, Wardrobe.StyleName(UiLanguage.English, s.Id)));
         Assert.NotEqual(before, State());
         // Seen again, they are ours and are not touched unless it is asked for.
         var again = Wardrobe.Read(vm, home, 1, TestContext.Current.CancellationToken).Pieces;

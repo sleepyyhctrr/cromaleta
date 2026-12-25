@@ -54,6 +54,7 @@
   <Style TargetType="ToolTip">
    <Setter Property="Background" Value="{DynamicResource Card}"/><Setter Property="Foreground" Value="{DynamicResource Text}"/>
    <Setter Property="BorderBrush" Value="{DynamicResource Line}"/><Setter Property="Padding" Value="10,6"/>
+   <Setter Property="FontFamily" Value="{DynamicResource TipTypeface}"/>
   </Style>
   <Style TargetType="Button">
    <Setter Property="Background" Value="Transparent"/><Setter Property="Foreground" Value="{DynamicResource Text}"/>

@@ -1,5 +1,12 @@
 # Verificación local
 
+## 1.4.2 · 25-12-2026
+
+- **Pruebas:** 661 de 661 y 17 recorridos de ventana correctos.
+- **Letra china (#20):** reproducido. La 1.4.1 mezclaba Yu Gothic y Microsoft JhengHei; ahora se usa Microsoft YaHei UI.
+- **Paquetes:** `Test-Package.ps1`, `Test-Update.ps1` y `Test-Msix.ps1`, que ahora exige los iconos sin fondo.
+- **Sin probar:** crear una carpeta en la raíz de un disco real, el clic derecho del lienzo con un ratón físico y el icono de la barra de tareas con la edición de la Store instalada.
+
 ## 1.4.1 · 24-12-2026
 
 - **Fallo de la 1.4.0 (#18), reproducido con el ZIP publicado:** Ajustes dejaba la ventana en negro por faltar `System.Windows.Controls.Ribbon.dll`.

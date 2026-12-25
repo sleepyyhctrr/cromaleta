@@ -12,7 +12,9 @@ $package = [IO.Compression.ZipFile]::OpenRead((Resolve-Path -LiteralPath $Path).
 try {
     foreach ($name in @('AppxManifest.xml', 'AppxBlockMap.xml', 'Cromaleta.exe', 'cromactl.exe',
         'Cromaleta.dll', 'cromactl.dll', 'LICENSE', 'THIRD_PARTY.md', 'es/PresentationFramework.resources.dll',
-        'zh-Hans/PresentationFramework.resources.dll')) {
+        'zh-Hans/PresentationFramework.resources.dll', 'resources.pri',
+        'Assets/Square44x44Logo.targetsize-24_altform-unplated.png', 'Assets/Square44x44Logo.targetsize-32_altform-unplated.png',
+        'Assets/Square44x44Logo.targetsize-256_altform-unplated.png', 'Assets/Square44x44Logo.targetsize-32_altform-lightunplated.png')) {
         if ($package.GetEntry($name).Length -le 0) { throw "Missing or empty MSIX entry: $name" }
     }
     $stream = $package.GetEntry('AppxManifest.xml').Open()

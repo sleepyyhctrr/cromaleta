@@ -60,7 +60,7 @@ internal partial class MainWindow : Window
         Title = "Cromaleta";
         // The program already has this icon. Reading all its sizes can wait until there is something to see.
         ContentRendered += (_, _) => Icon ??= App.Logo;
-        FontFamily = UiFonts.Text; FontSize = 13;
+        FontSize = 13;
         MinWidth = 980; MinHeight = 640;
         Width = Math.Min(1376, SystemParameters.WorkArea.Width * .94);
         Height = Math.Min(876, SystemParameters.WorkArea.Height * .94);
@@ -212,6 +212,7 @@ internal partial class MainWindow : Window
     public void RefreshAll()
     {
         closeViewer?.Invoke();
+        UiFonts.Dress(this, vm.Language);
         Frame();
         bool floating = vm.Prefs.StudioFloating;
         bool dockMode = vm.Prefs.SuperDock;
@@ -718,6 +719,7 @@ internal partial class MainWindow : Window
             case KeyCode.Y: Step(true); break;
             case KeyCode.P: Compare(); break;
             case KeyCode.Q: OpenQuickPaint(); break;
+            case KeyCode.D when StickersOpen: DuplicateSticker(); break;
             case KeyCode.Enter: Apply(false); break;
             default: return;
         }

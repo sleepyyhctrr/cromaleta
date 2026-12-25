@@ -89,6 +89,8 @@ internal partial class MainWindow
         // The one in hand is changed. Without one in hand, it is one more.
         stickerIndex = at >= 0 ? at : D.Stickers.Length;
         Edit(D with { Stickers = at >= 0 ? StickerStack.Replace(D.Stickers, at, sticker) : [.. D.Stickers, sticker] });
+        // From the layers or the shape it was stuck, but there was no way to take it: its handles are in its own tool.
+        if (InStudio && !StickersOpen) SelectTool(1);
     }
 
     void SavePersonal()

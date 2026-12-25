@@ -358,6 +358,19 @@ public sealed class DesignTests : IDisposable
     }
 
     [Fact]
+    public void ADriveHoldsNewFoldersButNeverGetsAnIcon()
+    {
+        string root = Path.GetPathRoot(Environment.SystemDirectory)!, history = Path.Combine(Path.GetTempPath(), "Cromaleta-no-history");
+        using (var parent = FolderLease.OpenParent(root, history)) Assert.Equal(root, parent.Folder);
+        Assert.Throws<UnauthorizedAccessException>(() => FolderLease.Open(root, history));
+        // What is protected stays so when it is the parent.
+        Assert.Throws<UnauthorizedAccessException>(() => FolderLease.OpenParent(Path.GetDirectoryName(Environment.SystemDirectory)!, history));
+        // Explorer passes "D:\\" on a drive, which arrives with a quote.
+        Assert.Equal(@"D:\", Studio.App.App.FromExplorer("D:\""));
+        Assert.Equal(@"D:\Fotos", Studio.App.App.FromExplorer(@"D:\Fotos"));
+    }
+
+    [Fact]
     public void CreateStyledFolderValidatesCreatesAppliesAndRestores()
     {
         var engine = new Engine(new Journal(Path.Combine(temp, "history-new")));

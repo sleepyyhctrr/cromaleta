@@ -963,6 +963,7 @@ Remove middle stop	Mittleren Farbstopp entfernen
 Remove shape	Form entfernen
 Remove shortcut	Verknüpfung entfernen
 Remove sticker	Sticker entfernen
+Duplicate sticker	Sticker duplizieren
 Replace designs on all active folders in history with the current one. Changed folders are skipped. You can undo the batch.	Ersetzt die Designs aller aktiven Ordner im Verlauf durch das aktuelle Design. Geänderte Ordner werden übersprungen. Der Vorgang lässt sich rückgängig machen.
 Replace folder	Ordner ersetzen
 Report a problem	Problem melden

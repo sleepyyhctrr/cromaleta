@@ -963,6 +963,7 @@ Remove middle stop	Usuń punkt środkowy
 Remove shape	Usuń kształt
 Remove shortcut	Usuń skrót
 Remove sticker	Usuń naklejkę
+Duplicate sticker	Duplikuj naklejkę
 Replace designs on all active folders in history with the current one. Changed folders are skipped. You can undo the batch.	Zastępuje projekty wszystkich aktywnych folderów z historii bieżącym projektem. Zmienione foldery zostaną pominięte. Operację można cofnąć.
 Replace folder	Zastąp folder
 Report a problem	Zgłoś problem

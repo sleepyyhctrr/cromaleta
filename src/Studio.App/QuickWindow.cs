@@ -47,7 +47,7 @@ internal sealed class QuickWindow : Window
 
         Title = Lang.Text("Cromaleta · Quick Paint");
         Icon = App.Logo;
-        FontFamily = UiFonts.Text;
+        UiFonts.Dress(this, vm.Language);
         FontSize = 13;
         Width = 408;
         SizeToContent = SizeToContent.Height;

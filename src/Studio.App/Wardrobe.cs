@@ -170,6 +170,18 @@ internal static class Wardrobe
         return made;
     }
 
+    /// <summary>The name people see. The identifier of a style is only ours.</summary>
+    internal static string StyleName(UiLanguage language, string id) => id switch
+    {
+        "objetos" => language.Tr("Objetos", "Objects", "物件"),
+        "archivo" => language.Tr("Archivo", "Archive", "档案"),
+        "cristal" => language.Tr("Cristal", "Glass", "玻璃"),
+        "porcelana" => language.Tr("Porcelana", "Porcelain", "瓷器"),
+        "cuero" => language.Tr("Cuero", "Leather", "皮革"),
+        "madera" => language.Tr("Madera", "Wood", "木纹"),
+        _ => id
+    };
+
     /// <summary>Everything that is put together can be taken off together.</summary>
     internal static async Task<(Guid Batch, IReadOnlyList<Outcome> Done)> Put(Workspace vm, IEnumerable<Fitting> fittings, IProgress<ProgressInfo>? progress, CancellationToken token)
     {
@@ -183,7 +195,7 @@ internal static class Wardrobe
             {
                 var (t, design) = (f.Piece.Target, f.Design!);
                 byte[] icon = icons.GetOrAdd(design, d => new(() => vm.Looks.Icon(d))).Value;
-                return new Job(t.Folder, vm.Language.Title(design), icon, t.Revision, t.ManagedId, design.Positions[0].Visible ? design.Symbol : "");
+                return new Job(t.Folder, design.Collection == "Outfit" ? StyleName(vm.Language, design.Name) : vm.Language.Title(design), icon, t.Revision, t.ManagedId, design.Positions[0].Visible ? design.Symbol : "");
             }).ToArray();
         }, token);
         return (batch, await vm.Engine.ApplyAsync(jobs, progress, token, batch));

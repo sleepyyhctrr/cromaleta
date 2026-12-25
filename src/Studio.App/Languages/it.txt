@@ -963,6 +963,7 @@ Remove middle stop	Rimuovi punto intermedio
 Remove shape	Rimuovi forma
 Remove shortcut	Rimuovi collegamento
 Remove sticker	Rimuovi adesivo
+Duplicate sticker	Duplica adesivo
 Replace designs on all active folders in history with the current one. Changed folders are skipped. You can undo the batch.	Sostituisce i design di tutte le cartelle attive nella cronologia con quello attuale. Le cartelle modificate vengono saltate. Puoi annullare l’operazione.
 Replace folder	Sostituisci cartella
 Report a problem	Segnala un problema

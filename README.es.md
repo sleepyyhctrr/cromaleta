@@ -35,7 +35,7 @@ Cromaleta sigue dedicada únicamente a iconos de carpeta, con Atelier como inter
 
 [![Descargar en Microsoft Store](https://get.microsoft.com/images/es-es%20dark.svg)](https://apps.microsoft.com/detail/9P7XBX272WJV)
 
-[**Versión 1.4.1**](https://github.com/sleepyyhctrr/cromaleta/releases/tag/v1.4.1) · Windows 11 x64 y Windows 10 x64 (1809 o posterior) · 13 idiomas
+[**Versión 1.4.2**](https://github.com/sleepyyhctrr/cromaleta/releases/tag/v1.4.2) · Windows 11 x64 y Windows 10 x64 (1809 o posterior) · 13 idiomas
 
 **The Trust Update** mantiene reversibles todos los cambios. Deshacer sigue a las carpetas que renombras o mueves en la misma unidad, se conserva el orden por fecha y puedes devolver cualquier carpeta al icono normal de Windows. También puedes restaurar una copia de tu historial.
 
@@ -46,11 +46,11 @@ Guarda tus diseños como presets para conservarlos entre sesiones. Haz una copia
 **Guías y prensa** · [Cómo cambiar el icono de una carpeta en Windows 11](https://sleepyyhctrr.github.io/cromaleta/es/guias/cambiar-icono-carpeta-windows-11/) · [Sala de prensa y kit de medios](https://sleepyyhctrr.github.io/cromaleta/es/prensa/) · [简体中文官网](https://sleepyyhctrr.github.io/cromaleta/zh/)
 
 - **[Microsoft Store](https://apps.microsoft.com/detail/9P7XBX272WJV)** · Microsoft firma y actualiza esta edición. Comprueba la versión y los requisitos en la ficha de Store antes de instalar. Usa **Mis carpetas** o `Ctrl+N` para crear una carpeta con diseño. El menú contextual clásico del Explorador no está disponible en esta edición.
-- **[Instalador](https://github.com/sleepyyhctrr/cromaleta/releases/download/v1.4.1/Cromaleta-1.4.1-win-x64-Setup.exe)** · Instala para tu cuenta de Windows sin permisos de administrador. ¿Ya usas la edición del instalador de GitHub? Actualiza desde la aplicación. Si tienes la 1.4.0, ejecuta este instalador: cierra antes Cromaleta y él mismo sustituye la versión anterior. Se conservan tu biblioteca y el historial.
-- **[ZIP portable](https://github.com/sleepyyhctrr/cromaleta/releases/download/v1.4.1/Cromaleta-1.4.1-win-x64-Portable.zip)** · Extrae en una carpeta nueva. Para guardar los ajustes y el historial en la carpeta `data` contigua, crea un archivo vacío `portable.flag` junto a `Cromaleta.exe` **antes del primer inicio**. Si no, Cromaleta usa `%LOCALAPPDATA%\Cromaleta`. Cambiar de modo no traslada los datos existentes.
+- **[Instalador](https://github.com/sleepyyhctrr/cromaleta/releases/download/v1.4.2/Cromaleta-1.4.2-win-x64-Setup.exe)** · Instala para tu cuenta de Windows sin permisos de administrador. ¿Ya usas la edición del instalador de GitHub? Actualiza desde la aplicación. Si tienes la 1.4.0, ejecuta este instalador: cierra antes Cromaleta y él mismo sustituye la versión anterior. Se conservan tu biblioteca y el historial.
+- **[ZIP portable](https://github.com/sleepyyhctrr/cromaleta/releases/download/v1.4.2/Cromaleta-1.4.2-win-x64-Portable.zip)** · Extrae en una carpeta nueva. Para guardar los ajustes y el historial en la carpeta `data` contigua, crea un archivo vacío `portable.flag` junto a `Cromaleta.exe` **antes del primer inicio**. Si no, Cromaleta usa `%LOCALAPPDATA%\Cromaleta`. Cambiar de modo no traslada los datos existentes.
 
 > [!IMPORTANT]
-> **Las dos descargas de GitHub no están firmadas.** Antes de ejecutar cualquiera, compara su hash SHA-256 obtenido con `Get-FileHash` de PowerShell con [SHA256SUMS.txt](https://github.com/sleepyyhctrr/cromaleta/releases/download/v1.4.1/SHA256SUMS.txt).
+> **Las dos descargas de GitHub no están firmadas.** Antes de ejecutar cualquiera, compara su hash SHA-256 obtenido con `Get-FileHash` de PowerShell con [SHA256SUMS.txt](https://github.com/sleepyyhctrr/cromaleta/releases/download/v1.4.2/SHA256SUMS.txt).
 
 <details>
 <summary>Actualizaciones y compatibilidad con Windows</summary>

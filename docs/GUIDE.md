@@ -88,6 +88,8 @@ También se admiten `photos`, `docs`, `music`, `finance`, `code`, `other` y 14 d
 |Ctrl I|Importar imagen|
 |Ctrl S|Guardar preset|
 |Ctrl Z, Ctrl Y|Deshacer y rehacer la edición|
+|Supr|Quitar el sticker seleccionado en el estudio|
+|Ctrl D|Duplicar el sticker seleccionado (también con clic derecho en el lienzo)|
 |Ctrl P|Vista previa y simulador del Explorador|
 |Ctrl Q|Abrir Quick Paint sobre la carpeta seleccionada|
 |Ctrl Intro|Revisar el lote antes de aplicar|

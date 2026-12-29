@@ -26,7 +26,7 @@ Mismo contrato público que `Engine` (Plan, PlanManaged, Apply, Reset, Undo, Und
 - **Rutas.** Se canonizan los antecesores y la carpeta final se abre con `O_NOFOLLOW`; toda operación se hace relativa al descriptor de la carpeta. La carpeta elegida no puede ser un enlace.
 - **Sesión.** Los metadatos solo existen dentro de una sesión de escritorio. Deshacer desde fuera se detiene antes de escribir. Si un `mv` de terminal los perdió, no cuenta como conflicto.
 
-- **Aviso inmediato.** Al terminar se fijan las dos fechas de la carpeta, la de acceso con su mismo valor. Si solo cambia la de modificación, inotify anuncia contenido nuevo y Nautilus, Nemo y Caja esperan dos segundos.
+- **Refresco.** Al terminar se fijan las dos fechas de la carpeta, la de acceso con su mismo valor. Si solo cambia la de modificación, inotify anuncia contenido nuevo y Nautilus, Nemo y Caja esperan dos segundos. En Linux se avanza al menos un segundo, porque Dolphin compara segundos enteros. Deshacer restituye la fecha original si la carpeta no cambió entretanto.
 
 ## Dentro de los gestores de archivos
 
@@ -34,7 +34,7 @@ Mismo contrato público que `Engine` (Plan, PlanManaged, Apply, Reset, Undo, Und
 
 - **Menú.** Cromaleta, Quick Paint y Nueva carpeta. Apagado hasta que se añade en Ajustes, como en Windows.
 - **Iconos que viajan.** Los metadatos van por ruta y un `mv`, una copia o un USB los pierden. Al mostrar una carpeta cuyo `.directory` nombra un icono de Cromaleta, la extensión los vuelve a escribir. Respeta el icono que el usuario haya quitado y no cambia fechas. No hay procesos en segundo plano.
-- **AppImage.** No instala la extensión. La aplicación repara los metadatos de las carpetas movidas al abrirse.
+- **AppImage.** No instala la extensión ni el generador de miniaturas de Thunar. Para ver los iconos en Thunar 4.20, instala el RPM o el DEB. La aplicación repara los metadatos de las carpetas movidas al abrirse.
 
 ## Interfaz al píxel
 
@@ -55,6 +55,7 @@ Avalonia compila las páginas de `src/Studio.App`, incluidas Mis carpetas, Foto,
 
 - Linux y macOS ofrecen las acciones del gestor de archivos para abrir Cromaleta, Quick Paint y crear una carpeta. El submenú de favoritos y presets de Explorer y sus argumentos de aplicación y restauración pertenecen a la integración de Windows.
 - El selector de exportación en Unix identifica el formato por la extensión que devuelve el diálogo. Los pictogramas de la interfaz usan los equivalentes disponibles en la fuente Fluent del port. Para mostrar chino, japonés y coreano hacen falta fuentes del sistema con esos caracteres.
+- El selector de carpetas de Linux parte del directorio personal cuando no se pide otra ubicación.
 - La AppImage no añade la extensión: tras un `mv`, el icono vuelve al abrir Cromaleta. En KDE no se pierde.
 - Un cambio hecho en Windows se deshace en Windows, y al revés.
 - Wayland no comunica la posición del puntero. Quick Paint la averigua con una ventana transparente momentánea y, si no llega en 250 ms, se abre en el centro. Sin probar en un Wayland real.

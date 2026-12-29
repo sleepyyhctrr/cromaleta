@@ -414,8 +414,9 @@ internal sealed partial class UnixEngine(Journal journal)
     }
     static long Advance(UnixFolder folder, long original)
     {
-        // FAT and exFAT store coarser times.
-        foreach (long step in new[] { 10_000_000L, 2_000_000_000L })
+        // Dolphin compares modification times in whole seconds. FAT and exFAT can store even coarser times.
+        long minimumStep = Mac ? 10_000_000L : 1_000_000_000L;
+        foreach (long step in new[] { minimumStep, 2_000_000_000L })
         {
             folder.Modified = original + step;
             if (folder.Modified is var now && now != original) return now;

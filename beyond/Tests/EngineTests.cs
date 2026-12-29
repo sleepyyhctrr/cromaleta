@@ -36,7 +36,8 @@ public sealed class EngineTests : IDisposable
     {
         var folder = Folder();
         File.WriteAllText(Path.Combine(folder, "notes.txt"), "mine");
-        Directory.SetLastWriteTimeUtc(folder, new DateTime(2020, 5, 4, 3, 2, 1, DateTimeKind.Utc));
+        var originalTime = new DateTime(2020, 5, 4, 3, 2, 1, DateTimeKind.Utc);
+        Directory.SetLastWriteTimeUtc(folder, originalTime);
         var before = Snapshot(folder);
         var entry = Apply(folder);
         Assert.Equal(Phase.Applied, entry.State);
@@ -45,8 +46,10 @@ public sealed class EngineTests : IDisposable
             var icon = Assert.Single(Directory.GetFiles(folder, ".cm-*.png"));
             Assert.Equal($"[Desktop Entry]\nIcon=./{Path.GetFileName(icon)}\n", File.ReadAllText(Path.Combine(folder, ".directory")));
             Assert.Equal(UnixEngine.Pictures(Ico)[256], File.ReadAllBytes(icon));
+            // Dolphin ignores changes that leave the same whole modification second.
+            Assert.True(Directory.GetLastWriteTimeUtc(folder) >= originalTime.AddSeconds(1));
         }
-        Assert.True((Directory.GetLastWriteTimeUtc(folder) - new DateTime(2020, 5, 4, 3, 2, 1, DateTimeKind.Utc)).TotalSeconds is > 0 and < 3);
+        Assert.True((Directory.GetLastWriteTimeUtc(folder) - originalTime).TotalSeconds is > 0 and < 3);
         engine.Undo(entry.Id);
         Assert.Equal(before, Snapshot(folder));
         Assert.Throws<InvalidOperationException>(() => engine.Undo(entry.Id));

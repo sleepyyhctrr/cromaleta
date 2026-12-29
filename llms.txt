@@ -33,6 +33,7 @@
 - [GitHub repository](https://github.com/sleepyyhctrr/cromaleta): source code, issues, releases.
 - [Release v1.4.2](https://github.com/sleepyyhctrr/cromaleta/releases/tag/v1.4.2): downloads, checksums and release notes.
 - [Release v1.2.0](https://github.com/sleepyyhctrr/cromaleta/releases/tag/v1.2.0): downloads, checksums, trailers and release notes.
+- [Curseta](https://sleepyyhctrr.github.io/curseta/): sister app for mouse pointer packs. Pre-alpha, with nothing to download yet.
 
 ## Optional
 

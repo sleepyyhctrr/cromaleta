@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- **Windows:** after restoring the Windows icon, the preview of what is inside the folder comes back at once. It could take many seconds ([#25](https://github.com/sleepyyhctrr/cromaleta/issues/25)).
+- **Linux:** Dolphin shows a new folder icon, and its undo, in a window that is already open. Before, it had to be reloaded.
+- **Linux:** the folder picker starts in your home folder instead of an empty list.
+
 ## 1.5.0 · 2026-12-29
 
 - **Cromaleta for Linux (beta).** The same studio, My folders, photo tools, Ideas, Dress all and Time Machine for GNOME, KDE, Cinnamon, MATE and Xfce, on x64. As AppImage, `.deb`, `.rpm` and `.tar.gz`.

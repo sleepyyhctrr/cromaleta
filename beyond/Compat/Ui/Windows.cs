@@ -345,7 +345,11 @@ namespace Microsoft.Win32
         public string FolderName => FolderNames.FirstOrDefault() ?? "";
         protected override async Task<bool> Run(IStorageProvider provider)
         {
-            var start = InitialDirectory.Length > 0 ? await provider.TryGetFolderFromPathAsync(InitialDirectory) : null;
+            // GTK can open on an empty Recent list in a fresh session. Start with browsable folders.
+            var directory = InitialDirectory;
+            if (directory.Length == 0 && OperatingSystem.IsLinux())
+                directory = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+            var start = directory.Length > 0 ? await provider.TryGetFolderFromPathAsync(directory) : null;
             FolderNames = Local(await provider.OpenFolderPickerAsync(new() { Title = Title, AllowMultiple = Multiselect, SuggestedStartLocation = start }));
             return FolderNames.Length > 0;
         }

@@ -208,15 +208,21 @@ public sealed class TrustTests : IDisposable
         Directory.SetLastWriteTimeUtc(folder, date);
         var a = engine.Apply(new(folder, "A", Icon));
         Assert.InRange(Directory.GetLastWriteTimeUtc(folder), date, date.AddSeconds(1));
+        var b = engine.Apply(new(folder, "B", Icon));
         var r = engine.Reset(folder);
-        Assert.InRange(Directory.GetLastWriteTimeUtc(folder), date, date.AddSeconds(1));
+        Assert.Equal(date, Directory.GetLastWriteTimeUtc(folder));
         engine.Undo(r.Id);
+        Assert.Equal(b.ModifiedAfter, Directory.GetLastWriteTimeUtc(folder).Ticks);
+        engine.Undo(b.Id);
         engine.Undo(a.Id);
         Assert.Equal(date, Directory.GetLastWriteTimeUtc(folder));
         // A later change to the contents keeps its own date.
         a = engine.Apply(new(folder, "A", Icon));
         var edited = date.AddDays(9);
         Directory.SetLastWriteTimeUtc(folder, edited);
+        r = engine.Reset(folder);
+        Assert.InRange(Directory.GetLastWriteTimeUtc(folder), edited, edited.AddSeconds(1));
+        engine.Undo(r.Id);
         engine.Undo(a.Id);
         Assert.InRange(Directory.GetLastWriteTimeUtc(folder), edited, edited.AddSeconds(1));
     }

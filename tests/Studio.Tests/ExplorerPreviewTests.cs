@@ -77,6 +77,37 @@ public sealed class ExplorerPreviewTests : IDisposable
     }
 
     [Fact]
+    public void ResetRestoresTheContentPreviewOnTheFirstRequest() => EngineTests.Sta(() =>
+    {
+        var folder = Directory.CreateDirectory(Path.Combine(root, "Photos")).FullName;
+        WritePhotos(folder);
+        var standardDate = Directory.GetLastWriteTimeUtc(folder);
+        byte[] preview = ReadFolderImage(folder, 0);
+        Assert.SkipUnless(!preview.AsSpan().SequenceEqual(ReadFolderImage(folder, IconOnly)),
+            "This Windows session did not generate a distinct folder content preview.");
+        var applied = engine.Apply(new Job(folder, "A", Painter.Ico(Catalog.All[0])));
+        Assert.False(ReadFolderImage(folder, 0).AsSpan().SequenceEqual(preview));
+
+        var reset = engine.Reset(folder);
+
+        Assert.Equal(standardDate, Directory.GetLastWriteTimeUtc(folder));
+        Assert.True(preview.AsSpan().SequenceEqual(ReadFolderImage(folder, 0)),
+            "The Shell returned the standard folder icon instead of the content preview after Reset.");
+        Assert.False(File.Exists(Path.Combine(folder, "desktop.ini")));
+        engine.Undo(reset.Id);
+        Assert.Equal(applied.After, File.ReadAllBytes(Path.Combine(folder, "desktop.ini")));
+        return true;
+    });
+
+    private static void WritePhotos(string folder)
+    {
+        byte[] first = Painter.Png(Painter.Draw(Catalog.All[0].Validate(), 256));
+        byte[] second = Painter.Png(Painter.Draw(Catalog.All[1].Validate(), 256));
+        File.WriteAllBytes(Path.Combine(folder, "photo-one.png"), first);
+        File.WriteAllBytes(Path.Combine(folder, "photo-two.png"), second);
+    }
+
+    [Fact]
     public void ApplyReplacesCachedContentPreviewInThumbnailRequests() => EngineTests.Sta(() =>
     {
         var folder = Directory.CreateDirectory(Path.Combine(root, "Videos")).FullName;
@@ -87,10 +118,7 @@ public sealed class ExplorerPreviewTests : IDisposable
         File.SetAttributes(folder, File.GetAttributes(folder) | FileAttributes.ReadOnly);
 
         // Two image files make Explorer generate and cache a folder content preview, as it did with videos.
-        byte[] first = Painter.Png(Painter.Draw(Catalog.All[0].Validate(), 256));
-        byte[] second = Painter.Png(Painter.Draw(Catalog.All[1].Validate(), 256));
-        File.WriteAllBytes(Path.Combine(folder, "photo-one.png"), first);
-        File.WriteAllBytes(Path.Combine(folder, "photo-two.png"), second);
+        WritePhotos(folder);
         byte[] beforeThumbnail = ReadFolderImage(folder, 0);
         byte[] beforeIcon = ReadFolderImage(folder, IconOnly);
         // GitHub Actions' non-interactive runner has no desktop Shell preview provider, so both

@@ -341,7 +341,8 @@ public sealed class Engine(Journal journal)
                 Replace(lease.Ini, e.Before, e.Expected, zone);
                 if (e.Expected != null) FolderLease.SetFileFlags(lease.Ini, attr, e.Expected);
                 else File.SetAttributes(lease.Folder, File.GetAttributes(lease.Folder) & ~FileAttributes.ReadOnly);
-                date.Advance();
+                if (StandardIconDate(e) is { } original) date.Target = original;
+                else date.Advance();
                 result = e with { State = Phase.Applied, ModifiedAfter = date.Target.Ticks };
                 journal.Save(result);
                 RemovePrior(lease, result);
@@ -355,6 +356,34 @@ public sealed class Engine(Journal journal)
         }
         WindowsShell.NotifyChanged(result.Folder);
         return result;
+    }
+
+    // Like Undo, reuse the cache key for the standard preview when the icon and the directory
+    // date still match the history. A new date makes Explorer try a fresh extraction, which
+    // can keep returning the generic folder icon for several seconds (issue #25).
+    private DateTime? StandardIconDate(Entry change)
+    {
+        while (change.Zone == null && change.PriorHash != null && change.PriorIcon is { Length: 39 } icon &&
+            Guid.TryParseExact(icon.AsSpan(3, 32), "N", out var id))
+        {
+            Entry prior;
+            try { prior = journal.Load(id); }
+            catch (Exception ex) when (ex is InvalidDataException or System.Text.Json.JsonException || IsPathProblem(ex))
+            {
+                journal.Log(ex);
+                return null;
+            }
+            if (prior.State != Phase.Applied || prior.Cleared || prior.Time >= change.Time ||
+                prior.Identity != change.Identity || prior.Zone != null ||
+                prior.IconHash != change.PriorHash || !Same(prior.Expected, change.Before) ||
+                prior.ModifiedAfter != change.ModifiedBefore ||
+                prior.ModifiedBefore <= 0 || prior.ModifiedBefore > DateTime.MaxValue.Ticks)
+                return null;
+            if (!DesktopIni.HasIcon(prior.Before))
+                return new DateTime(prior.ModifiedBefore, DateTimeKind.Utc);
+            change = prior;
+        }
+        return null;
     }
 
     // The replaced icon moves to the history. The folder keeps one icon, however often it is restyled.

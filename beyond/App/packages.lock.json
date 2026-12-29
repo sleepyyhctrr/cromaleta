@@ -197,9 +197,9 @@
       "Studio.Art": {
         "type": "Project",
         "dependencies": {
-          "Studio.Compat": "[1.5.0, )",
-          "Studio.Core": "[1.5.0, )",
-          "Studio.Lumen": "[1.5.0, )"
+          "Studio.Compat": "[1.5.1, )",
+          "Studio.Core": "[1.5.1, )",
+          "Studio.Lumen": "[1.5.1, )"
         }
       },
       "Studio.Compat": {
@@ -221,7 +221,7 @@
       "studio.updates": {
         "type": "Project",
         "dependencies": {
-          "Studio.Core": "[1.5.0, )"
+          "Studio.Core": "[1.5.1, )"
         }
       }
     }

@@ -1,5 +1,9 @@
 # Estado · 2026-12-29
 
+## 1.5.1 · 29-12-2026
+
+Correcciones pequeñas. **Windows:** al devolver el icono estándar, la miniatura con el contenido de la carpeta vuelve al momento (#25), y un registro antiguo se lee con la página de códigos con la que se guardó. **Linux:** Dolphin enseña el icono y su deshacer en una ventana ya abierta, y el selector arranca en la carpeta personal.
+
 ## 1.5.0 · 29-12-2026
 
 Cromaleta llega a Linux x64 como beta, con el mismo código del estudio dibujado por Avalonia y Skia. En Windows corrige la vuelta atrás. Resultados en [QA](QA.md).

@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.5.1 · 2026-12-29
 
 - **Windows:** after restoring the Windows icon, the preview of what is inside the folder comes back at once. It could take many seconds ([#25](https://github.com/sleepyyhctrr/cromaleta/issues/25)).
 - **Linux:** Dolphin shows a new folder icon, and its undo, in a window that is already open. Before, it had to be reloaded.

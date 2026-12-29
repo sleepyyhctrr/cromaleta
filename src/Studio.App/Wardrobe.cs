@@ -71,7 +71,7 @@ internal static class Wardrobe
             foreach (string s in second.Take(room)) { found.Add((s, 1)); room--; }
         }
         var worn = FolderLooks.Worn(vm, token);
-        var targets = vm.Engine.Plan(found.Select(f => f.Path), false, token).ToDictionary(t => t.Folder, StringComparer.OrdinalIgnoreCase);
+        var targets = vm.Engine.Plan(found.Select(f => f.Path), false, token).ToDictionary(t => t.Folder, FolderPaths.Comparer);
         var pieces = new List<WardrobePiece>();
         foreach (var (path, at) in found)
         {
@@ -143,9 +143,7 @@ internal static class Wardrobe
     }
 
     // As the Explorer does: 2 goes before 10.
-    static readonly Comparison<string> ByName = (a, b) => StrCmpLogicalW(Path.GetFileName(a), Path.GetFileName(b));
-    [System.Runtime.InteropServices.DllImport("shlwapi.dll", CharSet = System.Runtime.InteropServices.CharSet.Unicode)]
-    static extern int StrCmpLogicalW(string a, string b);
+    static readonly Comparison<string> ByName = (a, b) => Platform.Desktop.CompareFolderNames(Path.GetFileName(a), Path.GetFileName(b));
 
     /// <summary>The bare folders get a design. The ones that their owner has dressed keep it or, if it is asked for, are made of the new style and keep
     /// their shape, their stickers, their words and their pictures.</summary>

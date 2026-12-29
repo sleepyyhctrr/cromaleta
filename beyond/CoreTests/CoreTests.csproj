@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Studio.BeyondTests</AssemblyName>
+    <RootNamespace>Studio.CoreTests</RootNamespace>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <Import Project="../Compat/Usings.props" />
+  <ItemGroup>
+    <Using Include="Xunit" />
+    <PackageReference Include="xunit.v3" Version="4.0.4" />
+    <ProjectReference Include="../Cli/Cli.csproj" />
+  </ItemGroup>
+</Project>

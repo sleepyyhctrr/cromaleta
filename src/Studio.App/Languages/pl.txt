@@ -1464,3 +1464,12 @@ Road Work	Roboty drogowe
 Retro TV	Telewizor retro
 Camper Van	Kamper
 Snowy Peak	Ośnieżony szczyt
+A file in this folder has permissions or attributes that Cromaleta could not put back exactly. Nothing was changed.	Plik w tym folderze ma uprawnienia lub atrybuty, których Cromaleta nie może dokładnie odtworzyć. Nic nie zmieniono.
+Desktop metadata is unavailable.	Metadane pulpitu są niedostępne.
+Open the download page	Otwórz stronę pobierania
+The .directory file would exceed 64 KiB.	Plik .directory przekroczyłby 64 KiB.
+The desktop could not store this folder's icon. Nothing was changed. Try again.	Środowisko graficzne nie mogło zapisać ikony tego folderu. Nic nie zmieniono. Spróbuj ponownie.
+This change was made on Windows. Undo it there.	Tę zmianę wprowadzono w systemie Windows. Cofnij ją w tym systemie.
+This folder's .directory file is too large to add an icon to it. Nothing was changed.	Plik .directory tego folderu jest za duży, aby dodać do niego ikonę. Nic nie zmieniono.
+Unsupported file metadata	Nieobsługiwane metadane pliku
+This record belongs to Windows. Undo it there. / Este cambio se hizo en Windows. Deshazlo allí.	Tę zmianę wprowadzono w systemie Windows. Cofnij ją w tym systemie.

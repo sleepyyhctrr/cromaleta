@@ -1464,3 +1464,12 @@ Road Work	Yol çalışması
 Retro TV	Retro televizyon
 Camper Van	Kamp minibüsü
 Snowy Peak	Karlı zirve
+A file in this folder has permissions or attributes that Cromaleta could not put back exactly. Nothing was changed.	Bu klasörde Cromaleta’nın aynen geri yükleyemeyeceği izinlere veya özniteliklere sahip bir dosya var. Hiçbir şey değiştirilmedi.
+Desktop metadata is unavailable.	Masaüstü üst verilerine erişilemiyor.
+Open the download page	İndirme sayfasını aç
+The .directory file would exceed 64 KiB.	.directory dosyası 64 KiB sınırını aşar.
+The desktop could not store this folder's icon. Nothing was changed. Try again.	Masaüstü bu klasörün simgesini kaydedemedi. Hiçbir şey değiştirilmedi. Tekrar deneyin.
+This change was made on Windows. Undo it there.	Bu değişiklik Windows’ta yapıldı. Orada geri alın.
+This folder's .directory file is too large to add an icon to it. Nothing was changed.	Bu klasörün .directory dosyası simge eklemek için çok büyük. Hiçbir şey değiştirilmedi.
+Unsupported file metadata	Desteklenmeyen dosya üst verileri
+This record belongs to Windows. Undo it there. / Este cambio se hizo en Windows. Deshazlo allí.	Bu değişiklik Windows’ta yapıldı. Orada geri alın.

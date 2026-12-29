@@ -1,3 +1,4 @@
+using Studio.Core;
 using System.ComponentModel;
 using System.IO;
 using System.Runtime.InteropServices;
@@ -18,8 +19,8 @@ internal sealed class FolderPictures(Dispatcher home, string plain, Action<Excep
 {
     // With thousands of folders, all of them different, only the last ones that were looked at are kept.
     internal const int Kept = 1024;
-    readonly Dictionary<string, (BitmapSource? Picture, int Age, long Used)> now = new(StringComparer.OrdinalIgnoreCase);
-    readonly HashSet<string> asked = new(StringComparer.OrdinalIgnoreCase);
+    readonly Dictionary<string, (BitmapSource? Picture, int Age, long Used)> now = new(FolderPaths.Comparer);
+    readonly HashSet<string> asked = new(FolderPaths.Comparer);
     readonly Stack<string> wanted = new();
     // The painter keeps the last ones that it has drawn, and the page those that are seen. Nobody else has to.
     readonly Dictionary<Design, WeakReference<BitmapSource>?> made = new(ReferenceEqualityComparer.Instance);
@@ -76,8 +77,8 @@ internal sealed class FolderPictures(Dispatcher home, string plain, Action<Excep
     /// <summary>What the folders look like now, snapshotted before anything is written to them.</summary>
     internal async Task<IReadOnlyDictionary<string, BitmapSource?>> Take(IEnumerable<string> folders)
     {
-        var list = folders.Distinct(StringComparer.OrdinalIgnoreCase).ToArray();
-        var result = new Dictionary<string, BitmapSource?>(StringComparer.OrdinalIgnoreCase);
+        var list = folders.Distinct(FolderPaths.Comparer).ToArray();
+        var result = new Dictionary<string, BitmapSource?>(FolderPaths.Comparer);
         var missing = new List<string>();
         int of = age, side = Side;
         foreach (var folder in list)
@@ -176,7 +177,7 @@ internal sealed class FolderPictures(Dispatcher home, string plain, Action<Excep
     {
         try
         {
-            var icon = Whole(ShellIcon.ReadHighRes(folder));
+            var icon = Whole(Desktop.ReadFolderIcon(folder));
             if (icon.PixelWidth > side) icon = new TransformedBitmap(icon, new ScaleTransform((double)side / icon.PixelWidth, (double)side / icon.PixelHeight));
             var points = Points(icon, out int stride);
             string key = icon.PixelWidth + Convert.ToHexString(SHA256.HashData(points));

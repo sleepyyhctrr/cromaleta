@@ -21,7 +21,11 @@ public sealed class Engine(Journal journal)
         "COM1", "COM2", "COM3", "COM4", "COM5", "COM6", "COM7", "COM8", "COM9",
         "LPT1", "LPT2", "LPT3", "LPT4", "LPT5", "LPT6", "LPT7", "LPT8", "LPT9"
     };
-    private static readonly char[] InvalidNameChars = Path.GetInvalidFileNameChars();
+    // The Windows set everywhere, so a folder made on Linux or a Mac can travel to any other computer.
+    private static readonly char[] InvalidNameChars = [.. Enumerable.Range(0, 32).Select(c => (char)c), '"', '<', '>', '|', ':', '*', '?', '\\', '/'];
+    // Null on Windows. Everywhere else it does the work of the public methods below.
+    private Unix.UnixEngine? unix;
+    internal Unix.UnixEngine? Portable => OperatingSystem.IsWindows() ? null : unix ??= new(journal);
 
     public static string ValidateNewFolderName(string rawName)
     {
@@ -48,6 +52,7 @@ public sealed class Engine(Journal journal)
     public Entry CreateStyledFolder(string parentDir, string folderName, string style, byte[] icon, string symbol = "")
     {
         var cleanName = ValidateNewFolderName(folderName);
+        if (Portable != null) { CheckIcon(icon); return Portable.CreateStyledFolder(parentDir, cleanName, style, icon, symbol); }
         string childPath;
         using (var parent = FolderLease.OpenParent(parentDir, journal.Root))
         {
@@ -92,6 +97,7 @@ public sealed class Engine(Journal journal)
 
     public IReadOnlyList<Target> Plan(IEnumerable<string> roots, bool recursive, CancellationToken token = default)
     {
+        if (Portable != null) return Portable.Plan(roots, recursive, token);
         var queued = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         var queue = new Queue<string>();
         void Enqueue(string folder)
@@ -154,12 +160,20 @@ public sealed class Engine(Journal journal)
     public IReadOnlyList<Entry> Current(CancellationToken token = default) =>
         [.. journal.List(token).Where(e => e.State != Phase.Restored).DistinctBy(e => (e.Identity, e.Identity.Length < 20 ? e.Folder : ""))];
 
+    /// <summary>Repairs what a desktop forgets when a folder moves. Windows forgets nothing.</summary>
+    public void RefreshDesktop() => Portable?.RefreshMetadata();
+
     /// <summary>The changes still in place for one folder, latest first.</summary>
     public IReadOnlyList<Entry> Changes(string folder)
     {
         try
         {
             string identity;
+            if (Portable != null)
+            {
+                var own = Portable.Identity(folder);
+                return own == null ? [] : [.. journal.List().Where(e => e.State != Phase.Restored && e.Identity == own)];
+            }
             using (var lease = FolderLease.Open(folder, journal.Root)) identity = lease.Identity;
             return [.. journal.List().Where(e => e.State != Phase.Restored && e.Identity == identity)];
         }
@@ -173,6 +187,7 @@ public sealed class Engine(Journal journal)
     /// <summary>Where the folder of a record is now, or null if it cannot be found on a connected local drive.</summary>
     public string? Locate(Entry entry)
     {
+        if (Portable != null) return Portable.Locate(entry);
         try
         {
             using var lease = FolderLease.OpenByIdentity(entry.Folder, entry.Identity, journal.Root);
@@ -186,6 +201,7 @@ public sealed class Engine(Journal journal)
     public IReadOnlyList<Target> PlanManaged(CancellationToken token = default)
     {
         token.ThrowIfCancellationRequested();
+        if (Portable != null) return Portable.PlanManaged(Current(token), token);
         var targets = new List<Target>();
         foreach (var e in Current(token).Where(e => !e.Cleared))
         {
@@ -208,6 +224,7 @@ public sealed class Engine(Journal journal)
 
     public T Inspect<T>(Target target, Func<string, T> inspect)
     {
+        if (Portable != null) return Portable.Inspect(target, inspect);
         using var lease = FolderLease.Open(target.Folder, journal.Root);
         if (target.Revision != Revision(lease, FolderLease.Read(lease.Ini))) throw Conflict();
         return inspect(lease.Folder);
@@ -232,6 +249,7 @@ public sealed class Engine(Journal journal)
     public Entry Apply(Job job, Guid? batch = null)
     {
         CheckIcon(job.Icon);
+        if (Portable != null) return Portable.Apply(job, batch);
         Entry result;
         using (var gate = journal.Lock(Journal.LockWait))
         {
@@ -299,6 +317,7 @@ public sealed class Engine(Journal journal)
     /// and the change can be undone like any other.</summary>
     public Entry Reset(string folder, string? revision = null, Guid? batch = null)
     {
+        if (Portable != null) return Portable.Reset(folder, revision, batch);
         Entry result;
         using (var gate = journal.Lock(Journal.LockWait))
         {
@@ -415,6 +434,7 @@ public sealed class Engine(Journal journal)
 
     public void Undo(Guid id)
     {
+        if (Portable != null) { Portable.Undo(id); return; }
         Entry e;
         using (var gate = journal.Lock(Journal.LockWait))
         {
@@ -432,8 +452,12 @@ public sealed class Engine(Journal journal)
     }
 
     /// <summary>The state of a folder, if it is exactly what the history says it should be. Null when somebody else has changed it.</summary>
-    internal string? RevisionIf(Entry record, byte[]? expected, string? icon = null, string? iconHash = null)
+    internal string? RevisionIf(Entry record, bool applied)
     {
+        if (Portable != null) return Portable.RevisionIf(record, applied);
+        var (expected, icon, iconHash) = applied
+            ? (record.Expected, record.Cleared ? null : record.IconName, record.IconHash)
+            : (record.Before, record.PriorIcon, record.PriorHash);
         using var lease = FolderLease.OpenByIdentity(record.Folder, record.Identity, journal.Root);
         var now = FolderLease.Read(lease.Ini);
         if (!Same(now, expected)) return null;
@@ -460,6 +484,7 @@ public sealed class Engine(Journal journal)
     /// at the old path returns false so the UI can offer manual restoration instead of Undo.</summary>
     public bool CanRestoreAtOriginalLocation(Entry entry)
     {
+        if (Portable != null) return Portable.Identity(entry.Folder) == entry.Identity;
         try
         {
             using var lease = FolderLease.Open(entry.Folder, journal.Root);
@@ -481,8 +506,13 @@ public sealed class Engine(Journal journal)
         bool written = Same(current, e.Expected);
         if (!written && (e.State == Phase.Applied || !Same(current, e.Before))) throw Conflict();
         var priorPath = e.PriorIcon == null ? null : Path.Combine(lease.Folder, e.PriorIcon);
-        var prior = priorPath == null || File.Exists(priorPath) ? null
+        int priorLength = 0;
+        using var priorFile = priorPath == null ? null : FolderLease.PinRead(priorPath, 2_000_000, out priorLength);
+        if (priorFile != null && FolderLease.ReadPooled(priorFile, priorLength, Journal.Hash) != e.PriorHash) throw Conflict();
+        var prior = priorPath == null || priorFile != null ? null
             : journal.ReadArchived(e.PriorHash!) ?? throw new IOException("The previous icon is missing from the history. Nothing was changed.");
+        // Somebody protected the settings. As when applying, that is respected, and before anything is written.
+        if (written && File.Exists(lease.Ini) && File.GetAttributes(lease.Ini).HasFlag(FileAttributes.ReadOnly)) throw new UnauthorizedAccessException("Read-only desktop.ini");
         journal.Save(e with { State = Phase.Restoring });
         // Kept so that the time machine can come forward again. Without it, going back still works.
         if (bytes != null) try { journal.Archive(bytes); } catch (Exception ex) when (IsPathProblem(ex)) { journal.Log(ex); }
@@ -492,6 +522,9 @@ public sealed class Engine(Journal journal)
             Place(priorPath!, prior);
             FolderLease.SetFileFlags(priorPath!, Mark, prior);
         }
+        // Keep the archived icon in place too, until desktop.ini points at it.
+        using var restoredPrior = prior == null ? null : FolderLease.PinRead(priorPath!, 2_000_000, out priorLength);
+        if (prior != null && (restoredPrior == null || FolderLease.ReadPooled(restoredPrior, priorLength, Journal.Hash) != e.PriorHash)) throw Conflict();
         // The original settings never appear on disk without their Internet mark.
         if (written) Replace(lease.Ini, e.Expected, e.Before, e.Zone);
         if (e.Zone != null && lease.ReadInternetMark() == null) FolderLease.WriteInternetMark(lease.Ini, e.Zone);
@@ -550,6 +583,9 @@ public sealed class Engine(Journal journal)
                 else if (Same(FolderLease.Read(path), next)) File.Replace(backup, path, null);
                 throw Conflict();
             }
+            // Its contents are ours and the history has them. A copy program may have marked it read-only, and it would stay there forever.
+            var marks = File.GetAttributes(backup);
+            if (marks.HasFlag(FileAttributes.ReadOnly)) File.SetAttributes(backup, marks & ~FileAttributes.ReadOnly);
             File.Delete(backup);
         }
         finally { if (next != null) File.Delete(temp); }
@@ -561,7 +597,8 @@ public sealed class Engine(Journal journal)
             throw new InvalidDataException("ICO");
         int count = BinaryPrimitives.ReadUInt16LittleEndian(data.AsSpan(4));
         // Explorer asks for 16, 48 and 96 px multiplied by the display scale. Every common result has its own drawing.
-        ReadOnlySpan<int> sizes = [16, 20, 24, 28, 32, 40, 48, 60, 64, 72, 96, 128, 256];
+        // Until 1.2 there were seven, and the time machine has to be able to put those icons back.
+        ReadOnlySpan<int> sizes = count == 7 ? [16, 24, 32, 48, 64, 128, 256] : [16, 20, 24, 28, 32, 40, 48, 60, 64, 72, 96, 128, 256];
         if (count != sizes.Length || data.Length < 6 + count * 16) throw new InvalidDataException("ICO table");
         ReadOnlySpan<byte> png = [137, 80, 78, 71, 13, 10, 26, 10];
         int offset = 6 + count * 16;

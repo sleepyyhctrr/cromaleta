@@ -1464,3 +1464,12 @@ Road Work	Em obras
 Retro TV	TV retrô
 Camper Van	Van camper
 Snowy Peak	Pico nevado
+A file in this folder has permissions or attributes that Cromaleta could not put back exactly. Nothing was changed.	Um arquivo desta pasta tem permissões ou atributos que o Cromaleta não consegue restaurar exatamente. Nada foi alterado.
+Desktop metadata is unavailable.	Os metadados do ambiente de trabalho estão indisponíveis.
+Open the download page	Abrir a página de download
+The .directory file would exceed 64 KiB.	O arquivo .directory ultrapassaria 64 KiB.
+The desktop could not store this folder's icon. Nothing was changed. Try again.	O ambiente de trabalho não conseguiu salvar o ícone desta pasta. Nada foi alterado. Tente novamente.
+This change was made on Windows. Undo it there.	Esta alteração foi feita no Windows. Desfaça-a por lá.
+This folder's .directory file is too large to add an icon to it. Nothing was changed.	O arquivo .directory desta pasta é grande demais para receber um ícone. Nada foi alterado.
+Unsupported file metadata	Metadados de arquivo incompatíveis
+This record belongs to Windows. Undo it there. / Este cambio se hizo en Windows. Deshazlo allí.	Esta alteração foi feita no Windows. Desfaça-a por lá.

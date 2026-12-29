@@ -31,3 +31,5 @@
 |21 · The Design Update 1.2.0|Codex con DeepSeek V4.1 Flash en traducción y revisión de QA|20 y PR 8|Bienvenida, perfil previo, distribución y reversión comprobados. Ver [QA](QA.md) y [estado](STATUS.md).|
 |22 · The Trust Update 1.3.0|Atlas, con Vulcano y Forge en implementación y Sentinel en revisión|21|Icono visible, deshacer tras renombrar, fecha, copias, desinstalación, actualizador, accesibilidad y web. Ver [QA](QA.md) y [estado](STATUS.md).|
 |23 · 1.4.0 · The Material Update|Equipo de Cromaleta|22|Nueve materias iluminadas (`Studio.Lumen`), luz en directo, Máquina del tiempo de carpetas (`TimeMachine`, `TimePage`) y página **Ideas** (Frase, Familia y Anillos) sobre Atelier. Retirados Punteros, Mundos y cambios de Windows (conservados en `genesis-con-mundos`). 655 pruebas y 17 recorridos de QA en verde.|
+|23 · Beyond Windows|Atlas, con Forge y auditoría de Sentinel|1.3.0|Linux completo con la misma fuente, motor transaccional propio, menús, paquetes y CI preparado. Pendiente ejecutar en un Mac. [Estado](STATUS.md).|
+|24 · 1.5.0|Equipo de Cromaleta|23|Linux x64 en beta, correcciones de la vuelta atrás y mensajes en 13 idiomas. [Estado](STATUS.md)|

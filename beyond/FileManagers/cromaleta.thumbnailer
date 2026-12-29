@@ -1,0 +1,3 @@
+[Thumbnailer Entry]
+Exec=/opt/cromaleta/cromaleta-thumbnailer %i %o
+MimeType=inode/directory;

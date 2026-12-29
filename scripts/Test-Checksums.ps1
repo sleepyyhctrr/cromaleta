@@ -9,6 +9,8 @@ param(
 $ErrorActionPreference = 'Stop'
 $ver = ([xml](Get-Content "$PSScriptRoot/../Directory.Build.props" -Raw)).Project.PropertyGroup.Version.Trim()
 $packages = @("Cromaleta-$ver-win-x64-Portable.zip", "Cromaleta-$ver-win-x64-Setup.exe")
+# Linux packages are optional. Their records travel in the same signed manifest, which their updater reads.
+$linux = @('AppImage', 'deb', 'rpm', 'tar.gz') | ForEach-Object { "Cromaleta-$ver-linux-x64.$_" }
 $msix = "Cromaleta-$ver-win-x64.msix"
 function Test-Manifest([string]$File, [string[]]$Required, [string[]]$Allowed) {
     $seen = @()
@@ -24,7 +26,7 @@ function Test-Manifest([string]$File, [string[]]$Required, [string[]]$Allowed) {
     $missing = @($Required | Where-Object { $_ -cnotin $seen })
     if ($missing.Count) { throw "Missing SHA-256 in $File for $missing" }
 }
-if (!$Local) { Test-Manifest 'SHA256SUMS.txt' $packages $packages }
+if (!$Local) { Test-Manifest 'SHA256SUMS.txt' $packages ($packages + $linux) }
 $versioned = "SHA256SUMS-$ver.txt"
 if ($Local -or (Test-Path -LiteralPath "$Folder/$versioned")) {
     # In a copy, an MSIX lying next to the packages needs its record as well.

@@ -78,8 +78,8 @@ internal sealed class QuickWindow : Window
 
         PreviewKeyDown += (_, e) =>
         {
-            if (e.Key == Key.Escape) { Close(); e.Handled = true; }
-            else if (e.Key == Key.Enter && PopupKeys.Confirms(e.IsRepeat, Keyboard.FocusedElement, applyButton, b => tileButtons.TryGetValue(selected, out var tile) && tile == b))
+            if (e.Key == KeyCode.Escape) { Close(); e.Handled = true; }
+            else if (e.Key == KeyCode.Enter && PopupKeys.Confirms(e.IsRepeat, Keyboard.FocusedElement, applyButton, b => tileButtons.TryGetValue(selected, out var tile) && tile == b))
             {
                 if (!e.IsRepeat && !busy && applyButton.IsEnabled) ApplyNow();
                 e.Handled = true;

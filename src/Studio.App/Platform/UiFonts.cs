@@ -33,5 +33,7 @@ internal static class UiFonts
         if (Application.Current is { } app) app.Resources["TipTypeface"] = With(SystemFonts.StatusFontFamily.Source, Han(language));
     }
 
+    internal static string Glyph(string glyph) => glyph;
+
     public static readonly FontFamily Icons = new(Modern ? "Segoe Fluent Icons, Segoe MDL2 Assets" : "Segoe MDL2 Assets");
 }

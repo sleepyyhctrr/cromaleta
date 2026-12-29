@@ -6,7 +6,7 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using Microsoft.Win32;
 using Studio.Art;
-using KeyCode = System.Windows.Input.Key;
+using Studio.Core;
 
 namespace Studio.App;
 
@@ -99,15 +99,24 @@ internal partial class MainWindow
         if (dialog.ShowDialog(this) != true) return;
         if (dialog.FilterIndex == 1) SaveExport(dialog.FileName, JsonSerializer.SerializeToUtf8Bytes(designs));
         else if (designs.Count == 1) SaveExport(dialog.FileName, Drawn(designs[0], dialog.FilterIndex == 3));
-        else Alert(L($"{WriteAll(designs, Path.GetDirectoryName(dialog.FileName)!, dialog.FilterIndex == 3)} iconos exportados", $"{designs.Count} icons exported", $"已导出 {designs.Count} 个图标"));
+        else
+        {
+            try
+            {
+                string folder = Path.GetDirectoryName(dialog.FileName)!;
+                if ((folder + Path.DirectorySeparatorChar).StartsWith(vm.Engine.History.Root + Path.DirectorySeparatorChar, FolderPaths.Comparison)) throw new UnauthorizedAccessException(folder);
+                Alert(L($"{WriteAll(designs, folder, dialog.FilterIndex == 3)} iconos exportados", $"{designs.Count} icons exported", $"已导出 {designs.Count} 个图标"));
+            }
+            catch (Exception ex) { vm.Engine.History.Log(ex); Alert(Lang.Friendly(ex), true); }
+        }
     }
 
     static byte[] Drawn(Design d, bool ico) => ico ? Painter.Ico(d) : Painter.Png(Painter.Draw(d, 512));
-    static string FileNameOf(Design d)
+    internal static string FileNameOf(Design d)
     {
         string name = string.Concat(d.Name.Select(c => Path.GetInvalidFileNameChars().Contains(c) ? ' ' : c)).Trim().TrimEnd('.');
-        // Windows keeps some names for itself.
-        return name.Length == 0 || System.Text.RegularExpressions.Regex.IsMatch(name, @"^(con|prn|aux|nul|com\d|lpt\d)$", System.Text.RegularExpressions.RegexOptions.IgnoreCase) ? "Cromaleta " + name : name;
+        // Windows keeps some names for itself, whatever comes after the first dot. The others are the ones Cromaleta uses inside a folder.
+        return name.Length == 0 || System.Text.RegularExpressions.Regex.IsMatch(name, @"^((con|prn|aux|nul|com\d|lpt\d) *(\.|$)|cm-)", System.Text.RegularExpressions.RegexOptions.IgnoreCase) ? "Cromaleta " + name : name;
     }
 
     /// <summary>A file for each one. None that was there is written over.</summary>

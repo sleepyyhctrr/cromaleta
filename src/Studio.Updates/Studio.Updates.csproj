@@ -5,6 +5,7 @@
   <ItemGroup>
     <ProjectReference Include="../Studio.Core/Studio.Core.csproj"/>
     <InternalsVisibleTo Include="Studio.Tests"/>
+    <InternalsVisibleTo Include="Studio.BeyondTests"/>
     <InternalsVisibleTo Include="Studio.QA"/>
   </ItemGroup>
 </Project>

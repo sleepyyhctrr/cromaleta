@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Cromaleta
+Comment=Customize folder icons locally
+Comment[es]=Personaliza los iconos de las carpetas localmente
+Comment[zh_CN]=在本地自定义文件夹图标
+Exec=cromaleta %F
+Icon=io.github.sleepyyhctrr.cromaleta
+Terminal=false
+Categories=Utility;Graphics;
+StartupNotify=true
+StartupWMClass=Cromaleta

@@ -51,3 +51,11 @@
 |2026-12-24|La versión se llama 1.4.0, no 2.0.0|Decisión del propietario: añade mucho, pero no cambia qué es Cromaleta ni rompe lo guardado|
 |2026-12-24|Firma de actualizaciones obligatoria|La clave pública va en `ReleaseSigning.cs`; la privada, fuera de GitHub. Sin `SHA256SUMS.txt.sig` válida, la app rechaza la descarga|
 |2026-12-24|Biblioteca de hasta 128 MiB|Con 32 MiB no cabían 256 diseños con imagen (issue #16). Separar las imágenes en archivos queda para otra versión|
+|2026-12-22|Linux y macOS con la misma fuente, sin reescribir Windows|WPF sigue siendo la referencia. `beyond/Compat` ofrece a los mismos archivos los tipos que usan, sobre Skia y Avalonia. Cada mejora llega a los tres sistemas y la paridad se mide con capturas. Reescribir en otro lenguaje obligaba a repetir más de 200 pruebas.|
+|2026-12-22|Motor propio para Unix con las mismas garantías|Windows depende de `desktop.ini` y de bloqueos que no existen fuera. El registro añade una lista de ranuras y Windows rechaza esos registros.|
+|2026-12-22|Cromaleta Sans, derivada de Selawik (OFL)|Las fuentes Segoe no se pueden distribuir. Selawik tiene sus anchos; se cambian las métricas de línea, el grosor en dos grados y, por la licencia, el nombre.|
+|2026-12-22|Extensión en C para Nautilus, Nemo, Caja y Thunar|Los metadatos de icono van por ruta y se pierden al mover la carpeta. La extensión los repone al mostrarla y ofrece el menú directo. Una sola fuente y ningún proceso residente.|
+|2026-12-22|No declararse gestor de carpetas en Linux|Con `MimeType=inode/directory`, un escritorio mínimo abriría las carpetas con Cromaleta. El acceso se añade desde Ajustes.|
+|2026-12-29|Mantener ReadyToRun en Windows|La CLI WPF falla con NETSDK1168. El ensayo con la CLI de `beyond` encuentra avisos de JSON por reflexión en Core y Updates y necesita el enlazador nativo. No hay un binario AOT comparable. [Estado](STATUS.md)|
+|2026-12-29|Conservar el renderizador actual en la 1.5.0|Los rangos se solapan y el volumen asignado es prácticamente igual en ambas ramas. [Medición](PERFORMANCE.md)|
+|2026-12-29|Publicar Linux como beta y macOS todavía no|Decisión de alcance de la 1.5.0: Linux tiene pruebas automáticas y se ha abierto el paquete real; macOS no se ha visto nunca en un equipo.|

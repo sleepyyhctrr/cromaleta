@@ -1,3 +1,4 @@
+using System.Windows.Interop;
 using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
@@ -15,9 +16,11 @@ public partial class App : Application
     public App()
     {
         // The Explorer menu works without a window: it is answered before WPF loads any resource.
+#if !AVALONIA
         var args = Environment.GetCommandLineArgs()[1..];
         if (System.Reflection.Assembly.GetEntryAssembly() == typeof(App).Assembly && MenuCommand.Handles(args))
             Environment.Exit(MenuCommand.Start(args));
+#endif
         Motion.Register();
     }
 
@@ -45,6 +48,7 @@ public partial class App : Application
         try
         {
             var store = VersionStore.Local;
+#if !AVALONIA
             if (e.Args is ["--remove-updates"] && File.Exists(Path.Combine(Installation.Root, "Uninstall.exe")))
             {
                 // Before the program goes, so does its menu. A failure here must not stop the uninstall.
@@ -59,6 +63,7 @@ public partial class App : Application
                 catch { Shutdown(1); }
                 return;
             }
+#endif
             bool fallback = false;
             try
             {
@@ -71,11 +76,17 @@ public partial class App : Application
             bool pages = e.Args is ["--page-test"];
             smoke |= pages;
             string? smokeJournal = e.Args is ["--smoke-test", var journal] && Path.IsPathRooted(journal) ? journal : null;
-            if (smoke) RenderOptions.ProcessRenderMode = System.Windows.Interop.RenderMode.SoftwareOnly;
+            if (smoke) RenderOptions.ProcessRenderMode = RenderMode.SoftwareOnly;
             var studio = new Workspace(smoke ? new Journal(smokeJournal ?? Directory.CreateTempSubdirectory("Cromaleta-package-").FullName) : new Journal());
             Motion.Mode = studio.Prefs.MotionMode;
             Theme(studio.Prefs.Theme, studio.Prefs.Accent);
-            if (!smoke) { SingleInstance.MarkRunning(); MenuSync.Attach(this, studio); }
+            if (!smoke)
+            {
+                SingleInstance.MarkRunning();
+#if !AVALONIA
+                MenuSync.Attach(this, studio);
+#endif
+            }
             if (!smoke && e.Args is ["--new", var newParent])
             {
                 var creator = new NewFolderWindow(studio, FromExplorer(newParent), null, (parent, design) =>
@@ -171,6 +182,7 @@ public partial class App : Application
             if (e.Args is ["--updated"]) view.Alert(studio.Tr("Versión activa · ", "Version active · ") + UpdateChecker.CurrentVersion);
             else if (e.Args.Length > 0) view.AddFolders(e.Args);
             view.StartUpdates();
+            if (!OperatingSystem.IsWindows()) _ = System.Threading.Tasks.Task.Run(studio.Engine.RefreshDesktop);
             SystemEvents.UserPreferenceChanged += (_, _) => Dispatcher.BeginInvoke(() =>
             {
                 if (studio.Prefs.Theme == 0 && WantsDark(0) != Dark)
@@ -193,13 +205,13 @@ public partial class App : Application
 
     internal static Brush BrushFor(string key) => key.StartsWith('#')
         ? Studio.Art.Painter.Solid(Studio.Art.ColorsEx.Parse(key))
-        : (Brush)Current.Resources[key];
+        : (Brush)Current.FindResource(key);
 
     private static bool WantsDark(int theme) => theme switch
     {
         1 or 4 or 5 => true,
         2 or 3 => false,
-        _ => (Registry.GetValue(@"HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize", "AppsUseLightTheme", 0) as int? ?? 0) == 0
+        _ => Desktop.PrefersDark
     };
 
     public static void Theme(int theme, int accentIndex = -1)

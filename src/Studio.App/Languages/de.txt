@@ -1464,3 +1464,12 @@ Road Work	Baustelle
 Retro TV	Retro-Fernseher
 Camper Van	Campingbus
 Snowy Peak	Schneegipfel
+A file in this folder has permissions or attributes that Cromaleta could not put back exactly. Nothing was changed.	Eine Datei in diesem Ordner hat Berechtigungen oder Attribute, die Cromaleta nicht exakt wiederherstellen kann. Es wurde nichts geändert.
+Desktop metadata is unavailable.	Desktop-Metadaten sind nicht verfügbar.
+Open the download page	Downloadseite öffnen
+The .directory file would exceed 64 KiB.	Die Datei .directory würde größer als 64 KiB.
+The desktop could not store this folder's icon. Nothing was changed. Try again.	Der Desktop konnte das Symbol dieses Ordners nicht speichern. Es wurde nichts geändert. Versuch es erneut.
+This change was made on Windows. Undo it there.	Diese Änderung wurde unter Windows vorgenommen. Mach sie dort rückgängig.
+This folder's .directory file is too large to add an icon to it. Nothing was changed.	Die Datei .directory dieses Ordners ist zu groß, um ein Symbol hinzuzufügen. Es wurde nichts geändert.
+Unsupported file metadata	Nicht unterstützte Dateimetadaten
+This record belongs to Windows. Undo it there. / Este cambio se hizo en Windows. Deshazlo allí.	Diese Änderung wurde unter Windows vorgenommen. Mach sie dort rückgängig.

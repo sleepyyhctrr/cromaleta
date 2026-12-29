@@ -260,6 +260,27 @@ public sealed class TrustTests : IDisposable
     }
 
     [Fact]
+    public void AForeignFileAtThePreviousIconPathBlocksUndo()
+    {
+        var first = engine.Apply(new(folder, "A", Icons.Value[0]));
+        var second = engine.Apply(new(folder, "B", Icons.Value[1]));
+        string prior = Path.Combine(folder, first.IconName);
+        byte[] foreign = [1, 2, 3];
+        File.WriteAllBytes(prior, foreign);
+
+        Assert.Contains("External changes", Assert.Throws<IOException>(() => engine.Undo(second.Id)).Message);
+        Assert.Equal(foreign, File.ReadAllBytes(prior));
+        Assert.Equal(second.After, File.ReadAllBytes(ini));
+        Assert.Equal(Icons.Value[1], File.ReadAllBytes(Path.Combine(folder, second.IconName)));
+        Assert.Equal(Phase.Applied, engine.History.Load(second.Id).State);
+
+        File.Delete(prior);
+        engine.Undo(second.Id);
+        Assert.Equal(first.After, File.ReadAllBytes(ini));
+        Assert.Equal(Icons.Value[0], File.ReadAllBytes(prior));
+    }
+
+    [Fact]
     public void MissingArchivedIconStopsBeforeWriting()
     {
         engine.Apply(new(folder, "A", Icons.Value[0]));

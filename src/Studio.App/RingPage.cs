@@ -155,7 +155,7 @@ internal partial class MainWindow
     sealed class RingBoard : Viewbox
     {
         readonly Image whole = new() { Width = 256, Height = 256 }, back = new() { Width = 256, Height = 256, Visibility = Visibility.Collapsed }, before = new() { Width = 256, Height = 256, Visibility = Visibility.Collapsed, IsHitTestVisible = false };
-        readonly System.Windows.Shapes.Path shade = new() { Fill = Painter.Solid(Color.FromRgb(34, 16, 7), .66), IsHitTestVisible = false, Opacity = 0 }, rim = new() { Stroke = Painter.Solid(Color.FromRgb(255, 246, 230), .92), StrokeThickness = .9, IsHitTestVisible = false, Opacity = 0 },
+        readonly VectorPath shade = new() { Fill = Painter.Solid(Color.FromRgb(34, 16, 7), .66), IsHitTestVisible = false, Opacity = 0 }, rim = new() { Stroke = Painter.Solid(Color.FromRgb(255, 246, 230), .92), StrokeThickness = .9, IsHitTestVisible = false, Opacity = 0 },
             skin = new() { StrokeThickness = 3, StrokeLineJoin = PenLineJoin.Round, IsHitTestVisible = false, Visibility = Visibility.Collapsed };
         readonly TranslateTransform rise = new();
         readonly Grid board;
@@ -305,14 +305,20 @@ internal partial class MainWindow
         imageStrip.Children.Add(ringCore); imageStrip.Children.Add(ringMarks); imageStrip.Children.Add(lamp);
     }
 
+#if !AVALONIA
     static Style? lampStyle;
+#endif
     // A slider for the keyboard and the screen reader. What is seen, and the mouse, belong to the wood behind it.
+#if AVALONIA
+    static Style LampStyle() => (Style)App.Current!.Resources["SceneSlider"]!;
+#else
     static Style LampStyle() => lampStyle ??= (Style)System.Windows.Markup.XamlReader.Parse("""
         <Style xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" TargetType="Slider">
          <Setter Property="Cursor" Value="Hand"/><Setter Property="Focusable" Value="True"/><Setter Property="FocusVisualStyle" Value="{x:Null}"/>
          <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Slider"><Grid Background="Transparent"/></ControlTemplate></Setter.Value></Setter>
         </Style>
         """);
+#endif
 
     async void DrawCore()
     {
@@ -375,7 +381,7 @@ internal partial class MainWindow
         if (chosen == null) return;
         ringMarks.Children.Add(chosen);
         // Whoever comes with the keyboard sees where it is.
-        if (ringLamp is { IsKeyboardFocused: true } && InputManager.Current.MostRecentInputDevice is KeyboardDevice)
+        if (ringLamp is { IsKeyboardFocused: true } && Platform.Desktop.UsingKeyboard)
             ringMarks.Children.Add(new Rectangle { Width = Math.Max(6, Math.Round(one)) + 10, Height = CoreTall + 10, RadiusX = 10, RadiusY = 10, Stroke = C("Text"), StrokeThickness = 1 }.At(Math.Round(at * one) - 5, CoreTop - 5));
         ringMarks.Children.Add(new Rectangle { Width = Math.Max(6, Math.Round(one)) + 4, Height = CoreTall + 4, RadiusX = 7, RadiusY = 7, Stroke = C("Accent"), StrokeThickness = 2 }.At(Math.Round(at * one) - 2, CoreTop - 2));
     }

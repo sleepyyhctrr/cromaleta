@@ -46,7 +46,7 @@ internal partial class MainWindow
                 bool selected = !onEmojis && ActiveSymbol == key && StickerPosition.Visible && !StickerIsPhoto;
                 FrameworkElement face;
                 if (onEmojis) { if (Emoji.Draw(key, 56) is not { } drawn) continue; face = Pic(drawn, 28); }
-                else face = new System.Windows.Shapes.Path
+                else face = new VectorPath
                 {
                     Data = Painter.GlyphGeometry(key), Stroke = C(selected ? "Accent" : "Text"), StrokeThickness = 1.8, StrokeLineJoin = PenLineJoin.Round,
                     StrokeStartLineCap = PenLineCap.Round, StrokeEndLineCap = PenLineCap.Round, Height = 22, Width = 22, Stretch = Stretch.Uniform
@@ -71,7 +71,7 @@ internal partial class MainWindow
             none.Visibility = found.Length == 0 ? Visibility.Visible : Visibility.Collapsed;
             More();
         }
-        room.ScrollChanged += (_, e) => { if (shown < found.Length && e.VerticalOffset + e.ViewportHeight > e.ExtentHeight - 200) More(); };
+        room.ScrollChanged += (_, _) => { if (shown < found.Length && room.VerticalOffset + room.ViewportHeight > room.ExtentHeight - 200) More(); };
         var kinds = new Border();
         field.TextChanged += (_, _) => { Look(); kinds.Child = Kinds(); };
         FrameworkElement Kinds() => Tabs([L("Símbolos", "Symbols"), "Emojis"], onEmojis ? 1 : 0, i => { onEmojis = i == 1; if (field.Text.Length > 0) field.Text = ""; else { Look(); kinds.Child = Kinds(); } });

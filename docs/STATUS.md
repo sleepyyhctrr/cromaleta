@@ -1,4 +1,14 @@
-# Estado · 2026-12-25
+# Estado · 2026-12-29
+
+## 1.5.0 · 29-12-2026
+
+Cromaleta llega a Linux x64 como beta, con el mismo código del estudio dibujado por Avalonia y Skia. En Windows corrige la vuelta atrás. Resultados en [QA](QA.md).
+
+- **Windows.** Deshacer comprueba el icono anterior antes de volver a usarlo y conserva un archivo ajeno que tenga su nombre. La Máquina del tiempo admite iconos de siete tamaños de versiones antiguas. Las rutas UNC largas se abren bien y el historial se lee con la página de códigos con la que se guardó. Con un `desktop.ini` de solo lectura, deshacer avisa antes de tocar nada.
+- **Linux.** Motor propio con diario, Mis carpetas, Vestir todo, Foto, Ideas y Máquina del tiempo. Conserva permisos y atributos de los archivos que sustituye, o rehúsa. [Diseño y límites](BEYOND_WINDOWS.md).
+- **macOS.** El código compila, pero no se publica: nadie lo ha visto funcionar en un equipo.
+- **NativeAOT.** Aplazado: la CLI de Windows usa WPF (`NETSDK1168`) y el JSON por reflexión da avisos. Se mantiene ReadyToRun.
+- **Pendiente.** Windows 10 físico, varias pantallas con distinta escala, lector de pantalla, FAT/exFAT, los gestores de archivos de Linux en una sesión de escritorio completa y el MSIX en Partner Center.
 
 ## 1.4.2 · Correcciones pequeñas
 

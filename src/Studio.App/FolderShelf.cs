@@ -1,7 +1,5 @@
 using System.Windows;
 using System.Windows.Automation;
-using System.Windows.Automation.Peers;
-using System.Windows.Automation.Provider;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
@@ -88,7 +86,7 @@ internal sealed class Tiles<T> : ScrollViewer where T : FrameworkElement
         (this.make, this.fill, this.fit) = (make, fill, fit);
         Content = Plane; Focusable = false;
         VerticalScrollBarVisibility = ScrollBarVisibility.Auto; HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled;
-        PanningMode = PanningMode.VerticalOnly;
+        this.PanningMode = PanningMode.VerticalOnly;
         ScrollChanged += (_, e) => { if (e.VerticalChange != 0 || e.ViewportHeightChange != 0) Refresh(); };
         SizeChanged += (_, _) => Show(count);
     }
@@ -96,20 +94,20 @@ internal sealed class Tiles<T> : ScrollViewer where T : FrameworkElement
     internal void Show(int many)
     {
         count = many;
-        if (ActualWidth < 60 || ActualHeight < 40) return;
-        Grille = fit(count, ActualWidth, ActualHeight);
+        if (this.ActualWidth < 60 || this.ActualHeight < 40) return;
+        Grille = fit(count, this.ActualWidth, this.ActualHeight);
         double tall = Grille.Top * 2 + (count + Grille.Columns - 1) / Grille.Columns * Grille.StepY;
         // What fits does not scroll, not even by the part of a pixel that is lost when rounding.
-        Plane.Height = tall <= ActualHeight ? double.NaN : tall;
+        Plane.Height = tall <= this.ActualHeight ? double.NaN : tall;
         Refresh();
     }
 
     internal void Refresh()
     {
-        if (ActualHeight < 40) return;
-        double top = VerticalOffset - Grille.Top;
+        if (this.ActualHeight < 40) return;
+        double top = this.VerticalOffset - Grille.Top;
         int first = Math.Max(0, (int)Math.Floor(top / Grille.StepY) - 1) * Grille.Columns;
-        int last = Math.Min(count, ((int)Math.Ceiling((top + ActualHeight) / Grille.StepY) + 1) * Grille.Columns) - 1;
+        int last = Math.Min(count, ((int)Math.Ceiling((top + this.ActualHeight) / Grille.StepY) + 1) * Grille.Columns) - 1;
         FirstVisible = count == 0 ? 0 : Math.Clamp(first, 0, count - 1);
         LastVisible = count == 0 ? -1 : Math.Clamp(last, 0, count - 1);
         foreach (var (index, gone) in live.Where(p => p.Key < first || p.Key > last).ToArray())
@@ -139,19 +137,19 @@ internal sealed class Tiles<T> : ScrollViewer where T : FrameworkElement
     internal void Reveal(int index)
     {
         if (index < 0 || index >= count) return;
-        double top = Grille.At(index).Y, room = ViewportHeight > 0 ? ViewportHeight : ActualHeight;
-        if (top - Grille.Top < VerticalOffset) ScrollToVerticalOffset(top - Grille.Top);
-        else if (top + Grille.StepY > VerticalOffset + room) ScrollToVerticalOffset(top + Grille.StepY + Grille.Top - room);
+        double top = Grille.At(index).Y, room = this.ViewportHeight > 0 ? this.ViewportHeight : this.ActualHeight;
+        if (top - Grille.Top < this.VerticalOffset) this.ScrollToVerticalOffset(top - Grille.Top);
+        else if (top + Grille.StepY > this.VerticalOffset + room) this.ScrollToVerticalOffset(top + Grille.StepY + Grille.Top - room);
         else return;
         UpdateLayout();
     }
 
     /// <summary>How many rows are seen at once.</summary>
-    internal int Rows => Math.Max(1, (int)(ActualHeight / Grille.StepY));
+    internal int Rows => Math.Max(1, (int)(this.ActualHeight / Grille.StepY));
 }
 
 /// <summary>A folder on the shelf.</summary>
-internal sealed class ShelfTile : Border
+internal sealed partial class ShelfTile : Border
 {
     internal Image Now { get; } = Picture();
     internal Image Before { get; } = Picture();
@@ -159,7 +157,7 @@ internal sealed class ShelfTile : Border
     internal TextBlock Title { get; } = new() { FontSize = 12.5, TextTrimming = TextTrimming.CharacterEllipsis, TextAlignment = TextAlignment.Center };
     // Two folders can have the same name. Only then it matters where they are.
     internal TextBlock Place { get; } = new() { FontSize = 11.5, TextTrimming = TextTrimming.CharacterEllipsis, TextAlignment = TextAlignment.Center };
-    internal TextBlock Pin { get; } = new() { Text = "\uE840", FontSize = 11, FontFamily = Platform.UiFonts.Icons, Margin = new(0, 2, 5, 0), VerticalAlignment = VerticalAlignment.Center };
+    internal TextBlock Pin { get; } = new() { Text = Platform.UiFonts.Glyph("\uE840"), FontSize = 11, FontFamily = Platform.UiFonts.Icons, Margin = new(0, 2, 5, 0), VerticalAlignment = VerticalAlignment.Center };
     /// <summary>The name of its design, which follows the design while it is edited.</summary>
     internal TextBlock Look { get; } = new() { FontSize = 12 };
     internal string Path { get; private set; } = "";
@@ -168,7 +166,7 @@ internal sealed class ShelfTile : Border
     /// <summary>What a screen reader does with it.</summary>
     internal Action<ShelfTile, bool?>? Asked;
 
-    static Image Picture() => new() { Stretch = Stretch.Uniform, RenderTransformOrigin = new(.5, .5), Visibility = Visibility.Collapsed };
+    static Image Picture() => new() { Stretch = Stretch.Uniform, RenderTransformOrigin = Platform.Desktop.Middle, Visibility = Visibility.Collapsed };
 
     internal ShelfTile()
     {
@@ -177,9 +175,9 @@ internal sealed class ShelfTile : Border
         Child = new StackPanel { Children = { Art, name, Place } };
         CornerRadius = new(10); BorderThickness = new(1.5); Padding = new(6, 8, 6, 6);
         Background = BorderBrush = Brushes.Transparent; Cursor = Cursors.Hand;
-        Focusable = true; FocusVisualStyle = null;
-        MouseEnter += (_, _) => Paint(); MouseLeave += (_, _) => Paint();
-        GotKeyboardFocus += (_, _) => Paint(); LostKeyboardFocus += (_, _) => Paint();
+        Focusable = true; this.FocusVisualStyle = null;
+        this.MouseEnter += (_, _) => Paint(); this.MouseLeave += (_, _) => Paint();
+        this.GotKeyboardFocus += (_, _) => Paint(); this.LostKeyboardFocus += (_, _) => Paint();
         AutomationProperties.SetAutomationId(this, "FolderTile");
     }
 
@@ -190,9 +188,7 @@ internal sealed class ShelfTile : Border
         if (!same) { Now.Source = null; Now.Visibility = Before.Visibility = Visibility.Collapsed; }
         (Path, Index, Chosen) = (path, index, chosen);
         Paint();
-        if (!same || was == chosen || UIElementAutomationPeer.FromElement(this) is not { } peer) return;
-        peer.RaisePropertyChangedEvent(SelectionItemPatternIdentifiers.IsSelectedProperty, was, chosen);
-        peer.RaiseAutomationEvent(chosen ? AutomationEvents.SelectionItemPatternOnElementAddedToSelection : AutomationEvents.SelectionItemPatternOnElementRemovedFromSelection);
+        if (same && was != chosen) SelectionChanged(was, chosen);
     }
 
     /// <summary>What it looks like. If it looked otherwise, one melts into the other.</summary>
@@ -207,41 +203,18 @@ internal sealed class ShelfTile : Border
     {
         bool contrast = Appearance.IsHighContrast;
         // The place of the keyboard matters to those who use it. With the mouse it would be one more frame.
-        bool ring = IsKeyboardFocused && InputManager.Current.MostRecentInputDevice is KeyboardDevice;
-        Background = Chosen ? App.BrushFor("Field") : IsMouseOver ? App.BrushFor("Hover") : Brushes.Transparent;
+        bool ring = this.IsKeyboardFocused && Platform.Desktop.UsingKeyboard;
+        Background = Chosen ? App.BrushFor("Field") : this.IsMouseOver ? App.BrushFor("Hover") : Brushes.Transparent;
         BorderBrush = ring ? App.BrushFor(contrast && Chosen ? "Text" : "Accent") : contrast && Chosen ? App.BrushFor("Accent") : Brushes.Transparent;
         Title.Foreground = App.BrushFor("Text"); Place.Foreground = Look.Foreground = App.BrushFor("Muted");
         Pin.Foreground = App.BrushFor(contrast ? "Text" : "Accent");
         // In high contrast the grounds are alike: what is chosen is told by its frame and by the weight of its name.
         Title.FontWeight = contrast && Chosen ? FontWeights.Bold : FontWeights.Normal;
     }
-
-    protected override AutomationPeer OnCreateAutomationPeer() => new Peer(this);
-
-    sealed class Peer(ShelfTile tile) : FrameworkElementAutomationPeer(tile), ISelectionItemProvider
-    {
-        protected override AutomationControlType GetAutomationControlTypeCore() => AutomationControlType.ListItem;
-        protected override string GetClassNameCore() => "FolderTile";
-        protected override bool IsControlElementCore() => tile.IsVisible;
-        public override object? GetPattern(PatternInterface pattern) => pattern == PatternInterface.SelectionItem ? this : base.GetPattern(pattern);
-        public bool IsSelected => tile.Chosen;
-        public IRawElementProviderSimple? SelectionContainer
-        {
-            get
-            {
-                DependencyObject? up = tile;
-                while (up is not (null or FolderShelf)) up = VisualTreeHelper.GetParent(up);
-                return up is FolderShelf shelf && CreatePeerForElement(shelf) is { } peer ? ProviderFromPeer(peer) : null;
-            }
-        }
-        public void Select() => tile.Asked?.Invoke(tile, null);
-        public void AddToSelection() => tile.Asked?.Invoke(tile, true);
-        public void RemoveFromSelection() => tile.Asked?.Invoke(tile, false);
-    }
 }
 
 /// <summary>A shelf with the folders that somebody is working with. They are chosen as in the Explorer, and only the ones in sight exist.</summary>
-internal sealed class FolderShelf : Grid
+internal sealed partial class FolderShelf : Grid
 {
     readonly IReadOnlyList<string> order;
     readonly HashSet<string> chosen;
@@ -339,36 +312,36 @@ internal sealed class FolderShelf : Grid
     }
 
     /// <summary>A key. It says whether it was for the shelf.</summary>
-    internal bool Strike(Key key, ModifierKeys with)
+    internal bool Strike(KeyCode key, ModifierKeys with)
     {
-        if (order.Count == 0 || with.HasFlag(ModifierKeys.Alt) || with.HasFlag(ModifierKeys.Windows)) return false;
+        if (order.Count == 0 || with.HasFlag(ModifierKeys.Alt) || with.HasFlag(Platform.Desktop.SystemModifier)) return false;
         bool ctrl = with.HasFlag(ModifierKeys.Control), shift = with.HasFlag(ModifierKeys.Shift);
         int at = Picks.At, last = order.Count - 1, row = tiles.Grille.Columns;
         switch (key)
         {
-            case Key.A when ctrl && !shift: Picks.All(); break;
-            case Key.Delete when !ctrl && !shift: if (chosen.Count == 0) return false; Remove?.Invoke(); return true;
-            case Key.Apps: case Key.F10 when shift: Menu?.Invoke(at < 0 ? null : tiles[at]); return true;
+            case KeyCode.A when ctrl && !shift: Picks.All(); break;
+            case KeyCode.Delete when !ctrl && !shift: if (chosen.Count == 0) return false; Remove?.Invoke(); return true;
+            case KeyCode.Apps: case KeyCode.F10 when shift: Menu?.Invoke(at < 0 ? null : tiles[at]); return true;
             // It is enough by itself: with the arrows alone there is always one chosen, and Ctrl walks without choosing.
-            case Key.Space when at >= 0: Picks.Press(at, !shift || ctrl, shift); break;
-            case Key.Left or Key.Right or Key.Up or Key.Down or Key.Home or Key.End or Key.PageUp or Key.PageDown:
+            case KeyCode.Space when at >= 0: Picks.Press(at, !shift || ctrl, shift); break;
+            case KeyCode.Left or KeyCode.Right or KeyCode.Up or KeyCode.Down or KeyCode.Home or KeyCode.End or KeyCode.PageUp or KeyCode.PageDown:
                 Picks.Go(at < 0 ? 0 : key switch
                 {
-                    Key.Left => Math.Max(0, at - 1),
-                    Key.Right => Math.Min(last, at + 1),
-                    Key.Up => at < row ? at : at - row,
+                    KeyCode.Left => Math.Max(0, at - 1),
+                    KeyCode.Right => Math.Min(last, at + 1),
+                    KeyCode.Up => at < row ? at : at - row,
                     // Under it there may be nothing, but there is still a row.
-                    Key.Down => at + row <= last ? at + row : at / row < last / row ? last : at,
-                    Key.PageUp => Math.Max(at % row, at - row * tiles.Rows),
-                    Key.PageDown => Math.Min(last, at + row * tiles.Rows),
-                    Key.Home => 0,
+                    KeyCode.Down => at + row <= last ? at + row : at / row < last / row ? last : at,
+                    KeyCode.PageUp => Math.Max(at % row, at - row * tiles.Rows),
+                    KeyCode.PageDown => Math.Min(last, at + row * tiles.Rows),
+                    KeyCode.Home => 0,
                     _ => last
                 }, ctrl, shift);
                 break;
             default: return false;
         }
         typed = "";
-        Chose(true, key is not (Key.A or Key.Space));
+        Chose(true, key is not (KeyCode.A or KeyCode.Space));
         return true;
     }
 
@@ -388,8 +361,8 @@ internal sealed class FolderShelf : Grid
     protected override void OnKeyDown(KeyEventArgs e)
     {
         // In the middle of a name, a space is one more letter.
-        bool letter = e.Key == Key.Space && Keyboard.Modifiers is ModifierKeys.None or ModifierKeys.Shift && Typing;
-        if (!e.Handled && !letter && Strike(e.Key == Key.System ? e.SystemKey : e.Key, Keyboard.Modifiers)) e.Handled = true;
+        bool letter = e.Key == KeyCode.Space && Keyboard.Modifiers is ModifierKeys.None or ModifierKeys.Shift && Typing;
+        if (!e.Handled && !letter && Strike(Platform.Desktop.PressedKey(e), Keyboard.Modifiers)) e.Handled = true;
         base.OnKeyDown(e);
     }
 
@@ -401,7 +374,7 @@ internal sealed class FolderShelf : Grid
     protected override void OnTextInput(TextCompositionEventArgs e)
     {
         base.OnTextInput(e);
-        if (e.Handled || e.Text.Length == 0 || char.IsControl(e.Text[0])) return;
+        if (e.Handled || string.IsNullOrEmpty(e.Text) || char.IsControl(e.Text[0])) return;
         if (e.Text == " " && !Typing) return;
         Type(e.Text, Environment.TickCount64);
         e.Handled = true;
@@ -443,7 +416,7 @@ internal sealed class FolderShelf : Grid
         if (!tiles.Plane.Children.Contains(frame)) tiles.Plane.Children.Add(frame);
         tiles.Plane.CaptureMouse();
         // While the mouse waits beyond the edge, the shelf keeps going.
-        walk ??= new(TimeSpan.FromMilliseconds(30), DispatcherPriority.Input, (_, _) =>
+        walk ??= Platform.Desktop.Timer(TimeSpan.FromMilliseconds(30), DispatcherPriority.Input, (_, _) =>
         {
             double y = Mouse.GetPosition(tiles).Y, by = y < 0 ? y : y > tiles.ActualHeight ? y - tiles.ActualHeight : 0;
             if (by == 0) return;
@@ -481,18 +454,4 @@ internal sealed class FolderShelf : Grid
     }
 
     void Drawn() { start = null; kept = []; walk?.Stop(); tiles.Plane.Children.Remove(frame); }
-
-    protected override AutomationPeer OnCreateAutomationPeer() => new Peer(this);
-
-    sealed class Peer(FolderShelf shelf) : FrameworkElementAutomationPeer(shelf), ISelectionProvider
-    {
-        protected override AutomationControlType GetAutomationControlTypeCore() => AutomationControlType.List;
-        protected override string GetClassNameCore() => "FolderShelf";
-        // In the order in which they are seen, whatever tile each one uses.
-        protected override List<AutomationPeer> GetChildrenCore() => [.. shelf.Seen.Select(CreatePeerForElement)];
-        public override object? GetPattern(PatternInterface pattern) => pattern == PatternInterface.Selection ? this : pattern == PatternInterface.Scroll ? CreatePeerForElement(shelf.tiles)?.GetPattern(pattern) : base.GetPattern(pattern);
-        public bool CanSelectMultiple => true;
-        public bool IsSelectionRequired => false;
-        public IRawElementProviderSimple[] GetSelection() => [.. shelf.Seen.Where(t => t.Chosen).Select(t => ProviderFromPeer(CreatePeerForElement(t)))];
-    }
 }

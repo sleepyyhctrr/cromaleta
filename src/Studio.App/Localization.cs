@@ -22,12 +22,12 @@ internal static class Localization
         return UiLanguage.English;
     }
 
-    internal static string Tr(this UiLanguage language, string es, string en, string? zh = null) => language switch
+    internal static string Tr(this UiLanguage language, string es, string en, string? zh = null) => Platform.NativeText.Adapt(language switch
     {
         UiLanguage.Spanish => es,
         UiLanguage.SimplifiedChinese => zh ?? Chinese.Text(en),
         _ => language.Say(en)
-    };
+    });
     internal static string Tr(this UiLanguage language, Told es, Told en) => language switch
     {
         UiLanguage.Spanish => es.ToString(),
@@ -245,7 +245,7 @@ internal static class Localization
         }
         if (Messages.TryGetValue(value, out var entry))
         {
-            message = entry.Pick(language);
+            message = Platform.NativeText.Adapt(entry.Pick(language));
             return true;
         }
         message = "";
@@ -254,6 +254,23 @@ internal static class Localization
 
     static readonly Dictionary<string, FriendlyText> Messages = new(StringComparer.Ordinal)
     {
+        // Studio.Core: Linux and macOS
+        ["Unsupported file metadata"] = new(
+            "Un archivo de esta carpeta lleva permisos o atributos que Cromaleta no sabría devolver igual. No se ha cambiado nada.",
+            "A file in this folder has permissions or attributes that Cromaleta could not put back exactly. Nothing was changed.",
+            "此文件夹中某个文件的权限或属性无法原样恢复，未做任何更改。"),
+        ["The .directory file would exceed 64 KiB."] = new(
+            "El archivo .directory de esta carpeta es demasiado grande para añadirle un icono. No se ha cambiado nada.",
+            "This folder's .directory file is too large to add an icon to it. Nothing was changed.",
+            "此文件夹的 .directory 文件过大，无法添加图标，未做任何更改。"),
+        ["Desktop metadata is unavailable."] = new(
+            "El escritorio no ha podido guardar el icono de esta carpeta. No se ha cambiado nada. Inténtalo de nuevo.",
+            "The desktop could not store this folder's icon. Nothing was changed. Try again.",
+            "桌面环境无法保存此文件夹的图标，未做任何更改。请重试。"),
+        ["This record belongs to Windows. Undo it there. / Este cambio se hizo en Windows. Deshazlo allí."] = new(
+            "Este cambio se hizo en Windows. Deshazlo allí.",
+            "This change was made on Windows. Undo it there.",
+            "此更改是在 Windows 上进行的，请在 Windows 上撤销。"),
         // Studio.Core: desktop.ini
         ["desktop.ini > 1 MiB"] = new(
             "desktop.ini supera 1 MiB. Reduce su tamaño o elimínalo antes de continuar.",

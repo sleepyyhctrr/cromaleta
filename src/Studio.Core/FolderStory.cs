@@ -118,6 +118,7 @@ public sealed record FolderStory(
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
+                // One folder that cannot be read does not hide the others.
                 complete = false;
             }
         }

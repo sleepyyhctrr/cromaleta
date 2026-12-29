@@ -8,7 +8,7 @@ namespace Studio.Core;
 internal static class GitExclude
 {
     private static readonly UTF8Encoding Utf8 = new(false, true);
-    private static readonly string[] Entries = ["desktop.ini", "cm-*.ico"];
+    private static readonly string[] Entries = OperatingSystem.IsWindows() ? ["desktop.ini", "cm-*.ico"] : Unix.UnixGit.Entries;
 
     private static string? ReadPointer(string path)
     {
@@ -50,6 +50,7 @@ internal static class GitExclude
     {
         try
         {
+            if (!OperatingSystem.IsWindows()) { Unix.UnixGit.TryAdd(folder, history, MissingEntries, ReadPointer); return; }
             // The caller already holds every ancestor of the styled folder.
             for (var dir = new DirectoryInfo(folder); dir?.Parent != null; dir = dir.Parent)
             {

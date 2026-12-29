@@ -19,7 +19,7 @@ public static partial class DesktopIni
     private static extern uint GetACP();
     // Old tools write desktop.ini in the system's ANSI code page. Windows reads it that way too.
     // UTF-8 as the system page has already been tried, so use the Western page in that case.
-    internal static int SystemCodePage { get; } = (int)GetACP() is var page && page != 65001 ? page : 1252;
+    internal static int SystemCodePage { get; } = OperatingSystem.IsWindows() && (int)GetACP() is var page && page != 65001 ? page : 1252;
 
     // Zero when the bytes identify their own encoding. The journal stores the page so that a record
     // still validates on a PC with a different system locale.
@@ -75,17 +75,17 @@ public static partial class DesktopIni
     public static bool HasIcon(byte[]? input) => IconValue(input) != null;
 
     // A Cromaleta icon stored next to the file, or null for anything else.
-    internal static string? ManagedIcon(byte[]? input)
+    internal static string? ManagedIcon(byte[]? input, int codePage = 0)
     {
-        var name = IconValue(input)?.Split(',')[0].Trim();
+        var name = IconValue(input, codePage)?.Split(',')[0].Trim();
         return name != null && OwnIcon().IsMatch(name) ? name : null;
     }
 
-    private static string? IconValue(byte[]? input)
+    private static string? IconValue(byte[]? input, int codePage = 0)
     {
         if (input is null or { Length: 0 }) return null;
         bool shell = false;
-        foreach (var line in Decode(input).AsSpan().EnumerateLines())
+        foreach (var line in Decode(input, codePage).AsSpan().EnumerateLines())
         {
             var clean = line.Trim();
             if (clean.StartsWith('[')) shell = clean.Trim("[]").Trim().Equals(".ShellClassInfo", StringComparison.OrdinalIgnoreCase);

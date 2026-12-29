@@ -168,7 +168,7 @@ internal partial class MainWindow
     }
 
     // As with any other control, where the keyboard is matters to those who use it.
-    void ShowFocus() => knotGround.BorderBrush = Appearance.IsHighContrast || timeLamp is { IsKeyboardFocused: true } && InputManager.Current.MostRecentInputDevice is KeyboardDevice ? C("Accent") : Brushes.Transparent;
+    void ShowFocus() => knotGround.BorderBrush = Appearance.IsHighContrast || timeLamp is { IsKeyboardFocused: true } && Platform.Desktop.UsingKeyboard ? C("Accent") : Brushes.Transparent;
 
     // The pictures come from the history, once, and nothing waits for them.
     async Task Portraits(Stop[] now)
@@ -432,12 +432,18 @@ internal partial class MainWindow
         if (TimeOpen) await LoadTime(int.MaxValue, said);
     }
 
+#if !AVALONIA
     static Style? timeStyle;
+#endif
     // A slider for the keyboard and the screen reader. What is seen, and the mouse, belong to the line behind it.
+#if AVALONIA
+    static Style TimeStyle() => (Style)App.Current!.Resources["SceneSlider"]!;
+#else
     static Style TimeStyle() => timeStyle ??= (Style)System.Windows.Markup.XamlReader.Parse("""
         <Style xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" TargetType="Slider">
          <Setter Property="Cursor" Value="Hand"/><Setter Property="Focusable" Value="True"/><Setter Property="FocusVisualStyle" Value="{x:Null}"/>
          <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Slider"><Grid Background="Transparent"/></ControlTemplate></Setter.Value></Setter>
         </Style>
         """);
+#endif
 }

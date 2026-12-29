@@ -30,7 +30,7 @@ internal static class Notices
         var told = new List<Notice>();
         void Tell(string glyph, Proposed[] those, Func<string, string> one, Func<int, string> many, string help)
         {
-            if (those.Length > 0) told.Add(new(glyph, those.Length == 1 ? one(Name(those[0])) : many(those.Length), help, those.Select(p => p.Target.Folder).ToHashSet(StringComparer.OrdinalIgnoreCase)));
+            if (those.Length > 0) told.Add(new(glyph, those.Length == 1 ? one(Name(those[0])) : many(those.Length), help, those.Select(p => p.Target.Folder).ToHashSet(FolderPaths.Comparer)));
         }
         // The reason is told once for all those that share it. Its first sentence says what happens, and the rest what to do about it.
         foreach (var same in plan.Where(p => p.Target.Error != null).GroupBy(p => language.Error(p.Target.Error)!).OrderByDescending(g => g.Count()))
@@ -100,7 +100,7 @@ internal partial class MainWindow
     FrameworkElement Sheet(IReadOnlyList<Pair> pairs, double most)
     {
         // Where they are only matters when they are not all in the same place.
-        bool apart = pairs.Select(p => Path.GetDirectoryName(p.Folder)).Distinct(StringComparer.OrdinalIgnoreCase).Skip(1).Any();
+        bool apart = pairs.Select(p => Path.GetDirectoryName(p.Folder)).Distinct(FolderPaths.Comparer).Skip(1).Any();
         bool one = pairs.Count == 1, few = pairs.Count <= 3;
         int columns = few ? pairs.Count : 4;
         double side = one ? 128 : few ? 88 : 60, step = side + (one || apart ? 56 : 40);
@@ -172,10 +172,10 @@ internal partial class MainWindow
         if (busy) return;
         if (Selected.Length == 0) { PickFolders(); if (Selected.Length == 0) return; }
         string[] folders = Selected;
-        var roots = new HashSet<string>(folders, StringComparer.OrdinalIgnoreCase);
+        var roots = new HashSet<string>(folders, FolderPaths.Comparer);
         int colorIndex = 0;
         var recursive = vm.Recursive;
-        var assignments = new Dictionary<string, Design>(vm.Assigned, StringComparer.OrdinalIgnoreCase);
+        var assignments = new Dictionary<string, Design>(vm.Assigned, FolderPaths.Comparer);
         var defaultDesign = D;
         var ruleset = vm.Prefs.Rules.ToArray();
         var token = Begin(L("Revisando carpetas…", "Checking folders…"), out _);
@@ -186,7 +186,7 @@ internal partial class MainWindow
             {
                 var list = vm.Engine.Plan(folders, recursive, token);
                 // An icon that Cromaleta did not put belongs to somebody, and that is told before it goes.
-                HashSet<string> ours = list.Any(t => t.HasIcon) ? vm.Engine.PlanManaged(token).Where(t => t.Error == null).Select(t => t.Folder).ToHashSet(StringComparer.OrdinalIgnoreCase) : [];
+                HashSet<string> ours = list.Any(t => t.HasIcon) ? vm.Engine.PlanManaged(token).Where(t => t.Error == null).Select(t => t.Folder).ToHashSet(FolderPaths.Comparer) : [];
                 var candidates = new List<Proposed>();
                 foreach (var t in list)
                 {
@@ -194,7 +194,7 @@ internal partial class MainWindow
                     if (t.Error != null) { candidates.Add(new(t, null)); continue; }
                     var parent = t.Folder;
                     while (!roots.Contains(parent)) parent = Path.GetDirectoryName(parent) ?? throw new InvalidDataException("Root");
-                    int depth = t.Folder[parent.Length..].Count(c => c == '\\');
+                    int depth = t.Folder[parent.Length..].Count(c => c == Path.DirectorySeparatorChar);
                     try
                     {
                         Design? style = rules ? vm.Engine.Inspect(t, path => Rule.FirstStyle(ruleset, path, depth))

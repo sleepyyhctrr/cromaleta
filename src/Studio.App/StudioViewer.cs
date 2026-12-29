@@ -4,7 +4,6 @@ using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using Studio.Art;
-using KeyCode = System.Windows.Input.Key;
 
 namespace Studio.App;
 

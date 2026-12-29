@@ -1,0 +1,112 @@
+name: Beyond Windows
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      DOTNET_CLI_TELEMETRY_OPTOUT: 1
+      DOTNET_NOLOGO: true
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+      - name: Check that vX.Y.Z tags match the project version
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          version=$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' Directory.Build.props | head -n 1 | tr -d '[:space:]')
+          if [ "v$version" != "$TAG" ]; then
+            echo "Tag $TAG does not match <Version> $version in Directory.Build.props" >&2
+            exit 1
+          fi
+      - name: Build
+        run: dotnet build beyond/App/App.csproj -c Release
+      - name: Test
+        run: dotnet test --project beyond/Tests -c Release
+      - name: Build file manager extensions
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libnautilus-extension-dev libnemo-extension-dev libcaja-extension-dev libthunarx-3-dev
+          sh beyond/FileManagers/build.sh artifacts/beyond-extensions/x64
+      - name: Package Linux x64
+        run: bash beyond/Packaging/build-linux.sh x64
+      - name: Verify Linux packages
+        run: bash beyond/Packaging/test-linux.sh x64
+      - name: Upload Linux artifacts
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: Cromaleta-linux-x64
+          path: |
+            artifacts/beyond/Cromaleta-*-linux-x64.tar.gz
+            artifacts/beyond/Cromaleta-*-linux-x64.AppImage
+            artifacts/beyond/Cromaleta-*-linux-x64.deb
+            artifacts/beyond/Cromaleta-*-linux-x64.rpm
+            artifacts/beyond/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 7
+
+  # Not published yet: its tests fail there, and nobody has seen it on a Mac.
+  macos:
+    if: github.event_name == 'workflow_dispatch'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: arm64
+            os: macos-15
+          - arch: x64
+            os: macos-15-intel
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    env:
+      DOTNET_CLI_TELEMETRY_OPTOUT: 1
+      DOTNET_NOLOGO: true
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+      - name: Check that vX.Y.Z tags match the project version
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          version=$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' Directory.Build.props | head -n 1 | tr -d '[:space:]')
+          if [ "v$version" != "$TAG" ]; then
+            echo "Tag $TAG does not match <Version> $version in Directory.Build.props" >&2
+            exit 1
+          fi
+      - name: Build
+        run: dotnet build beyond/App/App.csproj -c Release
+      - name: Test
+        run: dotnet test --project beyond/Tests -c Release
+      - name: Package macOS ${{ matrix.arch }}
+        run: bash beyond/Packaging/build-macos.sh ${{ matrix.arch }}
+      - name: Upload macOS artifacts (${{ matrix.arch }})
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: Cromaleta-macos-${{ matrix.arch }}
+          path: |
+            artifacts/beyond/Cromaleta-*-macos-${{ matrix.arch }}.zip
+            artifacts/beyond/Cromaleta-*-macos-${{ matrix.arch }}.dmg
+            artifacts/beyond/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 7

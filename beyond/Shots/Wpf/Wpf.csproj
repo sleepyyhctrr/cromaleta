@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>net10.0-windows</TargetFramework><OutputType>Exe</OutputType><UseWPF>true</UseWPF><AssemblyName>Studio.QA</AssemblyName></PropertyGroup>
+  <ItemGroup><Compile Include="../Shots.cs" /><Compile Include="../Metrics.cs" /><Compile Include="../Tree.cs" /><ProjectReference Include="$(SourceRoot)Studio.App/Studio.App.csproj" /></ItemGroup>
+</Project>

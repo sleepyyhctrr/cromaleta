@@ -1,0 +1,14 @@
+<Project>
+  <!-- Plain value types are Avalonia's own. The rest of System.Windows.* lives in Studio.Compat. -->
+  <ItemGroup>
+    <Using Include="Avalonia.Point" Alias="Point" />
+    <Using Include="Avalonia.Size" Alias="Size" />
+    <Using Include="Avalonia.Rect" Alias="Rect" />
+    <Using Include="Avalonia.Vector" Alias="Vector" />
+    <Using Include="Avalonia.Media.Color" Alias="Color" />
+    <Using Include="Avalonia.Media.Colors" Alias="Colors" />
+    <Using Include="Avalonia.Media.Stretch" Alias="Stretch" />
+    <Using Include="Avalonia.Media.PenLineCap" Alias="PenLineCap" />
+    <Using Include="Avalonia.Media.PenLineJoin" Alias="PenLineJoin" />
+  </ItemGroup>
+</Project>

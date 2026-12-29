@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Studio.Art</AssemblyName>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <Import Project="../Compat/Usings.props" />
+  <ItemGroup>
+    <Compile Include="$(SourceRoot)Studio.Art/*.cs" Exclude="$(SourceRoot)Studio.Art/ShellIcon.cs" LinkBase="Shared" />
+    <Compile Include="*.cs" />
+    <EmbeddedResource Include="$(SourceRoot)Studio.Art/Tabler.txt" LogicalName="Tabler.txt" />
+    <EmbeddedResource Include="$(SourceRoot)Studio.Art/Subject.net" LogicalName="Subject.net" />
+    <EmbeddedResource Include="$(SourceRoot)Studio.Art/Symbols.z" LogicalName="Symbols.z" />
+    <EmbeddedResource Include="$(SourceRoot)Studio.Art/SymbolWords.txt" LogicalName="SymbolWords.txt" />
+    <ProjectReference Include="$(SourceRoot)Studio.Core/Studio.Core.csproj" />
+    <ProjectReference Include="$(SourceRoot)Studio.Lumen/Studio.Lumen.csproj" />
+    <ProjectReference Include="../Compat/Compat.csproj" />
+    <InternalsVisibleTo Include="Studio.BeyondTests" />
+  </ItemGroup>
+</Project>

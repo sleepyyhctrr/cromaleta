@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Text;
+using System.Windows.Media;
 using Studio.Lumen;
 
 namespace Studio.Art;
@@ -185,8 +186,8 @@ public static class Phrase
     private static string InkFor(string body, Matter? matter = null)
     {
         var bg = ColorsEx.Parse(body);
-        if (matter == Matter.Magma && Oklch.Contrast(System.Windows.Media.Colors.White, bg) >= 3) return "#FFFFFF";
-        return Oklch.Contrast(bg, System.Windows.Media.Colors.White) >=
+        if (matter == Matter.Magma && Oklch.Contrast(Colors.White, bg) >= 3) return "#FFFFFF";
+        return Oklch.Contrast(bg, Colors.White) >=
             Oklch.Contrast(bg, ColorsEx.Parse("#141414")) ? "#FFFFFF" : "#141414";
     }
 

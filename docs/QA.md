@@ -1,5 +1,12 @@
 # Verificación local
 
+## 1.5.0 · 29-12-2026
+
+- **Windows:** 681 de 681 pruebas y 17 recorridos de ventana correctos en una sola pasada de `Verify.ps1`.
+- **Linux:** motor, 19 de 19; interfaz, 56 correctas y una omitida por falta de GVfs en la sesión de pruebas (Fedora 45).
+- **Paquete de Linux:** la AppImage hecha por GitHub abre todas sus páginas (`--page-test`) en Fedora 45. Con `cromactl`, poner y deshacer un icono devolvió los mismos bytes de `.directory` y la misma fecha de la carpeta.
+- **Sin probar:** Windows 10 físico, los gestores de archivos de Linux en una sesión de escritorio completa y macOS, que no se publica: sus pruebas fallan en GitHub.
+
 ## 1.4.2 · 25-12-2026
 
 - **Pruebas:** 661 de 661 y 17 recorridos de ventana correctos.

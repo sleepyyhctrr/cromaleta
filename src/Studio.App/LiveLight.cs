@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using System.Numerics;
 using System.Windows;
+using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
@@ -48,9 +49,9 @@ internal sealed class LiveLight
         {
             Vector2? step = e.Key switch
             {
-                Key.Left => new(-.25f, 0), Key.Right => new(.25f, 0), Key.Up => new(0, -.25f), Key.Down => new(0, .25f), _ => null
+                KeyCode.Left => new(-.25f, 0), KeyCode.Right => new(.25f, 0), KeyCode.Up => new(0, -.25f), KeyCode.Down => new(0, .25f), _ => null
             };
-            if (step == null && (e.Key != Key.Escape || target == Vector2.Zero)) return;
+            if (step == null && (e.Key != KeyCode.Escape || target == Vector2.Zero)) return;
             Aim(step == null ? Vector2.Zero : target + step.Value, true);
             e.Handled = true;
         };
@@ -166,7 +167,7 @@ internal partial class MainWindow
 
     FrameworkElement MatterPicker()
     {
-        var grid = new System.Windows.Controls.Primitives.UniformGrid { Columns = 5 };
+        var grid = new UniformGrid { Columns = 5 };
         Matter?[] choices = [null, .. Enum.GetValues<Matter>()];
         foreach (var matter in choices)
         {
@@ -177,8 +178,8 @@ internal partial class MainWindow
             var pick = B(Pic(Painter.Draw(sample, 96), 46), () => Edit(D with { Matter = matter }), name, on ? "Tint" : null);
             pick.Padding = new Thickness(1);
             pick.BorderBrush = on ? C("Accent") : Brushes.Transparent;
-            System.Windows.Automation.AutomationProperties.SetName(pick, name);
-            System.Windows.Automation.AutomationProperties.SetAutomationId(pick, "Matter-" + (matter?.ToString() ?? "Classic"));
+            AutomationProperties.SetName(pick, name);
+            AutomationProperties.SetAutomationId(pick, "Matter-" + (matter?.ToString() ?? "Classic"));
             grid.Children.Add(Gap(pick, 1, 1, 1, 1));
         }
         return grid;

@@ -66,6 +66,7 @@ public sealed class TimeMachine(Engine folders)
         {
             if (entry.Cleared) return null;
             if (folders.History.ReadArchived(entry.IconHash) is { } kept) return kept;
+            if (entry.Unix != null) return null;
             var bytes = FolderLease.Read(Path.Combine(folders.Locate(entry) ?? entry.Folder, entry.IconName), 2_000_000);
             return bytes != null && Journal.Hash(bytes) == entry.IconHash ? bytes : null;
         }
@@ -84,22 +85,22 @@ public sealed class TimeMachine(Engine folders)
             // Having it again made another record of the same design. What counts is what the folder shows.
             int stop = look == null ? chain.Count : chain.FindIndex(e => e.Id == look.Id || e.Cleared == look.Cleared && e.IconHash == look.IconHash);
             if (stop == 0) continue;
-            steps.Add(Step(records[key].First(), folder, look, chain, stop, records[key]) with { Identity = key });
+            steps.Add(Step(folder, look, chain, stop, records[key]) with { Identity = key });
         }
         return new(to, steps);
     }
 
-    private FolderStep Step(Entry any, string folder, Entry? look, List<Entry> chain, int stop, IEnumerable<Entry> all)
+    private FolderStep Step(string folder, Entry? look, List<Entry> chain, int stop, IEnumerable<Entry> all)
     {
         // What it should hold now: its last change or, with none in place, what was there before the last one that was taken back.
         var last = chain.Count > 0 ? chain[0] : all.Where(e => e.State == Phase.Restored).MaxBy(e => e.Undone ?? e.Time);
-        var (expected, icon, hash) = chain.Count > 0 ? (last!.Expected, last.Cleared ? null : last.IconName, last.IconHash) : (last?.Before, last?.PriorIcon, last?.PriorHash);
+        if (last == null) return new(folder, FolderMove.Changed, look, []);
         string? revision;
         try
         {
-            revision = folders.RevisionIf(chain.FirstOrDefault() ?? any, expected, icon, hash);
+            revision = folders.RevisionIf(last, chain.Count > 0);
             // Cut short before it was written: the folder still holds what it had, and nobody else has touched it.
-            if (revision == null && chain is [{ State: Phase.Pending or Phase.Restoring } half, ..]) revision = folders.RevisionIf(half, half.Before, half.PriorIcon, half.PriorHash);
+            if (revision == null && chain is [{ State: Phase.Pending or Phase.Restoring } half, ..]) revision = folders.RevisionIf(half, false);
         }
         catch (Exception ex) when (ex is IOException or InvalidDataException or UnauthorizedAccessException or ArgumentException or System.ComponentModel.Win32Exception) { return new(folder, FolderMove.NotFound, look, []); }
         if (revision == null) return new(folder, FolderMove.Changed, look, []);

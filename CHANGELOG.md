@@ -1,8 +1,14 @@
 # Changelog
 
-## Unreleased
+## 1.5.0 · 2026-12-29
 
+- **Cromaleta for Linux (beta).** The same studio, My folders, photo tools, Ideas, Dress all and Time Machine for GNOME, KDE, Cinnamon, MATE and Xfce, on x64. As AppImage, `.deb`, `.rpm` and `.tar.gz`.
+- **Undo checks the previous icon** before using it again. If another program left a different file with that name, the file is kept and you are told.
+- **Time Machine** can return to icons made by versions 1.0 to 1.2.
+- Undo tells you about a read-only `desktop.ini` before changing anything.
+- Long network paths open correctly, and the history remembers the code page of each folder.
 - Styling and undoing many folders is faster: the history no longer reads again from the disk what it has just written.
+- Clearer messages when a folder icon cannot be saved, in all 13 languages.
 
 ## 1.4.2 · 2026-12-25
 

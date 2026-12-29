@@ -1464,3 +1464,12 @@ Road Work	工事中
 Retro TV	レトロテレビ
 Camper Van	キャンピングカー
 Snowy Peak	雪山の頂
+A file in this folder has permissions or attributes that Cromaleta could not put back exactly. Nothing was changed.	このフォルダー内に、Cromaleta が元どおりに復元できない権限や属性を持つファイルがあります。変更は行われませんでした。
+Desktop metadata is unavailable.	デスクトップのメタデータを利用できません。
+Open the download page	ダウンロードページを開く
+The .directory file would exceed 64 KiB.	.directory ファイルが 64 KiB を超えてしまいます。
+The desktop could not store this folder's icon. Nothing was changed. Try again.	デスクトップ環境がこのフォルダーのアイコンを保存できませんでした。変更は行われませんでした。もう一度お試しください。
+This change was made on Windows. Undo it there.	この変更は Windows で行われました。Windows で元に戻してください。
+This folder's .directory file is too large to add an icon to it. Nothing was changed.	このフォルダーの .directory ファイルが大きすぎるため、アイコンを追加できません。変更は行われませんでした。
+Unsupported file metadata	対応していないファイルメタデータ
+This record belongs to Windows. Undo it there. / Este cambio se hizo en Windows. Deshazlo allí.	この変更は Windows で行われました。Windows で元に戻してください。

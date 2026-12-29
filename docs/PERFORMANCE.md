@@ -180,3 +180,17 @@ dotnet run -c Release --project tools/Studio.QA -- --verify-ui
 ```
 
 El ensayo de archivos aislado usa `ioLab` con el mismo ICO exportado por la CLI. El de historial usa `historyLab` con mil JSON generados una vez. En ambos se compila el pequeño programa y se alterna la DLL Release de Studio.Core en directorios de prueba. Los resultados de estos controles se conservan aparte. Las pruebas de archivos se limitan a directorios temporales nuevos.
+
+## Exportación y dibujo, 1.4.2 frente a 1.5.0 · 29-12-2026
+
+Windows 11 x64 (26300), Core Ultra 9 185H, .NET SDK 10.0.405, Release. Mismo arnés STA con las bibliotecas de `origin/main` (`8c8a6f5`) y de `cromaleta-close` (`2f6b376`). Cuatro procesos nuevos por lado, en orden alternado ABBA y BAAB. Dos calentamientos por proceso y escenario. Las medidas excluyen la preparación de las fotos y el horneado inicial de cristal. Las asignaciones son administradas, de todo el proceso, por operación. En cónica y miniaturas, cada muestra promedia seis operaciones.
+
+|Escenario|Muestras por rama|Base en ms, mediana [mín–máx]|Rama en ms, mediana [mín–máx]|Asignado en MiB, mediana base → rama|
+|---|---:|---:|---:|---:|
+|H-10 · ICO de 13 tamaños, cuero y sticker de foto nuevo|28|282,02 [246,11–429,37]|311,92 [253,78–443,16]|221,668 → 221,675|
+|H-14 · fotograma de cristal a 512 px, escena ya horneada|36|38,72 [33,89–43,25]|43,49 [31,91–82,97]|33,029 → 33,028|
+|H-14 · degradado cónico nuevo a 256 px|36|16,00 [14,48–20,26]|16,34 [14,41–19,17]|0,262 → 0,262|
+|H-14 · icono del Shell a 256 px, ruta de miniatura y hash|36|2,79 [2,29–4,17]|2,56 [1,88–4,24]|0,503 → 0,503|
+|H-14 · recorte de sujeto a 320 px|28|278,07 [257,67–316,40]|291,45 [255,18–374,93]|150,333 → 150,332|
+
+Los dos puntos quedan cerrados como medición, sin parche de rendimiento. Las asignaciones coinciden dentro de la dispersión y los rangos de tiempo se solapan. Cristal, ICO y recorte son los casos más costosos. En los dos primeros, la mediana de la rama fue mayor, con un rango amplio y sin cambios en su código de dibujo. Estas cifras no demuestran una mejora ni aíslan una regresión. Las propuestas de la auditoría siguen siendo hipótesis sin prueba de calidad de imagen ni medición de una implementación alternativa.

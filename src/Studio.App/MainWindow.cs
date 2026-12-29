@@ -13,7 +13,6 @@ using Studio.Core;
 using System.IO;
 using Microsoft.Win32;
 using Studio.App.Platform;
-using KeyCode = System.Windows.Input.Key;
 
 namespace Studio.App;
 
@@ -159,7 +158,7 @@ internal partial class MainWindow : Window
             IsHitTestVisible = false, CornerRadius = new CornerRadius(radius),
             BorderThickness = new Thickness(1)
         };
-        System.Windows.Automation.AutomationProperties.SetAutomationId(preview, "PreviewLight");
+        AutomationProperties.SetAutomationId(preview, "PreviewLight");
         Appearance.LightPreview(preview, ColorsEx.Parse(D.Color), vm.Prefs.LiveChroma);
         return preview;
     }
@@ -339,7 +338,7 @@ internal partial class MainWindow : Window
             return b;
         }
 
-        static UIElement VecIcon(string pathData, string color) => new System.Windows.Shapes.Path
+        static UIElement VecIcon(string pathData, string color) => new VectorPath
         {
             Data = Geometry.Parse(pathData),
             Stroke = C(color),
@@ -368,7 +367,7 @@ internal partial class MainWindow : Window
             dockBtn.Background = on ? C("ActivePill") : Brushes.Transparent;
             dockBtn.BorderBrush = Brushes.Transparent;
             dockBtn.ToolTip = label;
-            System.Windows.Automation.AutomationProperties.SetName(dockBtn, label);
+            AutomationProperties.SetName(dockBtn, label);
         };
 
         var uiBtn = BuildQuickUiButton();
@@ -380,7 +379,7 @@ internal partial class MainWindow : Window
             max.Content = I(maximized ? "\uE923" : "\uE922", 11);
             string label = maximized ? L("Restaurar ventana", "Restore window") : L("Maximizar", "Maximize");
             max.ToolTip = label;
-            System.Windows.Automation.AutomationProperties.SetName(max, label);
+            AutomationProperties.SetName(max, label);
         }
         EventHandler state = (_, _) => Sync();
         max.Loaded += (_, _) => { StateChanged += state; Sync(); };
@@ -428,7 +427,7 @@ internal partial class MainWindow : Window
             AllowsTransparency = true,
             StaysOpen = false
         };
-        System.Windows.Automation.AutomationProperties.SetAutomationId(btn, "QuickAppearance");
+        AutomationProperties.SetAutomationId(btn, "QuickAppearance");
         btn.Click += (_, _) =>
         {
             var stack = Stack();
@@ -482,7 +481,7 @@ internal partial class MainWindow : Window
             var b = B(content, () => { hoverRail.Visibility = Visibility.Collapsed; Navigate(index); }, Pages[index], on ? "ActivePill" : null);
             b.HorizontalContentAlignment = iconOnly ? HorizontalAlignment.Center : HorizontalAlignment.Stretch;
             b.Height = 38;
-            b.Margin = M(0, 1.5, 0, 1.5);
+            b.Margin = M(0, 1, 0, 2);
             b.Padding = iconOnly ? new Thickness(0) : narrowRail ? M(5, 4, 2, 4) : M(11, 4, 8, 4);
             return b;
         }
@@ -573,7 +572,7 @@ internal partial class MainWindow : Window
             ? (page == 2 ? L("Elegir carpeta para aplicar", "Choose folder to apply", "选择要应用的文件夹") : L("Aplicar a carpeta", "Apply to folder"))
             : L("Aplicar cambios", "Apply changes");
         dockApplyLabel.Text = action;
-        System.Windows.Automation.AutomationProperties.SetName(dockApplyBtn, action);
+        AutomationProperties.SetName(dockApplyBtn, action);
         dockApplyBtn.ToolTip = action;
     }
 
@@ -686,6 +685,8 @@ internal partial class MainWindow : Window
         card.VerticalAlignment = VerticalAlignment.Center; card.HorizontalAlignment = HorizontalAlignment.Center;
         card.Effect = new DropShadowEffect { BlurRadius = 32, ShadowDepth = 8, Opacity = App.Dark ? 0.55 : 0.18, Color = Colors.Black };
         overlay.Child = card; overlay.Visibility = Visibility.Visible; KeyboardNavigation.SetTabNavigation(card, KeyboardNavigationMode.Cycle);
+        // The body must be in the window before the caller can put the keyboard in one of its fields.
+        card.UpdateLayout();
         Motion.Enter(card, 7); close.Focus();
     }
     void CloseModal()

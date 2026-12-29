@@ -1,3 +1,5 @@
+using System.Windows.Controls.Primitives;
+using System.Windows.Automation;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -18,7 +20,7 @@ internal partial class MainWindow
     void Editor(StackPanel body, int editorTab)
     {
         void Add(UIElement el) => body.Children.Add(el);
-        void Pair(FrameworkElement first, FrameworkElement second) => Add(Gap(new System.Windows.Controls.Primitives.UniformGrid { Rows = 1, Children = { Gap(first, 0, 0, 4), Gap(second, 4) } }, 0, 10));
+        void Pair(FrameworkElement first, FrameworkElement second) => Add(Gap(new UniformGrid { Rows = 1, Children = { Gap(first, 0, 0, 4), Gap(second, 4) } }, 0, 10));
         void Slider(string es, string en, double min, double max, double value, Action<double> change) => Add(Range(L(es, en), min, max, value, 1, change));
         void Live(Design design) => Edit(design, false);
         switch (editorTab)
@@ -57,7 +59,7 @@ internal partial class MainWindow
                 void AddModelGroup(string title, int from, int count)
                 {
                     Add(Heading(title));
-                    var grid = new System.Windows.Controls.Primitives.UniformGrid { Columns = 3 };
+                    var grid = new UniformGrid { Columns = 3 };
                     for (int index = from; index < from + count; index++)
                     {
                         var model = (Shape)index;
@@ -75,7 +77,7 @@ internal partial class MainWindow
                         var name = T(label, 11, on ? "Text" : "Muted", on);
                         name.TextAlignment = TextAlignment.Center;
                         var button = B(Stack(icon, name), () => Edit(Silhouette(model)), label, on ? "Tint" : null);
-                        System.Windows.Automation.AutomationProperties.SetAutomationId(button, "Shape-" + model);
+                        AutomationProperties.SetAutomationId(button, "Shape-" + model);
                         button.Padding = new Thickness(2, 6, 2, 6);
                         button.BorderBrush = on ? C("Accent") : Brushes.Transparent;
                         grid.Children.Add(Gap(button, 2, 2, 2, 2));
@@ -239,7 +241,7 @@ internal partial class MainWindow
             if (Path.GetExtension(path).ToLowerInvariant() is not (".png" or ".ico" or ".cromapack" or ".zip")) throw new InvalidDataException("PNG / ICO / CROMAPACK / ZIP");
             if (name.StartsWith("cm-", StringComparison.OrdinalIgnoreCase) || name.Equals("desktop.ini", StringComparison.OrdinalIgnoreCase)
                 || File.Exists(path) && (File.GetAttributes(path) & (FileAttributes.Hidden | FileAttributes.System | FileAttributes.ReparsePoint | FileAttributes.ReadOnly)) != 0
-                || path.StartsWith(vm.Engine.History.Root + "\\", StringComparison.OrdinalIgnoreCase)) throw new UnauthorizedAccessException(name);
+                || path.StartsWith(vm.Engine.History.Root + Path.DirectorySeparatorChar, FolderPaths.Comparison)) throw new UnauthorizedAccessException(name);
             Journal.Atomic(path, data, true);
             Alert(L("Exportado", "Exported") + " · " + name);
             return true;

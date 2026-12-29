@@ -333,28 +333,47 @@ internal sealed class FolderLease : IDisposable
         if (extra.Length != 0) RandomAccess.Write(h, extra, existing.Length);
     }
 
+    // The history of a portable copy may be on a network share, which has its own long form.
+    internal static string LongPath(string full) => full.StartsWith(@"\\?\", StringComparison.Ordinal) ? full
+        : full.StartsWith(@"\\", StringComparison.Ordinal) ? @"\\?\UNC\" + full[2..] : @"\\?\" + full;
+
+    // Holds a regular file against replacement and writing until the caller has finished using it.
+    internal static SafeFileHandle? PinRead(string file, int limit, out int length)
+    {
+        length = 0;
+        var h = CreateFileW(LongPath(file), 0x80000000, FileShare.Read, 0, 3, 0x00200000, 0);
+        try
+        {
+            if (h.IsInvalid && Marshal.GetLastWin32Error() == 2) { h.Dispose(); return null; }
+            var info = Inspect(h);
+            if (info.Links != 1 || info.High != 0 || info.Low > limit ||
+                (info.Attributes & (FileAttributes.Directory | FileAttributes.Encrypted)) != 0)
+                throw new InvalidDataException("Linked, encrypted or oversized file");
+            length = (int)info.Low;
+            return h;
+        }
+        catch { h.Dispose(); throw; }
+    }
+
     internal static byte[]? Read(string file, int limit = DesktopIni.Limit)
     {
-        using var h = CreateFileW(@"\\?\" + file, 0x80000000, FileShare.Read, 0, 3, 0x00200000, 0);
-        if (h.IsInvalid && Marshal.GetLastWin32Error() == 2) return null;
-        var info = Inspect(h);
-        if (info.Links != 1 || info.High != 0 || info.Low > limit ||
-            (info.Attributes & (FileAttributes.Directory | FileAttributes.Encrypted)) != 0)
-            throw new InvalidDataException("Linked, encrypted or oversized file");
-        byte[] bytes = new byte[info.Low];
+        if (!OperatingSystem.IsWindows()) return Unix.UnixFolder.ReadPath(file, limit);
+        using var h = PinRead(file, limit, out int length);
+        if (h == null) return null;
+        byte[] bytes = new byte[length];
         ReadAll(h, bytes);
         return bytes;
     }
 
     internal static T? ReadPooled<T>(string file, int limit, Func<ReadOnlySpan<byte>, T> parse)
     {
-        using var h = CreateFileW(@"\\?\" + file, 0x80000000, FileShare.Read, 0, 3, 0x00200000, 0);
-        if (h.IsInvalid && Marshal.GetLastWin32Error() == 2) return default;
-        var info = Inspect(h);
-        if (info.Links != 1 || info.High != 0 || info.Low > limit ||
-            (info.Attributes & (FileAttributes.Directory | FileAttributes.Encrypted)) != 0)
-            throw new InvalidDataException("Linked, encrypted or oversized file");
-        int length = (int)info.Low;
+        if (!OperatingSystem.IsWindows()) return Unix.UnixFolder.ReadPath(file, limit) is { } data ? parse(data) : default;
+        using var h = PinRead(file, limit, out int length);
+        return h == null ? default : ReadPooled(h, length, parse);
+    }
+
+    internal static T ReadPooled<T>(SafeFileHandle h, int length, Func<ReadOnlySpan<byte>, T> parse)
+    {
         byte[] buffer = ArrayPool<byte>.Shared.Rent(length);
         try
         {

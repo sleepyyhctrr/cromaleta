@@ -134,7 +134,7 @@ internal static class Appearance
             peer.RaiseAutomationEvent(AutomationEvents.LiveRegionChanged);
         }
         if (element.IsLoaded) { Raise(); return; }
-        RoutedEventHandler? onLoaded = null;
+        LoadedHandler? onLoaded = null;
         onLoaded = (_, _) => { element.Loaded -= onLoaded; Raise(); };
         element.Loaded += onLoaded;
     }

@@ -9,7 +9,7 @@ using Studio.Art;
 namespace Studio.App;
 
 // The disc is built once. Moving the cursor repaints only its marker and the lightness tint.
-internal sealed class HueWheel : FrameworkElement
+internal sealed class HueWheel : DrawnElement
 {
     static readonly Lazy<BitmapSource> Disc = new(Build);
     public double Hue { get; private set; }
@@ -23,10 +23,15 @@ internal sealed class HueWheel : FrameworkElement
         Focusable = true;
         AutomationProperties.SetName(this, label);
         ToolTip = label;
+        IsKeyboardFocusedChanged += (_, _) => InvalidateVisual();
     }
 
     // Without a peer of its own, a drawn element does not exist for a screen reader, nor does its name.
+#if AVALONIA
+    protected override Avalonia.Automation.Peers.AutomationPeer OnCreateAutomationPeer() => new Avalonia.Automation.Peers.ControlAutomationPeer(this);
+#else
     protected override AutomationPeer OnCreateAutomationPeer() => new FrameworkElementAutomationPeer(this);
+#endif
 
     static BitmapSource Build()
     {
@@ -65,10 +70,6 @@ internal sealed class HueWheel : FrameworkElement
         dc.DrawEllipse(null, new Pen(Brushes.White, 2.5), point, 6, 6);
         if (IsKeyboardFocused) dc.DrawEllipse(null, new Pen((Brush)FindResource("Accent"), 1.5), center, radius + 5, radius + 5);
     }
-    protected override void OnIsKeyboardFocusedChanged(DependencyPropertyChangedEventArgs e)
-    {
-        base.OnIsKeyboardFocusedChanged(e); InvalidateVisual();
-    }
     void Pick(MouseEventArgs e)
     {
         var p = e.GetPosition(this) - new Point(ActualWidth / 2, ActualHeight / 2);
@@ -83,10 +84,10 @@ internal sealed class HueWheel : FrameworkElement
     protected override void OnMouseLeftButtonUp(MouseButtonEventArgs e) { if (IsMouseCaptured) ReleaseMouseCapture(); }
     protected override void OnKeyDown(KeyEventArgs e)
     {
-        if (e.Key is not (Key.Left or Key.Right or Key.Up or Key.Down)) return;
+        if (e.Key is not (KeyCode.Left or KeyCode.Right or KeyCode.Up or KeyCode.Down)) return;
         double delta = Keyboard.Modifiers.HasFlag(ModifierKeys.Shift) ? 10 : 1;
-        double hue = Hue + (e.Key == Key.Left ? -delta : e.Key == Key.Right ? delta : 0);
-        double sat = Saturation + (e.Key == Key.Down ? -delta : e.Key == Key.Up ? delta : 0) / 100;
+        double hue = Hue + (e.Key == KeyCode.Left ? -delta : e.Key == KeyCode.Right ? delta : 0);
+        double sat = Saturation + (e.Key == KeyCode.Down ? -delta : e.Key == KeyCode.Up ? delta : 0) / 100;
         Set((hue + 360) % 360, Math.Clamp(sat, 0, 1), Lightness);
         Changed?.Invoke(); e.Handled = true;
     }

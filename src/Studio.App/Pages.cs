@@ -121,9 +121,7 @@ internal partial class MainWindow
     {
         try
         {
-            var exe = Path.Combine(Installation.Root, "Cromaleta.exe");
-            if (enable) Platform.MenuStore.Enable(Registry.CurrentUser, vm.Engine.History, exe, Platform.MenuSource.Of(vm));
-            else Platform.MenuStore.Disable(Registry.CurrentUser, vm.Engine.History, exe);
+            Platform.Desktop.SetMenu(enable, vm);
         }
         catch (Platform.MenuConflictException ex)
         {
@@ -312,7 +310,7 @@ internal partial class MainWindow
             bool on = language == Lang;
             var pick = B(T(name, 13, on ? "Accent" : "Text", on), () => { vm.SelectLanguage(language); RefreshAll(); }, name, on ? "ActivePill" : null);
             pick.Height = 36; pick.ToolTip = null;
-            System.Windows.Automation.AutomationProperties.SetAutomationId(pick, "Language-" + code);
+            AutomationProperties.SetAutomationId(pick, "Language-" + code);
             tongues.Children.Add(pick);
         }
         panel.Children.Add(Box(tongues, "Field", 3));
@@ -328,7 +326,7 @@ internal partial class MainWindow
                 "图标会随文件夹一起移动。如果通过从互联网下载的 ZIP 分享，在收件人信任该文件之前，Windows 可能会隐藏图标。请保留历史记录以便恢复原始图标。如需完全便携的 USB 模式，请在 Cromaleta.exe 旁放置一个名为“portable.flag”的空文件。")));
         panel.Children.Add(Gap(H(ActionButton(L("Guardar copia", "Save backup"), "\uE74E", Backup),
             Gap(ActionButton(L("Restaurar copia", "Restore backup", "恢复备份"), "\uE777", RestoreBackup), 8)), 0, 10));
-        panel.Children.Add(Gap(ActionButton(L("Abrir datos locales", "Open local data"), "\uE8B7", () => Process.Start(new ProcessStartInfo(vm.Engine.History.Root) { UseShellExecute = true })), 0, 7));
+        panel.Children.Add(Gap(ActionButton(L("Abrir datos locales", "Open local data"), "\uE8B7", () => Platform.Desktop.Open(vm.Engine.History.Root)), 0, 7));
         FeedbackSection(panel);
     }
     void ExplorerSection(StackPanel panel)
@@ -341,7 +339,11 @@ internal partial class MainWindow
                 "In the Microsoft Store version, Windows does not allow the classic context menu. Create styled folders from My folders or with Ctrl+N.")));
             return;
         }
-        var enabled = Platform.ContextMenu.State(Registry.CurrentUser, Path.Combine(Installation.Root, "Cromaleta.exe")) == Platform.MenuEntryState.Own;
+        var enabled = Platform.Desktop.MenuEnabled;
+#if AVALONIA
+        var about = L("Añade «Cromaleta», «Cromaleta · Quick Paint» y «Nueva carpeta con Cromaleta» (clic derecho en el espacio vacío de cualquier carpeta o del Escritorio) solo para este usuario. Quítalo aquí antes de mover el ejecutable.",
+            "Adds «Cromaleta», «Cromaleta · Quick Paint», and «New folder with Cromaleta» (right-click empty space inside any folder or Desktop) for the current user. Remove it here before moving the executable.");
+#else
         bool modernMenu = WindowsSupport.IsWindows11OrLater(App.WindowsBuild);
         var about = L("Añade para este usuario el submenú «Cromaleta» al clic derecho de las carpetas, con hasta ocho favoritos y presets que se aplican sin abrir la aplicación, «Volver al icono de Windows», «Abrir en Cromaleta» y Quick Paint. También añade «Nueva carpeta con Cromaleta» al espacio vacío. Se actualiza al cambiar tus favoritos. Quítalo aquí antes de mover el ejecutable.",
             "Adds a «Cromaleta» submenu to the right-click menu of folders for the current user, with up to eight favorites and presets that apply without opening the app, «Back to the Windows icon», «Open in Cromaleta» and Quick Paint. It also adds «New folder with Cromaleta» on empty space. It follows your favorites. Remove it here before moving the executable.",
@@ -349,6 +351,7 @@ internal partial class MainWindow
         if (modernMenu) about += " " + L("En Windows 11 está bajo «Mostrar más opciones» o con Shift+Clic derecho.",
             "On Windows 11 it is under Show more options or with Shift+Right-click.",
             "在 Windows 11 中，它位于“显示更多选项”下，或使用 Shift+右键单击。");
+#endif
         panel.Children.Add(Body(about));
         panel.Children.Add(Gap(ActionButton(enabled ? L("Quitar acceso", "Remove shortcut") : L("Añadir acceso", "Add shortcut"), "\uE8B7", () => ChangeContextMenu(!enabled)), 0, 8));
     }
@@ -366,10 +369,10 @@ internal partial class MainWindow
     }
     void OpenLink(string uri)
     {
-        try { Process.Start(new ProcessStartInfo(uri) { UseShellExecute = true }); }
+        try { Platform.Desktop.Open(uri); }
         catch (Exception ex) when (ex is System.ComponentModel.Win32Exception or InvalidOperationException)
         {
-            try { Clipboard.SetText(uri); }
+            try { Platform.Desktop.Copy(uri); }
             catch (System.Runtime.InteropServices.ExternalException)
             {
                 Modal(L("Abrir enlace", "Open link", "打开链接"), Field(uri, L("Enlace", "Link", "链接")), null, null, 610);

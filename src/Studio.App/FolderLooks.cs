@@ -33,7 +33,7 @@ internal static class FolderLooks
         var entries = vm.Engine.Current(token).Where(e => !e.Cleared).ToDictionary(e => e.Id);
         return vm.Engine.PlanManaged(token)
             .Where(t => t.Error == null && t.ManagedId is { } id && entries.ContainsKey(id))
-            .ToDictionary(t => t.Folder, t => (t, OwnOf(vm, entries[t.ManagedId!.Value])), StringComparer.OrdinalIgnoreCase);
+            .ToDictionary(t => t.Folder, t => (t, OwnOf(vm, entries[t.ManagedId!.Value])), FolderPaths.Comparer);
     }
 
     private static Design Plain => Catalog.All[0] with { Shape = Shape.Soft, Positions = [new(Visible: false), new(), new(), new()] };

@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>cromactl</AssemblyName>
+    <RootNamespace>Studio.Cli</RootNamespace>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(SourceRoot)Studio.Cli/*.cs" LinkBase="Shared" />
+    <ProjectReference Include="../Art/Art.csproj" />
+    <ProjectReference Include="$(SourceRoot)Studio.Updates/Studio.Updates.csproj" />
+    <InternalsVisibleTo Include="Studio.BeyondTests" />
+  </ItemGroup>
+</Project>

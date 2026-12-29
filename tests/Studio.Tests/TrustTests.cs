@@ -221,10 +221,56 @@ public sealed class TrustTests : IDisposable
         var edited = date.AddDays(9);
         Directory.SetLastWriteTimeUtc(folder, edited);
         r = engine.Reset(folder);
-        Assert.InRange(Directory.GetLastWriteTimeUtc(folder), edited, edited.AddSeconds(1));
+        Assert.InRange(Directory.GetLastWriteTimeUtc(folder), edited.AddTicks(1), edited.AddSeconds(1));
         engine.Undo(r.Id);
         engine.Undo(a.Id);
         Assert.InRange(Directory.GetLastWriteTimeUtc(folder), edited, edited.AddSeconds(1));
+    }
+
+    [Fact]
+    public void ResetKeepsTheDateOfAChangeMadeBetweenTwoDesigns()
+    {
+        Directory.SetLastWriteTimeUtc(folder, new DateTime(2019, 5, 4, 3, 2, 1, DateTimeKind.Utc));
+        engine.Apply(new(folder, "A", Icon));
+        var edited = new DateTime(2020, 1, 2, 3, 4, 5, DateTimeKind.Utc);
+        Directory.SetLastWriteTimeUtc(folder, edited);
+        engine.Apply(new(folder, "B", Icon));
+        engine.Reset(folder);
+        Assert.InRange(Directory.GetLastWriteTimeUtc(folder), edited.AddTicks(1), edited.AddSeconds(1));
+    }
+
+    [Fact]
+    public void ResetDoesNotReuseTheDateOfAForeignIcon()
+    {
+        File.WriteAllText(ini, "[.ShellClassInfo]\r\nIconResource=other.ico,0\r\n");
+        var date = new DateTime(2019, 5, 4, 3, 2, 1, DateTimeKind.Utc);
+        Directory.SetLastWriteTimeUtc(folder, date);
+        engine.Apply(new(folder, "A", Icon, ReplaceUntrusted: true));
+        engine.Reset(folder);
+        Assert.InRange(Directory.GetLastWriteTimeUtc(folder), date.AddTicks(1), date.AddSeconds(1));
+    }
+
+    [Theory]
+    [InlineData(1)]
+    [InlineData(2)]
+    public void AnInterruptedUndoOfResetStillRestoresTheDate(int write)
+    {
+        Directory.SetLastWriteTimeUtc(folder, new DateTime(2019, 5, 4, 3, 2, 1, DateTimeKind.Utc));
+        var a = engine.Apply(new(folder, "A", Icon));
+        var r = engine.Reset(folder);
+        Assert.Throws<IOException>(() => FailingAt(write).Undo(r.Id));
+        engine.Undo(r.Id);
+        Assert.Equal(a.ModifiedAfter, Directory.GetLastWriteTimeUtc(folder).Ticks);
+        Assert.Equal(a.After, File.ReadAllBytes(ini));
+    }
+
+    [Fact]
+    public void AnOldCodePageIsReadWithThePageOfItsRecord()
+    {
+        // 0x81 is a letter in the Cyrillic page and half of one in the Japanese page.
+        byte[] text = [.. "[.ShellClassInfo]\r\nInfoTip="u8, 0x81, .. "\r\n"u8];
+        Assert.False(DesktopIni.HasIcon(text, 1251));
+        Assert.Throws<InvalidDataException>(() => DesktopIni.HasIcon(text, 932));
     }
 
     [Fact]

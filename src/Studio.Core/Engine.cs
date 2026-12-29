@@ -341,8 +341,7 @@ public sealed class Engine(Journal journal)
                 Replace(lease.Ini, e.Before, e.Expected, zone);
                 if (e.Expected != null) FolderLease.SetFileFlags(lease.Ini, attr, e.Expected);
                 else File.SetAttributes(lease.Folder, File.GetAttributes(lease.Folder) & ~FileAttributes.ReadOnly);
-                if (StandardIconDate(e) is { } original) date.Target = original;
-                else date.Advance();
+                if (StandardIconDate(e) is not { } original || !date.TrySet(original)) date.Advance();
                 result = e with { State = Phase.Applied, ModifiedAfter = date.Target.Ticks };
                 journal.Save(result);
                 RemovePrior(lease, result);
@@ -363,11 +362,14 @@ public sealed class Engine(Journal journal)
     // can keep returning the generic folder icon for several seconds (issue #25).
     private DateTime? StandardIconDate(Entry change)
     {
-        while (change.Zone == null && change.PriorHash != null && change.PriorIcon is { Length: 39 } icon &&
-            Guid.TryParseExact(icon.AsSpan(3, 32), "N", out var id))
+        // Every step reads a record from the disk. After this many designs, a new date is enough.
+        for (int steps = 0; steps < 64 && change.Zone == null && change.PriorHash != null && change.PriorIcon is { Length: 39 } icon &&
+            Guid.TryParseExact(icon.AsSpan(3, 32), "N", out var id); steps++)
         {
             Entry prior;
             try { prior = journal.Load(id); }
+            // A copied folder has an icon that this history never made.
+            catch (FileNotFoundException) { return null; }
             catch (Exception ex) when (ex is InvalidDataException or System.Text.Json.JsonException || IsPathProblem(ex))
             {
                 journal.Log(ex);
@@ -377,9 +379,11 @@ public sealed class Engine(Journal journal)
                 prior.Identity != change.Identity || prior.Zone != null ||
                 prior.IconHash != change.PriorHash || !Same(prior.Expected, change.Before) ||
                 prior.ModifiedAfter != change.ModifiedBefore ||
-                prior.ModifiedBefore <= 0 || prior.ModifiedBefore > DateTime.MaxValue.Ticks)
+                prior.ModifiedBefore <= DateTime.FromFileTimeUtc(0).Ticks || prior.ModifiedBefore > DateTime.MaxValue.Ticks ||
+                // FAT keeps dates in steps of two seconds, where a real change could hide.
+                prior.ModifiedAfter - prior.ModifiedBefore >= TimeSpan.TicksPerSecond)
                 return null;
-            if (!DesktopIni.HasIcon(prior.Before))
+            if (!DesktopIni.HasIcon(prior.Before, prior.CodePage))
                 return new DateTime(prior.ModifiedBefore, DateTimeKind.Utc);
             change = prior;
         }
@@ -425,6 +429,16 @@ public sealed class Engine(Journal journal)
                 catch (Exception ex) when (IsPathProblem(ex)) { journal.Log(ex); }
                 if (Target != Original) return;
             }
+        }
+        // False when the disk did not keep that very date.
+        public bool TrySet(DateTime date)
+        {
+            Target = date;
+            Set();
+            try { if (lease.Modified == date) return true; }
+            catch (Exception ex) when (IsPathProblem(ex)) { journal.Log(ex); }
+            Target = Original;
+            return false;
         }
         private void Set()
         {

@@ -72,7 +72,7 @@ public static partial class DesktopIni
     private static readonly byte[] SimplePrefix = [0xFF, 0xFE, .. Utf16.GetBytes("[.ShellClassInfo]\r\nIconResource=") ];
     private static readonly byte[] SimpleSuffix = Utf16.GetBytes(",0\r\n");
 
-    public static bool HasIcon(byte[]? input) => IconValue(input) != null;
+    public static bool HasIcon(byte[]? input, int codePage = 0) => IconValue(input, codePage) != null;
 
     // A Cromaleta icon stored next to the file, or null for anything else.
     internal static string? ManagedIcon(byte[]? input, int codePage = 0)

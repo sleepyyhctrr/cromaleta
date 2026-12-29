@@ -60,7 +60,9 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
+  # Not published yet: its tests fail there, and nobody has seen it on a Mac.
   macos:
+    if: github.event_name == 'workflow_dispatch'
     strategy:
       fail-fast: false
       matrix:

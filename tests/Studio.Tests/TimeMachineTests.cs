@@ -157,6 +157,37 @@ public sealed class TimeMachineTests : IDisposable
     }
 
     [Fact]
+    public async Task PaintingAgainRequiresReviewForTheCurrentInternetFile()
+    {
+        string folder = Folder("internet");
+        string ini = Path.Combine(folder, "desktop.ini");
+        string zone = ini + ":Zone.Identifier";
+        File.WriteAllText(ini, "[.ShellClassInfo]\r\nInfoTip=First\r\n");
+        File.WriteAllText(zone, "[ZoneTransfer]\r\nZoneId=3\r\n");
+        var first = folders.Apply(new(folder, "Red", Icons.Value.Red, ReplaceUntrusted: true));
+        var then = machine.Eras()[0].Ended;
+        folders.Undo(first.Id);
+
+        const string current = "[.ShellClassInfo]\r\nInfoTip=New\r\n";
+        File.Delete(zone);
+        File.WriteAllText(ini, current);
+        var second = folders.Apply(new(folder, "Blue", Icons.Value.Blue));
+        folders.Undo(second.Id);
+
+        var plan = machine.Plan(then);
+        const string mark = "[ZoneTransfer]\r\nZoneId=4\r\n";
+        File.WriteAllText(zone, mark);
+        foreach (var trip in new[] { plan, machine.Plan(then) })
+        {
+            var outcome = Assert.Single((await machine.Go(trip, token: TestContext.Current.CancellationToken)).Folders);
+            Assert.Contains("review", outcome.Error!, StringComparison.OrdinalIgnoreCase);
+            Assert.Equal(current, File.ReadAllText(ini));
+            Assert.Equal(mark, File.ReadAllText(zone));
+            Assert.Empty(folders.Current(TestContext.Current.CancellationToken));
+        }
+    }
+
+    [Fact]
     public async Task PaintingAgainNeverLosesAnIconThatSomebodyChanged()
     {
         // The settings are the same. Only the picture they show is now of somebody else.

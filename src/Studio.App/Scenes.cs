@@ -50,27 +50,40 @@ internal partial class MainWindow
     /// <summary>What there is to know before deciding and, under it, the decision. Without words it takes no room.</summary>
     Border Foot(TextBlock words, FootButtons buttons) => new() { Child = Gap(Stack(words, buttons), 18, 14, 18, Air + 3), BorderBrush = C("Line"), BorderThickness = M(0, 1) };
 
-    static Style? wordsStyle;
     // What is said there is also said aloud: it is where the page asks, and where it tells what has been done.
+#if !AVALONIA
+    static Style? wordsStyle;
     static readonly DependencyProperty SaidProperty = DependencyProperty.RegisterAttached("Said", typeof(string), typeof(MainWindow),
         new PropertyMetadata("", (d, e) => { if (d is TextBlock { IsLoaded: true } words && e.NewValue is string { Length: > 0 }) Appearance.Announce(words); }));
+#endif
     static TextBlock Words(string id)
     {
         var words = Body(""); words.Foreground = C("Text");
         Spoken(words);
+#if AVALONIA
+        words.Style = (Style)words.FindResource("SceneWords");
+#else
         words.Style = wordsStyle ??= (Style)System.Windows.Markup.XamlReader.Parse("""
             <Style xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" TargetType="TextBlock">
              <Setter Property="Margin" Value="0,0,0,12"/>
              <Style.Triggers><Trigger Property="Text" Value=""><Setter Property="Height" Value="0"/><Setter Property="Margin" Value="0"/></Trigger></Style.Triggers>
             </Style>
             """);
+#endif
         AutomationProperties.SetAutomationId(words, id);
         return words;
     }
     /// <summary>A screen reader says it each time that it changes.</summary>
     static void Spoken(TextBlock text)
     {
+#if AVALONIA
+        text.PropertyChanged += (_, e) =>
+        {
+            if (e.Property == Avalonia.Controls.TextBlock.TextProperty && text.IsLoaded && text.Text is { Length: > 0 }) Appearance.Announce(text);
+        };
+#else
         text.SetBinding(SaidProperty, new Binding(nameof(TextBlock.Text)) { RelativeSource = RelativeSource.Self });
+#endif
         AutomationProperties.SetLiveSetting(text, AutomationLiveSetting.Polite);
     }
 
@@ -80,23 +93,28 @@ internal partial class MainWindow
         const double Between = 8;
         internal UIElement? Main { get; set; }
         internal void Clear() { Children.Clear(); Main = null; }
-        double Row() => InternalChildren.Cast<UIElement>().Sum(c => c.DesiredSize.Width) + Between * Math.Max(0, InternalChildren.Count - 1);
+        double Row() => Children.Cast<UIElement>().Sum(c => c.DesiredSize.Width) + Between * Math.Max(0, Children.Count - 1);
         protected override Size MeasureOverride(Size available)
         {
-            foreach (UIElement child in InternalChildren) child.Measure(new(double.PositiveInfinity, available.Height));
-            if (InternalChildren.Count == 0) return default;
+            foreach (UIElement child in Children) child.Measure(new(double.PositiveInfinity, available.Height));
+            if (Children.Count == 0) return default;
             bool row = Row() <= available.Width;
-            double tall = row ? InternalChildren.Cast<UIElement>().Max(c => c.DesiredSize.Height) : InternalChildren.Cast<UIElement>().Sum(c => c.DesiredSize.Height) + Between * (InternalChildren.Count - 1);
+            double tall = row ? Children.Cast<UIElement>().Max(c => c.DesiredSize.Height) : Children.Cast<UIElement>().Sum(c => c.DesiredSize.Height) + Between * (Children.Count - 1);
+#if AVALONIA
+            // The parent rounds its final slot to pixels. Advertise enough width for the row after that rounding.
+            return new(double.IsFinite(available.Width) ? available.Width : Math.Ceiling(Row()), tall);
+#else
             return new(double.IsFinite(available.Width) ? available.Width : Row(), tall);
+#endif
         }
         protected override Size ArrangeOverride(Size size)
         {
-            if (InternalChildren.Count == 0) return size;
+            if (Children.Count == 0) return size;
             double spare = size.Width - Row(), at = 0;
-            foreach (UIElement child in InternalChildren)
+            foreach (UIElement child in Children)
             {
                 if (spare < 0) { child.Arrange(new(0, at, size.Width, child.DesiredSize.Height)); at += child.DesiredSize.Height + Between; continue; }
-                double wide = child.DesiredSize.Width + (Main == null ? spare / InternalChildren.Count : child == Main ? spare : 0);
+                double wide = child.DesiredSize.Width + (Main == null ? spare / Children.Count : child == Main ? spare : 0);
                 child.Arrange(new(at, 0, wide, size.Height)); at += wide + Between;
             }
             return size;
@@ -157,7 +175,7 @@ internal partial class MainWindow
     }
 
     // What cannot be chosen now steps back. In high contrast Windows has a colour for it.
-    static void Dim(FrameworkElement row) { if (!Appearance.IsHighContrast) row.Opacity = .45; else if (row is Control control) control.Foreground = C("Muted"); }
+    static void Dim(FrameworkElement row) { if (!Appearance.IsHighContrast) row.Opacity = .45; else Platform.Desktop.ControlForeground(row, C("Muted")); }
 
     static Style? dockPill;
     /// <summary>One tool of a dock, drawn as those of the studio.</summary>
@@ -166,31 +184,40 @@ internal partial class MainWindow
         var row = H();
         if (stroke != null)
         {
-            var icon = (Path)StrokeIcon(stroke, 15, "Muted");
+            var icon = (VectorPath)StrokeIcon(stroke, 15, "Muted");
+#if AVALONIA
+            icon.Bind(Avalonia.Controls.Shapes.Shape.StrokeProperty, new Avalonia.Data.Binding(nameof(Foreground)) { RelativeSource = new(Avalonia.Data.RelativeSourceMode.FindAncestor) { AncestorType = typeof(RadioButton) } });
+#else
             icon.SetBinding(Shape.StrokeProperty, new Binding(nameof(Foreground)) { RelativeSource = new(RelativeSourceMode.FindAncestor, typeof(RadioButton), 1) });
+#endif
             row.Children.Add(Gap(icon, 0, 0, 6));
         }
         row.Children.Add(new TextBlock { Text = text, VerticalAlignment = VerticalAlignment.Center });
-        var item = new RadioButton { Content = row, GroupName = group, IsChecked = on, FontSize = 12, FontWeight = FontWeights.SemiBold, Margin = M(1, 0, 1), Style = dockPill ??= PillStyle("Height=\"37\" Padding=\"9,0\"", 12, "Tint") };
+        var item = new RadioButton { Content = row, GroupName = group, IsChecked = on, FontSize = 12, FontWeight = FontWeights.SemiBold, Margin = M(1, 0, 1), Style = dockPill ??= PillStyle() };
         AutomationProperties.SetName(item, text); AutomationProperties.SetAutomationId(item, id);
         item.Checked += (_, _) => chosen();
         return item;
     }
 
     // Only the chosen one has a ground. The others are words, or icons, without a box around them.
-    static Style PillStyle(string size, int round, string ground) => (Style)System.Windows.Markup.XamlReader.Parse($$"""
+#if AVALONIA
+    static Style PillStyle() => (Style)App.Current!.Resources["DockPill"]!;
+#else
+    static Style PillStyle() => (Style)System.Windows.Markup.XamlReader.Parse("""
         <Style xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" TargetType="RadioButton">
          <Setter Property="Foreground" Value="{DynamicResource Muted}"/><Setter Property="Cursor" Value="Hand"/><Setter Property="FocusVisualStyle" Value="{x:Null}"/>
          <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RadioButton">
-          <Border x:Name="b" {{size}} Background="Transparent" BorderBrush="Transparent" BorderThickness="1" CornerRadius="{{round}}"><ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/></Border>
+          <Border x:Name="b" Height="37" Padding="9,0" Background="Transparent" BorderBrush="Transparent" BorderThickness="1" CornerRadius="12"><ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/></Border>
           <ControlTemplate.Triggers>
            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="{DynamicResource Hover}"/></Trigger>
-           <Trigger Property="IsChecked" Value="True"><Setter TargetName="b" Property="Background" Value="{DynamicResource {{ground}}}"/><Setter Property="Foreground" Value="{DynamicResource Accent}"/></Trigger>
+           <Trigger Property="IsChecked" Value="True"><Setter TargetName="b" Property="Background" Value="{DynamicResource Tint}"/><Setter Property="Foreground" Value="{DynamicResource Accent}"/></Trigger>
            <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="b" Property="BorderBrush" Value="{DynamicResource Accent}"/></Trigger>
           </ControlTemplate.Triggers>
          </ControlTemplate></Setter.Value></Setter>
         </Style>
         """);
+
+#endif
 
     /// <summary>What does not fit in the width of the canvas is reached with the wheel or the arrows, and fades where it goes on.</summary>
     static ScrollViewer Shelf(FrameworkElement content, Action<double> fit)
@@ -214,8 +241,8 @@ internal partial class MainWindow
         strip.PreviewKeyDown += (_, e) =>
         {
             var items = strip.Children.OfType<Button>().ToList();
-            int at = items.FindIndex(c => c.IsKeyboardFocused), next = e.Key switch { System.Windows.Input.Key.Right => at + 1, System.Windows.Input.Key.Left => at - 1, System.Windows.Input.Key.Home => 0, System.Windows.Input.Key.End => items.Count - 1,
-                System.Windows.Input.Key.Down when columns > 0 => at + columns, System.Windows.Input.Key.Up when columns > 0 => at - columns, _ => -1 };
+            int at = items.FindIndex(c => c.IsKeyboardFocused), next = e.Key switch { KeyCode.Right => at + 1, KeyCode.Left => at - 1, KeyCode.Home => 0, KeyCode.End => items.Count - 1,
+                KeyCode.Down when columns > 0 => at + columns, KeyCode.Up when columns > 0 => at - columns, _ => -1 };
             if (at < 0 || next < 0 || next >= items.Count) return;
             items[next].Focus(); items[next].BringIntoView(); e.Handled = true;
         };

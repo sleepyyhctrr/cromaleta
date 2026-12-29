@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Studio.BeyondTests</AssemblyName>
+    <RootNamespace>Studio.BeyondTests</RootNamespace>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <Import Project="../Compat/Usings.props" />
+  <ItemGroup>
+    <Using Include="Xunit" />
+    <PackageReference Include="xunit.v3" Version="4.0.4" />
+    <PackageReference Include="Avalonia.Headless" Version="[$(AvaloniaVersion)]" />
+    <ProjectReference Include="../App/App.csproj" />
+    <ProjectReference Include="../Cli/Cli.csproj" />
+  </ItemGroup>
+</Project>

@@ -28,7 +28,8 @@ internal static class GradientAxis
     {
         var (start, end) = Endpoints(angle);
         var axis = end - start;
-        double t = Vector.Multiply(normalized - start, axis) / axis.LengthSquared;
+        var offset = normalized - start;
+        double t = (offset.X * axis.X + offset.Y * axis.Y) / axis.LengthSquared;
         return Math.Clamp(t, .01, .99);
     }
 }

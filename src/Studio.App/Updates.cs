@@ -1,3 +1,4 @@
+using System.Windows.Automation;
 using Studio.Core;
 using Studio.Updates;
 using System.IO;
@@ -45,7 +46,7 @@ internal partial class MainWindow
         versionBadge.Visibility = latest?.IsNewer == true ? Visibility.Visible : Visibility.Collapsed;
         var text = L("Actualización", "Update") + "  " + latest?.Tag;
         versionBadge.Content = H(I("\uE898", 12, "Accent"), Gap(T(text, 12, "Accent", true), 6));
-        System.Windows.Automation.AutomationProperties.SetName(versionBadge, text);
+        AutomationProperties.SetName(versionBadge, text);
     }
 
     void UpdateSection(StackPanel panel)
@@ -111,6 +112,8 @@ internal partial class MainWindow
             else view.Add(Gap(Body(release.Asset == null
                 ? L("El paquete para Windows aún no está listo. Prueba más tarde.", "The Windows package is still being prepared. Try again later.")
                 : L("Para instalar actualizaciones abre la edición portable o instalada.", "Open the portable or installed edition to apply updates.")), 0, 12));
+            if (release.Asset != null && !Delivery.Packaged && !OperatingSystem.IsWindows())
+                view.Add(Gap(ActionButton(L("Abrir la página de descargas", "Open the download page", "打开下载页面"), "\uE774", () => OpenLink(Studio.Core.Feedback.Repository + "/releases/latest"), true), 0, 10));
         }
         else if (checkFailed) view.Add(Gap(Body(L("Puedes seguir trabajando sin conexión y volver a intentarlo después.",
             "Keep working offline and try again later.")), 0, 9));

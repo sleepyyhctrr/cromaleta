@@ -1,0 +1,109 @@
+Regular	A	C-40	G-40	J94	O-40	T-147	U-40	V-140	W-140	Y-140	Z60	v-40	w-40	y-40	Ó-40	Ú-40	Ü-40
+Regular	B	T-92	Y-66
+Regular	C	C-55	G-55	O-55	Ó-55
+Regular	D	A-50	T-92	V-50	W-50	X-60	Z-50	Á-50
+Regular	F	A-120	J-66	a-70	Á-120	á-70
+Regular	G	T-49	V-40	W-40	X-40	y-40	z-40
+Regular	J	A-50	J-80	Á-50
+Regular	K	C-90	G-90	J90	O-90	V40	W40	X50	Y40	Z40	c-27	d-27	e-27	g-27	o-50	q-50	t-47	v-70	w-70	x30	y-90	Ó-90	ó-50
+Regular	L	A60	C-70	G-66	J100	O-70	T-140	U-40	V-120	W-120	Y-120	Z59	t-27	v-100	w-100	y-100	Á60	Ú-40	Ü-40
+Regular	O	A-50	J-10	T-92	V-50	W-50	X-50	Y-50	Z-50	Á-50
+Regular	P	A-140	J-129	X-50	a-70	c-76	d-76	e-76	g-76	o-76	q-76	Á-140	á-70	é-76	ó-76
+Regular	Q	A-50	T-92	V-50	W-50	X-50	Y-50	Z-50	Á-50
+Regular	R	C-29	G-29	J57	O-20	T-92	Y-39	c-60	d-60	e-60	g-60	o-60	q-53	é-60	ó-60
+Regular	S	t-66	v-50	w-30	x-30	y-60	z-60
+Regular	T	A-140	C-95	G-95	J-113	O-95	S-40	T40	V43	W43	Y40	a-230	c-200	d-200	e-200	f-96	g-200	m-178	n-178	o-200	p-178	q-200	r-178	s-154	v-102	w-113	x-180	y-113	z-113	Á-140	Ó-95	á-230	é-200	ó-200
+Regular	U	A-50	Á-50
+Regular	V	A-120	C-50	G-50	J-70	O-50	T39	a-150	c-130	d-130	e-130	g-130	m-80	n-80	o-130	p-76	q-130	r-76	s-66	u-50	Á-120	Ó-50	á-150	é-130	ó-130
+Regular	W	A-80	T39	a-80	c-80	d-80	e-80	g-80	o-80	q-80	Á-80	á-80	é-80	ó-80
+Regular	X	C-23	G-23	J96	O-23	T33
+Regular	Y	A-160	C-80	G-80	J-66	O-80	T39	a-180	c-180	d-180	e-180	f-27	g-180	m-141	n-141	o-180	p-140	q-180	r-141	s-133	Á-160	Ó-80	á-180	é-180	ó-180
+Regular	Z	J82	T39	y-53
+Regular	Á	C-40	G-40	J94	O-40	T-147	U-40	V-140	W-140	Y-140	Z60	v-40	w-40	y-40	Ó-40	Ú-40	Ü-40
+Regular	Ó	A-50	J-10	T-92	V-50	W-50	X-50	Y-50	Z-50	Á-50
+Regular	Ú	A-50	Á-50
+Regular	Ü	A-50	Á-50
+SemiBold	A	C-40	G-40	J94	O-40	T-140	U-40	V-140	W-140	Y-129	Z60	v-40	w-40	y-40	Ó-40	Ú-40	Ü-40
+SemiBold	B	T-92	Y-66
+SemiBold	C	C-55	G-55	O-55	Q26	Ó-55
+SemiBold	D	A-50	T-92	V-50	W-50	X-60	Z-50	.140	,140	…140	Á-50
+SemiBold	E	V16
+SemiBold	F	A-120	J-66	a-70	Á-120	á-70
+SemiBold	G	T-49	V-40	W-40	X-40	y-40	z-40
+SemiBold	J	A-50	J-80	Á-50
+SemiBold	K	C-90	G-90	J90	O-90	T16	V40	W40	X50	Y40	Z46	c-27	d-27	e-27	g-27	o-50	q-50	t-47	v-70	w-70	x30	y-90	?-221	Ó-90	ó-50
+SemiBold	L	A60	C-70	G-66	J100	O-70	T-140	U-40	V-120	W-120	Y-120	Z61	t-27	v-100	w-88	y-100	’140	Á85	Ú-40	Ü-40
+SemiBold	O	A-50	J-10	T-92	V-50	W-50	X-50	Y-50	Z-50	Á-50
+SemiBold	P	A-129	J-115	X-50	a-70	c-76	d-76	e-76	g-76	o-76	q-76	Á-129	á-70	é-76	ó-76
+SemiBold	Q	A-50	T-114	V-50	W-50	X-50	Y-50	Z-50	.160	,25	…141	Á-50
+SemiBold	R	C-29	G-29	J70	O6	T-92	Y-39	c-60	d-60	e-60	g-60	o-60	q-53	é-60	ó-60
+SemiBold	S	t-66	v-50	w-30	x-30	y-60	z-60
+SemiBold	T	A-140	C-95	G-95	J-99	O-95	S-40	T46	V43	W43	Y40	a-230	c-200	d-200	e-200	f-115	g-200	m-171	n-171	o-200	p-129	q-200	r-171	s-152	v-121	w-85	x-173	y-85	z-113	Á-78	Ó-95	á-230	é-200	ó-200
+SemiBold	U	A-50	J29	Á-50
+SemiBold	V	A-120	C-50	G-50	J-70	O-50	T39	a-150	c-130	d-130	e-130	g-130	m-80	n-80	o-130	p-76	q-130	r-76	s-66	u-39	:29	;29	¿-39	?16	Á-120	Ó-50	á-150	é-130	ó-99
+SemiBold	W	A-80	T39	a-80	c-80	d-80	e-80	g-80	o-80	q-80	.10	:11	;11	…140	Á-80	á-80	é-80	í11	ó-80
+SemiBold	X	C-23	G-23	J96	O-23	T33
+SemiBold	Y	A-160	C-80	G-80	J-66	O-80	T39	a-204	c-180	d-180	e-180	f-27	g-180	m-130	n-130	o-180	p-140	q-180	r-130	s-126	Á-160	Ó-80	á-134	é-180	í29	ó-180
+SemiBold	Z	J82	T39	y-53
+SemiBold	b	a-3	á-3
+SemiBold	c	Y98
+SemiBold	e	'-9
+SemiBold	f	k16	l16	.140	,140	…140	)180
+SemiBold	k	z16	--39
+SemiBold	o	a-93	j-9	“99	á-93
+SemiBold	p	”-4	’-4
+SemiBold	q	j-9
+SemiBold	r	h8	i5	m7	n7	u8	-140
+SemiBold	v	.10	…140
+SemiBold	y	?115
+SemiBold	“	c10	d10	e10	s99
+SemiBold	”	s10
+SemiBold	’	s13
+SemiBold	¿	y8
+SemiBold	Á	C-40	G-40	J94	O-40	T-140	U-40	V-140	W-140	Y-129	Z85	v-40	w-40	y-40	Ó-40	Ú-40	Ü-40
+SemiBold	Ó	A-50	J-10	T-92	V-50	W-50	X-50	Y-50	Z-50	Á-50
+SemiBold	Ú	A-50	Á-50
+SemiBold	Ü	A-50	Á-50
+SemiBold	ó	a-93
+Bold	A	C-40	G-40	J94	O-40	T-132	U-40	V-140	W-140	Y-116	Z60	v-40	w-40	y-40	Ó-40	Ú-40	Ü-40
+Bold	B	T-92	Y-66
+Bold	C	C-55	G-55	O-55	Q30	Ó-55
+Bold	D	A-50	T-92	V-50	W-50	X-60	Z-50	.140	,140	…140	Á-50
+Bold	E	V36
+Bold	F	A-120	J-66	a-70	Á-120	á-70
+Bold	G	T-49	V-40	W-40	X-40	y-40	z-40
+Bold	J	A-50	J-80	Á-50
+Bold	K	C-90	G-90	J90	O-90	T36	V40	W40	X50	Y40	Z54	c-27	d-27	e-27	g-27	o-50	q-50	t-47	v-70	w-70	x30	y-90	?-193	Ó-90	ó-50
+Bold	L	A60	C-70	G-66	J100	O-70	T-140	U-40	V-120	W-120	Y-120	Z63	t-27	v-100	w-73	y-100	”1	’140	Á108	Ú-40	Ü-40
+Bold	O	A-50	J-10	T-92	V-50	W-50	X-50	Y-50	Z-50	Á-50
+Bold	P	A-116	J-98	X-50	a-70	c-76	d-76	e-76	g-76	o-76	q-76	Á-116	á-70	é-76	ó-76
+Bold	Q	A-50	T-141	V-50	W-50	X-50	Y-50	Z-50	.160	,56	…141	Á-50
+Bold	R	C-29	G-29	J85	O37	T-92	Y-39	c-60	d-60	e-60	g-60	o-60	q-53	é-60	ó-60
+Bold	S	t-66	v-50	w-30	x-30	y-60	z-60
+Bold	T	A-140	C-95	G-95	J-83	O-95	S-40	T54	V43	W43	Y40	a-230	c-200	d-200	e-200	f-139	g-200	m-163	n-163	o-200	p-70	q-200	r-163	s-150	v-145	w-51	x-165	y-51	z-113	Á-3	Ó-95	á-230	é-200	ó-200
+Bold	U	A-50	J64	Á-50
+Bold	V	A-120	C-50	G-50	J-70	O-50	T39	a-150	c-130	d-130	e-130	g-130	m-80	n-80	o-130	p-76	q-130	r-76	s-66	u-26	:64	;64	¿-39	?36	Á-120	Ó-50	á-150	é-130	ó-110
+Bold	W	A-80	T39	a-80	c-80	d-80	e-80	g-80	o-80	q-80	.10	,1	:24	;24	…140	Á-80	á-80	é-80	í24	ó-80
+Bold	X	C-23	G-23	J96	O-23	T33
+Bold	Y	A-160	C-80	G-80	J-66	O-80	T39	a-200	c-180	d-180	e-180	f-27	g-180	m-117	n-117	o-180	p-140	q-180	r-117	s-118	Á-160	Ó-80	á-127	é-150	í64	ó-180
+Bold	Z	J82	T39	y-53
+Bold	b	a-6	á-6
+Bold	c	Y218
+Bold	e	'-8
+Bold	f	k36	l36	.140	,140	…140	)180
+Bold	k	z36	--39
+Bold	o	a-82	j-20	“219	á-82
+Bold	p	”-8	’-8
+Bold	q	j-8
+Bold	r	h17	i10	m15	n15	u17	-140
+Bold	v	.10	,1	…140
+Bold	y	?255
+Bold	“	c10	d10	e10	s219
+Bold	”	s10
+Bold	’	s28
+Bold	¿	y17
+Bold	Á	C-40	G-40	J94	O-40	T-132	U-40	V-140	W-140	Y-116	Z108	v-40	w-40	y-40	Ó-40	Ú-40	Ü-40
+Bold	Ó	A-50	J-10	T-92	V-50	W-50	X-50	Y-50	Z-50	Á-50
+Bold	Ú	A-50	Á-50
+Bold	Ü	A-50	Á-50
+Bold	ó	a-82

@@ -10,6 +10,7 @@ namespace Studio.Core.Tests;
 
 /// <summary>The Explorer menu from end to end: what is written in the registry, the files behind it and what a
 /// click does. The registry is a temporary HKCU key of its own and every folder is a temporary one.</summary>
+[Collection("Context menu")]
 public sealed class MenuTests : IDisposable
 {
     static readonly Design[] Tactile = [.. Catalog.All.Where(d => d.Collection is "Tactile" or "Craft" or "Elemental").Take(10)];

@@ -88,7 +88,7 @@ internal partial class MainWindow
         void Fan(Design d, int size, int x, int y, double angle)
         {
             var pic = Pic(Painter.Draw(d, size == 256 ? 512 : 256), size);
-            pic.RenderTransformOrigin = new Point(.5, .5);
+            pic.RenderTransformOrigin = Platform.Desktop.Middle;
             pic.RenderTransform = new TransformGroup
             {
                 Children = { new RotateTransform(angle), new TranslateTransform(x, y) }

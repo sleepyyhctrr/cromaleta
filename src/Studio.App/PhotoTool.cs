@@ -12,7 +12,6 @@ using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 using Microsoft.Win32;
 using Studio.Art;
-using KeyCode = System.Windows.Input.Key;
 
 namespace Studio.App;
 
@@ -128,7 +127,9 @@ internal partial class MainWindow
     Snap? sampled;
     byte[]? studying;
     /// <summary>The clipboard. The walkthroughs bring their own, and never touch the real one.</summary>
+#if !AVALONIA
     internal Func<IDataObject?> Pasteboard { get; set; } = Clipboard.GetDataObject;
+#endif
     internal bool PhotoReading => photoReading;
     internal bool PhotoResting => !photoReading && samplesReady;
     internal string PhotoTold { get; private set; } = "";
@@ -384,8 +385,12 @@ internal partial class MainWindow
     void TellPhoto(string words)
     {
         PhotoTold = words;
+#if AVALONIA
+        if (words.Length > 0) Platform.Desktop.Announce(center, words);
+#else
         (UIElementAutomationPeer.FromElement(this) ?? UIElementAutomationPeer.CreatePeerForElement(this))?
             .RaiseNotificationEvent(AutomationNotificationKind.ActionCompleted, AutomationNotificationProcessing.MostRecent, words, "Photo");
+#endif
     }
 
     // ---- How it comes in
@@ -567,11 +572,21 @@ internal partial class MainWindow
         photoSaid = "";
     }
 
+#if AVALONIA
+    internal async void PastePhoto()
+#else
     internal void PastePhoto()
+#endif
     {
         try
         {
-            if (Pasteboard() is { } data && TakePhotos(data)) return;
+#if AVALONIA
+            var data = await Platform.Desktop.ReadClipboard(this);
+            if (!IsLoaded) return;
+#else
+            var data = Pasteboard();
+#endif
+            if (data != null && TakePhotos(data)) return;
             Alert(L("No hay ninguna foto copiada.", "There is no copied photo.", "剪贴板中没有照片。"), true);
         }
         // Another program may be using the clipboard.
@@ -669,7 +684,7 @@ internal partial class MainWindow
         void Edge() => cover.BorderBrush = cover.IsMouseOver || keyed || whole.IsVisible ? C("Accent") : Brushes.Transparent;
         cover.MouseEnter += (_, _) => Edge();
         cover.MouseLeave += (_, _) => Edge();
-        cover.GotKeyboardFocus += (_, _) => { keyed = InputManager.Current.MostRecentInputDevice is KeyboardDevice; Edge(); };
+        cover.GotKeyboardFocus += (_, _) => { keyed = Platform.Desktop.UsingKeyboard; Edge(); };
         cover.LostKeyboardFocus += (_, _) => { keyed = false; Edge(); };
         cover.KeyDown += (_, _) => { keyed = true; Edge(); };
         whole.IsVisibleChanged += (_, _) => Edge();

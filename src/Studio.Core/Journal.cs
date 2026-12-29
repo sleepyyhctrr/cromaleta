@@ -11,17 +11,22 @@ public sealed record Entry(Guid Id, Guid Batch, DateTimeOffset Time, string Fold
     FileAttributes Attributes, FileAttributes IniAttributes, byte[]? Before, byte[] After,
     string IconHash, string Style, Phase State = Phase.Pending, string? Symbol = null,
     byte[]? Zone = null, int CodePage = 0, string? PriorIcon = null, string? PriorHash = null, bool Cleared = false,
-    long ModifiedBefore = 0, long ModifiedAfter = 0, DateTimeOffset? Undone = null)
+    long ModifiedBefore = 0, long ModifiedAfter = 0, DateTimeOffset? Undone = null, Unix.UnixChange? Unix = null)
 {
     // What desktop.ini must contain once the operation is complete. Null means that there is no file.
     internal byte[]? Expected => Cleared && After.Length == 0 ? null : After;
     // Settings from an untrusted file are never carried into the file that Windows will trust.
     internal bool IsValid => After != null && Folder != null && Identity != null && IconHash != null && Style != null &&
-        (PriorIcon == null) == (PriorHash == null) &&
+        (PriorIcon == null) == (PriorHash == null) && (Unix != null ? ValidUnix :
         (Cleared
             ? Before != null && DesktopIni.WithoutIcon(Before, CodePage).AsSpan().SequenceEqual(After)
             : DesktopIni.MatchesWithIcon(Zone == null ? Before : null, IconName, After, CodePage)) &&
-        (PriorIcon == null || PriorIcon.Equals(DesktopIni.ManagedIcon(Before), StringComparison.OrdinalIgnoreCase));
+        (PriorIcon == null || PriorIcon.Equals(DesktopIni.ManagedIcon(Before, CodePage), StringComparison.OrdinalIgnoreCase)));
+
+    // A record from Linux or macOS means nothing to the Windows engine, so it is refused there as a whole.
+    private bool ValidUnix => (OperatingSystem.IsLinux() || OperatingSystem.IsMacOS()) &&
+        Before == null && After.Length == 0 && Zone == null && CodePage == 0 && Attributes == 0 && IniAttributes == 0 &&
+        Unix!.IsValid(this);
 
     public string IconName => $"cm-{Id:N}.ico";
 }
@@ -41,7 +46,12 @@ public sealed class Journal
     public static string ResolveDefaultRoot(string baseDir, string localAppData) =>
         IsPortableDirectory(baseDir) ? Path.Combine(baseDir, "data") : Path.Combine(localAppData, "Cromaleta");
     public static bool IsPortable => IsPortableDirectory(Installation.Root);
-    private static string LocalRoot => ResolveDefaultRoot(Installation.Root, Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData));
+    /// <summary>The user's data folder. A new Linux account does not have it yet, and .NET answers with an empty path
+    /// unless it is told not to check.</summary>
+    public static string LocalData => Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData,
+        OperatingSystem.IsWindows() ? Environment.SpecialFolderOption.None : Environment.SpecialFolderOption.DoNotVerify) is { Length: > 0 } path
+        ? path : throw new DirectoryNotFoundException();
+    private static string LocalRoot => ResolveDefaultRoot(Installation.Root, LocalData);
     // Windows deletes a Store app's private AppData when it is uninstalled. The history must outlive the app,
     // because the styled folders do.
     public static string DefaultRoot => Installation.IsPackaged ? PackagedRoot(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile)) : LocalRoot;
@@ -72,13 +82,18 @@ public sealed class Journal
     public Journal(string? root = null)
     {
         Root = Path.GetFullPath(root ?? DefaultRoot);
+        if (!OperatingSystem.IsWindows()) Root = Unix.UnixFolder.Resolve(Root);
         var missing = new Stack<string>();
         for (var d = new DirectoryInfo(Root); d != null; d = d.Parent)
         {
             if (d.Exists && d.Attributes.HasFlag(FileAttributes.ReparsePoint)) throw new IOException("Linked history path");
             if (!d.Exists) missing.Push(d.FullName);
         }
-        while (missing.TryPop(out var dir)) Directory.CreateDirectory(dir);
+        while (missing.TryPop(out var dir))
+        {
+            if (OperatingSystem.IsWindows()) Directory.CreateDirectory(dir);
+            else Directory.CreateDirectory(dir, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
+        }
         for (var d = new DirectoryInfo(Root); d != null; d = d.Parent)
             if (d.Attributes.HasFlag(FileAttributes.ReparsePoint)) throw new IOException("Linked history path");
         if (root != null || !Installation.IsPackaged) return;
@@ -87,12 +102,15 @@ public sealed class Journal
     }
 
     private const string IconFolder = "icons";
+    // One limit for everything that enters or leaves the archive. The largest is a Finder icon with its information.
+    internal const int IconLimit = 4_000_064;
     private static bool IsHash(string? hash) => hash is { Length: 64 } && hash.All(char.IsAsciiHexDigit);
     private string IconFile(string hash) => IsHash(hash) ? Path.Combine(Root, IconFolder, hash + ".ico") : throw new InvalidDataException("Invalid history record");
 
     // Icons replaced by a newer design wait here, so a folder never collects hidden files.
     internal string Archive(byte[] icon)
     {
+        if (icon.Length > IconLimit) throw new InvalidDataException("Linked, encrypted or oversized file");
         var hash = Hash(icon);
         var file = IconFile(hash);
         if (ReadArchived(hash) != null) return hash;
@@ -105,7 +123,7 @@ public sealed class Journal
     {
         var file = IconFile(hash);
         if (!File.Exists(file)) return null;
-        var bytes = FolderLease.Read(file, 2_000_000);
+        var bytes = FolderLease.Read(file, IconLimit);
         return bytes != null && Hash(bytes) == hash ? bytes : null;
     }
     /// <summary>Writes the records, the library and the replaced icons to one ZIP.</summary>
@@ -156,8 +174,12 @@ public sealed class Journal
             var stem = Path.GetFileNameWithoutExtension(item.Name);
             if (item.FullName == $"{IconFolder}/{stem}.ico" && IsHash(stem))
             {
-                var icon = ReadEntry(item, 2_000_000);
-                if (Hash(icon) == stem.ToUpperInvariant()) Archive(icon); else skipped++;
+                try
+                {
+                    var icon = ReadEntry(item, IconLimit);
+                    if (Hash(icon) == stem.ToUpperInvariant()) Archive(icon); else skipped++;
+                }
+                catch (InvalidDataException) { skipped++; }
                 continue;
             }
             if (item.FullName != stem + ".json" || !Guid.TryParseExact(stem, "N", out var id)) { skipped++; continue; }
@@ -205,7 +227,7 @@ public sealed class Journal
         for (long end = Environment.TickCount64 + wait; ; Thread.Sleep(15))
         {
             try { return new(Path.Combine(Root, ".writer"), FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None); }
-            catch (IOException ex) when (ex.HResult == unchecked((int)0x80070020) && Environment.TickCount64 < end) { }
+            catch (IOException ex) when ((!OperatingSystem.IsWindows() || ex.HResult == unchecked((int)0x80070020)) && Environment.TickCount64 < end) { }
         }
     }
     private string Name(Guid id) => Path.Combine(Root, $"{id:N}.json");
@@ -234,6 +256,12 @@ public sealed class Journal
     // cut could otherwise keep its change and lose the record that takes it back.
     private static void Rename(string from, string to, bool overwrite)
     {
+        if (!OperatingSystem.IsWindows())
+        {
+            File.Move(from, to, overwrite);
+            Unix.UnixFolder.SyncDirectory(Path.GetDirectoryName(to)!);
+            return;
+        }
         static string Long(string path) => path.Length > 2 && path[1] == ':' ? @"\\?\" + path : path;
         const uint replace = 1, writeThrough = 8;
         // Another window or an antivirus may be reading the old file for a moment.

@@ -1,3 +1,5 @@
+using System.Windows.Input;
+using System.Windows.Media.Imaging;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
@@ -48,7 +50,7 @@ internal partial class MainWindow
         else refreshDestination?.Invoke();
     }
 
-    void UpdateInspector(System.Windows.Media.Imaging.BitmapSource preview)
+    void UpdateInspector(BitmapSource preview)
     {
         if (InGallery || page is 0 or >= TimePage) return;
         if ((InStudio || inspectorArt != null) && displayed != null && inspectorKey == InspectorSignature())
@@ -77,7 +79,7 @@ internal partial class MainWindow
         }
         BuildInspector(preview);
     }
-    void BuildInspector(System.Windows.Media.Imaging.BitmapSource? preview = null)
+    void BuildInspector(BitmapSource? preview = null)
     {
         if (InGallery || page is 0 or >= TimePage)
         {
@@ -232,7 +234,7 @@ internal partial class MainWindow
         inspector.Child = panel;
     }
 
-    Border InspectorStage(int density, System.Windows.Media.Imaging.BitmapSource? preview)
+    Border InspectorStage(int density, BitmapSource? preview)
     {
         double stageHeight = density switch { 0 => 112, 1 => 152, _ => 200 };
         var field = new Grid { Height = stageHeight, ClipToBounds = true };
@@ -410,7 +412,7 @@ internal partial class MainWindow
         foreach (var symbol in new[] { ActiveSymbol, "spark", "heart", "code", "leaf", "music", "star", "docs", "camera", "brief", "home", "book" }.Distinct().Take(11))
         {
             bool selected = ActiveSymbol == symbol && StickerPosition.Visible && !StickerIsPhoto;
-            var path = new System.Windows.Shapes.Path
+            var path = new VectorPath
             {
                 Data = Painter.GlyphGeometry(symbol),
                 Stroke = C(selected ? "Accent" : "Muted"),
@@ -499,7 +501,7 @@ internal partial class MainWindow
             var b = B(Swatch(hex, size), () =>
             {
                 if (D.Fill == Fill.Solid) Edit(D with { Color = hex });
-                else if (editPoint && !System.Windows.Input.Keyboard.Modifiers.HasFlag(System.Windows.Input.ModifierKeys.Shift))
+                else if (editPoint && !System.Windows.Input.Keyboard.Modifiers.HasFlag(ModifierKeys.Shift))
                     Edit(SetStop(ActiveStop, hex));
                 else Edit(D with
                 {

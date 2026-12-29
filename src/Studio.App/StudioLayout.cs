@@ -1,3 +1,6 @@
+using System.Windows.Threading;
+using System.Windows.Controls.Primitives;
+using System.Windows.Media.Imaging;
 using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
@@ -37,7 +40,7 @@ internal partial class MainWindow
         "M3 3 H21 V21 H3 Z M3 11 H13 V21 M3 16 H8 V21",
         "M8 3 H16 Q21 3 21 8 V16 Q21 21 16 21 H8 Q3 21 3 16 V8 Q3 3 8 3 Z M3 16 L8 11 Q9 10 10 11 L18 20 M13 14 L15 12 Q16 11 17 12 L21 16 M15 7.6 h.4"
     ];
-    static FrameworkElement StrokeIcon(string path, double size, string color) => new System.Windows.Shapes.Path
+    static FrameworkElement StrokeIcon(string path, double size, string color) => new VectorPath
     {
         Data = Geometry.Parse(path), Width = size, Height = size, Stretch = Stretch.Uniform,
         Stroke = C(color), StrokeThickness = 1.65, StrokeLineJoin = PenLineJoin.Round,
@@ -46,12 +49,12 @@ internal partial class MainWindow
     int studioTool;
     const int CanvasPixels = 512;
     int StudioResolution => ActualHeight > 800 || VisualTreeHelper.GetDpi(this).DpiScaleX > 1 ? 768 : CanvasPixels;
-    readonly System.Windows.Threading.DispatcherTimer sharpen = new() { Interval = TimeSpan.FromMilliseconds(130) };
+    readonly DispatcherTimer sharpen = new() { Interval = TimeSpan.FromMilliseconds(130) };
 
-    System.Windows.Media.Imaging.BitmapSource StudioPreview()
+    BitmapSource StudioPreview()
     {
         sharpen.Stop();
-        if (!photoGliding && Mouse.Captured is not System.Windows.Controls.Primitives.Thumb) return Painter.Draw(D, StudioResolution);
+        if (!photoGliding && Mouse.Captured is not DragThumb) return Painter.Draw(D, StudioResolution);
         // Keep the slider live without rasterizing a full display-sized bitmap for each mouse event.
         sharpen.Start();
         return Painter.Draw(D, 384);
@@ -347,7 +350,7 @@ internal partial class MainWindow
             if (waiting || D == drawn) return;
             waiting = true;
             // After what is being moved, which is large and goes first.
-            Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Background, () =>
+            Dispatcher.BeginInvoke(DispatcherPriority.Background, () =>
             {
                 waiting = false;
                 double dots = VisualTreeHelper.GetDpi(button).DpiScaleX;

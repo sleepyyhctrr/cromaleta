@@ -1,6 +1,7 @@
 using System.IO;
-using System.Windows;
 using System.Windows.Automation;
+using System.Windows.Media.Imaging;
+using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Documents;
@@ -10,7 +11,6 @@ using System.Windows.Threading;
 using Microsoft.Win32;
 using Studio.Art;
 using Studio.Core;
-using KeyCode = System.Windows.Input.Key;
 
 namespace Studio.App;
 
@@ -58,19 +58,19 @@ internal partial class MainWindow
                 finally { if (began && busy) End(); }
                 // The list is not changed under an operation that works with it.
                 while (busy) await Task.Delay(150);
-                string[] fresh = [.. list.Where(t => t.Error == null).Select(t => t.Folder).Distinct(StringComparer.OrdinalIgnoreCase).Order(ByName)];
+                string[] fresh = [.. list.Where(t => t.Error == null).Select(t => t.Folder).Distinct(FolderPaths.Comparer).Order(ByName)];
                 if (fresh.Length > 0) emptied = false;
                 // One that was here by itself goes with those that are brought by hand.
-                vm.Folders.RemoveAll(f => brought.Contains(f) && fresh.Contains(f, StringComparer.OrdinalIgnoreCase));
+                vm.Folders.RemoveAll(f => brought.Contains(f) && fresh.Contains(f, FolderPaths.Comparer));
                 brought.ExceptWith(fresh);
-                vm.Folders.AddRange(fresh.Except(vm.Folders, StringComparer.OrdinalIgnoreCase).ToArray());
+                vm.Folders.AddRange(fresh.Except(vm.Folders, FolderPaths.Comparer).ToArray());
                 vm.Checked.UnionWith(fresh);
                 if (next.Stay) refreshDestination?.Invoke();
                 else if (shelf == null) Navigate(1);
                 else
                 {
                     ShowShelf(); FoldersChosen();
-                    if (fresh.Length > 0) { shelf.Picks.Fit(vm.Folders.FindIndex(f => f.Equals(fresh[0], StringComparison.OrdinalIgnoreCase))); shelf.Reveal(shelf.Picks.At); shelf.Refresh(); if (!overlay.IsVisible) shelf.Take(); }
+                    if (fresh.Length > 0) { shelf.Picks.Fit(vm.Folders.FindIndex(f => f.Equals(fresh[0], FolderPaths.Comparison))); shelf.Reveal(shelf.Picks.At); shelf.Refresh(); if (!overlay.IsVisible) shelf.Take(); }
                 }
                 var errors = list.Where(t => t.Error != null).ToArray();
                 if (errors.Length > 0) Alert($"{errors.Length} · {Lang.Error(errors[0].Error)}", true);
@@ -94,7 +94,7 @@ internal partial class MainWindow
     // The folders that Cromaleta has already dressed on this computer. With nothing else to work with they come by themselves, and the ones
     // that are brought by hand go before them.
     string[] styled = [];
-    readonly HashSet<string> brought = new(StringComparer.OrdinalIgnoreCase);
+    readonly HashSet<string> brought = new(FolderPaths.Comparer);
     // Somebody wants to begin with nothing.
     bool emptied;
     // Names that more than one of them has.
@@ -176,7 +176,7 @@ internal partial class MainWindow
         shelf.Loaded += (_, _) => { ShowShelf(); mine.Offset = offset; if (vm.Folders.Count > 0 && !overlay.IsVisible) mine.Take(); };
         ShowShelf(quiet: true);
         Load(() => vm.Engine.Current().Where(e => e.State == Phase.Applied && !e.Cleared).Select(vm.Engine.Locate).OfType<string>()
-            .Distinct(StringComparer.OrdinalIgnoreCase).Take(Desk.Most).Order(ByName).ToArray(), found =>
+            .Distinct(FolderPaths.Comparer).Take(Desk.Most).Order(ByName).ToArray(), found =>
         {
             styled = found;
             if (vm.Folders.Count == 0 && !emptied && found.Length > 0) BringStyled(); else ShowShelf();
@@ -272,7 +272,7 @@ internal partial class MainWindow
     void BringStyled()
     {
         emptied = false;
-        foreach (string folder in styled.Except(vm.Folders, StringComparer.OrdinalIgnoreCase)) { vm.Folders.Add(folder); brought.Add(folder); }
+        foreach (string folder in styled.Except(vm.Folders, FolderPaths.Comparer)) { vm.Folders.Add(folder); brought.Add(folder); }
         ShowShelf();
         shelf?.Take();
     }
@@ -363,7 +363,7 @@ internal partial class MainWindow
     {
         bool any = vm.Folders.Count > 0, on = vm.Checked.Count > 0;
         yield return new("\uE8F4", L("Nueva carpeta…", "New folder…", "新建文件夹…"), "FoldersNew", () => OpenNewStyledFolder(), "Ctrl N");
-        if (styled.Except(vm.Folders, StringComparer.OrdinalIgnoreCase).Any()) yield return new("\uE838", StyledWords, "FoldersStyled", BringStyled);
+        if (styled.Except(vm.Folders, FolderPaths.Comparer).Any()) yield return new("\uE838", StyledWords, "FoldersStyled", BringStyled);
         yield return null;
         yield return new("\uE790", L("Repartir colores…", "Distribute colors…", "分配颜色…"), "FoldersColors", Palettes, Can: on);
         yield return new("\uE91B", L("Auto-carátulas", "Auto-covers"), "FoldersCovers", AutoCovers, Can: on);
@@ -423,7 +423,7 @@ internal partial class MainWindow
         card.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
         // Under its button, and in line with its right side.
         if (at is Button from) { popup.HorizontalOffset = from.ActualWidth - card.DesiredSize.Width; popup.VerticalOffset = 5; }
-        bool keys = InputManager.Current.MostRecentInputDevice is KeyboardDevice;
+        bool keys = Platform.Desktop.UsingKeyboard;
         popup.Closed += (_, _) =>
         {
             menuClosed = Mouse.LeftButton == MouseButtonState.Pressed ? Environment.TickCount64 : 0;
@@ -438,6 +438,9 @@ internal partial class MainWindow
 
     static Style? someStyle;
     // Some, but not all of them, has a mark of its own.
+#if AVALONIA
+    static Style SomeStyle() => (Style)App.Current!.Resources["SomeFolders"]!;
+#else
     static Style SomeStyle() => (Style)System.Windows.Markup.XamlReader.Parse("""
         <Style xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" TargetType="CheckBox">
          <Setter Property="Foreground" Value="{DynamicResource Text}"/><Setter Property="Cursor" Value="Hand"/>
@@ -454,6 +457,7 @@ internal partial class MainWindow
          </ControlTemplate></Setter.Value></Setter>
         </Style>
         """);
+#endif
 
     // Reads the history away from the window. The result is dropped if the page has changed meanwhile.
     void Load<T>(Func<T> read, Action<T> show)
@@ -524,7 +528,7 @@ internal partial class MainWindow
     void End() { active?.Dispose(); active = null; Dismiss(); }
     void ShowInExplorer(string folder)
     {
-        try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("explorer.exe", $"/select,\"{folder}\"") { UseShellExecute = false })?.Dispose(); }
+        try { Platform.Desktop.Reveal(folder); }
         catch (System.ComponentModel.Win32Exception ex) { vm.Engine.History.Log(ex); Alert(Lang.Friendly(ex), true); }
     }
     void Restore(Entry[] entries, string? title = null)

@@ -1464,3 +1464,12 @@ Road Work	Travaux
 Retro TV	Télé rétro
 Camper Van	Van aménagé
 Snowy Peak	Sommet enneigé
+A file in this folder has permissions or attributes that Cromaleta could not put back exactly. Nothing was changed.	Un fichier de ce dossier a des autorisations ou des attributs que Cromaleta ne peut pas rétablir à l’identique. Rien n’a été modifié.
+Desktop metadata is unavailable.	Les métadonnées du bureau sont indisponibles.
+Open the download page	Ouvrir la page de téléchargement
+The .directory file would exceed 64 KiB.	Le fichier .directory dépasserait 64 Kio.
+The desktop could not store this folder's icon. Nothing was changed. Try again.	Le bureau n’a pas pu enregistrer l’icône de ce dossier. Rien n’a été modifié. Réessayez.
+This change was made on Windows. Undo it there.	Cette modification a été faite sous Windows. Annulez-la sous Windows.
+This folder's .directory file is too large to add an icon to it. Nothing was changed.	Le fichier .directory de ce dossier est trop volumineux pour y ajouter une icône. Rien n’a été modifié.
+Unsupported file metadata	Métadonnées de fichier non prises en charge
+This record belongs to Windows. Undo it there. / Este cambio se hizo en Windows. Deshazlo allí.	Cette modification a été faite sous Windows. Annulez-la sous Windows.

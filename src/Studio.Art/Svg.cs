@@ -100,7 +100,7 @@ public static partial class SafeImage
         {
             if (stop.Name.LocalName != "stop" || brush.GradientStops.Count >= 32) throw BadSvg();
             var color = Literal(stop.Attribute("stop-color")?.Value ?? "#000");
-            color.A = (byte)Math.Round(255 * Unit(stop.Attribute("stop-opacity")?.Value ?? "1"));
+            color = Color.FromArgb((byte)Math.Round(255 * Unit(stop.Attribute("stop-opacity")?.Value ?? "1")), color.R, color.G, color.B);
             last = Math.Max(last, Unit(stop.Attribute("offset")?.Value ?? "0"));
             brush.GradientStops.Add(new(color, last));
         }

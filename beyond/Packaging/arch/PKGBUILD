@@ -1,0 +1,30 @@
+# Maintainer: Cromaleta contributors <sleepyyhctrr@users.noreply.github.com>
+pkgname=cromaleta-bin
+pkgver=1.3.0
+pkgrel=1
+pkgdesc="Customize folder icons locally"
+arch=('x86_64' 'aarch64')
+url="https://github.com/sleepyyhctrr/cromaleta"
+license=('MIT')
+depends=('glibc' 'gcc-libs' 'icu' 'fontconfig' 'libx11' 'libice' 'libsm' 'openssl')
+provides=("cromaleta=$pkgver")
+conflicts=('cromaleta')
+options=('!strip' '!debug')
+
+# Built from the release tarball produced by beyond/Packaging/build-linux.sh.
+# The version appears in the source filename and URL through ${pkgver}.
+source_x86_64=("Cromaleta-${pkgver}-linux-x64.tar.gz::https://github.com/sleepyyhctrr/cromaleta/releases/download/v${pkgver}/Cromaleta-${pkgver}-linux-x64.tar.gz")
+source_aarch64=("Cromaleta-${pkgver}-linux-arm64.tar.gz::https://github.com/sleepyyhctrr/cromaleta/releases/download/v${pkgver}/Cromaleta-${pkgver}-linux-arm64.tar.gz")
+sha256sums_x86_64=('SKIP')
+sha256sums_aarch64=('SKIP')
+
+package() {
+  cp -a "$srcdir/opt" "$pkgdir/"
+  cp -a "$srcdir/usr" "$pkgdir/"
+  local link
+  for link in nautilus/extensions-4/nautilus-cromaleta.so nemo/extensions-3.0/nemo-cromaleta.so caja/extensions-2.0/caja-cromaleta.so thunarx-3/thunar-cromaleta.so; do
+    install -d "$pkgdir/usr/lib/${link%/*}"
+    ln -s "/opt/cromaleta/extensions/${link##*/}" "$pkgdir/usr/lib/$link"
+  done
+  install -Dm644 "$srcdir/usr/share/doc/cromaleta/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

@@ -1,3 +1,6 @@
+using System.Windows.Input;
+using System.Windows.Threading;
+using System.Windows.Automation;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
@@ -21,7 +24,7 @@ internal partial class MainWindow
             double width = double.IsFinite(available.Width) ? Math.Floor(available.Width / columns) : extent + 46;
             var slot = new Size(width, rowHeight);
             int count = 0;
-            foreach (UIElement child in InternalChildren)
+            foreach (UIElement child in Children)
             {
                 if (child.Visibility == Visibility.Collapsed) continue;
                 child.Measure(slot);
@@ -35,7 +38,7 @@ internal partial class MainWindow
             int columns = Columns(final.Width);
             double width = Math.Floor(final.Width / columns);
             int i = 0;
-            foreach (UIElement child in InternalChildren)
+            foreach (UIElement child in Children)
             {
                 if (child.Visibility == Visibility.Collapsed) continue;
                 child.Arrange(new Rect(i % columns * width, i / columns * rowHeight, width, rowHeight));
@@ -95,12 +98,12 @@ internal partial class MainWindow
         var hintText = L("Abre la web para descargar packs o compartir los tuyos.",
             "Open the website to download packs or share your own.");
         packs.ToolTip = hintText;
-        System.Windows.Automation.AutomationProperties.SetHelpText(packs, hintText);
+        AutomationProperties.SetHelpText(packs, hintText);
         total = Count(0);
         var head = Split(H(T(Pages[page], !Orbit ? 30 : 26, "Text", true), Gap(total, 10, 7)),
             H(packs, Gap(action, 8)));
         var quick = Key("\uE890", L("Vista rápida", "Quick Look", "快速查看") + "  ␣", () => OpenViewer(D));
-        System.Windows.Automation.AutomationProperties.SetAutomationId(quick, "QuickLook");
+        AutomationProperties.SetAutomationId(quick, "QuickLook");
         if (Obsidian || Atelier)
         {
             quick.Content = H(I("\uE890", 15), Gap(T(L("Vista rápida", "Quick Look", "快速查看"), 12.5), 7));
@@ -212,7 +215,7 @@ internal partial class MainWindow
     {
         if (thumbnailPass || pending.Count == 0) return;
         thumbnailPass = true;
-        Dispatcher.BeginInvoke(() => { thumbnailPass = false; LoadVisible(); }, System.Windows.Threading.DispatcherPriority.Loaded);
+        Dispatcher.BeginInvoke(() => { thumbnailPass = false; LoadVisible(); }, DispatcherPriority.Loaded);
     }
 
     static readonly Design[] OrderedCatalog =
@@ -253,7 +256,7 @@ internal partial class MainWindow
             // Borderless floating studio tiles (zero box-in-box fatigue!)
             var tile = B(content, () => PressPreset(d), Lang.Title(d));
             tile.Tag = d;
-            tile.MouseDoubleClick += (_, e) => { if (e.ChangedButton != System.Windows.Input.MouseButton.Left) return; e.Handled = true; vm.Edit(d); Navigate(3); };
+            tile.MouseDoubleClick += (_, e) => { if (e.ChangedButton != MouseButton.Left) return; e.Handled = true; vm.Edit(d); Navigate(3); };
             tile.ToolTip = Lang.Title(d) + "    " + L("Vista rápida", "Quick Look", "快速查看") + "  ␣";
             tile.Background = rowMode ? C("Card") : Brushes.Transparent;
             tile.Height = rowMode ? 64 : GalleryExtent + 42;

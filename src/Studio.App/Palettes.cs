@@ -1,3 +1,4 @@
+using System.Windows.Automation;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
@@ -65,7 +66,7 @@ internal partial class MainWindow
                 var cell = (Button)swatches.Children[index];
                 cell.Background = C(current);
                 cell.ToolTip = current;
-                System.Windows.Automation.AutomationProperties.SetName(cell, $"{index + 1} · {current}");
+                AutomationProperties.SetName(cell, $"{index + 1} · {current}");
             }
         }
         void Pick(string hex, bool fromText = false)
@@ -135,7 +136,7 @@ internal partial class MainWindow
             void UpdateCount()
             {
                 var choice = Choice(count.ToString(), Enumerable.Range(2, 11).Select(i => i.ToString()), i => count = i + 2, count - 2);
-                System.Windows.Automation.AutomationProperties.SetName(choice, L("Número de colores", "Color count"));
+                AutomationProperties.SetName(choice, L("Número de colores", "Color count"));
                 amount.Child = choice;
             }
             UpdateCount();

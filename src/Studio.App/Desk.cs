@@ -72,7 +72,7 @@ internal sealed class Desk : Grid
     // Everything is placed at its real size, so that the names are as sharp as any other text of the window.
     void Settle()
     {
-        double wide = ActualWidth, tall = ActualHeight;
+        double wide = this.ActualWidth, tall = this.ActualHeight;
         if (wide < 60 || tall < 60 || order.Count == 0) return;
         // As many in a row as makes them largest.
         bool many = order.Count > Shelf;
@@ -94,7 +94,7 @@ internal sealed class Desk : Grid
 
     (Button, Grid, Image, Image, TextBlock) Tile(string key)
     {
-        Image Picture() => new() { Stretch = Stretch.Uniform, RenderTransformOrigin = new(.5, .5) };
+        Image Picture() => new() { Stretch = Stretch.Uniform, RenderTransformOrigin = Platform.Desktop.Origin(.5, .5) };
         var (now, before) = (Picture(), Picture());
         before.Visibility = Visibility.Collapsed;
         var name = new TextBlock { FontSize = 13, TextAlignment = TextAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis, Margin = new(0, 5, 0, 0), Foreground = App.BrushFor("Text") };

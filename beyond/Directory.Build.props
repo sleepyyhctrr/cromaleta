@@ -1,0 +1,10 @@
+<Project>
+  <Import Project="../Directory.Build.props" />
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>14</LangVersion>
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <AvaloniaVersion>12.2.2</AvaloniaVersion>
+    <SourceRoot>$(MSBuildThisFileDirectory)../src/</SourceRoot>
+  </PropertyGroup>
+</Project>

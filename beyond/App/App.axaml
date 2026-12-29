@@ -1,0 +1,303 @@
+<Application x:Class="Studio.App.App" xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:Studio.App.Platform" xmlns:wpf="using:System.Windows.Controls" Name="Cromaleta">
+  <!-- The same templates as src/Studio.App/App.xaml, in Avalonia's vocabulary. Change both together. -->
+  <Application.Styles>
+    <FluentTheme />
+    <Style Selector="Thumb.handle:focus /template/ Border#Hit"><Setter Property="BorderThickness" Value="3"/></Style>
+    <Style Selector="PopupRoot"><Setter Property="TransparencyBackgroundFallback" Value="{DynamicResource Panel}"/></Style>
+  </Application.Styles>
+  <Application.Resources>
+    <local:VisibilityConverter x:Key="Shown"/>
+    <local:VisibilityOpacityConverter x:Key="Solid"/>
+
+    <ControlTheme x:Key="{x:Type Window}" TargetType="Window">
+      <Setter Property="Template"><ControlTemplate>
+        <Panel>
+          <Border Background="{TemplateBinding Background}" IsHitTestVisible="False"/>
+          <VisualLayerManager>
+            <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"
+                              Margin="{TemplateBinding Padding}" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"/>
+          </VisualLayerManager>
+        </Panel>
+      </ControlTemplate></Setter>
+    </ControlTheme>
+
+    <ControlTheme x:Key="SceneWords" TargetType="TextBlock">
+      <Setter Property="Margin" Value="0,0,0,12"/>
+      <Setter Property="IsVisible" Value="{Binding Text, RelativeSource={RelativeSource Self}, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+    </ControlTheme>
+
+    <ControlTheme x:Key="SceneSlider" TargetType="Slider">
+      <Setter Property="Focusable" Value="True"/>
+      <Setter Property="FocusAdorner" Value="{x:Null}"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <ControlTemplate><Grid Background="Transparent"/></ControlTemplate>
+      </Setter>
+    </ControlTheme>
+
+    <ControlTheme x:Key="DockPill" TargetType="RadioButton">
+      <Setter Property="Foreground" Value="{DynamicResource Muted}"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FocusAdorner" Value="{x:Null}"/>
+      <Setter Property="Template"><ControlTemplate>
+        <wpf:Border Name="pill" Height="37" Padding="9,0" CornerRadius="12" Background="Transparent" BorderBrush="Transparent" BorderThickness="1">
+          <wpf:ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+        </wpf:Border>
+      </ControlTemplate></Setter>
+      <Style Selector="^:pointerover /template/ Border#pill"><Setter Property="Background" Value="{DynamicResource Hover}"/></Style>
+      <Style Selector="^:checked">
+        <Setter Property="Foreground" Value="{DynamicResource Accent}"/>
+        <Style Selector="^ /template/ Border#pill"><Setter Property="Background" Value="{DynamicResource Tint}"/></Style>
+      </Style>
+      <Style Selector="^:focus-visible /template/ Border#pill"><Setter Property="BorderBrush" Value="{DynamicResource Accent}"/></Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="SomeFolders" TargetType="CheckBox" BasedOn="{StaticResource {x:Type CheckBox}}">
+      <Style Selector="^:indeterminate /template/ TextBlock#check">
+        <Setter Property="Text" Value="&#xE738;"/><Setter Property="Foreground" Value="{DynamicResource Text}"/><Setter Property="IsVisible" Value="True"/>
+      </Style>
+    </ControlTheme>
+
+    <ControlTemplate x:Key="PhraseInput" TargetType="TextBox">
+      <Grid Background="Transparent">
+        <ScrollViewer Name="PART_ScrollViewer" Focusable="False" VerticalAlignment="Center" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Hidden">
+          <TextPresenter Name="PART_TextPresenter" Text="{TemplateBinding Text, Mode=TwoWay}" CaretIndex="{TemplateBinding CaretIndex}"
+                         SelectionStart="{TemplateBinding SelectionStart}" SelectionEnd="{TemplateBinding SelectionEnd}" TextAlignment="{TemplateBinding TextAlignment}"
+                         TextWrapping="{TemplateBinding TextWrapping}" SelectionBrush="{TemplateBinding SelectionBrush}"
+                         SelectionForegroundBrush="{TemplateBinding SelectionForegroundBrush}" CaretBrush="{TemplateBinding CaretBrush}"/>
+        </ScrollViewer>
+      </Grid>
+    </ControlTemplate>
+
+    <ControlTheme x:Key="BranchContainer" TargetType="ListBoxItem">
+      <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="FocusAdorner" Value="{x:Null}"/>
+      <Setter Property="Template"><ControlTemplate>
+        <wpf:Border Name="Row" Background="Transparent" Padding="4,2" CornerRadius="5">
+          <wpf:ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"
+                            HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"/>
+        </wpf:Border>
+      </ControlTemplate></Setter>
+      <Style Selector="^:pointerover /template/ Border#Row"><Setter Property="Background" Value="{DynamicResource Hover}"/></Style>
+      <Style Selector="^:focus-within /template/ Border#Row"><Setter Property="Background" Value="{DynamicResource Tint}"/></Style>
+    </ControlTheme>
+
+    <ControlTemplate x:Key="LayerHandle" TargetType="Thumb">
+      <wpf:Border Name="Hit" Background="{TemplateBinding Background}" CornerRadius="16" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1.6">
+        <wpf:ContentPresenter Content="{TemplateBinding Tag}" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False"/>
+      </wpf:Border>
+    </ControlTemplate>
+
+    <DataTemplate x:Key="PlanTemplate">
+      <wpf:DockPanel Height="51" ToolTip.Tip="{ReflectionBinding Details}">
+        <Image DockPanel.Dock="Left" Source="{ReflectionBinding Preview}" Width="38" Height="38" IsVisible="{ReflectionBinding Show, Converter={StaticResource Shown}}" Margin="6,0,10,0"/>
+        <wpf:StackPanel DockPanel.Dock="Right" VerticalAlignment="Center" Margin="12,0,7,0" MaxWidth="190">
+          <wpf:TextBlock Text="{ReflectionBinding Label}" TextTrimming="CharacterEllipsis" HorizontalAlignment="Right" Foreground="{DynamicResource Accent}" FontWeight="SemiBold"/>
+          <wpf:TextBlock Text="{ReflectionBinding Marker}" HorizontalAlignment="Right" Foreground="{DynamicResource Muted}" FontSize="11"/>
+        </wpf:StackPanel>
+        <wpf:StackPanel VerticalAlignment="Center">
+          <wpf:TextBlock Text="{ReflectionBinding Name}" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource Text}" FontWeight="SemiBold"/>
+          <wpf:TextBlock Text="{ReflectionBinding Folder}" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource Muted}" FontSize="12"/>
+        </wpf:StackPanel>
+      </wpf:DockPanel>
+    </DataTemplate>
+    <DataTemplate x:Key="BranchTemplate">
+      <wpf:DockPanel Margin="{ReflectionBinding Indent}" ToolTip.Tip="{ReflectionBinding Hint}" Height="34">
+        <wpf:Button DockPanel.Dock="Left" Tag="toggle" Content="{ReflectionBinding Chevron}" Opacity="{ReflectionBinding Toggle, Converter={StaticResource Solid}}"
+                IsHitTestVisible="{ReflectionBinding Toggle, Converter={StaticResource Shown}}" Focusable="{ReflectionBinding Toggle, Converter={StaticResource Shown}}"
+                FontFamily="fonts:cromaleta#Cromaleta Icons" ToolTip.Tip="{ReflectionBinding ToggleLabel}" AutomationProperties.Name="{ReflectionBinding ToggleLabel}" Padding="4" Width="28" FontSize="11"/>
+        <wpf:CheckBox DockPanel.Dock="Left" VerticalAlignment="Center" IsChecked="{ReflectionBinding Chosen, Mode=OneWay}" IsEnabled="{ReflectionBinding Enabled}"
+                  AutomationProperties.Name="{ReflectionBinding Name}" Margin="6,0,9,0"/>
+        <wpf:Button DockPanel.Dock="Right" FontFamily="fonts:cromaleta#Cromaleta Icons" Content="&#xE762;" Padding="5" Width="32" Tag="branch"
+                Opacity="{ReflectionBinding Toggle, Converter={StaticResource Solid}}" IsHitTestVisible="{ReflectionBinding Toggle, Converter={StaticResource Shown}}"
+                Focusable="{ReflectionBinding Toggle, Converter={StaticResource Shown}}"
+                AutomationProperties.Name="{ReflectionBinding SelectLabel}" ToolTip.Tip="{ReflectionBinding SelectLabel}"/>
+        <wpf:TextBlock DockPanel.Dock="Right" Text="{ReflectionBinding Status}" Foreground="{DynamicResource Accent}" FontSize="12" Margin="10,0" VerticalAlignment="Center"/>
+        <wpf:TextBlock DockPanel.Dock="Left" FontFamily="fonts:cromaleta#Cromaleta Icons" Text="&#xE8B7;" Margin="0,0,8,0" VerticalAlignment="Center" Foreground="{DynamicResource Muted}"/>
+        <wpf:TextBlock Text="{ReflectionBinding Name}" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource Text}" VerticalAlignment="Center"/>
+      </wpf:DockPanel>
+    </DataTemplate>
+
+    <ControlTheme x:Key="{x:Type ToolTip}" TargetType="ToolTip">
+      <Setter Property="Background" Value="{DynamicResource Card}"/><Setter Property="Foreground" Value="{DynamicResource Text}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource Line}"/><Setter Property="BorderThickness" Value="1"/><Setter Property="Padding" Value="10,6"/>
+      <Setter Property="FontSize" Value="12"/><Setter Property="FontFamily" Value="fonts:cromaleta#Cromaleta Sans"/><Setter Property="MaxWidth" Value="460"/>
+      <Setter Property="Template"><ControlTemplate>
+        <wpf:Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}">
+          <wpf:ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" TextWrapping="Wrap"/>
+        </wpf:Border>
+      </ControlTemplate></Setter>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type Button}" TargetType="Button">
+      <Setter Property="Background" Value="Transparent"/><Setter Property="Foreground" Value="{DynamicResource Text}"/>
+      <Setter Property="BorderBrush" Value="Transparent"/><Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Padding" Value="10,7"/><Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="HorizontalContentAlignment" Value="Center"/><Setter Property="VerticalContentAlignment" Value="Center"/>
+      <Setter Property="HorizontalAlignment" Value="Stretch"/><Setter Property="VerticalAlignment" Value="Stretch"/>
+      <Setter Property="Cursor" Value="Hand"/><Setter Property="FocusAdorner" Value="{x:Null}"/>
+      <Setter Property="Template"><ControlTemplate>
+        <wpf:Border Name="body" CornerRadius="9" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Background="{TemplateBinding Background}">
+          <wpf:Grid>
+            <wpf:Border Name="hover" Background="{DynamicResource Hover}" CornerRadius="8" Opacity="0" IsHitTestVisible="False"/>
+            <wpf:ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"
+                              VerticalAlignment="Center" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="{TemplateBinding Padding}"/>
+          </wpf:Grid>
+        </wpf:Border>
+      </ControlTemplate></Setter>
+      <Style Selector="^:focus /template/ Border#body"><Setter Property="BorderBrush" Value="{DynamicResource Accent}"/></Style>
+      <Style Selector="^:pressed /template/ Border#body"><Setter Property="Opacity" Value=".72"/></Style>
+      <Style Selector="^:disabled /template/ Border#body"><Setter Property="Opacity" Value=".45"/></Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type TextBox}" TargetType="TextBox">
+      <Setter Property="Foreground" Value="{DynamicResource Text}"/><Setter Property="Background" Value="{DynamicResource Field}"/>
+      <Setter Property="SelectionBrush" Value="{DynamicResource Accent}"/><Setter Property="SelectionForegroundBrush" Value="{DynamicResource CtaFg}"/>
+      <Setter Property="CaretBrush" Value="{DynamicResource Accent}"/><Setter Property="BorderBrush" Value="{DynamicResource Line}"/>
+      <Setter Property="BorderThickness" Value="1"/><Setter Property="Padding" Value="10,7"/><Setter Property="VerticalContentAlignment" Value="Center"/>
+      <Setter Property="Cursor" Value="IBeam"/><Setter Property="FocusAdorner" Value="{x:Null}"/>
+      <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Hidden"/><Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Hidden"/>
+      <Setter Property="Template"><ControlTemplate>
+        <wpf:Border Name="chrome" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="7" BorderBrush="{TemplateBinding BorderBrush}" Background="{TemplateBinding Background}">
+          <!-- The Windows template applies the padding twice: around the viewer and again inside it. -->
+          <wpf:Border Margin="{TemplateBinding Padding}" Padding="{TemplateBinding Padding}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
+          <ScrollViewer Name="PART_ScrollViewer" Focusable="False" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                        HorizontalScrollBarVisibility="{TemplateBinding (ScrollViewer.HorizontalScrollBarVisibility)}" VerticalScrollBarVisibility="{TemplateBinding (ScrollViewer.VerticalScrollBarVisibility)}">
+            <!-- WPF keeps two pixels on each side for the caret. -->
+            <TextPresenter Name="PART_TextPresenter" Margin="2,0" Text="{TemplateBinding Text, Mode=TwoWay}" CaretIndex="{TemplateBinding CaretIndex}"
+                           SelectionStart="{TemplateBinding SelectionStart}" SelectionEnd="{TemplateBinding SelectionEnd}" TextAlignment="{TemplateBinding TextAlignment}"
+                           TextWrapping="{TemplateBinding TextWrapping}" LineHeight="{TemplateBinding LineHeight}" PasswordChar="{TemplateBinding PasswordChar}"
+                           SelectionBrush="{TemplateBinding SelectionBrush}" SelectionForegroundBrush="{TemplateBinding SelectionForegroundBrush}" CaretBrush="{TemplateBinding CaretBrush}"/>
+          </ScrollViewer>
+          </wpf:Border>
+        </wpf:Border>
+      </ControlTemplate></Setter>
+      <Style Selector="^:focus-within /template/ Border#chrome"><Setter Property="BorderBrush" Value="{DynamicResource Accent}"/></Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type CheckBox}" TargetType="CheckBox">
+      <Setter Property="Foreground" Value="{DynamicResource Text}"/><Setter Property="Cursor" Value="Hand"/><Setter Property="Background" Value="Transparent"/>
+      <Setter Property="VerticalContentAlignment" Value="Center"/><Setter Property="FocusAdorner" Value="{x:Null}"/>
+      <Setter Property="HorizontalAlignment" Value="Stretch"/>
+      <Setter Property="Template"><ControlTemplate>
+        <wpf:StackPanel Orientation="Horizontal" Background="Transparent">
+          <wpf:Border Name="box" Width="18" Height="18" Background="{DynamicResource Field}" BorderThickness="1" BorderBrush="{DynamicResource Muted}" CornerRadius="5">
+            <wpf:TextBlock Name="check" Text="&#xE73E;" FontFamily="fonts:cromaleta#Cromaleta Icons" Foreground="{DynamicResource CtaFg}" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="11" IsVisible="False"/>
+          </wpf:Border>
+          <wpf:ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" Margin="9,0,0,0" VerticalAlignment="Center"/>
+        </wpf:StackPanel>
+      </ControlTemplate></Setter>
+      <Style Selector="^:checked">
+        <Style Selector="^ /template/ Border#box"><Setter Property="Background" Value="{DynamicResource Accent}"/><Setter Property="BorderBrush" Value="{DynamicResource Accent}"/></Style>
+        <Style Selector="^ /template/ TextBlock#check"><Setter Property="IsVisible" Value="True"/></Style>
+      </Style>
+      <Style Selector="^:pointerover /template/ Border#box"><Setter Property="BorderBrush" Value="{DynamicResource Accent}"/></Style>
+      <Style Selector="^:focus-visible /template/ Border#box"><Setter Property="BorderBrush" Value="{DynamicResource Accent}"/></Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="PreferenceSwitch" TargetType="CheckBox" BasedOn="{StaticResource {x:Type CheckBox}}">
+      <Setter Property="Template"><ControlTemplate>
+        <wpf:Border Name="row" Background="Transparent" BorderBrush="Transparent" BorderThickness="1" CornerRadius="7" Padding="8,7">
+          <wpf:DockPanel>
+            <wpf:Border Name="box" DockPanel.Dock="Right" VerticalAlignment="Center" CornerRadius="10" Width="34" Height="20" Background="{DynamicResource Quiet}" Padding="2" Margin="8,0,0,0">
+              <Ellipse Name="dot" Fill="{DynamicResource Canvas}" Width="16" Height="16" HorizontalAlignment="Left"/>
+            </wpf:Border>
+            <wpf:TextBlock Text="{Binding $parent[CheckBox].Content}" Foreground="{TemplateBinding Foreground}" VerticalAlignment="Center" TextWrapping="Wrap"/>
+          </wpf:DockPanel>
+        </wpf:Border>
+      </ControlTemplate></Setter>
+      <Style Selector="^:checked">
+        <Style Selector="^ /template/ Border#box"><Setter Property="Background" Value="{DynamicResource Accent}"/></Style>
+        <Style Selector="^ /template/ Ellipse#dot"><Setter Property="Fill" Value="{DynamicResource CtaFg}"/><Setter Property="HorizontalAlignment" Value="Right"/></Style>
+      </Style>
+      <Style Selector="^:pointerover /template/ Border#row"><Setter Property="Background" Value="{DynamicResource Hover}"/></Style>
+      <Style Selector="^:focus /template/ Border#row"><Setter Property="BorderBrush" Value="{DynamicResource Accent}"/></Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="BlankRepeat" TargetType="RepeatButton">
+      <Setter Property="Focusable" Value="False"/><Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Template"><ControlTemplate><wpf:Border Background="Transparent"/></ControlTemplate></Setter>
+    </ControlTheme>
+    <ControlTheme x:Key="FilledRepeat" TargetType="RepeatButton">
+      <Setter Property="Focusable" Value="False"/>
+      <Setter Property="Template"><ControlTemplate><wpf:Grid Background="Transparent"><wpf:Border Height="4" CornerRadius="2" Background="{DynamicResource Accent}"/></wpf:Grid></ControlTemplate></Setter>
+    </ControlTheme>
+    <ControlTheme x:Key="SliderThumb" TargetType="Thumb">
+      <Setter Property="Template"><ControlTemplate><Ellipse Fill="{DynamicResource Accent}" Stroke="{DynamicResource Panel}" StrokeThickness="2"/></ControlTemplate></Setter>
+    </ControlTheme>
+    <ControlTheme x:Key="SpectrumThumb" TargetType="Thumb">
+      <Setter Property="Template"><ControlTemplate><Ellipse Fill="White" Stroke="#66000000" StrokeThickness="1"/></ControlTemplate></Setter>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type Slider}" TargetType="Slider">
+      <Setter Property="Foreground" Value="{DynamicResource Accent}"/><Setter Property="Cursor" Value="Hand"/><Setter Property="FocusAdorner" Value="{x:Null}"/>
+      <Setter Property="Template"><ControlTemplate>
+        <wpf:Grid Background="Transparent">
+          <wpf:Border VerticalAlignment="Center" Height="4" Background="{DynamicResource Track}" CornerRadius="2" Margin="6,0"/>
+          <Track Name="PART_Track" VerticalAlignment="Center" Height="20" Orientation="Horizontal" Minimum="{TemplateBinding Minimum}" Maximum="{TemplateBinding Maximum}" Value="{TemplateBinding Value, Mode=TwoWay}">
+            <Track.DecreaseButton><RepeatButton Name="PART_DecreaseButton" Theme="{StaticResource FilledRepeat}"/></Track.DecreaseButton>
+            <Track.IncreaseButton><RepeatButton Name="PART_IncreaseButton" Theme="{StaticResource BlankRepeat}"/></Track.IncreaseButton>
+            <Thumb Name="thumb" Width="18" Height="18" Cursor="Hand" Theme="{StaticResource SliderThumb}"/>
+          </Track>
+          <wpf:Border Name="focus" BorderBrush="{DynamicResource Accent}" CornerRadius="7" IsHitTestVisible="False"/>
+        </wpf:Grid>
+      </ControlTemplate></Setter>
+      <Style Selector="^:focus-within /template/ Border#focus"><Setter Property="BorderThickness" Value="1"/></Style>
+    </ControlTheme>
+    <ControlTheme x:Key="Spectrum" TargetType="Slider">
+      <Setter Property="Cursor" Value="Hand"/><Setter Property="FocusAdorner" Value="{x:Null}"/>
+      <Setter Property="Template"><ControlTemplate>
+        <wpf:Grid Background="Transparent">
+          <wpf:Border VerticalAlignment="Center" Height="9" CornerRadius="4.5" Margin="5,0" Background="{TemplateBinding Background}"/>
+          <Track Name="PART_Track" VerticalAlignment="Center" Height="20" Orientation="Horizontal" Minimum="{TemplateBinding Minimum}" Maximum="{TemplateBinding Maximum}" Value="{TemplateBinding Value, Mode=TwoWay}">
+            <Track.DecreaseButton><RepeatButton Name="PART_DecreaseButton" Theme="{StaticResource BlankRepeat}"/></Track.DecreaseButton>
+            <Track.IncreaseButton><RepeatButton Name="PART_IncreaseButton" Theme="{StaticResource BlankRepeat}"/></Track.IncreaseButton>
+            <Thumb Name="thumb" Width="16" Height="16" Theme="{StaticResource SpectrumThumb}"/>
+          </Track>
+          <wpf:Border Name="focus" BorderBrush="{DynamicResource Accent}" CornerRadius="7" IsHitTestVisible="False"/>
+        </wpf:Grid>
+      </ControlTemplate></Setter>
+      <Style Selector="^:focus-within /template/ Border#focus"><Setter Property="BorderThickness" Value="1"/></Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="BarThumb" TargetType="Thumb">
+      <Setter Property="Template"><ControlTemplate><wpf:Border Background="Transparent"><wpf:Border Background="{DynamicResource Muted}" Width="5" HorizontalAlignment="Center" Opacity="0.45" Margin="1,2" CornerRadius="2.5"/></wpf:Border></ControlTemplate></Setter>
+    </ControlTheme>
+    <ControlTheme x:Key="{x:Type ScrollBar}" TargetType="ScrollBar">
+      <!-- The Windows theme keeps a 17 px lane around the 5 px thumb. --><Setter Property="Width" Value="17"/>
+      <Setter Property="Template"><ControlTemplate>
+        <Track Name="PART_Track" IsDirectionReversed="True" Focusable="False" Orientation="{TemplateBinding Orientation}" Minimum="{TemplateBinding Minimum}" Maximum="{TemplateBinding Maximum}"
+               Value="{TemplateBinding Value, Mode=TwoWay}" ViewportSize="{TemplateBinding ViewportSize}">
+          <Track.DecreaseButton><RepeatButton Name="PART_PageUpButton" Theme="{StaticResource BlankRepeat}"/></Track.DecreaseButton>
+          <Track.IncreaseButton><RepeatButton Name="PART_PageDownButton" Theme="{StaticResource BlankRepeat}"/></Track.IncreaseButton>
+          <Thumb Name="thumb" MinHeight="24" Theme="{StaticResource BarThumb}"/>
+        </Track>
+      </ControlTemplate></Setter>
+    </ControlTheme>
+    <ControlTheme x:Key="{x:Type ScrollViewer}" TargetType="ScrollViewer">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Template"><ControlTemplate>
+        <wpf:Grid ColumnDefinitions="*,Auto" Background="{TemplateBinding Background}">
+          <ScrollContentPresenter Name="PART_ContentPresenter" Padding="{TemplateBinding Padding}" ScrollViewer.IsScrollInertiaEnabled="{TemplateBinding IsScrollInertiaEnabled}">
+            <ScrollContentPresenter.GestureRecognizers>
+              <ScrollGestureRecognizer CanHorizontallyScroll="{Binding CanHorizontallyScroll, ElementName=PART_ContentPresenter}" CanVerticallyScroll="{Binding CanVerticallyScroll, ElementName=PART_ContentPresenter}"
+                                       IsScrollInertiaEnabled="{Binding (ScrollViewer.IsScrollInertiaEnabled), ElementName=PART_ContentPresenter}"/>
+            </ScrollContentPresenter.GestureRecognizers>
+          </ScrollContentPresenter>
+          <ScrollBar Name="PART_VerticalScrollBar" Grid.Column="1" Orientation="Vertical" AllowAutoHide="False"/>
+        </wpf:Grid>
+      </ControlTemplate></Setter>
+    </ControlTheme>
+    <ControlTheme x:Key="{x:Type ListBox}" TargetType="ListBox">
+      <Setter Property="Template"><ControlTemplate>
+        <wpf:Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Padding="1">
+          <ScrollViewer Name="PART_ScrollViewer" HorizontalScrollBarVisibility="{TemplateBinding (ScrollViewer.HorizontalScrollBarVisibility)}" VerticalScrollBarVisibility="{TemplateBinding (ScrollViewer.VerticalScrollBarVisibility)}">
+            <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}"/>
+          </ScrollViewer>
+        </wpf:Border>
+      </ControlTemplate></Setter>
+    </ControlTheme>
+  </Application.Resources>
+</Application>

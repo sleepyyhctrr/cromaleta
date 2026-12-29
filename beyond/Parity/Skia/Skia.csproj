@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><AssemblyName>parity-skia</AssemblyName></PropertyGroup>
+  <Import Project="../../Compat/Usings.props" />
+  <ItemGroup><Compile Include="../Dump.cs" /><ProjectReference Include="../../Art/Art.csproj" /></ItemGroup>
+</Project>

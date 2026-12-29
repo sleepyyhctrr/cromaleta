@@ -5,8 +5,12 @@ using Xunit;
 
 namespace Studio.Core.Tests;
 
+[CollectionDefinition("Context menu")]
+public sealed class ContextMenuCollection;
+
 // Runs the real context-menu logic against a temporary HKCU\Software\CromaletaTests\<guid>
 // hive; the production Classes keys are never touched.
+[Collection("Context menu")]
 public sealed class ContextMenuTests
 {
     const string Exe = @"C:\Cromaleta-menu-test\Cromaleta.exe";

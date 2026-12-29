@@ -21,6 +21,7 @@ A backup is kept first.
 A change was cut short
 A drive root or this drive type cannot be used. Choose a folder on a local drive.
 A file in the package is incomplete or damaged. Nothing was installed.
+A file in this folder has permissions or attributes that Cromaleta could not put back exactly. Nothing was changed.
 A folder grows in rings, like a tree. Only the dates of its files are looked at.
 A folder or file with that name already exists.
 A folder or file with that name already exists. Choose another name.
@@ -33,6 +34,7 @@ AMOLED
 Absolute path
 Accent color
 Access denied. Cromaleta does not have permission for this folder or file. Use a folder you own or check its permissions.
+Acoustic Guitar
 Adaptive living chroma
 Add
 Add another design
@@ -156,6 +158,7 @@ Bolt
 Book
 Bookmark
 Books
+Bookshelf
 Boreal Aurora
 Boreal aurora
 Botanical
@@ -169,6 +172,7 @@ Box
 Braces
 Brain
 Branches
+Brass Compass
 Bread
 Breaks
 Briefcase
@@ -200,6 +204,8 @@ Calendar
 Calendar Event
 Camera
 Camera Lens
+Camper Van
+Camping Tent
 Cancel
 Cancelled with 1 folder dressed.
 Cancelled with {0} folders dressed.
@@ -373,6 +379,7 @@ Design
 Design in Studio
 Design limits
 Design studio
+Desktop metadata is unavailable.
 Details
 Details (16 px)
 Device Desktop
@@ -424,6 +431,7 @@ Drop folders onto the window. Choose a design, then review the changes before ap
 Droplet
 Duplicate
 Duplicate .ShellClassInfo
+Duplicate sticker
 Each ring is what has not changed since then.
 Edit
 Edit gradient on canvas
@@ -528,6 +536,7 @@ Front edge
 Front offset
 Function
 Game Cartridge
+Game Controller
 Gaming
 Garden
 Gas Station
@@ -577,6 +586,8 @@ Help & feedback
 Hexagon
 Holiday
 Home
+Honey Pot
+Hot Air Balloon
 Hourglass
 How do you picture it?
 How it will look in Explorer
@@ -704,6 +715,7 @@ Love Letter
 Luggage
 Lunchbox
 Mail
+Mailbox
 Manage
 Manual review required · {0}
 Map
@@ -811,6 +823,7 @@ Open in Cromaleta to review?
 Open link
 Open local data
 Open studio
+Open the download page
 Open the portable or installed edition to apply updates.
 Open the website to download packs or share your own.
 Operation cancelled.
@@ -860,6 +873,7 @@ Photo removed
 Photos
 Phrase
 Physics
+Piano Keys
 Pick a design and review the folders before confirming. You can restore the icons in the Time machine.
 Pick a design and select “Choose folder to apply”. You can review the change before confirming and undo it in the Time machine.
 Piece. Arrow keys turn it
@@ -885,6 +899,7 @@ Poker Chip
 Polaroid
 Pool
 Pop out
+Popcorn
 Porcelain
 Portable mode active (portable.flag detected). Preferences and history are stored in the data folder next to the executable.
 Portfolio
@@ -932,6 +947,7 @@ Radial
 Radio
 Rain
 Rainbow
+Ramen Bowl
 Rate on Microsoft Store
 Read-only desktop.ini
 Reading
@@ -963,7 +979,6 @@ Remove middle stop
 Remove shape
 Remove shortcut
 Remove sticker
-Duplicate sticker
 Replace designs on all active folders in history with the current one. Changed folders are skipped. You can undo the batch.
 Replace folder
 Report a problem
@@ -982,6 +997,7 @@ Restoring version…
 Restoring…
 Resume editing
 Retro
+Retro TV
 Return and restart
 Return to previous version
 Return to {0}
@@ -991,6 +1007,7 @@ Review conflicts
 Review folders
 Ring
 Rings
+Road Work
 Robot
 Rocket
 Root
@@ -1074,6 +1091,7 @@ Smart Dock
 Smooth
 Snow Globe
 Snowflake
+Snowy Peak
 Sofa
 Soft
 Solid
@@ -1147,6 +1165,7 @@ Text or emoji
 That folder could not be used from the menu. Nothing was changed.
 That name is protected by Windows. Choose another name.
 That name is reserved by Windows. Choose another name.
+The .directory file would exceed 64 KiB.
 The ICO file is not valid. Generate it again.
 The ICO icon size is not valid. Generate it again.
 The ICO icon table is not valid. Generate it again.
@@ -1158,6 +1177,7 @@ The color must use #RRGGBB format (for example, #7254FF).
 The data is not valid or is damaged. Try again with a valid file.
 The dates of its files tell nothing.
 The design has values outside the limits. Adjust the colors, layers or sizes and try again.
+The desktop could not store this folder's icon. Nothing was changed. Try again.
 The distribution file is not valid. Download the app again.
 The download tried to leave the official site. It was cancelled for safety.
 The drawn shape is outside the limits. Reduce the stroke or center it.
@@ -1229,6 +1249,7 @@ The update file is too large or not valid.
 The update is no longer available. Check again for a newer one.
 The update package is not valid. Try again later.
 The update state is damaged. Try again.
+Theater Curtain
 Theme & surface
 There are already 256 saved presets. Remove one before adding more.
 There are already eight stickers.
@@ -1238,6 +1259,7 @@ There is no saved previous version to restore.
 There is not enough free space on the disk. Free some space and try again.
 These folders already have the Windows icon.
 This SVG uses something Cromaleta does not support. Save it with only shapes, gradients and rotations, without text or animation.
+This change was made on Windows. Undo it there.
 This changes the icon of “{0}”. The current one is kept, and you can go back.
 This desktop.ini came from the Internet, so Windows ignores it. Review the change and confirm it first.
 This file is not a valid Cromaleta backup, or it is damaged.
@@ -1246,9 +1268,11 @@ This folder already has the standard icon.
 This folder has no subfolders.
 This folder is protected by Windows. Choose another folder.
 This folder was already restored. There is nothing else to undo.
+This folder's .directory file is too large to add an icon to it. Nothing was changed.
 This folder's settings came from the Internet, so Windows ignores them. Review the change and confirm it first.
 This month
 This photo is damaged. Try another one.
+This record belongs to Windows. Undo it there. / Este cambio se hizo en Windows. Deshazlo allí.
 This session
 This week
 This year
@@ -1274,6 +1298,7 @@ Transparent image
 Trash
 Travel
 Tray
+Treasure Chest
 Tree
 Triadic
 Triangle
@@ -1300,6 +1325,7 @@ Unpin design
 Unpin design: it follows the current design again
 Unsupported desktop.ini encoding
 Unsupported extension. Save as PNG, ICO, CROMAPACK or ZIP.
+Unsupported file metadata
 Unsupported format. Use PNG, JPG, ICO or SVG.
 Up to 10 characters or emoji. Press Enter to commit.
 Up to date · checked at {0}
@@ -1340,6 +1366,7 @@ Walnut Wood
 Wand
 Watch it grow
 Water
+Watermelon
 Web
 Week of {0}
 What’s new
@@ -1446,21 +1473,3 @@ without their icon from then.
 {0} stays as it is: 
 {0} stays as it is: no rule matches it.
 {0} unavailable
-Treasure Chest
-Camping Tent
-Hot Air Balloon
-Game Controller
-Acoustic Guitar
-Piano Keys
-Bookshelf
-Brass Compass
-Watermelon
-Popcorn
-Honey Pot
-Mailbox
-Ramen Bowl
-Theater Curtain
-Road Work
-Retro TV
-Camper Van
-Snowy Peak

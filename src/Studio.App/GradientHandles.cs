@@ -1,3 +1,4 @@
+using System.Windows.Media.Effects;
 using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
@@ -5,8 +6,6 @@ using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Media;
 using Studio.Art;
-using KeyCode = System.Windows.Input.Key;
-using Line = System.Windows.Shapes.Line;
 
 namespace Studio.App;
 
@@ -15,8 +14,8 @@ internal partial class MainWindow
     Action<bool> AttachGradient(Grid board, Image art, TextBlock reading)
     {
         var plane = new Canvas { Visibility = Visibility.Collapsed };
-        var shadow = new Line { Stroke = Brushes.Black, StrokeThickness = 4, Opacity = .52 };
-        var axis = new Line { Stroke = Brushes.White, StrokeThickness = 1.8 };
+        var shadow = new VectorLine { Stroke = Brushes.Black, StrokeThickness = 4, Opacity = .52 };
+        var axis = new VectorLine { Stroke = Brushes.White, StrokeThickness = 1.8 };
         plane.Children.Add(shadow);
         plane.Children.Add(axis);
         board.Children.Add(plane);
@@ -34,7 +33,7 @@ internal partial class MainWindow
                 Template = (ControlTemplate)FindResource("LayerHandle"),
                 Width = 27, Height = 27, Focusable = true, Cursor = Cursors.Hand,
                 BorderBrush = Brushes.White, ToolTip = label,
-                Effect = new System.Windows.Media.Effects.DropShadowEffect { BlurRadius = 5, ShadowDepth = 1, Opacity = .6 }
+                Effect = new DropShadowEffect { BlurRadius = 5, ShadowDepth = 1, Opacity = .6 }
             };
             AutomationProperties.SetAutomationId(grip, "Gradient-" + i);
             AutomationProperties.SetName(grip, label);

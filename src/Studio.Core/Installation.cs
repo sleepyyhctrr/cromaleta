@@ -13,7 +13,7 @@ public static class Installation
     {
         var here = new DirectoryInfo(path);
         if (here.Parent is { Name: Versions, Parent: { } root } && Guid.TryParseExact(here.Name, "N", out _)
-            && File.Exists(Path.Combine(root.FullName, "Cromaleta.exe"))) return root.FullName;
+            && File.Exists(Path.Combine(root.FullName, OperatingSystem.IsWindows() ? "Cromaleta.exe" : "Cromaleta"))) return root.FullName;
         return Path.TrimEndingDirectorySeparator(here.FullName);
     }
 }

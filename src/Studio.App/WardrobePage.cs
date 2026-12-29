@@ -4,7 +4,6 @@ using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Input;
-using KeyCode = System.Windows.Input.Key;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
 using System.Windows.Media.Imaging;
@@ -574,8 +573,8 @@ internal partial class MainWindow
             recycled.Button.Visibility = Visibility.Visible;
             return recycled;
         }
-        var now = new Image { Stretch = Stretch.Uniform, RenderTransformOrigin = new(0.5, 0.5) };
-        var before = new Image { Stretch = Stretch.Uniform, RenderTransformOrigin = new(0.5, 0.5), IsHitTestVisible = false, Visibility = Visibility.Collapsed };
+        var now = new Image { Stretch = Stretch.Uniform, RenderTransformOrigin = Platform.Desktop.Origin(0.5, 0.5) };
+        var before = new Image { Stretch = Stretch.Uniform, RenderTransformOrigin = Platform.Desktop.Origin(0.5, 0.5), IsHitTestVisible = false, Visibility = Visibility.Collapsed };
         var depthDot = new Border { Width = 4, Height = 4, CornerRadius = new(2), VerticalAlignment = VerticalAlignment.Center, Margin = M(0, 5, 4, 0), IsHitTestVisible = false, Visibility = Visibility.Collapsed };
         var artBox = new Grid { Children = { now, before } };
         var name = new TextBlock { FontSize = 12.5, TextAlignment = TextAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis, Margin = M(0, 5, 0, 0), Foreground = C("Text"), VerticalAlignment = VerticalAlignment.Center };

@@ -14,7 +14,6 @@ using System.Windows.Threading;
 using Studio.Art;
 using Studio.Core;
 using Studio.Lumen;
-using KeyCode = System.Windows.Input.Key;
 
 namespace Studio.App;
 
@@ -253,8 +252,14 @@ internal partial class MainWindow
         _ => ["绿色玻璃，雨，有点忧伤", "棕色皮革，照片，很快乐", "橙色岩浆，夜晚"]
     };
 
+#if !AVALONIA
     static ControlTemplate? bareField;
+#endif
+#if AVALONIA
+    static ControlTemplate BareField() => (ControlTemplate)App.Current!.Resources["PhraseInput"]!;
+#else
     static ControlTemplate BareField() => bareField ??= (ControlTemplate)System.Windows.Markup.XamlReader.Parse("<ControlTemplate xmlns=\"http://schemas.microsoft.com/winfx/2006/xaml/presentation\" xmlns:x=\"http://schemas.microsoft.com/winfx/2006/xaml\" TargetType=\"TextBox\"><Grid Background=\"Transparent\"><ScrollViewer x:Name=\"PART_ContentHost\" Focusable=\"False\" VerticalAlignment=\"Center\"/></Grid></ControlTemplate>");
+#endif
 
     void BuildPhrase()
     {

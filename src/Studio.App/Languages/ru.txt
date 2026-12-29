@@ -1464,3 +1464,12 @@ Road Work	Дорожные работы
 Retro TV	Ретротелевизор
 Camper Van	Кемпер
 Snowy Peak	Снежная вершина
+A file in this folder has permissions or attributes that Cromaleta could not put back exactly. Nothing was changed.	У файла в этой папке есть права доступа или атрибуты, которые Cromaleta не может точно восстановить. Ничего не изменилось.
+Desktop metadata is unavailable.	Метаданные рабочего стола недоступны.
+Open the download page	Открыть страницу загрузки
+The .directory file would exceed 64 KiB.	Размер файла .directory превысит 64 КиБ.
+The desktop could not store this folder's icon. Nothing was changed. Try again.	Не удалось сохранить значок этой папки в среде рабочего стола. Ничего не изменилось. Попробуйте ещё раз.
+This change was made on Windows. Undo it there.	Это изменение сделано в Windows. Отмените его там.
+This folder's .directory file is too large to add an icon to it. Nothing was changed.	Файл .directory этой папки слишком велик для добавления значка. Ничего не изменилось.
+Unsupported file metadata	Неподдерживаемые метаданные файла
+This record belongs to Windows. Undo it there. / Este cambio se hizo en Windows. Deshazlo allí.	Это изменение сделано в Windows. Отмените его там.

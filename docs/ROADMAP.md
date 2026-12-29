@@ -1,6 +1,6 @@
 # Hoja de ruta de Cromaleta
 
-La versión publicada actual es la **1.4.2 (The Material Update)**, que mantiene a Cromaleta centrada exclusivamente en iconos de carpeta.
+La versión publicada actual es la **1.5.0**, que mantiene a Cromaleta centrada exclusivamente en iconos de carpeta.
 
 ## Lo último · 1.4.0
 

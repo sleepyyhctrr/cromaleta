@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Cromaleta</AssemblyName>
+    <RootNamespace>Studio.App</RootNamespace>
+    <OutputType>WinExe</OutputType>
+    <DefineConstants>$(DefineConstants);AVALONIA</DefineConstants>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <AvaloniaUseCompiledBindingsByDefault>false</AvaloniaUseCompiledBindingsByDefault>
+    <ApplicationIcon>$(SourceRoot)Studio.App/Brand.ico</ApplicationIcon>
+  </PropertyGroup>
+  <Import Project="../Compat/Usings.props" />
+  <Import Project="../Compat/UsingsUi.props" />
+  <ItemGroup>
+    <Compile Include="$(SourceRoot)Studio.App/*.cs" LinkBase="Shared" />
+    <Compile Include="**/*.cs" Exclude="obj/**;bin/**" />
+    <Using Include="System.Windows.Controls.DrawnElement" Alias="DrawnElement" />
+    <EmbeddedResource Include="$(SourceRoot)Studio.App/Languages/*.txt" LogicalName="Language.%(Filename)" WithCulture="false" />
+    <EmbeddedResource Include="$(SourceRoot)Studio.App/Brand.ico" LogicalName="Brand.ico" />
+    <EmbeddedResource Include="$(SourceRoot)Studio.App/BrandCompact.xaml" LogicalName="BrandCompact.xaml" />
+    <PackageReference Include="Avalonia" Version="[$(AvaloniaVersion)]" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="[$(AvaloniaVersion)]" />
+    <ProjectReference Include="../Art/Art.csproj" />
+    <ProjectReference Include="$(SourceRoot)Studio.Updates/Studio.Updates.csproj" />
+    <InternalsVisibleTo Include="Studio.BeyondTests" />
+    <InternalsVisibleTo Include="Studio.QA" />
+  </ItemGroup>
+</Project>

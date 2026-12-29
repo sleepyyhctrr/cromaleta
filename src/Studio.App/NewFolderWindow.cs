@@ -89,8 +89,8 @@ internal sealed class NewFolderWindow : Window
 
         PreviewKeyDown += (_, e) =>
         {
-            if (e.Key == Key.Escape) { Close(); e.Handled = true; }
-            else if (e.Key == Key.Enter && PopupKeys.Confirms(e.IsRepeat, Keyboard.FocusedElement, createButton, IsChosen))
+            if (e.Key == KeyCode.Escape) { Close(); e.Handled = true; }
+            else if (e.Key == KeyCode.Enter && PopupKeys.Confirms(e.IsRepeat, Keyboard.FocusedElement, createButton, IsChosen))
             {
                 if (!e.IsRepeat && !busy && createButton.IsEnabled) CreateNow();
                 e.Handled = true;
@@ -229,7 +229,7 @@ internal sealed class NewFolderWindow : Window
         var swatchGrid = new UniformGrid { Rows = 1, Margin = new Thickness(0, 8, 0, 0) };
         foreach (string hex in QuickSwatches)
         {
-            var dot = new System.Windows.Shapes.Ellipse { Width = 19, Height = 19, Fill = C(hex), Stroke = Painter.Solid(Color.FromArgb(40, 128, 128, 128)), StrokeThickness = 1 };
+            var dot = new VectorEllipse { Width = 19, Height = 19, Fill = C(hex), Stroke = Painter.Solid(Color.FromArgb(40, 128, 128, 128)), StrokeThickness = 1 };
             var sb = new Button { Content = dot, Padding = new Thickness(3), ToolTip = hex, Tag = hex };
             AutomationProperties.SetName(sb, hex);
             sb.Click += (_, _) => Select(Tinted(hex), updateTiles: false);

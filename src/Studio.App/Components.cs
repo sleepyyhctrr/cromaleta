@@ -9,7 +9,6 @@ using System.Windows.Controls.Primitives;
 using System.Windows.Shapes;
 using Studio.App.Platform;
 using Studio.Art;
-using Button = System.Windows.Controls.Button;
 
 namespace Studio.App;
 
@@ -36,7 +35,7 @@ internal partial class MainWindow
     }
     static TextBlock I(string code, double size = 16, string color = "Text")
     {
-        var t = T(code, size, color); t.FontFamily = IconsFont; t.TextAlignment = TextAlignment.Center;
+        var t = T(UiFonts.Glyph(code), size, color); t.FontFamily = IconsFont; t.TextAlignment = TextAlignment.Center;
         t.Width = Math.Ceiling(size + 3); return t;
     }
     static StackPanel Stack(params UIElement[] els)
@@ -120,7 +119,7 @@ internal partial class MainWindow
             box.Text = previous = next;
         }
         box.LostKeyboardFocus += (_, _) => Submit();
-        box.KeyDown += (_, e) => { if (e.Key == System.Windows.Input.Key.Enter) { Submit(); e.Handled = true; } };
+        box.KeyDown += (_, e) => { if (e.Key == KeyCode.Enter && commit != null) { Submit(); e.Handled = true; } };
         return box;
     }
     static Button Choice(string label, IEnumerable<string> options, Action<int> select, int selected = -1)
@@ -149,9 +148,9 @@ internal partial class MainWindow
             var card = Box(Scroll(stack), "Panel", 5, true, 9); card.MaxHeight = 320;
             card.SetValue(TextElement.ForegroundProperty, C("Text"));
             popup.Child = card;
-            card.PreviewKeyDown += (_, e) => { if (e.Key == System.Windows.Input.Key.Escape) { e.Handled = true; button.Focus(); popup.IsOpen = false; } };
+            card.PreviewKeyDown += (_, e) => { if (e.Key == KeyCode.Escape) { e.Handled = true; button.Focus(); popup.IsOpen = false; } };
             // The menu is another window: the arrows only reach its rows once the focus is inside.
-            popup.Opened += (_, _) => { if (InputManager.Current.MostRecentInputDevice is KeyboardDevice) first?.Focus(); };
+            popup.Opened += (_, _) => { if (Platform.Desktop.UsingKeyboard) first?.Focus(); };
             return popup;
         }
         void Pick(int index)
@@ -201,7 +200,7 @@ internal partial class MainWindow
         }
         protected override Size MeasureOverride(Size available)
         {
-            var items = InternalChildren.Cast<UIElement>().ToArray();
+            var items = Children.Cast<UIElement>().ToArray();
             foreach (var item in items) item.Measure(new(double.PositiveInfinity, available.Height));
             natural = [.. items.Select(i => i.DesiredSize.Width)];
             var size = base.MeasureOverride(available);
@@ -213,7 +212,7 @@ internal partial class MainWindow
         {
             if (Shares(size.Width) is not { } shares) return base.ArrangeOverride(size);
             double at = 0;
-            foreach (var (item, share) in InternalChildren.Cast<UIElement>().Zip(shares)) { item.Arrange(new(at, 0, share, size.Height)); at += share; }
+            foreach (var (item, share) in Children.Cast<UIElement>().Zip(shares)) { item.Arrange(new(at, 0, share, size.Height)); at += share; }
             return size;
         }
     }

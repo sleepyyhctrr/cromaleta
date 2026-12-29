@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><DefineConstants>$(DefineConstants);SKIA_SHOTS</DefineConstants><AssemblyName>Studio.QA</AssemblyName></PropertyGroup>
+  <Import Project="../../Compat/Usings.props" />
+  <Import Project="../../Compat/UsingsUi.props" />
+  <ItemGroup>
+    <Compile Include="../Shots.cs" /><Compile Include="../Metrics.cs" /><Compile Include="../Tree.cs" />
+    <PackageReference Include="Avalonia.Headless" Version="[$(AvaloniaVersion)]" />
+    <ProjectReference Include="../../App/App.csproj" />
+  </ItemGroup>
+</Project>

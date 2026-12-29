@@ -97,8 +97,8 @@ internal static class MenuCommand
             {
                 favorite = MenuStore.Load(journal)?.Items.FirstOrDefault(i => i.Id.Equals(id, StringComparison.OrdinalIgnoreCase));
                 var file = MenuStore.IconFile(journal, id);
-                if (favorite == null || !File.Exists(file) || new FileInfo(file).Length > 2_000_000) return Refuse(MenuRefusal.Gone);
-                icon = File.ReadAllBytes(file);
+                icon = favorite == null ? null : Small(file, 2_000_000);
+                if (icon == null) return Refuse(MenuRefusal.Gone);
                 if (!MenuStore.IdOf(icon).Equals(id, StringComparison.OrdinalIgnoreCase)) return Refuse(MenuRefusal.Gone);
             }
 
@@ -132,9 +132,15 @@ internal static class MenuCommand
         if (ours.State != Phase.Applied) return false;
         var ini = Path.Combine(folder, "desktop.ini");
         var icon = Path.Combine(folder, ours.IconName);
-        return File.Exists(ini) && File.Exists(icon) && new FileInfo(icon).Length <= 2_000_000
-            && File.ReadAllBytes(ini).AsSpan().SequenceEqual(ours.After)
-            && Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(icon))) == ours.IconHash;
+        return Small(ini, 1024 * 1024) is { } settings && settings.AsSpan().SequenceEqual(ours.After)
+            && Small(icon, 2_000_000) is { } picture && Convert.ToHexString(SHA256.HashData(picture)) == ours.IconHash;
+    }
+
+    // Null for a link, for something too large or for nothing at all.
+    static byte[]? Small(string file, int limit)
+    {
+        var info = new FileInfo(file);
+        return info.Exists && info.Length <= limit && !info.Attributes.HasFlag(FileAttributes.ReparsePoint) ? File.ReadAllBytes(file) : null;
     }
 
     sealed record Queued(string? Id, string Folder);

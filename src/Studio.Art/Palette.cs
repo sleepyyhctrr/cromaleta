@@ -54,7 +54,7 @@ public sealed record Palette(string Name, string[] Colors)
         return style with
         {
             Color = hex, Middle = null,
-            End = ColorsEx.Hex(ColorsEx.Mix(c, System.Windows.Media.Colors.Black, .26))
+            End = ColorsEx.Hex(ColorsEx.Mix(c, Color.FromRgb(0, 0, 0), .26))
         };
     }
 }

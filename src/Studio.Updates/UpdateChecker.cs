@@ -36,7 +36,9 @@ public sealed partial class UpdateChecker
     public static bool IsNewerVersion(string current, string candidate)
         => Stable().IsMatch(candidate) && Stable().IsMatch(current) && VersionOf(candidate) > VersionOf(current);
 
-    internal static string Name(string tag) => $"Cromaleta-{VersionOf(tag)}-win-x64-Portable.zip";
+    internal static string Name(string tag) => $"Cromaleta-{VersionOf(tag)}-" + Package;
+    static string Arch => System.Runtime.InteropServices.RuntimeInformation.ProcessArchitecture == System.Runtime.InteropServices.Architecture.Arm64 ? "arm64" : "x64";
+    static string Package { get; } = OperatingSystem.IsLinux() ? $"linux-{Arch}.AppImage" : OperatingSystem.IsMacOS() ? $"macos-{Arch}.zip" : "win-x64-Portable.zip";
     static string AssetUrl(string tag) => $"{Web}/download/{tag}/{Name(tag)}";
     static void CheckAsset(string tag, ReleaseAsset asset)
     {

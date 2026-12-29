@@ -33,7 +33,7 @@ public record Rule(MatchKind Kind, string Value, Design Style)
         {
             MatchKind.Name => name.Equals(Value, ic),
             MatchKind.Pattern => MatchesPattern(name),
-            MatchKind.Location => Path.IsPathFullyQualified(Value) && WithSeparator(folder).StartsWith(WithSeparator(Path.GetFullPath(Value)), ic),
+            MatchKind.Location => Inside(folder, Value),
             MatchKind.Depth => depth == int.Parse(Value),
             MatchKind.Content => Extensions(folder).Contains("." + Value.TrimStart('.'), StringComparer.OrdinalIgnoreCase),
             MatchKind.Project => DetectProjects(folder).Contains(Value),
@@ -49,8 +49,11 @@ public record Rule(MatchKind Kind, string Value, Design Style)
         catch (RegexMatchTimeoutException) { return false; }
     }
 
-    // The root of a drive already ends in one.
-    static string WithSeparator(string path) => Path.EndsInDirectorySeparator(path) ? path : path + "\\";
+    // A place that is not a whole path means nothing: it would depend on where the program was started.
+    static bool Inside(string folder, string place) => Path.IsPathFullyQualified(place) && Path.IsPathFullyQualified(folder)
+        && Whole(folder).StartsWith(Whole(place), Studio.Core.FolderPaths.Comparison);
+    static string Whole(string path) => Path.TrimEndingDirectorySeparator(Path.GetFullPath(path)) is var clean && Path.EndsInDirectorySeparator(clean)
+        ? clean : clean + Path.DirectorySeparatorChar;
 
     public static readonly string[] Projects =
         ["node", "rust", "python", "dotnet", "docker", "obsidian", "git", "go", "java", "php", "ruby", "flutter", "cmake", "unity"];

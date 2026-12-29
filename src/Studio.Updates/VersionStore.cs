@@ -33,7 +33,9 @@ public sealed class VersionStore
         statePath = Path.Combine(versions, "active.json");
         this.checker = checker;
     }
-    public bool Packaged => File.Exists(Path.Combine(root, Marker));
+    public bool Packaged => Image != null || OperatingSystem.IsWindows() && File.Exists(Path.Combine(root, Marker));
+    // Outside Windows only an AppImage replaces itself. Slots of executables are a Windows arrangement.
+    static AppImageStore? Image { get; } = AppImageStore.Local;
     string DirectoryOf(Slot? slot) => slot == null ? root : Path.Combine(versions, slot.Id.ToString("N"));
     string BaseFolder => ExecutingFolder?.Invoke() ?? AppContext.BaseDirectory;
     static void CheckPath(string path)
@@ -141,6 +143,8 @@ public sealed class VersionStore
 
     public string? PreviousVersion()
     {
+        if (Image != null) return Image.PreviousVersion();
+        if (!OperatingSystem.IsWindows()) return null;
         if (!Packaged || !File.Exists(statePath)) return null;
         var state = Read();
         return state.Active != null ? state.Previous?.Version ?? ReadVersion(root) : null;
@@ -162,7 +166,7 @@ public sealed class VersionStore
     // Only the stable entry point forwards. A versioned process cannot forward to itself.
     public int? Forward(string[] args, bool cli)
     {
-        if (!Packaged || !File.Exists(statePath) ||
+        if (!OperatingSystem.IsWindows() || !Packaged || !File.Exists(statePath) ||
             !string.Equals(Path.TrimEndingDirectorySeparator(Path.GetFullPath(BaseFolder)), root, StringComparison.OrdinalIgnoreCase))
             return null;
         State state;
@@ -315,6 +319,7 @@ public sealed class VersionStore
 
     public static void ConfirmStartup()
     {
+        if (!OperatingSystem.IsWindows()) return;
         if (Confirm()) return;
         // An update or another launch may hold the lock for a moment. Losing the confirmation would undo a good update.
         new Thread(() => { for (int i = 0; i < 40 && !Confirm(); i++) Thread.Sleep(500); }) { IsBackground = true }.Start();
@@ -453,7 +458,7 @@ public sealed class VersionStore
     }
 
     public Task InstallAsync(ReleaseInfo release, IProgress<double> progress, CancellationToken token)
-        => Task.Run(() => Install(release, progress, token, true), token);
+        => Task.Run(() => Image != null ? Image.Install(release, progress, token) : Install(release, progress, token, true), token);
 
     internal async Task Install(ReleaseInfo release, IProgress<double>? progress, CancellationToken token, bool restart)
     {
@@ -503,7 +508,7 @@ public sealed class VersionStore
         finally { if (!activated) Retire(slot); }
     }
 
-    public Task RollbackAsync(CancellationToken token) => Task.Run(() => Rollback(token, true), token);
+    public Task RollbackAsync(CancellationToken token) => Task.Run(() => Image != null ? Image.Rollback(token) : Rollback(token, true), token);
     internal async Task Rollback(CancellationToken token, bool restart)
     {
         using var gate = Gate();

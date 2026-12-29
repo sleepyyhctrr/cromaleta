@@ -6,6 +6,17 @@
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>Brand.ico</ApplicationIcon>
   </PropertyGroup>
+  <!-- Short names for types that clash with members of MainWindow or with System.IO. -->
+  <ItemGroup>
+    <Using Include="System.Windows.Controls.Primitives.UniformGrid" Alias="UniformGrid" />
+    <Using Include="System.Windows.Input.Key" Alias="KeyCode" />
+    <Using Include="System.Windows.Shapes.Path" Alias="VectorPath" />
+    <Using Include="System.Windows.Shapes.Line" Alias="VectorLine" />
+    <Using Include="System.Windows.FrameworkElement" Alias="DrawnElement" />
+    <Using Include="System.Windows.RoutedEventHandler" Alias="LoadedHandler" />
+    <Using Include="System.Windows.Shapes.Ellipse" Alias="VectorEllipse" />
+    <Using Include="System.Windows.Controls.Primitives.Thumb" Alias="DragThumb" />
+  </ItemGroup>
   <ItemGroup><Resource Include="Brand.ico" /><EmbeddedResource Include="Languages/*.txt" LogicalName="Language.%(Filename)" WithCulture="false" /></ItemGroup>
   <ItemGroup><ProjectReference Include="../Studio.Art/Studio.Art.csproj" /></ItemGroup>
   <ItemGroup><InternalsVisibleTo Include="Studio.QA" /></ItemGroup>

@@ -1464,3 +1464,12 @@ Road Work	施工中
 Retro TV	復古電視
 Camper Van	露營車
 Snowy Peak	雪峰
+A file in this folder has permissions or attributes that Cromaleta could not put back exactly. Nothing was changed.	這個資料夾中有檔案的權限或屬性無法由 Cromaleta 原樣還原，未進行任何變更。
+Desktop metadata is unavailable.	無法取得桌面中繼資料。
+Open the download page	開啟下載頁面
+The .directory file would exceed 64 KiB.	.directory 檔案將超過 64 KiB。
+The desktop could not store this folder's icon. Nothing was changed. Try again.	桌面環境無法儲存這個資料夾的圖示，未進行任何變更。請再試一次。
+This change was made on Windows. Undo it there.	這項變更是在 Windows 上進行的，請在 Windows 上復原。
+This folder's .directory file is too large to add an icon to it. Nothing was changed.	這個資料夾的 .directory 檔案太大，無法加入圖示，未進行任何變更。
+Unsupported file metadata	不支援的檔案中繼資料
+This record belongs to Windows. Undo it there. / Este cambio se hizo en Windows. Deshazlo allí.	這項變更是在 Windows 上進行的，請在 Windows 上復原。

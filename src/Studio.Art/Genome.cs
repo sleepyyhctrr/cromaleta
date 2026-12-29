@@ -1,3 +1,4 @@
+using System.Windows.Media;
 using Studio.Lumen;
 
 namespace Studio.Art;
@@ -140,9 +141,9 @@ public static class Breeding
     private static string Legible(string ink, string body, Matter? matter = null)
     {
         var bg = ColorsEx.Parse(body);
-        if (matter == Matter.Magma && Oklch.Contrast(System.Windows.Media.Colors.White, bg) >= 3) return "#FFFFFF";
+        if (matter == Matter.Magma && Oklch.Contrast(Colors.White, bg) >= 3) return "#FFFFFF";
         if (Oklch.Contrast(ColorsEx.Parse(ink), bg) >= 3) return ink;
-        return Oklch.Contrast(System.Windows.Media.Colors.White, bg) >=
+        return Oklch.Contrast(Colors.White, bg) >=
             Oklch.Contrast(ColorsEx.Parse("#141414"), bg) ? "#FFFFFF" : "#141414";
     }
 

@@ -92,9 +92,9 @@ internal partial class MainWindow
         try { plan = await Task.Run(() => vm.Engine.Plan(roots, true, token), token); }
         catch (OperationCanceledException) { return; }
         finally { End(); }
-        var nodes = plan.DistinctBy(t => t.Folder, StringComparer.OrdinalIgnoreCase)
+        var nodes = plan.DistinctBy(t => t.Folder, FolderPaths.Comparer)
             .Select(t => new Branch(t, vm.Checked.Contains(t.Folder), Lang)).OrderBy(n => n.Name, StringComparer.CurrentCultureIgnoreCase).ToList();
-        var map = nodes.ToDictionary(n => n.Target.Folder, StringComparer.OrdinalIgnoreCase);
+        var map = nodes.ToDictionary(n => n.Target.Folder, FolderPaths.Comparer);
         var top = new List<Branch>();
         foreach (var node in nodes)
         {
@@ -146,7 +146,7 @@ internal partial class MainWindow
             Gap(Split(Split(Gap(I("\uE721", 15), 0, 0, 8), search, Dock.Left), Gap(bar, 7)), 0, 10, 0, 9), list, Gap(counter, 0, 12));
         Modal(L("Explorar árbol", "Explore tree"), panel, () =>
         {
-            var known = vm.Folders.ToHashSet(StringComparer.OrdinalIgnoreCase);
+            var known = vm.Folders.ToHashSet(FolderPaths.Comparer);
             vm.Checked.Clear();
             foreach (var node in nodes.Where(n => n.Chosen))
             {

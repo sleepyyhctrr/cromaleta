@@ -54,7 +54,7 @@ internal static class Motion
     {
         if (!Enabled) return;
         var transform = new ScaleTransform();
-        visual.RenderTransformOrigin = new Point(.5, .5);
+        visual.RenderTransformOrigin = Platform.Desktop.Middle;
         visual.RenderTransform = transform;
         var scale = new DoubleAnimation(.91, 1, TimeSpan.FromMilliseconds(195))
         {
@@ -110,7 +110,7 @@ internal static class Motion
             var group = new TransformGroup();
             group.Children.Add(sc);
             group.Children.Add(tr);
-            visual.RenderTransformOrigin = new Point(.5, .5);
+            visual.RenderTransformOrigin = Platform.Desktop.Middle;
             visual.RenderTransform = group;
         }
         double targetScale = raised ? 1.055 : 1.0;

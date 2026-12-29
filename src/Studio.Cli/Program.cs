@@ -184,7 +184,7 @@ internal static class Program
                 if (!json) Console.WriteLine(dry ? "Dry run. Re-run with --yes to apply." : "Preview only");
                 return 0;
             }
-            var byFolder = targets.ToDictionary(t => t.Folder, StringComparer.OrdinalIgnoreCase);
+            var byFolder = targets.ToDictionary(t => t.Folder, FolderPaths.Comparer);
             var coverJobs = matches.Select(m => new Job(m.Folder, m.Style.Name, Painter.Ico(m.Style), byFolder[m.Folder].Revision, Symbol: "", ReplaceUntrusted: replace)).ToList();
             var coverResults = engine.ApplyAsync(coverJobs, null, token).GetAwaiter().GetResult();
             if (json) Console.WriteLine(Outcomes(coverResults));

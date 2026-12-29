@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Studio.Compat</AssemblyName>
+    <RootNamespace>System.Windows</RootNamespace>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AvaloniaAccessUnstablePrivateApis>true</AvaloniaAccessUnstablePrivateApis>
+    <Avalonia_I_Want_To_Use_Private_Apis_In_Nuget_Package_And_Promise_To_Pin_The_Exact_Avalonia_Version_In_Package_Dependency>true</Avalonia_I_Want_To_Use_Private_Apis_In_Nuget_Package_And_Promise_To_Pin_The_Exact_Avalonia_Version_In_Package_Dependency>
+  </PropertyGroup>
+  <Import Project="Usings.props" />
+  <Import Project="UsingsUi.props" />
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="[$(AvaloniaVersion)]" />
+    <PackageReference Include="Avalonia.Desktop" Version="[$(AvaloniaVersion)]" />
+    <PackageReference Include="Avalonia.HarfBuzz" Version="[$(AvaloniaVersion)]" />
+    <PackageReference Include="Avalonia.Skia" Version="[$(AvaloniaVersion)]" />
+    <PackageReference Include="SkiaSharp.HarfBuzz" Version="3.119.4" />
+    <EmbeddedResource Include="../Assets/Fonts/hinted.txt" LogicalName="hinted.txt" />
+    <EmbeddedResource Include="../Assets/Fonts/pairs.txt" LogicalName="pairs.txt" />
+    <EmbeddedResource Include="../Assets/Fonts/Cromaleta*.ttf" LogicalName="%(Filename)%(Extension)" />
+    <InternalsVisibleTo Include="Studio.BeyondTests" />
+  </ItemGroup>
+</Project>

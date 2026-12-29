@@ -1,0 +1,6 @@
+#!/bin/sh
+# Thunar draws folders through the desktop's thumbnail service. This answers with the folder's own Cromaleta icon.
+# usage: cromaleta-thumbnailer <folder> <output.png>
+icon=$(sed -n '/^\[Desktop Entry\]/,/^\[/s|^Icon=\./\(\.cm-[0-9a-f]\{32\}\.png\)[[:space:]]*$|\1|p' "$1/.directory" 2>/dev/null | head -n 1)
+[ -n "$icon" ] && [ -f "$1/$icon" ] && [ ! -L "$1/$icon" ] && exec cp -- "$1/$icon" "$2"
+exit 1

@@ -60,8 +60,8 @@ internal sealed class Workspace : INotifyPropertyChanged
     private readonly string recovery = "";
     public Design Current { get; private set; } = Catalog.All[0];
     public List<string> Folders { get; } = [];
-    public Dictionary<string, Design> Assigned { get; } = new(StringComparer.OrdinalIgnoreCase);
-    public HashSet<string> Checked { get; } = new(StringComparer.OrdinalIgnoreCase);
+    public Dictionary<string, Design> Assigned { get; } = new(FolderPaths.Comparer);
+    public HashSet<string> Checked { get; } = new(FolderPaths.Comparer);
     public bool Recursive;
     public UiLanguage Language => Prefs.Language;
     public string Tr(string es, string en) => Language.Tr(es, en);
